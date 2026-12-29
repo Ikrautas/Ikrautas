@@ -26,7 +26,10 @@ doc: Įrengimo planavimas (EN) = https://support.easee.com/hc/en-gb/articles/907
 Automatinis jungiklis – iki 40 A, laidai – 2,5–16 mm². Nuotėkio apsauga yra stotelės viduje: A tipas 30 mA ir 6 mA DC.
 Išorinė nuotėkio relė reikalinga, jei grandinėje yra I klasės dalių (pvz., metalinis stovas) arba kitų vartotojų. Vietinės taisyklės gali reikalauti ir daugiau. Trumpojo jungimo srovė prijungimo vietoje – ne didesnė kaip 10 kA.
 ## Tvirtinimas
-Vaizdai originalioje Easee instrukcijoje: [atidarymas, 9 psl.](https://download.easee.com/m/1a77b7aa5bf8fc3c/original/EN_ChargeUp_InstallationGuide.pdf#page=9), [nugarėlės tvirtinimas, 10 psl.](https://download.easee.com/m/1a77b7aa5bf8fc3c/original/EN_ChargeUp_InstallationGuide.pdf#page=10)
+![Dangčio nuėmimas ir modulio ištraukimas](easee/e1-atidarymas.png wide)
+![Nugarėlė tvirtinama 4 varžtais](easee/e2-tvirtinimas.png wide)
+![Kabelio įvedimas, laikiklis ir kamščiai](easee/e3-kabelis.png wide)
+Vaizdai iš Easee One instrukcijos: korpusas ir tvirtinimas tokie patys.
 1. Specialiu įrankiu iš komplekto nuimk priekinį dangtį.
 2. Pastumk Type 2 lizdą aukštyn ir išimk elektronikos modulį (**Chargeberry**).
 3. Pažymėk 4 skyles: atstumai tarp centrų 160×125 mm, aukštis 130–140 cm. Žmonėms su negalia – 80–95 cm.
@@ -50,6 +53,8 @@ Nuimk 12 mm izoliacijos ir priveržk **5 Nm**.
 3. Nusiklijuok ir išsaugok lipduką su PIN ir serijiniu numeriu, pvz., skydelyje.
 4. Įspausk Chargeberry, kol spragtels.
 5. Uždėk dangtį, įsuk fiksavimo varžtą (T25) ir uždėk guminį dangtelį.
+![Chargeberry modulio įstatymas](easee/e4-modulis.png wide)
+![Dangčio uždėjimas ir varžtas](easee/e5-dangtis.png wide)
 
 @guide m konfiguravimas = Konfigūravimas su Installer App :: Objektas, grandinė, nugarėlės nuskaitymas, kelios stotelės, montuotojo įmonė ir perdavimas savininkui.
 ## Ko reikės

@@ -190,12 +190,16 @@ Pradėk įkrovimą ir įjunk galingą prietaisą. Įkrovimo srovė turi sumažė
 2. Pasirink stotelę iš sąrašo arba nuskenuok jos **SN** brūkšninį kodą. Jis dažniausiai prasideda raidėmis TAC.
 3. Įvesk PIN.
 4. Jei nori, pakeisk pavadinimą. Pasirink šalį.
+![Stotelės pasirinkimas](abb/cs1-prijungti.png)
+![PIN kodo įvedimas](abb/cs2-pin.png)
+![Šalies pasirinkimas](abb/cs3-salis.png)
 Kitą stotelę pridėsi čia: **Mano įkrovikliai → Pridėti įkroviklį**. Vienoje paskyroje telpa iki 5 stotelių.
 ## Internetas
 Internetas nebūtinas: būdamas šalia, stotelę valdysi per Bluetooth. Norėdamas valdyti iš toliau:
 1. Atidaryk **Mano įkrovikliai → Įkroviklio nustatymai → Jungtys**.
 2. Pasirink Wi-Fi, 4G arba Ethernet. Wi-Fi tinka tik 2,4 GHz.
 3. Įvesk Wi-Fi duomenis. Žalias ženklas reiškia, kad ryšys nustatytas.
+![Wi-Fi prijungimas](abb/cs4-wifi.png)
 
 @guide n naudojimas = Kaip įkrauti :: Įkrovimas su RFID kortele, programėle ChargerSync arba automatiškai.
 ![Terra AC stotelės ant stovų](foto/abb-stovai.jpg)
@@ -205,6 +209,8 @@ Internetas nebūtinas: būdamas šalia, stotelę valdysi per Bluetooth. Norėdam
 3. Mirksinti **Charging** lemputė reiškia, kad įkrauna.
 Jei montuotojas įjungė laisvą prieigą (Free vending), patvirtinti nereikia.
 Programėle: prijunk kabelį ir spausk pradžios mygtuką, kuris tada tampa aktyvus. Galią ir įkrautą energiją matysi ekrane.
+![Įkrovimo pradžios ir sustabdymo mygtukas](abb/cs5-pradeti.png)
+![Galia ir įkrauta energija](abb/cs6-galia.png)
 ## Kaip baigti
 1. Sustabdyk kortele, programėle arba automobilyje.
 2. Atrakink automobilį ir ištrauk kabelį.
@@ -216,17 +222,22 @@ Maždaug kas 4 mėnesius nuvalyk stotelę drėgna šluoste ir apžiūrėk kabel�
 1. Atidaryk **Mano įkrovikliai → RFID** ir spausk **Pridėti**.
 2. Jei turi kelias stoteles, kortelę pridėk prie kiekvienos atskirai.
 Tinka ISO/IEC 14443A ir MIFARE Classic (1K, 4K) kortelės.
+![RFID kortelės pridėjimas](abb/cs7-rfid.png)
 ## Kas ir kada gali įkrauti
 | Nustatymas | Ką daro |
 | Laisvas prisijungimas | Įkrauna iškart prijungus kabelį, be kortelės ar programėlės |
 | Laisvo prisijungimo grafikas | Laisva prieiga veikia tik nustatytu laiku. Vienu metu galioja vienas grafikas |
 | Apkrovos valdymo tvarkaraštis | Nustatytu laiku apriboja didžiausią įkrovimo srovę |
+![Laisvas prisijungimas ir jo grafikas](abb/cs8-laisvas.png)
+![Apkrovos valdymo tvarkaraštis](abb/cs10-tvarkarastis.png)
 ## Kaina ir ataskaitos
 1. Kainą įvesk čia: **Mano įkrovikliai → Įkroviklio nustatymai → Energijos planas**. Telefonui reikia interneto. Pagal ją programėlė skaičiuoja įkrovimo išlaidas.
 2. Įkrovimų istoriją gali filtruoti pagal kortelę, dieną ar mėnesį ir pažymėti įmonės automobilį.
 3. Prieš siųsdamas ataskaitą el. paštu, paspausk atnaujinimo mygtuką.
+![Energijos planas](abb/cs9-kaina.png)
 ## Programinės įrangos atnaujinimas
 Programėlė pati praneša apie naują versiją. Atnaujink būdamas prie stotelės, su įjungtu Bluetooth.
+![Programinės įrangos atnaujinimas](abb/cs11-naujinimas.png)
 ## PIN keitimas ir atsiejimas
 Atidaryk **Mano įkrovikliai → Įkroviklių sąrašas** ir pasirink stotelę. Čia gali pakeisti PIN (**Atkurti PIN kodą**) arba atsieti stotelę nuo paskyros.
 ## Kalba ir pranešimai
