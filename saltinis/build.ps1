@@ -88,9 +88,9 @@ function Read-Source([string]$file) {
 # Sąsajos tekstai
 $UI = @{
   lt = @{ html = 'lt'; m = 'Montuotojui'; n = 'Naudotojui'; contact = 'Kontaktai'; home = 'Gidai'; toc = 'Šiame gide'; print = 'Spausdinti'; docs = 'Gamintojo dokumentai'; specs = 'Pagrindiniai duomenys';
-    helpH = 'Reikia pagalbos?'; helpP = 'Skambink <b>+370 647 00009</b> arba rašyk <b>info@ikrautas.lt</b>.'; form = 'Pranešti apie gedimą'; call = 'Skambinti'; src = 'Parengta pagal gamintojo dokumentaciją. Jei gidas ir gamintojo instrukcija skiriasi, vadovaukis instrukcija, pridėta prie tavo stotelės.'; next = 'Kitas gidas'; all = 'Visi šios stotelės gidai'; shop = 'Stotelė parduotuvėje'; skip = 'Pereiti prie turinio' }
+    helpH = 'Reikia pagalbos?'; helpP = 'Skambink <a href="tel:+37061248105">+370 612 48105</a> arba rašyk <a href="mailto:support@ikrautas.lt">support@ikrautas.lt</a>.'; form = 'Pranešti apie gedimą'; call = 'Skambinti'; src = 'Parengta pagal gamintojo dokumentaciją. Jei gidas ir gamintojo instrukcija skiriasi, vadovaukis instrukcija, pridėta prie tavo stotelės.'; next = 'Kitas gidas'; all = 'Visi šios stotelės gidai'; shop = 'Stotelė parduotuvėje'; skip = 'Pereiti prie turinio' }
   ru = @{ html = 'ru'; m = 'Руководства'; n = ''; contact = 'Контакты'; home = 'Руководства'; toc = 'Содержание'; print = 'Печать'; docs = 'Документы производителя'; specs = 'Основные данные';
-    helpH = 'Нужна помощь?'; helpP = 'Звоните <b>+370 647 00009</b> или пишите <b>info@ikrautas.lt</b>.'; form = 'Сообщить о неисправности'; call = 'Позвонить'; src = 'Подготовлено по документации производителя. При расхождениях руководствуйтесь инструкцией, приложенной к вашей станции.'; next = 'Следующее руководство'; all = 'Все руководства для станции'; shop = 'Станция в магазине'; skip = 'Перейти к содержанию' }
+    helpH = 'Нужна помощь?'; helpP = 'Звоните <a href="tel:+37061248105">+370 612 48105</a> или пишите <a href="mailto:support@ikrautas.lt">support@ikrautas.lt</a>.'; form = 'Сообщить о неисправности'; call = 'Позвонить'; src = 'Подготовлено по документации производителя. При расхождениях руководствуйтесь инструкцией, приложенной к вашей станции.'; next = 'Следующее руководство'; all = 'Все руководства для станции'; shop = 'Станция в магазине'; skip = 'Перейти к содержанию' }
 }
 
 function Write-Page([string]$path, [string]$title, [string]$desc, [string]$body, [string]$lang = 'lt', [string]$nav = '') {
@@ -130,7 +130,7 @@ $body
 </main>
 <div class="help wrap" id="pagalba"><div class="help-in">
 <div><h2>$($t.helpH)</h2><p>$($t.helpP)</p></div>
-<div class="acts"><a class="btn" href="https://wkf.ms/3YCggw3">$($t.form)</a><a class="btn btn-w" href="tel:+37064700009">$($t.call)</a></div>
+<div class="acts"><a class="btn" href="https://wkf.ms/3YCggw3">$($t.form)</a><a class="btn btn-w" href="tel:+37061248105">$($t.call)</a></div>
 </div></div>
 <footer><div class="wrap"><span>© Įkrautas</span><a href="https://ikrautas.lt/">ikrautas.lt</a><a href="https://ikrautas.lt/parduotuve/">Parduotuvė</a><a href="https://ikrautas.lt/duk/">DUK</a><a href="https://ikrautas.lt/kontaktai/">$($t.contact)</a><a href="https://ikrautas.lt/privatumo-politika/">Privatumo politika</a></div></footer>
 </body>

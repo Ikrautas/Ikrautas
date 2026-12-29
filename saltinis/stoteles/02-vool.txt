@@ -129,6 +129,13 @@ Galios valdymas veikia ir be interneto.
 1. Programėlėje spausk **Stop Charging** arba sustabdyk įkrovimą automobilyje.
 2. Atrakink automobilį ir ištrauk kištuką.
 3. Pakabink kabelį.
+## RFID kortelė
+Kortelė yra stotelės dėžėje. Prieš naudojant ją reikia susieti su paskyra.
+1. Portale [app.vool.com](https://app.vool.com) pridėk kortelę prie savo paskyros. Gali priskirti ją žmogui arba automobiliui.
+2. Stotelės nustatymuose išjunk **Autostart**, kad įkrovimas prasidėtų tik su kortele.
+3. Prijunk automobilį ir sekundę palaikyk kortelę prie priekinio skydelio **apatinės dalies**.
+4. Baltas blyksnis reiškia, kad kortelė nuskaityta.
+Tinka ir kitos „Mifare Classic“ kortelės (ISO 14443, 13,56 MHz). Plačiau – [VOOL puslapyje (EN)](https://support.vool.com/en/articles/9470897-rfid-card-management).
 ## Jei nėra interneto
 Su Autostart stotelė įkraus ir be ryšio. Programėlė rodys duomenis, kai ryšys atsiras.
 ## Jei įkrovimas neprasideda
@@ -136,9 +143,32 @@ Su Autostart stotelė įkraus ir be ryšio. Programėlė rodys duomenis, kai ry�
 2. Patikrink įkrovimo tvarkaraštį automobilyje ir kitose programėlėse, kurios jį valdo.
 3. Išjunk stotelės automatinį jungiklį bent 30 sekundžių ir vėl įjunk.
 
+@guide n rezimai = Įkrovimo režimai programėlėje :: Įkrauti dabar, pagal tvarkaraštį, pigiausiomis valandomis arba saulės energija.
+## Kaip pasirinkti režimą
+1. Programėlėje VOOL spausk **Start**.
+2. Pasirink vienkartinį arba automatinį įkrovimą. Automatinis kartosis kaskart prijungus automobilį.
+3. Pasirink režimą ir palik automobilį prijungtą.
+## Režimai
+| Režimas | Ką daro | Ką nustatyti |
+| Charge now | Įkrauna iškart | Nieko |
+| Schedule | Įkrauna tavo pasirinktomis valandomis, kasdien vienodai | Laiko tarpus |
+| Price-based | Įkrauna, kai kaina neviršija tavo ribos | Didžiausią kWh kainą |
+| Cheapest time | Pats parenka pigiausias valandas | Trukmę ir pabaigos laiką |
+| Cheapest energy (Beta) | Pigiausiai įkrauna norimą kiekį | Kiek procentų pridėti ir iki kada |
+| Solar charging (Beta) | Naudoja saulės energijos perteklių | Reikia LMC valdiklio |
+## Kurį rinktis
+- Biržos kainų planas – **Cheapest time**. Trukmę nustatyk tiek, kiek automobiliui tikrai reikia, ne visą naktį.
+- Pastovus dienos ir nakties tarifas – **Schedule** su nakties valandomis.
+- **Price-based** gali ir neįkrauti, jei kaina visą laiką viršija ribą.
+?? Kol laukiama suplanuoto laiko, programėlė rodo 0,0 kW. Tai normalu, neatjunk kabelio.
+## Automobilio susiejimas
+Visi režimai veikia ir nesusiejus automobilio. **Cheapest energy** režimui programėlėje pridėk automobilį ir nurodyk baterijos talpą.
+Baterijos lygio rodymą per automobilio gamintojo paskyrą VOOL laikinai išjungė ir žada grąžinti 2027 m. pradžioje. Palaikomos markės surašytos [Enode sąraše (EN)](https://platform.enode.com/brands).
+Išsamiau apie režimus – [VOOL puslapyje (EN)](https://support.vool.com/en/articles/9910153-charging-modes-on-vool-mobile-app).
+
 @guide n indikatoriai = Ką reiškia šviesos ir klaidos :: Logotipo spalvos ir klaidų kodai trumpai.
-## Logotipo spalvos
-Galioja stotelėms, pagamintoms po 2025 m. sausio. Senesnių spalvos gali skirtis.
+## Naujesnės stotelės (po 2025 m. sausio)
+Spalvas galima pakeisti nustatymuose, tad tavo stotelė gali šviesti kitaip.
 | Šviesa | Reikšmė |
 | ((green)) Žalia | Paruošta |
 | ((blue)) Mėlyna, šviečia | Automobilis prijungtas |
@@ -149,6 +179,15 @@ Galioja stotelėms, pagamintoms po 2025 m. sausio. Senesnių spalvos gali skirti
 | ((white)) Baltas blyksnis | Nuskaityta kortelė |
 | ((yellow blink)) Geltona, bėga | Atnaujinama – neišjunk |
 | ((red)) Raudona | Gedimas |
+## Senesnės stotelės (iki 2025 m. sausio)
+| Šviesa | Garsas | Reikšmė |
+| ((white)) Balta | 1 pyptelėjimas | Įjungta ir paruošta |
+| ((blue)) Mėlyna | 2 pyptelėjimai | Kabelis prijungtas |
+| ((green blink)) Žalia, greitai pulsuoja | – | Įkrovimas prasideda |
+| ((green blink)) Žalia, lėtai pulsuoja | – | Įkrauna |
+| ((green)) Žalia, šviečia | – | Baigta |
+| ((red)) Raudona | – | Gedimas |
+| ((blue blink)) Mėlyna, pulsuoja | – | Atnaujinama – neišjunk |
 ## Klaidų kodai
 | Kodas | Ką daryti |
 | 01, 05 | Patikrink automobilį, prijunk iš naujo |

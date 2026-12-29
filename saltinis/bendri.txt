@@ -80,7 +80,67 @@ Skaičiai apytiksliai: dalis energijos prarandama, o baterijai pilnėjant ar esa
 - Neplauk stotelės aukšto slėgio srove. Valyk drėgna minkšta šluoste su švelniu muilu.
 - Reguliariai, kaip nurodo relės gamintojas, paspausk nuotėkio relės mygtuką „Test“ skydelyje. Prieš tai baik įkrovimą.
 
-@guide n neikrauna = Stotelė neįkrauna: ką patikrinti :: Penkios patikros, kurios išsprendžia daugumą atvejų, dar neskambinus meistrui.
+@guide n ikrautas-programele = Programėlė „Įkrautas“: viešas įkrovimas :: Įkrovimas nuskaičius QR kodą, mokėjimo kortelė, RFID raktas ir sąskaita įmonei.
+Įsidiek programėlę „Įkrautas“ ([Android](https://play.google.com/store/apps/details?id=lt.ikrautas.cp.app), [iOS](https://apps.apple.com/lt/app/ikrautas-mb/id1579030515)) ir susikurk paskyrą.
+## Kaip pradėti įkrovimą
+1. Apačioje paspausk **QR** ženklą.
+2. Nuskaityk QR kodą nuo stotelės lipduko arba ekrano. Jei nepavyksta, spausk **Enter ID Manually** ir įvesk stotelės ID.
+3. Jei stotelė mokama, pirma [pridėk mokėjimo kortelę](#d2).
+4. Spausk **Start Charging**.
+![QR ženklas apačioje](ikrautas/start1.jpg)
+![QR kodo nuskaitymas](ikrautas/start2.jpg)
+![Start Charging](ikrautas/start3.jpg)
+## Mokėjimo kortelė
+1. Atidaryk šoninį meniu (trys brūkšneliai viršuje kairėje).
+2. Paspausk mokėjimo būdo eilutę (**Pay via**).
+3. Spausk **Add**, įvesk kortelės duomenis ir vėl spausk **Add**.
+4. Jei bankas prašo, patvirtink.
+![Mokėjimo būdai](ikrautas/pay3.jpg)
+![Kortelės duomenys](ikrautas/pay4.jpg)
+## RFID raktas
+Patogu, jei įkrauni dažnai: programėlės nebereikės. Pridėdamas būk prie „Įkrautas“ tinklo stotelės.
+1. Šoniniame meniu pasirink **RFID kortelės** ir spausk **Pridėti RFID žymą**.
+2. Spausk **Nuskaityti QR kodą** ir nuskaityk stotelės kodą.
+3. Per 30 sekundžių priglausk kortelę prie stotelės skaitytuvo.
+![Šoninis meniu](ikrautas/home09.jpg)
+![Pridėti RFID žymą](ikrautas/home10.jpg)
+![Nuskaityti QR kodą](ikrautas/home11.jpg)
+## Sąskaita įmonei
+| Situacija | Ką daryti |
+| Jau įkrovei | Atsakyk į el. laišką su kvitu. Išrašysime sąskaitą faktūrą įmonei |
+| Moka įmonė | Parašyk [support@ikrautas.lt](mailto:support@ikrautas.lt). Pasirašius sutartį, kas mėnesį siųsime vieną bendrą sąskaitą. Tai nemokama, darbuotojų skaičius neribojamas |
+| Moki pats, bet reikia sąskaitos | Programėlėje įvesk įmonės duomenis, kaip parašyta toliau |
+1. Šoniniame meniu paspausk mokėjimo būdo eilutę.
+2. Dalyje **Invoice Details** spausk **Edit**.
+3. Prie **Require invoice** pasirink **Yes**.
+4. Įvesk įmonės duomenis ir spausk **Save changes**.
+![Require invoice: Yes](ikrautas/inv4.jpg)
+
+@guide n namu-stotele-programeleje = Programėlė „Įkrautas“: namų stotelė :: Kaip prie paskyros pridėti savo namų stotelę ir RFID raktą.
+Tinka, jei tavo stotelė prijungta prie „Įkrautas“ sistemos. Jei nežinai, ar prijungta, paklausk savo vadybininko.
+## Stotelės pridėjimas
+1. Įsidiek programėlę „Įkrautas“ ([Android](https://play.google.com/store/apps/details?id=lt.ikrautas.cp.app), [iOS](https://apps.apple.com/lt/app/ikrautas-mb/id1579030515)) ir prisijunk arba susikurk paskyrą.
+2. Apačioje kairėje paspausk **namo** ženklą.
+3. Spausk **Nuskaityti QR kodą**, tada **Įvesti ID rankiniu būdu**.
+4. Įrašyk stotelės ID ir spausk **Įvesti**. Jei ID neturi, kreipkis į savo vadybininką.
+5. Įvesk stotelės PIN kodą.
+![Namo ženklas](ikrautas/home03.jpg)
+![Pridėti namų įkroviklį](ikrautas/home04.jpg)
+![Įvesti ID rankiniu būdu](ikrautas/home05.jpg)
+![Stotelės ID](ikrautas/home06.jpg)
+![PIN kodas](ikrautas/home07.jpg)
+## RFID rakto pridėjimas
+1. Atidaryk šoninį meniu, pasirink **RFID kortelės** ir spausk **Pridėti RFID žymą**.
+2. Spausk **Nuskaityti QR kodą**, tada **Įvesti ID rankiniu būdu**.
+3. Įrašyk stotelės ID ir spausk **Įvesti**.
+4. Per 30 sekundžių priglausk kortelę prie stotelės.
+5. Jei nori, įrašyk kortelės pavadinimą.
+![Šoninis meniu](ikrautas/home08.jpg)
+![RFID kortelės](ikrautas/home09.jpg)
+![Pridėti RFID žymą](ikrautas/home10.jpg)
+?? Jei rakto pridėti nepavyksta dėl silpno mobiliojo ryšio, atsiųsk rakto ID kodą savo vadybininkui – pridėsime patys.
+
+@guide n neikrauna =Stotelė neįkrauna: ką patikrinti :: Penkios patikros, kurios išsprendžia daugumą atvejų, dar neskambinus meistrui.
 ## 1. Ar kabelis prijungtas iki galo
 Ištrauk kištuką iš automobilio ir stotelės, patikrink, ar jungtyse nėra purvo ar ledo, ir prijunk iš naujo.
 ## 2. Ar automobilis neatidėjo įkrovimo

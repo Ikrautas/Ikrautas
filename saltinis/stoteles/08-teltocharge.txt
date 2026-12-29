@@ -64,12 +64,46 @@ Su skaitikliu veikia ir saulės energijos režimai: Solar only, ECO, ECO+.
 | G | Ryšys su automobiliu | Kištuką, CP signalą |
 Kuri LED kombinacija kurią grupę reiškia, parodyta [montavimo instrukcijoje](https://wiki.teltonika-energy.com/images/a/ae/TeltoCharge_InstallationManual.pdf), skyriuje „LED indicators (errors)“.
 
+@guide n pradzia = Pirmas prisijungimas prie stotelės :: Programėlė Teltonika Energy, susiejimo kodas, autorizacija, kortelė ir atnaujinimas.
+## Ko reikės
+- Programėlės **Teltonika Energy** ir įjungto Bluetooth telefone.
+- Susiejimo kodo (**Pairing code**). Naujoje stotelėje lipdukas yra po dangteliu, o montuotojas jį perklijuoja ant naudotojo instrukcijos.
+## Stotelės pridėjimas
+1. Atidaryk programėlę ir spausk **Add new device**.
+2. Palauk kelias sekundes, kol pasirodys stotelė, ir ją pasirink.
+3. Įvesk **Pairing code** ir spausk **Pair**. Tai paskutiniai 6 lipduko kodo skaitmenys. Visas kodas skirtas montuotojui.
+4. Jei nori, pakeisk pavadinimą, įvesk elektros kainą ir spausk **Continue**.
+![Add new device](teltocharge/tel02.jpg)
+![Stotelės pasirinkimas](teltocharge/tel03.jpg)
+![Susiejimo kodas](teltocharge/tel04.jpg)
+## Nustatymai
+| Nustatymas | Kam reikalingas |
+| Peak hours | Neįkrauna, kai elektra paprastai brangiausia. Naudinga turint rinkos kainos planą |
+| Requires authorization | Įkrauna tik patvirtinus programėle arba kortele. Įjunk, jei stotelė pasiekiama kitiems |
+| Add new card | Prideda RFID (NFC) kortelę |
+![Peak hours, autorizacija ir kortelės](teltocharge/tel06.jpg)
+## Kortelės pridėjimas
+1. Spausk **Add new card**. Vėliau šį mygtuką rasi stotelės nustatymuose.
+2. Įvesk kortelės pavadinimą ir spausk **Continue**.
+3. Kai stotelės lemputės mirksi mėlynai, priglausk kortelę prie **kairiojo stotelės šono**. Nuskaičiusi stotelė pyptelės.
+4. Kitas korteles pridėk taip pat.
+5. Baik spausdamas **Confirm** arba **Continue**.
+![Kortelę priglausk prie stotelės šono](teltocharge/tel08.jpg)
+## Programinės įrangos atnaujinimas
+1. Jei viršuje pasirodo pranešimas apie naują versiją, spausk **Click to update**.
+2. Spausk **Update Firmware**. Telefone turi veikti internetas.
+3. Palauk kelias minutes. Telefoną laikyk šalia stotelės ir programėlės neuždaryk.
+4. Atnaujinus uždaryk programėlę, palauk minutę ir vėl atidaryk.
+![Update Firmware](teltocharge/tel11.jpg)
+
 @guide n naudojimas = Kaip įkrauti :: Programėlė, NFC kortelė, tvarkaraščiai ir saulės energija.
 ## Kaip pradėti
 1. Prijunk kabelį prie automobilio.
-2. Jei reikia patvirtinti, programėlėje perbrauk slankiklį arba pridėk NFC kortelę.
+2. Jei autorizacija neįjungta, įkrovimas prasidės pats: po kelių sekundžių, kartais po minutės.
+3. Jei autorizacija įjungta, programėlėje perbrauk jungiklį į dešinę arba priglausk kortelę prie kairiojo stotelės šono.
+Kortelė netinka? Stotelės nustatymuose patikrink, ar ji yra sąraše, ir, jei nėra, [ją pridėk](pradzia.html#d4).
 ## Kaip baigti
-1. Programėlėje perbrauk slankiklį į sustabdymo padėtį arba pridėk kortelę.
+1. Programėlėje perbrauk jungiklį į kairę arba priglausk kortelę.
 2. Atrakink automobilį ir ištrauk kabelį.
 ## Tvarkaraščiai
 | Režimas | Kada tinka |
@@ -80,7 +114,17 @@ Kuri LED kombinacija kurią grupę reiškia, parodyta [montavimo instrukcijoje](
 Saulės režimams reikia skaitiklio.
 ?? Suplanuotas įkrovimas gali prasidėti iki 10 minučių vėliau. Taip saugomas tinklas. Jei nenori laukti, spausk **Charge now**.
 
-@guide n klaidos = Jei šviečia raudonai :: Ką daryti pagal klaidos grupę programėlėje.
+@guide n nepavyksta-prisijungti = Nepavyksta prisijungti prie stotelės :: Atsiejimas, Bluetooth, perkrovimas ir pridėjimas iš naujo.
+## Pasiruošk kodą
+Reikės susiejimo kodo (**Pairing code**). Lipdukas yra ant naudotojo instrukcijos arba po stotelės dangteliu.
+!! Jei kodo nerandi, stotelės neatsiek. Pirma susisiek su mumis.
+## Ką daryti
+1. Programėlėje **Teltonika Energy** prie stotelės spausk **X** ir patvirtink **Remove**.
+2. Telefono Bluetooth nustatymuose pasirink **TeltoCharge-xxxxxx** ir spausk **Forget This Device** („Pamiršti įrenginį“).
+3. Skydelyje išjunk stotelės automatinį jungiklį, palauk minutę ir vėl įjunk.
+4. Pridėk stotelę iš naujo: [pirmas prisijungimas](pradzia.html#d2). Jei nustatymai išliko, tuos žingsnius praleisk.
+
+@guide n klaidos =Jei šviečia raudonai :: Ką daryti pagal klaidos grupę programėlėje.
 ## Ką daryti
 | Klaidos grupė | Ką daryti |
 | D arba G (ryšys, kabelis) | Ištrauk kabelį, apžiūrėk, prijunk iš naujo |

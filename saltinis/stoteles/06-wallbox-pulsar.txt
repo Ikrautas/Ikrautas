@@ -50,7 +50,7 @@ T20 su skyle (security), 6 mm šešiakampis, 8 mm grąžtas, pakopinis grąžtas
 ## Automatinis užraktas
 **Settings → Advanced Options → Auto Lock**. Įjunk, jei stotelė pasiekiama pašaliniams.
 ## Gamyklinių parametrų atkūrimas
-**Settings → Installation options → Restore**. Trunka iki 15 minučių.
+**Settings → Installation options → Restore**. Paprastai trunka apie 5, kartais iki 15 minučių.
 
 @guide m power-boost = Power Boost galios valdymas :: Skaitiklio vieta, RS485 laidai, jungiklių padėtys ir kelių stotelių jungimas.
 ## Vieta skydelyje
@@ -73,6 +73,34 @@ Stotelės RS485 jungiklį perjunk į **T** padėtį.
 3. Įjunk galingą prietaisą ir patikrink, ar įkrovimo srovė mažėja.
 ((orange blink)) Mirksinti oranžinė reiškia, kad nėra ryšio su skaitikliu: patikrink D+, D− ir jungiklio padėtį.
 
+@guide n pradzia = Pirmas prisijungimas prie stotelės :: Paskyra programėlėje Wallbox, stotelės pridėjimas ir prijungimas prie interneto.
+## Paskyra
+1. Įsidiek programėlę **Wallbox** ([Android](https://play.google.com/store/apps/details?id=com.wallbox), [iOS](https://apps.apple.com/us/app/wallbox/id1188288011)) ir telefone įjunk Bluetooth.
+2. Spausk **Continue with email**, tada apačioje **Register**. Užpildyk duomenis ir spausk **Accept**.
+3. Atidaryk gamintojo atsiųstą el. laišką ir patvirtink registraciją.
+![Continue with email](wallbox/wb01.jpg)
+## Stotelės pridėjimas
+1. Prisijunk ir spausk **Add charger**.
+2. Nuskenuok QR kodą nuo stotelės šono ir spausk **Add**.
+3. Spausk **Connect**. Jei telefonas prašo, patvirtink Bluetooth susiejimą.
+![Add charger](wallbox/wb05.jpg)
+![Connect](wallbox/wb08.jpg)
+Jei stotelę buvai atsiejęs ir pridedi iš naujo, pradėk nuo šios dalies.
+## Internetas per Wi-Fi
+Prijungtą prie interneto stotelę valdysi iš bet kur, ji pati gaus naujinius, o prireikus bus lengviau padėti nuotoliu.
+1. Spausk **Enable Cloud Connectivity**. Jei interneto nereikia, rinkis **Maybe later** – tada viskas baigta.
+2. Palauk, kol sąraše atsiras tavo tinklas, ir jį pasirink.
+3. Įvesk Wi-Fi slaptažodį ir spausk **Join**.
+4. Spausk **Let’s get started**.
+![Enable Cloud Connectivity](wallbox/wb09.jpg)
+![Wi-Fi tinklo pasirinkimas](wallbox/wb10.jpg)
+Vėliau internetą prijungsi čia: **nustatymai → Network → Wi-Fi**. Prijungtas tinklas rodomas skiltyje „Connected to“.
+## Internetas kabeliu
+Jei iki stotelės atvestas tinklo kabelis:
+1. Atidaryk **nustatymai → Network → Ethernet**.
+2. Įjunk jungiklį, pasirink **Automatic** ir spausk **Save**.
+?? Stotelė internetu pasiekiama po poros minučių. Iš naujo atidaryk programėlę: prie stotelės turi būti Wi-Fi arba Ethernet ženklas.
+
 @guide n naudojimas = Kaip įkrauti :: Prijungimas, programėlė, užraktas ir tvarkaraštis.
 ## Kaip pradėti
 1. Prijunk kabelį prie automobilio. Įkrovimas prasidės pats.
@@ -86,7 +114,71 @@ Stotelės RS485 jungiklį perjunk į **T** padėtį.
 | Automatinis užraktas | Settings → Advanced Options → Auto Lock |
 | Tęsti sustabdytą įkrovimą | Resume |
 
-@guide n indikatoriai = Ką reiškia šviesos :: Žiedo spalvos ir ką daryti pasirodžius raudonai ar oranžinei.
+@guide n nustatymai = Užraktas, naudotojai ir saulės energija :: Auto Lock, kitų naudotojų pakvietimas, RFID, Power Boost ir Eco-Smart.
+Nustatymus atidarysi prisijungęs prie stotelės ir paspaudęs krumpliaratį viršuje dešinėje.
+## Kad įkrautum tik tu (Auto Lock)
+1. Nustatymuose atidaryk **Auto-Lock**. Senesnėse programėlės versijose jis yra skiltyje **Advanced options**.
+2. Įjunk funkciją ir spausk **Save**.
+3. Stotelė užsirakins praėjus 1 minutei po automobilio atjungimo. Laiką keisk juosta **Automatic lock after** (iki 60 min.).
+Norėdamas įkrauti, programėlėje spausk **Unlock**. Baigus įkrovimą, stotelė vėl užsirakins pati.
+![Auto-Lock](wallbox/lock3.jpg)
+## Papildomas naudotojas
+1. Naršyklėje atidaryk [my.wallbox.com](https://my.wallbox.com/) ir prisijunk ta pačia paskyra kaip programėlėje.
+2. Pasirink **Users → Invite users**.
+3. Įvesk žmogaus el. paštą. Jei jis turi Wallbox paskyrą, adresas turi būti tas pats. Jei neturi, gaus kvietimą ją susikurti.
+4. Jei stotelė su RFID skaitytuvu, gali įvesti ir kortelės kodą.
+5. Jei kvieti daugiau žmonių, spausk **Add another user**, tada **Continue**.
+6. Pasirink teises: **User** arba **Admin**. Skirtingoms teisėms kvietimą kartok atskirai.
+7. Pasirink **Custom access**, pažymėk stoteles ir spausk **Continue**.
+8. Pasirink **Free Charging** ir spausk **Send invitations**.
+## RFID raktas
+Pulsar Plus ir Pulsar Max stotelės RFID skaitytuvo neturi, jas atrakinsi programėle. Kituose Wallbox modeliuose su skaitytuvu (pvz., Copper):
+1. Portale [my.wallbox.com](https://my.wallbox.com/) atidaryk **Settings → RFID → Edit**.
+2. Įvesk ant rakto užrašytą ID kodą ir spausk **Save**.
+3. Bent 5 minutes palik stotelę prijungtą prie interneto, kad atsinaujintų raktų sąrašas.
+Vienai paskyrai galima priskirti vieną raktą.
+## Dinaminis galios valdymas (Power Boost)
+Veikia, jei kartu su stotele įrengtas galios skaitiklis. Stotelė mažina įkrovimo galią, kai namuose naudojama daug elektros.
+1. Nustatymuose atidaryk **Power Boost** ir įjunk funkciją.
+2. Įvesk įvadinio automato nominalą. Pvz., jei ant jo parašyta C25, įvesk 25.
+3. Spausk **Save**.
+!! Neįvesk didesnio skaičiaus, nei nurodyta ant įvadinio automato. Jei nesi tikras, paklausk montuotojo.
+Jei skiltis neaktyvi, darbų sąskaitoje patikrink, ar skaitiklis buvo įrengtas. Jei buvo, susisiek su mumis.
+## Saulės energija (Eco-Smart)
+Taip pat reikia galios skaitiklio. Nustatymą keisk būdamas prie stotelės, per Bluetooth.
+1. Nustatymuose atidaryk **Eco-Smart** ir įjunk funkciją.
+2. Pasirink režimą ir spausk **Save**.
+| Režimas | Kaip įkrauna | Kada rinktis |
+| Eco mode | Saulės pertekliumi, trūkstamą dalį ima iš tinklo | Perteklius dažniausiai mažesnis nei 4 kW |
+| Full green | Tik saulės pertekliumi | Perteklius dažniausiai didesnis nei 4 kW |
+4 kW riba galioja trifaziam įkrovimui, vienfaziam – apie 1,4 kW. Kol perteklius mažesnis, Full green įkrovimo nepradeda.
+![Eco-Smart nustatymuose](wallbox/eco2.jpg)
+![Eco-Smart režimai](wallbox/eco3.jpg)
+
+@guide n nepavyksta-prisijungti = Nepavyksta prisijungti prie stotelės :: Bluetooth, stotelės perkrovimas, atsiejimas ir gamyklinių parametrų atkūrimas.
+Bandyk iš eilės. Dažniausiai padeda pirmi du žingsniai.
+## 1. Telefonas
+1. Uždaryk programėlę Wallbox.
+2. Išjunk ir vėl įjunk Bluetooth.
+3. Bandyk prisijungti dar kartą.
+## 2. Stotelės perkrovimas
+1. Uždaryk programėlę.
+2. Skydelyje išjunk stotelės automatinį jungiklį, palauk 1 minutę ir vėl įjunk.
+3. Palauk kelias minutes, kol stotelė pasileis, ir bandyk prisijungti.
+## 3. Atsiejimas ir pridėjimas iš naujo
+!! Pirmiausia įsitikink, kad ant stotelės tebėra lipdukas su QR kodu. Be jo stotelės iš naujo nepridėsi.
+1. Paspausk krumpliaratį, nustatymų apačioje pasirink **Unlink charger** ir patvirtink.
+2. Telefono Bluetooth nustatymuose pamiršk įrenginį **WBxxxxxx** (skaičiai – stotelės serijinis numeris).
+3. Pridėk stotelę iš naujo: [pirmas prisijungimas](pradzia.html#d2).
+## 4. Gamykliniai parametrai
+Taip dingsta visi nustatymai, taip pat ir montuotojo.
+1. Nustatymų apačioje pasirink **Restore**, tada **Restore charger**.
+2. Palauk. Paprastai trunka apie 5, kartais iki 15 minučių.
+3. Telefono Bluetooth nustatymuose pamiršk **WBxxxxxx**.
+4. Pridėk stotelę iš naujo: [pirmas prisijungimas](pradzia.html#d2).
+!! Jei naudojamas Power Boost, po atkūrimo jį reikės nustatyti iš naujo. Jei nežinai reikšmių, pirma susisiek su mumis.
+
+@guide n indikatoriai =Ką reiškia šviesos :: Žiedo spalvos ir ką daryti pasirodžius raudonai ar oranžinei.
 ## Spalvos
 Reikšmės paimtos iš „Pulsar Plus“ aprašymo, kuriame naudojama ta pati šviesų sistema. Naujesnėse versijose atspalviai gali skirtis.
 | Šviesa | Reikšmė |

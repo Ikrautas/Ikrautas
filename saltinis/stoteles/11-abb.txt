@@ -3,7 +3,7 @@ name: ABB Terra AC
 brand: ABB
 models: 7,4, 11 ir 22 kW, su lizdu arba kabeliu
 find: terra ac terraconfig chargersync dlm
-img: abb.svg
+img: abb.png
 intro: Sieninė ABB stotelė. Montuotojas ją konfigūruoja programėle TerraConfig, savininkas valdo su ChargerSync.
 spec: Galia = 3,7 / 7,4 kW (1 fazė), 11 kW (16 A), 22 kW (32 A)
 spec: Tinklas = TN-S, TN-C-S, TT, IT
@@ -14,6 +14,7 @@ spec: Maitinimo gnybtų momentas = 1,2 Nm
 spec: Aukštis iki apačios = 450–1200 mm viduje, 600–1200 mm lauke
 spec: Laisva erdvė = daugiau kaip 200 mm
 doc: Montavimo instrukcija PDF (DE) = https://library.e.abb.com/public/fa9fb3e42f284679a03ea4727c88c2e6/DE_Terra%20AC_CEPTB_Installationsanleitung_REV_C.pdf
+doc: ChargerSync vartotojo gidas PDF (LT) = https://ikrautas.lt/wp-content/uploads/2024/09/ChargerSync_gidas_LT.pdf
 doc: ABB skaitiklis parduotuvėje = https://ikrautas.lt/produktas/abb-smart-meter-4-mod/
 
 @guide m montavimas = Montavimas ir prijungimas :: Apsaugos, tvirtinimas, maitinimo gnybtai (1,2 Nm), ryšio kabeliai ir pirmas įjungimas.
@@ -144,17 +145,57 @@ Pradėk įkrovimą ir įjunk galingą prietaisą. Įkrovimo srovė turi sumažė
 | Network | Yra internetas | Jungiasi | Nėra ryšio |
 | Power | Įjungta | Konfigūruojama | Nėra maitinimo |
 
+@guide n pradzia = Pirmas prisijungimas su ChargerSync :: PIN kodas, paskyra, stotelės pridėjimas ir internetas.
+## Ko reikės
+- Stotelės **PIN** kodo. Jis yra lipduke ant A4 lapo arba atskiroje kortelėje, pridėtoje prie stotelės. Po įrengimo serijinį numerį ir PIN gauni ir el. paštu.
+- Programėlės **ChargerSync** ([Android](https://play.google.com/store/apps/details?id=com.abbemobility.chargersync), [iOS](https://apps.apple.com/us/app/chargersync/id6443737188)).
+- Įjungto Bluetooth telefone. Pirmą kartą junkis stovėdamas prie stotelės.
+## Stotelės pridėjimas
+1. Programėlėje susikurk paskyrą. Jei jau turi senosios ChargerSync paskyrą, prisijunk su ja.
+2. Pasirink stotelę iš sąrašo arba nuskenuok jos **SN** brūkšninį kodą. Jis dažniausiai prasideda raidėmis TAC.
+3. Įvesk PIN.
+4. Jei nori, pakeisk pavadinimą. Pasirink šalį.
+Kitą stotelę pridėsi čia: **Mano įkrovikliai → Pridėti įkroviklį**. Vienoje paskyroje telpa iki 5 stotelių.
+## Internetas
+Internetas nebūtinas: būdamas šalia, stotelę valdysi per Bluetooth. Norėdamas valdyti iš toliau:
+1. Atidaryk **Mano įkrovikliai → Įkroviklio nustatymai → Jungtys**.
+2. Pasirink Wi-Fi, 4G arba Ethernet. Wi-Fi tinka tik 2,4 GHz.
+3. Įvesk Wi-Fi duomenis. Žalias ženklas reiškia, kad ryšys nustatytas.
+
 @guide n naudojimas = Kaip įkrauti :: Įkrovimas su RFID kortele, programėle ChargerSync arba automatiškai.
 ## Kaip pradėti
 1. Prijunk kabelį prie stotelės ir automobilio. Jei kabelis pritvirtintas prie stotelės, tik prie automobilio.
 2. Jei mirksi **Cable / EV** lemputė, pridėk RFID kortelę arba patvirtink programėlėje **ChargerSync**.
 3. Mirksinti **Charging** lemputė reiškia, kad įkrauna.
 Jei montuotojas įjungė laisvą prieigą (Free vending), patvirtinti nereikia.
+Programėle: prijunk kabelį ir spausk pradžios mygtuką, kuris tada tampa aktyvus. Galią ir įkrautą energiją matysi ekrane.
 ## Kaip baigti
 1. Sustabdyk kortele, programėle arba automobilyje.
 2. Atrakink automobilį ir ištrauk kabelį.
 ## Priežiūra
 Maždaug kas 4 mėnesius nuvalyk stotelę drėgna šluoste ir apžiūrėk kabelį.
+
+@guide n chargersync = ChargerSync nustatymai :: RFID kortelės, laisva prieiga, tvarkaraščiai, srovė, ataskaitos ir PIN keitimas.
+## RFID kortelės
+1. Atidaryk **Mano įkrovikliai → RFID** ir spausk **Pridėti**.
+2. Jei turi kelias stoteles, kortelę pridėk prie kiekvienos atskirai.
+Tinka ISO/IEC 14443A ir MIFARE Classic (1K, 4K) kortelės.
+## Kas ir kada gali įkrauti
+| Nustatymas | Ką daro |
+| Laisvas prisijungimas | Įkrauna iškart prijungus kabelį, be kortelės ar programėlės |
+| Laisvo prisijungimo grafikas | Laisva prieiga veikia tik nustatytu laiku. Vienu metu galioja vienas grafikas |
+| Apkrovos valdymo tvarkaraštis | Nustatytu laiku apriboja didžiausią įkrovimo srovę |
+## Kaina ir ataskaitos
+1. Kainą įvesk čia: **Mano įkrovikliai → Įkroviklio nustatymai → Energijos planas**. Telefonui reikia interneto. Pagal ją programėlė skaičiuoja įkrovimo išlaidas.
+2. Įkrovimų istoriją gali filtruoti pagal kortelę, dieną ar mėnesį ir pažymėti įmonės automobilį.
+3. Prieš siųsdamas ataskaitą el. paštu, paspausk atnaujinimo mygtuką.
+## Programinės įrangos atnaujinimas
+Programėlė pati praneša apie naują versiją. Atnaujink būdamas prie stotelės, su įjungtu Bluetooth.
+## PIN keitimas ir atsiejimas
+Atidaryk **Mano įkrovikliai → Įkroviklių sąrašas** ir pasirink stotelę. Čia gali pakeisti PIN (**Atkurti PIN kodą**) arba atsieti stotelę nuo paskyros.
+## Kalba ir pranešimai
+**Programėlės nustatymai**: kalba (yra lietuvių), valiuta, pranešimai ir paskyros duomenys.
+Visi ekranai parodyti [ChargerSync vartotojo gide (PDF)](https://ikrautas.lt/wp-content/uploads/2024/09/ChargerSync_gidas_LT.pdf).
 
 @guide n indikatoriai = Ką reiškia lemputės ir klaidos :: Power, Network, Cable, Charging ir Error lemputės paprastai.
 ## Lemputės
