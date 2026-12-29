@@ -1,0 +1,91 @@
+slug: teltocharge
+name: TeltoCharge
+brand: Teltonika Energy
+models: 7,4, 11 ir 22 kW
+find: teltonika telto
+img: teltocharge.webp
+shop: teltocharge
+intro: Lietuviška Teltonika stotelė. Valdoma programėle Teltonika Energy, moka įkrauti saulės energija.
+spec: Galia = 7,4 kW (1 fazė), 11 arba 22 kW (3 fazės)
+spec: Srovė = 6–32 A
+spec: Nuotėkio relė = B tipas, 30 mA (reikalauja gamintojas)
+spec: Automatinis jungiklis = 32 A
+spec: Viršįtampių apsauga (SPD) = Privaloma pagal instrukciją
+spec: Laidai = 6–7,5 mm²
+spec: Tvirtinimas = 3 taškai, 6 mm skylės, kaiščiai 6×35 mm
+doc: Montavimo instrukcija PDF (EN) = https://wiki.teltonika-energy.com/images/a/ae/TeltoCharge_InstallationManual.pdf
+doc: Teltonika Energy Wiki (EN) = https://wiki.teltonika-energy.com/view/Installation_process
+
+@guide m montavimas = Montavimas ir prijungimas :: Apsaugos, tvirtinimas, maitinimas, SIM kortelė ir surinkimas.
+!! **Dėmesio.** Išjunk maitinimą ir patikrink, kad nėra įtampos. Jungti gali tik kvalifikuotas elektrikas.
+## Apsaugos ir kabelis
+>> Automatinis jungiklis = 32 A | Nuotėkio relė = B tipas, 30 mA | Viršįtampių apsauga = SPD | Stotelė = TeltoCharge
+!! **B tipo relė.** Stotelė pati aptinka 6 mA DC nuotėkį, bet instrukcijoje gamintojas vis tiek reikalauja B tipo relės (arba B tipo nuotėkio automato) ir viršįtampių apsaugos.
+## Tvirtinimas
+1. Pažymėk 3 skyles pagal šabloną ir patikrink gulsčiuku.
+2. Išgręžk 6 mm skyles, įdėk 6×35 mm kaiščius.
+3. Nuimk priekinį ir vidurinį skydelius. Ant vidurinio yra lipdukas su **saugos kodu** – nufotografuok.
+4. Pritvirtink korpusą. Kištuko laikiklį montuok 0,5–1,5 m aukštyje.
+## Prijungimas
+1. Įvesk maitinimo kabelį per sandariklį.
+2. Prijunk L1 (L2, L3), N ir PE. Laidų skerspjūvis – 6–7,5 mm².
+3. Jei bus galios valdymas, prijunk skaitiklio RS485 kabelį.
+4. Jei naudosi mobilųjį ryšį, įdėk nano SIM.
+5. Uždėk skydelius ir įsuk M3×8 varžtus.
+?? Gnybtų priveržimo momentas instrukcijoje nenurodytas. Teiraukis Teltonika Energy pagalbos.
+
+@guide m konfiguravimas = Konfigūravimas ir galios valdymas :: Montuotojo meniu, leidžiama galia iš tinklo, DLB ir skaitiklio prijungimas.
+## Stotelės pridėjimas
+1. Įsidiek programėlę **Teltonika Energy** ir įjunk Bluetooth.
+2. Spausk **Add new device** ir pasirink stotelę.
+3. Įvesk paskutinius 6 saugos kodo skaitmenis.
+4. Įvesk pavadinimą, valiutą ir elektros kainą.
+5. Pasirink, ar reikės autorizacijos.
+## Montuotojo meniu
+1. Atidaryk montuotojo meniu ir įvesk saugos kodą.
+2. Nustatyk **Max power from grid** – didžiausią galią iš tinklo.
+3. Nustatyk apkrovos balansavimo srovę: 6–32 A. Gamyklinė reikšmė – 10 A.
+!! Jei stotelė įkrauna lėtai, pirmiausia patikrink šią reikšmę: gamykloje nustatyta tik 10 A.
+## Dinaminis valdymas (DLB)
+1. Prijunk palaikomą skaitiklį per RS485. Modelių sąrašas yra Teltonika Energy Wiki.
+2. Programėlėje pasirink skaitiklio modelį ir įjunk DLB.
+3. Įjunk galingą prietaisą ir patikrink, ar įkrovimo srovė mažėja.
+Su skaitikliu veikia ir saulės energijos režimai: Solar only, ECO, ECO+.
+
+@guide m klaidos = Klaidų reikšmės :: Raudonų LED kombinacijų grupės A–G ir ką tikrinti.
+## Klaidų grupės
+| Grupė | Reikšmė | Ką tikrinti |
+| A | Įėjimo įtampa | Įtampą visose fazėse, N |
+| B | Išėjimas | Automobilį, kabelį |
+| C | Nuotėkis | Izoliaciją, drėgmę, PE |
+| D | Ryšys arba kabelis | Kabelio jungtis |
+| E | Temperatūra | Aplinką, gnybtus |
+| F | Vidinė klaida | Perkrauk. Jei kartojasi – servisas |
+| G | Ryšys su automobiliu | Kištuką, CP signalą |
+Kuri LED kombinacija kurią grupę reiškia, parodyta [montavimo instrukcijoje](https://wiki.teltonika-energy.com/images/a/ae/TeltoCharge_InstallationManual.pdf), skyriuje „LED indicators (errors)“.
+
+@guide n naudojimas = Kaip įkrauti :: Programėlė, NFC kortelė, tvarkaraščiai ir saulės energija.
+## Kaip pradėti
+1. Prijunk kabelį prie automobilio.
+2. Jei reikia patvirtinti, programėlėje perbrauk slankiklį arba pridėk NFC kortelę.
+## Kaip baigti
+1. Programėlėje perbrauk slankiklį į sustabdymo padėtį arba pridėk kortelę.
+2. Atrakink automobilį ir ištrauk kabelį.
+## Tvarkaraščiai
+| Režimas | Kada tinka |
+| Regular | Įkrauti nustatytu laiku |
+| Peak hours | Vengti brangių valandų |
+| Solar only | Tik saulės energija |
+| ECO, ECO+ | Tarpiniai saulės energijos režimai. Kuo skiriasi, parašyta programėlėje |
+Saulės režimams reikia skaitiklio.
+?? Suplanuotas įkrovimas gali prasidėti iki 10 minučių vėliau. Taip saugomas tinklas. Jei nenori laukti, spausk **Charge now**.
+
+@guide n klaidos = Jei šviečia raudonai :: Ką daryti pagal klaidos grupę programėlėje.
+## Ką daryti
+| Klaidos grupė | Ką daryti |
+| D arba G (ryšys, kabelis) | Ištrauk kabelį, apžiūrėk, prijunk iš naujo |
+| E (temperatūra) | Leisk stotelei atvėsti |
+| A, B, C, F | Perkrauk stotelę automatiniu jungikliu |
+Jei A, B, C arba F klaida kartojasi, stotelės nenaudok ir skambink mums. Pasakyk klaidos grupę ir pridėk nuotrauką.
+## Atnaujinimas
+Programėlė pasiūlys naują programinę įrangą. Atnaujink, kai automobilis neprijungtas, ir neišjunk stotelės.

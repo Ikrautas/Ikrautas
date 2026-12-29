@@ -1,0 +1,104 @@
+name: Bendri gidai
+
+@guide m pries-montuojant = Prieš montuojant stotelę :: Ką patikrinti objekte: tinklas, galia, apsaugos, kabelis ir vieta.
+!! **Dėmesio.** Įkrovimo stotelę montuoti ir prijungti gali tik kvalifikuotas elektrikas. Prieš darbus išjunk maitinimą, užblokuok jungiklį ir patikrink, ar nėra įtampos.
+## Tinklas ir galia
+- Išsiaiškink įžeminimo sistemą (TN-S, TN-C-S, TT). Kai kurios stotelės kai kurių sistemų nepalaiko – tikrink stotelės gide.
+- Pasižiūrėk įvadinio automatinio jungiklio nominalą ir leistinąją naudoti galią.
+- Nustatyk, kiek srovės lieka stotelei, kai veikia didžiausi namo įrenginiai. Jei per mažai, reikės mažesnės įkrovimo srovės arba dinaminio galios valdymo (DLM).
+| Srovė | Viena fazė (230 V) | Trys fazės (400 V) |
+| 6 A | 1,4 kW | 4,1 kW |
+| 10 A | 2,3 kW | 6,9 kW |
+| 16 A | 3,7 kW | 11 kW |
+| 32 A | 7,4 kW | 22 kW |
+## Atskira linija ir apsaugos
+>> Įvadas = Įvadinis automatas | Automatinis jungiklis = Pagal stotelės srovę | Nuotėkio relė (RCD) = Pagal gamintoją | Stotelė = Atskira linija
+- Kiekvienai stotelei skirk atskirą liniją iš skydelio.
+- Automatinio jungiklio nominalas turi atitikti stotelės srovę ir kabelio skerspjūvį.
+- Nuotėkio relės tipas priklauso nuo stotelės. Jei stotelė pati aptinka 6 mA nuolatinės srovės nuotėkį, dažniausiai pakanka A tipo 30 mA. Jei gamintojas reikalauja B tipo, rinkis B.
+- Viršįtampių apsaugos poreikį vertink pagal objektą ir gamintojo instrukciją.
+?? **Pastaba.** Gidų lentelėse surašytos gamintojų rekomendacijos. Galutinį kabelio skerspjūvį ir apsaugas parink pagal projektą, linijos ilgį, klojimo būdą ir galiojančias elektros įrenginių įrengimo taisykles.
+## Vieta
+- Automobilio lizdas turi būti pasiekiamas neįtempus kabelio ir nenutiesus jo per taką.
+- Palik laisvą erdvę aplink korpusą, kad stotelė vėsintųsi ir ją būtų galima atidaryti.
+- Patikrink Wi-Fi arba mobiliojo ryšio signalą **toje vietoje, kur kabės stotelė**, o ne šalia maršrutizatoriaus.
+- Dauguma stotelių jungiasi tik prie 2,4 GHz Wi-Fi tinklo.
+## Kabeliai, kuriuos verta nutiesti iš karto
+- Maitinimo kabelis: 3 gyslos vienai fazei, 5 gyslos trims fazėms.
+- Ekranuotas vytos poros kabelis (Cat 5e ar geresnis) nuo skydelio iki stotelės. Jo reikia skaitikliui arba valdikliui, net jei DLM bus montuojamas vėliau.
+- Atskiras tinklo kabelis, jei Wi-Fi signalas silpnas.
+- Silpnų srovių kabelį klok atskirame vamzdyje nuo maitinimo kabelio.
+
+@guide m patikra-ir-perdavimas = Patikra ir perdavimas klientui :: Kontrolinis sąrašas po montavimo: matavimai, bandomasis įkrovimas ir ką palikti savininkui.
+## Prieš įjungiant
+- Visi gnybtai priveržti dinamometriniu atsuktuvu tuo momentu, kurį nurodo gamintojas.
+- Daugiagyslių laidų galai užspausti antgaliais.
+- Korpuse neliko vielos gabalėlių, įrankių ar varžtų.
+- Kabelio įvadas ir korpuso tarpinės sandarūs.
+## Matavimai
+1. Patikrink apsauginio laidininko (PE) vientisumą.
+2. Išmatuok izoliacijos varžą. Kai kurių stotelių elektroniką prieš matuojant būtina atjungti – žiūrėk stotelės gidą.
+3. Įjunk maitinimą ir išmatuok įtampą bei fazių seką.
+4. Patikrink nuotėkio relės suveikimą.
+5. Rezultatus įrašyk į matavimų protokolą.
+## Bandomasis įkrovimas
+1. Palauk, kol stotelė pasileis ir indikatorius rodys parengtį.
+2. Prijunk automobilį arba testerį ir pradėk įkrovimą taip, kaip tai darys savininkas: automatiškai, RFID arba programėle.
+3. Patikrink, ar srovė neviršija nustatytos ribos kiekvienoje fazėje.
+4. Jei įrengtas DLM, įjunk galingą prietaisą ir stebėk, ar stotelė sumažina srovę.
+5. Sustabdyk įkrovimą ir atjunk kabelį.
+## Ką perduoti savininkui
+- Stotelės serijinį numerį ir PIN arba saugos kodą. Lipduką palik ten, kur savininkas jį ras.
+- RFID korteles arba pakabukus.
+- Prieigą programėlėje: perduok nuosavybę, o ne savo paskyros duomenis.
+- Pakeistus slaptažodžius. Gamyklinių nepalik.
+- Nuorodą į šios svetainės [naudotojo gidus](../../naudotojui/index.html).
+
+@guide n ikrovimo-pagrindai = Įkrovimo pagrindai :: Kiek laiko trunka įkrauti, kokio kabelio reikia ir kaip saugiai naudotis stotele.
+## Kiek laiko trunka įkrauti
+Laikas priklauso nuo stotelės galios, bet dažnai greitį riboja pats automobilis. Jei automobilio vidinis įkroviklis priima 11 kW, 22 kW stotelė jo greičiau neįkraus.
+| Įkrovimo galia | 40 kWh energijos įkraunama maždaug per |
+| 3,7 kW | 11 val. |
+| 7,4 kW | 5,5 val. |
+| 11 kW | 3,5–4 val. |
+| 22 kW | 2 val. |
+Skaičiai apytiksliai: dalis energijos prarandama, o baterijai pilnėjant ar esant šalčiui įkraunama lėčiau.
+## Kaip prijungti
+1. Jei stotelė su lizdu, pirmiausia įkišk kabelį į stotelę, tada į automobilį. Jei kabelis pritvirtintas prie stotelės, jungk tik į automobilį.
+2. Įstumk kištuką iki galo.
+3. Jei stotelė prašo, patvirtink RFID kortele arba programėle.
+4. Įsitikink, kad automobilis rodo įkrovimą.
+## Kaip atjungti
+1. Sustabdyk įkrovimą taip pat, kaip pradėjai: kortele, programėle arba automobilyje.
+2. Atrakink automobilį – kol jis užrakintas, kištukas dažniausiai neišsitraukia.
+3. Ištrauk kištuką laikydamas už rankenos, ne už kabelio.
+4. Suvyniok kabelį ir uždėk dangtelį, kad į jungtį nepatektų purvo.
+## Saugumas
+!! **Nenaudok** stotelės, jei korpusas įskilęs, kabelis pažeistas, kištukas apdegęs arba jaučiasi degėsių kvapas. Išjunk stotelės automatinį jungiklį ir susisiek su mumis.
+- Nenaudok ilgintuvų.
+- Neatidarinėk stotelės korpuso. Viduje yra pavojinga įtampa.
+- Neplauk stotelės aukšto slėgio srove. Valyk drėgna minkšta šluoste su švelniu muilu.
+- Reguliariai, kaip nurodo relės gamintojas, paspausk nuotėkio relės mygtuką „Test“ skydelyje. Prieš tai baik įkrovimą.
+
+@guide n neikrauna = Stotelė neįkrauna: ką patikrinti :: Penkios patikros, kurios išsprendžia daugumą atvejų, dar neskambinus meistrui.
+## 1. Ar kabelis prijungtas iki galo
+Ištrauk kištuką iš automobilio ir stotelės, patikrink, ar jungtyse nėra purvo ar ledo, ir prijunk iš naujo.
+## 2. Ar automobilis neatidėjo įkrovimo
+Daug automobilių turi įkrovimo tvarkaraštį arba baterijos ribą (pvz., 80 %). Patikrink automobilio meniu ir jo programėlę. Taip pat patikrink tvarkaraštį stotelės programėlėje.
+## 3. Ar stotelė laukia patvirtinimo
+Jei įjungta autorizacija, pridėk RFID kortelę arba paleisk įkrovimą programėle.
+## 4. Ar yra elektra
+Jei stotelėje nešviečia jokia lemputė, skydelyje pažiūrėk stotelės automatinį jungiklį ir nuotėkio relę. Jei išsijungė, **įjunk vieną kartą**.
+!! Jei apsauga iškart vėl išsijungia, daugiau nejunginėk. Skambink mums arba savo elektrikui.
+## 5. Perkrauk stotelę
+1. Atjunk automobilį.
+2. Išjunk stotelės automatinį jungiklį.
+3. Palauk 1 minutę.
+4. Įjunk ir palauk, kol stotelė pasileis. Kai kurioms prireikia iki 10 minučių.
+## Įkrauna, bet lėtai
+- Dinaminis galios valdymas mažina srovę, kai namuose naudojama daug elektros. Tai normalu.
+- Šaltą bateriją automobilis įkrauna lėčiau.
+- Kai baterija beveik pilna, automobilis pats mažina galią.
+- Patikrink, ar programėlėje ar automobilyje nenustatyta mažesnė srovė.
+## Jei nepadėjo
+Prieš susisiekdamas pasižymėk stotelės modelį ir serijinį numerį, indikatoriaus spalvą ir klaidos kodą. Jei gali, nufotografuok. Klaidų ir spalvų reikšmės surašytos [tavo stotelės gide](../index.html).

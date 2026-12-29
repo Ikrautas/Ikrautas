@@ -1,0 +1,105 @@
+slug: wallbox-pulsar-max
+name: Wallbox Pulsar Max
+brand: Wallbox
+models: Pulsar Max, taip pat Pulsar Plus
+find: pulsar plus pro power boost
+img: wallbox-pulsar.webp
+shop: wallbox-pulsar-max
+intro: Maža stotelė su pritvirtintu kabeliu. Valdoma programėle Wallbox.
+spec: Galia = 7,4 kW (1 fazė), 11 arba 22 kW (3 fazės)
+spec: Srovė = 6–32 A, parenkama sukamuoju jungikliu viduje
+spec: Įtampa L–N = mažesnė nei 264 V
+spec: Laisva erdvė = po 500 mm iš šonų
+spec: Galios valdymas = Power Boost su Wallbox skaitikliu
+spec: Programėlė = Wallbox
+doc: Montavimo gidas (EN) = https://support.wallbox.com/en/knowledge-base/pulsar-pro-tethered-socket-online-installation-guide/
+doc: Power Boost montavimas PDF (EN) = https://support.wallbox.com/wp-content/uploads/ht_kb/2024/09/EN_EMS_Installation-Guide.pdf
+doc: Wallbox skaitiklis parduotuvėje = https://ikrautas.lt/produktas/wallbox-smart-meter-3-mod/
+
+@guide m montavimas = Montavimas ir prijungimas :: Nugarėlė, kabelio įvadas, srovės jungiklis ir pirmas įjungimas.
+!! **Dėmesio.** Išjunk maitinimą ir patikrink, kad nėra įtampos. Jungti gali tik kvalifikuotas elektrikas.
+## Įrankiai
+T20 su skyle (security), 6 mm šešiakampis, 8 mm grąžtas, pakopinis grąžtas iki 32 mm, gulsčiukas, multimetras.
+## Tvirtinimas
+1. Iš abiejų šonų palik bent 500 mm laisvos erdvės.
+2. Pridėk nugarėlę (257,5×188 mm), išlygiuok ir pažymėk skyles.
+3. Išgręžk, įdėk kaiščius ir pritvirtink nugarėlę.
+4. Pasirink kabelio įvadą: iš apačios arba iš galo. Įstatyk sandariklį.
+## Prijungimas
+1. Atidaryk korpusą atsargiai: priekinę dalį su plokšte jungia plokščias kabelis.
+2. Prijunk L1 (L2, L3), N ir PE pagal žymėjimą prie gnybtų.
+3. Išmatuok įtampą: tarp L ir N ji turi būti mažesnė nei 264 V.
+4. Sukamuoju jungikliu nustatyk srovę.
+| Padėtis | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+| Srovė | 6 A | 10 A | 13 A | 16 A | 20 A | 25 A | 32 A |
+!! Nepalik jungiklio 0, 8 arba 9 padėtyje: jos skirtos kelių stotelių valdymui. Srovė turi neviršyti automatinio jungiklio nominalo.
+5. Uždaryk korpusą. Varžtų neperveržk.
+?? Gnybtų momentas ir nuotėkio relės tipas gamintojo internetiniame gide nenurodyti. Naudokis popierine instrukcija iš dėžės ir vietinėmis taisyklėmis.
+## Pirmas įjungimas
+Žalia šviesa reiškia, kad stotelė pasileido, tada ji pereina į budėjimą (turkio spalva). Toliau – [konfigūravimas](konfiguravimas.html).
+
+@guide m konfiguravimas = Konfigūravimas programėlėje :: Stotelės registravimas, internetas, srovė ir atkūrimas.
+## Eiga
+1. Programėlėje **Wallbox** prisijunk arba sukurk paskyrą.
+2. Spausk pridėti stotelę ir įvesk serijinį numerį (SN) bei UID kodą nuo lipduko.
+3. Prisijunk per Bluetooth.
+4. Nustatyk Wi-Fi.
+5. Nustatyk didžiausią srovę. Ji negali viršyti sukamojo jungiklio reikšmės.
+6. Atnaujink programinę įrangą. Kol šviesa balta, maitinimo neišjunk.
+7. Atlik bandomąjį įkrovimą.
+## Automatinis užraktas
+**Settings → Advanced Options → Auto Lock**. Įjunk, jei stotelė pasiekiama pašaliniams.
+## Gamyklinių parametrų atkūrimas
+**Settings → Installation options → Restore**. Trunka iki 15 minučių.
+
+@guide m power-boost = Power Boost galios valdymas :: Skaitiklio vieta, RS485 laidai, jungiklių padėtys ir kelių stotelių jungimas.
+## Vieta skydelyje
+>> Įvadas = Pagrindinis jungiklis | Skaitiklis = Iškart po jo | Skirstymas = Kiti automatai | Stotelė = Per RS485
+Skaitiklis matuoja visą pastatą, todėl montuojamas po pagrindinio jungiklio, prieš kitus automatus.
+!! Tinka tik „Wallbox“ tiekiami skaitikliai (pvz., EM340, EM112, EM330, SPM1-100-AC, N1CT, PRO2, PRO380).
+## Ryšio kabelis
+Naudok ekranuotą Cat 5e (STP), ne ilgesnį kaip 500 m. Iš kiekvienos poros naudok po vieną laidą.
+| Stotelė | Skaitiklis |
+| D− | A− |
+| D+ | B+ |
+| GND | GND |
+Stotelės RS485 jungiklį perjunk į **T** padėtį.
+## Kelios stotelės (Power Sharing)
+1. Stoteles tarpusavyje junk CAN kabeliu: UTP Cat 5e, iki 250 m.
+2. Pirmoje ir paskutinėje stotelėje jungiklis **T**, tarpinėse – **NT**.
+## Nustatymas
+1. Programėlėje atidaryk montuotojo parinktis ir įjunk Power Boost.
+2. Įvesk didžiausią pastatui leidžiamą srovę.
+3. Įjunk galingą prietaisą ir patikrink, ar įkrovimo srovė mažėja.
+((orange blink)) Mirksinti oranžinė reiškia, kad nėra ryšio su skaitikliu: patikrink D+, D− ir jungiklio padėtį.
+
+@guide n naudojimas = Kaip įkrauti :: Prijungimas, programėlė, užraktas ir tvarkaraštis.
+## Kaip pradėti
+1. Prijunk kabelį prie automobilio. Įkrovimas prasidės pats.
+2. Jei šviečia geltona, stotelė užrakinta: atrakink programėlėje.
+## Kaip baigti
+1. Programėlėje spausk **Stop** arba sustabdyk automobilyje.
+2. Atrakink automobilį, ištrauk kištuką ir suvyniok kabelį ant stotelės.
+## Naudingi nustatymai
+| Funkcija | Kur rasti |
+| Tvarkaraštis | Add schedules |
+| Automatinis užraktas | Settings → Advanced Options → Auto Lock |
+| Tęsti sustabdytą įkrovimą | Resume |
+
+@guide n indikatoriai = Ką reiškia šviesos :: Žiedo spalvos ir ką daryti pasirodžius raudonai ar oranžinei.
+## Spalvos
+Reikšmės paimtos iš „Pulsar Plus“ aprašymo, kuriame naudojama ta pati šviesų sistema. Naujesnėse versijose atspalviai gali skirtis.
+| Šviesa | Reikšmė |
+| ((lblue)) Turkio | Laukia, pristabdyta arba pilna baterija |
+| ((lblue blink)) Turkio mirksi | Laukia tvarkaraščio |
+| ((blue blink)) Tamsiai mėlyna, lėtai mirksi | Įkrauna |
+| ((yellow)) Geltona | Užrakinta |
+| ((white blink)) Balta sukasi | Atnaujinama – neišjunk |
+| ((green)) Žalia | Pasileido |
+| ((orange blink)) Oranžinė mirksi | Nėra ryšio su skaitikliu |
+| ((red)) Raudona | Klaida |
+## Jei raudona
+1. Atjunk automobilį.
+2. Pažiūrėk pranešimą programėlėje.
+3. Išjunk stotelės automatinį jungiklį minutei ir vėl įjunk.
+4. Jei nepadėjo, susisiek su mumis.

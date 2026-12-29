@@ -1,0 +1,215 @@
+slug: morek
+name: Morek EV
+brand: Morek
+models: 11 ir 22 kW, su lizdu arba kabeliu
+find: ac hub dlm 4g type2
+img: morek.webp
+shop: morek
+intro: Sieninė stotelė su Wi-Fi, LAN arba 4G ryšiu. Konfigūruojama programėle per Bluetooth.
+spec: Galia = 7,4 kW (1 fazė), 11 arba 22 kW (3 fazės)
+spec: Apsaugos = C charakteristikos automatinis jungiklis + A tipo nuotėkio relė
+spec: Kabelis = 3×4 mm² (7,4 kW), 5×4 mm² (11 kW), 5×6 mm² (22 kW)
+spec: Montavimo aukštis = 1,2–1,6 m
+spec: Gnybtai = Spyruokliniai (push-in), laidai su izoliuotais antgaliais
+spec: Programėlė = Morek EV Tool (montuotojui), Morek EV (naudotojui)
+doc: Morek žinių bazė (LT) = https://wiki.morek.eu/lt/support/solutions/204000006630
+doc: Montavimo instrukcija = https://wiki.morek.eu/lt/support/solutions/articles/204000001213
+doc: Klaidų sąrašas = https://wiki.morek.eu/lt/support/solutions/articles/204000001210
+
+@guide m montavimas = Montavimas ir prijungimas :: Tvirtinimas prie sienos, kabelio parinkimas, maitinimo gnybtai ir pirmas įjungimas.
+!! **Dėmesio.** Dirbk tik išjungęs maitinimą ir patikrinęs, kad nėra įtampos. Jungti gali tik kvalifikuotas elektrikas.
+## Apsaugos ir kabelis
+>> Automatinis jungiklis = C charakteristika | Nuotėkio relė = A tipas | Kabelis (22 kW) = 5×6 mm² | Stotelė = Morek EV
+| Galia | Kabelis |
+| 7,4 kW, viena fazė | 3×4 mm² |
+| 11 kW, trys fazės | 5×4 mm² |
+| 22 kW, trys fazės | 5×6 mm² |
+Tai rekomenduojami skerspjūviai. Ilgesnei linijai skaičiuok atskirai.
+## Tvirtinimas
+1. Iš dėžės išimk montavimo šabloną ir pridėk prie sienos 1,2–1,6 m aukštyje.
+2. Išlygiuok gulsčiuku ir pažymėk tris tvirtinimo taškus.
+3. Išgręžk skyles, įdėk kaiščius.
+4. Pritvirtink stotelę ir patikrink, ar ji nejuda.
+![Montavimo šablonas ir tvirtinimo taškai](morek/m2.png wide)
+## Maitinimo prijungimas
+1. Įvesk maitinimo kabelį per įvadą ir nuimk išorinę izoliaciją.
+2. Ant gyslų užspausk izoliuotus antgalius.
+3. Įkišk laidus į įvado (**input**) gnybtus: L1, L2, L3, N, PE. Vienfaziame tinkle – L1, N, PE.
+4. Patrauk kiekvieną laidą: jis neturi išslysti.
+5. Uždaryk korpusą ir įjunk maitinimą.
+![Dešinėje – maitinimo (input), kairėje – Type 2 kabelio (output) gnybtai](morek/m4.png wide)
+!! Nesumaišyk grupių: maitinimas jungiamas prie **input**, o įkrovimo kabelis prie **output** gnybtų.
+## Srovės transformatoriai (jei naudojami)
+Vienfaziam tinklui reikia vieno transformatoriaus ant fazės laido, trifaziam – trijų, po vieną ant L1, L2 ir L3. Jie montuojami ant pastato įvado.
+![Galios valdymo schemos: trys fazės, viena fazė, kelios stotelės](morek/m3.png wide)
+## Patikra
+- Ekranas arba indikatorius įsijungia, klaidos kodo nėra.
+- Toliau – [konfigūravimas](konfiguravimas.html).
+
+@guide m type2-kabelis = Type 2 kabelio prijungimas :: Kaip prie stotelės prijungti pastovų įkrovimo kabelį ir kokia spalva kur jungiama.
+!! **Dėmesio.** Išjunk stotelės automatinį jungiklį ir patikrink, kad gnybtuose nėra įtampos.
+## Laidų spalvos
+| Laidas | Spalva | Gnybtas |
+| L1 | Ruda | L1 |
+| L2 | Juoda | L2 |
+| L3 | Pilka | L3 |
+| N | Mėlyna | N |
+| PE | Žalia / geltona | PE |
+| CP | Balta (0,5 mm²) | CP |
+PP laidas atskirai nejungiamas.
+![Type 2 kabelio gnybtų grupė (output)](morek/m9.png wide)
+## Eiga
+1. Atidaryk korpusą ir įvesk kabelį per įkrovimo kabelio įvadą.
+2. Ant visų gyslų užspausk izoliuotus antgalius.
+3. Įkišk laidus į **output** grupės gnybtus pagal lentelę.
+4. Patrauk kiekvieną laidą, tada priveržk įvadą, kad kabelis nejudėtų.
+5. Uždaryk korpusą, įjunk maitinimą ir atlik bandomąjį įkrovimą.
+?? Jei įkrovimas neprasideda, o stotelė rodo CP klaidą (6), pirmiausia patikrink baltą CP laidą.
+
+@guide m konfiguravimas = Konfigūravimas su Morek EV Tool :: Prisijungimas per Bluetooth, internetas, srovės riba, įkrovimo režimas ir programinės įrangos atnaujinimas.
+## Prisijungimas
+1. Įsidiek programėlę „Morek EV Tool“ ir įjunk Bluetooth.
+2. Sąraše pasirink stotelę – jos pavadinimas sutampa su serijiniu numeriu.
+3. Įvesk slaptažodį. Gamyklinis yra `12345678`.
+!! Gamyklinį slaptažodį pakeisk iš karto. Kitaip prie stotelės galės prisijungti bet kas, esantis šalia.
+## Pagrindiniai parametrai
+| Parametras | Ką nustatyti |
+| WiFi SSID / Password | Objekto 2,4 GHz tinklas |
+| 4G APN | Operatoriaus APN, jei naudojamas 4G modulis |
+| LAN DHCP | Įjungta |
+| Output Current | 16 A = 11 kW, 32 A = 22 kW. Ne daugiau už automatinį jungiklį |
+| Charge Mode | APP, RFID arba Plug&Charge |
+| Server URL, CP Name, Authorization Key | Tik jei jungiama prie valdymo sistemos |
+| Phase Rotation | Pagal faktinę fazių seką |
+Suvedęs spausk **Set** ir palauk užrašo „Set successfully“, tada perkrauk stotelę.
+## Galios valdymas be DLM Hub
+| Parametras | Ką nustatyti |
+| Power Distribution Enable | Įjungti |
+| Sampling Method | CT – srovės transformatoriai, Meter – skaitiklis |
+| Home Power Current | Didžiausia pastatui leidžiama srovė |
+| Solar Mode | Tik jei yra saulės elektrinė |
+?? **Pavyzdys namui:** Charge Mode – Plug&Charge, galios valdymas įjungtas su CT, Home Power Current – 30 A.
+## Programinės įrangos atnaujinimas
+1. Prijunk stotelę prie interneto.
+2. Nuslink į apačią ir spausk **Update Firmware**.
+3. Palauk apie 5 minutes ir neuždaryk programėlės.
+4. Atnaujinęs dar kartą patikrink galios valdymo nustatymus.
+## Perdavimas savininkui
+Savininkas pats prideda stotelę programėlėje „Morek EV“ pagal serijinį numerį ir PIN. Palik jam instrukciją su PIN.
+
+@guide m dlm-hub = DLM Hub montavimas ir nustatymas :: Kelių stotelių galios valdymas: gnybtai, RS485 linija, transformatoriai ir parametrai.
+## Kada reikia
+Hub reikalingas, kai vienoje linijoje veikia kelios stotelės (iki 100) ir jos turi dalytis pastato galia. Vienai stotelei pakanka srovės transformatorių arba skaitiklio.
+| Savybė | Reikšmė |
+| Maitinimas | 100–277 V |
+| Matuojama srovė | 0–300 A |
+| Ryšys | RS485, vyta pora, iki 200 m |
+| Linijos pabaiga | 120 Ω rezistorius ties paskutine stotele |
+## Gnybtai
+| Gnybtas | Paskirtis |
+| 1, 2, 3 | Stotelių RS485: B, A, PG |
+| 4, 5, 6 | Skaitiklio RS485: B, A, PG |
+| 7, 8, 9 | Maitinimas: PE, N, L |
+| 10–18 | Srovės transformatoriai (PV, L3, L2, L1) |
+![Hub ir stotelių jungimas nuosekliai; paskutinėje stotelėje – 120 Ω](morek/m6.png wide)
+## Montavimas
+1. Išjunk maitinimą ir uždėk Hub ant DIN bėgio.
+2. Transformatorius uždėk ant pastato įvado L1, L2, L3.
+3. RS485 kabelį vesk nuo Hub iki pirmos stotelės, nuo jos iki antros ir taip toliau. Žvaigžde nejunk.
+4. Paskutinėje stotelėje tarp A ir B įjunk 120 Ω rezistorių.
+5. Prijunk Hub maitinimą ir įjunk.
+## Hub nustatymai
+1. Pasirink fazių skaičių.
+2. Nustatyk didžiausią tinklo srovę (max grid current).
+3. Pasirink matavimo būdą: CT ir santykį arba METER ir skaitiklio spartą.
+## Stotelių nustatymai
+1. Kiekvienoje stotelėje įjunk **DLB Mode**.
+2. Nustatyk **Phase Rotation** pagal tai, kaip fazės prijungtos iš tikrųjų.
+| Stotelė prijungta prie | Phase Rotation |
+| Trijų fazių | RST (arba pagal faktinę seką) |
+| Vienos fazės L1 | RST arba RTS |
+| Vienos fazės L2 | SRT arba STR |
+| Vienos fazės L3 | TRS arba TSR |
+## Indikatoriai
+| Lemputė | Reikšmė |
+| ((green)) Žalia | Yra maitinimas |
+| ((blue)) Mėlyna | Vyksta ryšys |
+| ((red)) Raudona | Gedimas |
+Dingus ryšiui su Hub, stotelė po 1 minutės rodo 13 klaidą ir tris kartus pypteli.
+
+@guide m 4g-modulis = 4G modulio montavimas :: Kaip į stotelę įdėti 4G modulį, SIM kortelę ir anteną.
+!! **Dėmesio.** Išjunk maitinimą ir palauk ne trumpiau kaip 5 minutes – viduje lieka krūvis.
+## Eiga
+1. Paspausk du fiksatorius stotelės apačioje ir nuimk priekinį skydelį.
+2. Atsuk 6 dangčio varžtus.
+3. Atsuk 4 ekrano plokštės varžtus.
+4. Į modulį įdėk nano SIM: kontaktai žemyn, įpjova žemyn.
+5. Įspausk modulį į jungtį, kol užsifiksuos.
+6. Prijunk anteną prie U.FL jungties. Spausk tiesiai, be jėgos.
+7. Surink viską atvirkštine tvarka ir įjunk maitinimą.
+## Nustatymas
+Programėlėje „Morek EV Tool“ įrašyk operatoriaus **4G APN**, spausk **Set** ir perkrauk stotelę.
+?? SIM kortelėje išjunk PIN kodo užklausą dar prieš dėdamas į modulį.
+
+@guide m klaidos = Klaidų kodai ir sprendimai :: Visų stotelės klaidų reikšmės ir ką tikrinti objekte.
+## Klaidos
+| Kodas | Reikšmė | Ką tikrinti |
+| 1 | Nuotėkio srovė | Kabelį, drėgmę, automobilį. Izoliacijos varžą |
+| 2 | Per didelė srovė | Automobilį, nustatytą srovę |
+| 3 | Nėra įžeminimo | PE prijungimą ir įžeminimo varžą |
+| 4 | Netinkama įtampa | Įtampą fazėse, N prijungimą |
+| 5 | Kontaktoriaus gedimas | Perkrauk. Jei kartojasi – servisas |
+| 6 | CP signalo klaida | Nuvalyk kištuką, prijunk iš naujo, patikrink CP laidą |
+| 7 | Užrakto klaida | Ar kištukas įstumtas iki galo, ar lizde nėra kliūčių |
+| 8 | Temperatūra virš 50 °C | Saulės poveikį, gnybtų priveržimą |
+| 9 | Avarinis stabdymas | Atleisk avarinį mygtuką |
+| 10 | Atidarytas dangtis | Uždaryk ir užfiksuok korpusą |
+| 11 | Nėra ryšio su skaitikliu | RS485 laidus, 9600 spartą, adresą |
+| 13 | Nėra ryšio su Hub | RS485 liniją. Jei Hub nėra, išjunk DLB Mode |
+!! Jei 1 ar 3 klaida kartojasi atjungus automobilį, stotelės nenaudok, kol nerasta priežastis.
+
+@guide n naudojimas = Kaip įkrauti :: Įkrovimo pradžia ir pabaiga su kortele, programėle arba tiesiog prijungus.
+## Kaip pradėti
+1. Prijunk kabelį prie automobilio (ir prie stotelės, jei ji su lizdu).
+2. Toliau priklauso nuo nustatyto režimo:
+| Režimas | Ką daryti |
+| Plug&Charge | Nieko – įkrovimas prasideda pats |
+| RFID | Pridėk kortelę prie stotelės |
+| APP | Paspausk pradžios mygtuką programėlėje „Morek EV“ |
+## Kaip baigti
+1. Sustabdyk tuo pačiu būdu, kuriuo pradėjai.
+2. Atrakink automobilį ir ištrauk kabelį.
+?? Jei stotelė su lizdu ir kabelis neišsitraukia, programėlėje gali atrakinti lizdą.
+
+@guide n programele = Programėlė „Morek EV“ :: Paskyra, stotelės pridėjimas, tvarkaraštis, kortelės ir įkrovimų istorija.
+## Pirmas prisijungimas
+1. Įsidiek „Morek EV“ iš App Store arba Google Play.
+2. Įvesk el. paštą ir gautą kodą.
+3. Pridėk stotelę: įvesk serijinį numerį ir PIN. PIN rasi instrukcijoje (gamyklinis – `12345`).
+4. Būdamas prie stotelės, per Bluetooth prijunk ją prie namų Wi-Fi.
+5. Jei programėlė klausia serverio, pasirink **MOREK WSS**, o režimą – **APP**.
+## Ką galima daryti
+- Pradėti ir sustabdyti įkrovimą.
+- Nustatyti tvarkaraštį, kad įkrautų pigesniu metu.
+- Pridėti RFID korteles.
+- Pasidalyti stotele su šeimos nariais.
+- Įvesti elektros kainą ir matyti įkrovimo išlaidas.
+- Eksportuoti įkrovimų istoriją.
+
+@guide n klaidos = Ką reiškia klaidos :: Klaidų numeriai, ką gali padaryti pats ir kada skambinti.
+## Gali spręsti pats
+| Kodas | Reikšmė | Ką daryti |
+| 6 | Blogas kontaktas su automobiliu | Nuvalyk kištuką, prijunk iš naujo |
+| 7 | Neužsirakina kištukas | Ištrauk ir įstumk iki galo |
+| 8 | Stotelė perkaito | Palik atvėsti, po to bandyk vėl |
+| 9 | Paspaustas avarinis mygtukas | Atleisk mygtuką |
+## Skambink mums
+| Kodas | Reikšmė |
+| 1 | Nuotėkio srovė |
+| 2 | Per didelė srovė |
+| 3 | Nėra įžeminimo |
+| 4 | Netinkama įtampa |
+| 5 | Vidinis gedimas |
+| 10 | Atidarytas korpusas |
+| 11, 13 | Dingo ryšys su skaitikliu arba valdikliu |
+!! Rodant 1 arba 3 klaidą, atjunk automobilį, išjunk stotelės automatinį jungiklį ir stotelės nenaudok.

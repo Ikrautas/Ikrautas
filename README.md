@@ -1,16 +1,41 @@
-## Hi there 👋
+# Įkrautas – įkrovimo stotelių gidai
 
-<!--
-**Ikrautas/Ikrautas** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+Svetainė: https://ikrautas.github.io/Ikrautas/
 
-Here are some ideas to get you started:
+Lankytojas pasirenka **Esu montuotojas** arba **Esu naudotojas**, tada stotelę, ir mato tik jam skirtus gidus.
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+## Kas kur yra
+
+| Aplankas | Turinys |
+| --- | --- |
+| `saltinis/stoteles/` | Kiekvienos stotelės gidai (vienas failas – viena stotelė) |
+| `saltinis/bendri.txt` | Gidai, tinkantys visoms stotelėms |
+| `saltinis/ru/` | Gidai rusų kalba |
+| `saltinis/nukreipimai.txt` | Senų adresų nukreipimai |
+| `saltinis/build.ps1` | Iš šių failų sukuria HTML puslapius |
+| `assets/` | Stilius, šriftai, vaizdai |
+| `montuotojui/`, `naudotojui/`, `ru/`, `index.html` | **Sugeneruoti puslapiai – ranka netaisyti** |
+
+## Kaip pakeisti gidą
+
+1. Pataisyk failą aplanke `saltinis/`.
+2. Windows kompiuteryje paleisk: `powershell -ExecutionPolicy Bypass -File saltinis\build.ps1`
+3. Įkelk pakeitimus į GitHub (`main` šaka). Svetainė atsinaujina per kelias minutes.
+
+## Kaip pridėti stotelę
+
+Nukopijuok bet kurį failą iš `saltinis/stoteles/`, pakeisk `slug`, `name`, `img` ir kitus laukus, nuotrauką įdėk į `assets/img/`, tada paleisk `build.ps1`.
+
+## Gido žymėjimas
+
+```
+@guide m montavimas = Antraštė :: Trumpas aprašymas     (m – montuotojui, n – naudotojui)
+## Skyrius
+1. Žingsnis
+- Punktas
+| Lentelė | Stulpelis |
+!! Įspėjimas
+?? Pastaba
+![Aprašas](abb/k04.png)
+((green)) ((red blink))      šviesos indikatorius
+```

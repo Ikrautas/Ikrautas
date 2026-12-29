@@ -1,0 +1,149 @@
+slug: nexblue
+name: NexBlue Edge 2 / Delta
+brand: NexBlue
+models: Edge 2, Delta, Edge Max, Delta Max
+find: edge2 delta max zen dlm
+img: nexblue.webp
+shop: nexblue-edge-2-ismani-elektromobiliu-ikrovimo-stotele
+intro: Kompaktiška stotelė su lizdu, Wi-Fi, integruotu 4G ir LAN. Galią valdo belaidis Zen matuoklis.
+spec: Galia = 1,4–22 kW, 6–32 A
+spec: Tinklas = TN, TT, IT (1 arba 3 fazės)
+spec: Aukščiau esantis automatas = Edge 2: iki 40 A; Delta: iki 63 A
+spec: Vidinė nuotėkio apsauga = 6 mA DC ir 30 mA AC (žr. pastabą montavimo gide)
+spec: Laidai = 2,5–16 mm² (po vieną) arba 2,5–10 mm² (lygiagrečiai)
+spec: Gnybtų momentas = 5 Nm
+spec: Montavimo aukštis = 120–170 cm
+spec: Korpusas = 235×230×107 mm, IP54, IK10
+spec: Garantija = 5 metai
+doc: Montavimo ir naudojimo instrukcija V2.0 = https://drive.google.com/file/d/14b_6vH6Hz8y19gpx9ypEIzjiepvJ1x-t/view
+doc: Visi NexBlue dokumentai = https://nexblue.com/pages/document-and-manuals
+doc: Nuotėkio apsaugos gidas (EN) = https://nexblue.com/pages/rcd-technical-guide
+doc: Zen matuoklio instrukcija (EN) = https://cdn.shopify.com/s/files/1/0686/5276/1363/files/Manual_NexBlue_Zen_Smart_meter.pdf
+doc: Vaizdo gidas montuotojui = https://youtu.be/teCiGitxnjg
+
+@guide m montavimas = Montavimas ir prijungimas :: Nugarėlės tvirtinimas, gnybtai pagal tinklo tipą, ryšio kabeliai ir korpuso uždarymas.
+!! **Dėmesio.** Išjunk maitinimą ir patikrink, kad nėra įtampos. Įjungus liniją nugarėlės gnybtuose yra įtampa, net kai priekinė dalis nuimta.
+## Apsaugos
+>> Automatinis jungiklis = Edge 2 iki 40 A, Delta iki 63 A | Nuotėkio relė = Pagal modelį ir objektą | Kabelis = 2,5–16 mm² | Stotelė = 6–32 A
+?? **Nuotėkio relė.** V2.0 instrukcijoje nurodyta vidinė 6 mA DC ir 30 mA AC apsauga, tačiau ar reikia išorinės relės, sprendžia montuotojas pagal objektą. Delta modeliui gamintojas numato išorinę A tipo relę. Prieš montuodamas pasitikrink [NexBlue nuotėkio apsaugos gide](https://nexblue.com/pages/rcd-technical-guide).
+## Dėžėje
+Varžtai 5×50 mm (T20) ir kaiščiai 8×40 mm – po 4 vnt., kabelio laikikliai, sandarinimo kamštis, apsauginiai varžtai, RFID kortelė.
+## Tvirtinimas
+1. Pastumk priekinę dalį (NexCore) **į kairę** pagal mėlynus lipdukus ir nuimk nuo nugarėlės.
+2. Pasirink vieną iš 6 kabelio įvadų. Rekomenduojamas 1 įvadas apačioje kairėje.
+3. Nupjauk sandarinimo kamštį pagal kabelio skersmenį.
+4. Pritvirtink nugarėlę 4 varžtais 120–170 cm aukštyje.
+5. Įvesk kabelį per kamštį ir užspausk laikikliu.
+## Maitinimo prijungimas
+Nuimk ne daugiau kaip 12 mm izoliacijos. Lanksčiam laidui naudok antgalius. Priveržk **5 Nm**.
+| Tinklas | Gnybtai iš viršaus į apačią |
+| TN / TT, 3 fazės | PE, L3, L2, L1, N |
+| TN / TT, 1 fazė | PE, –, –, L1, N |
+| IT, 3 fazės | PE, –, L2, L1, L3 |
+| IT, 1 fazė | PE, –, –, L1, L3 |
+!! Jei stotelės kelios, visose nugarėlėse fazių seka turi sutapti su skydelio seka. Kitaip galios valdymas veiks klaidingai.
+## Ryšio kabeliai (jei reikia)
+- LAN kabelį įvesk per atskirą apatinį kamštį ir įkišk į RJ45 lizdą.
+- Daugiafunkcis kištukas skirtas laidiniams transformatoriams, apkrovos atjungimui ir RS-485. Laidai 0,2–0,5 mm², su antgaliais. Kištukas į komplektą įeina ne visur.
+## Uždarymas
+1. Dar kartą patikrink laidus.
+2. Uždėk priekinę dalį ir pastumk **į dešinę**, kol neliks tarpų.
+3. Apačioje įsuk du apsauginius varžtus.
+4. Nuimk mėlynus lipdukus ir įjunk maitinimą.
+Oranžinė pulsuojanti šviesa reiškia, kad stotelė dar nesukonfigūruota – [tęsk čia](konfiguravimas.html).
+
+@guide m konfiguravimas = Konfigūravimas su Partner App :: Objekto sukūrimas, ryšys ir nuosavybės perdavimas savininkui.
+## Eiga
+1. Įsidiek **NexBlue Partner** (montuotojo programėlę) ir įjunk Bluetooth.
+2. Pridėk stotelę prie naujo arba esamo objekto ir vykdyk programėlės nurodymus.
+3. Nustatyk automatinio jungiklio nominalą ir didžiausią srovę.
+4. Prijunk internetą. Pirmumas – Wi-Fi (2,4 GHz) arba LAN. Jei jų nėra, stotelė pati naudos integruotą 4G.
+5. Jei montuoji Zen matuoklį, pridėk jį prie to paties objekto. Žiūrėk [galios valdymo gidą](dlm-zen.html).
+6. Atlik bandomąjį įkrovimą.
+7. Perduok objekto nuosavybę. Savininkas ją priima programėlėje **myNexBlue**.
+?? PIN kodą palik savininkui. Jo gali prireikti vėliau.
+## Nuotolinė priežiūra
+Stoteles, jų būseną ir klaidas matysi portale [partner.nexblue.com](https://partner.nexblue.com).
+## Prieigos būdai
+Stotelę galima paleisti programėle, RFID (ISO 14443 A, MIFARE Classic), tiesiog prijungus arba per naudotojo portalą. Kabelį galima užrakinti stotelėje nuolat.
+
+@guide m dlm-zen = Galios valdymas su Zen :: Zen matuoklio prijungimas prie skaitiklio, vieta, šviesos ir susiejimas su stotele.
+## Kokį matavimo būdą rinktis
+| Būdas | Kada tinka |
+| Zen su srovės transformatoriais | Visur |
+| Zen prie išmaniojo skaitiklio | Jei skaitiklis turi P1, HAN arba Kamstrup prievadą |
+| Laidiniai transformatoriai į stotelę | Tik kai kuriose rinkose |
+Ar skaitiklio prievadas aktyvus, pasitikrink pas skirstomojo tinklo operatorių.
+## Kabelio ilgis
+| Prievadas | Didžiausias ilgis |
+| P1 | 20 m |
+| HAN | 200 m |
+| Kamstrup | 5 m |
+## Montavimas
+1. Zen montuok patalpoje. Laikosi magnetu.
+2. Prijunk komplekto kabelį prie skaitiklio prievado. Jei reikia, prailgink tinklo kabeliu.
+3. Anteną iškelk už metalinio skydelio.
+4. Palauk apie 90 sekundžių, kol įrenginys pasileis.
+5. Kai mirksi violetinė šviesa, programėlėje NexBlue Partner nuskaityk QR kodą.
+6. Nustatyk įvadinio automato nominalą.
+## Zen šviesos
+| Šviesa | Reikšmė |
+| ((blue)) Mėlyna | Veikia |
+| ((purple blink)) Violetinė mirksi | Laukia konfigūravimo |
+| ((purple)) Violetinė šviečia | Nėra interneto |
+| ((red)) Raudona | Klaida |
+## Patikra
+Įjunk galingą prietaisą ir stebėk, ar programėlėje kyla namo srovė ir mažėja įkrovimo srovė. Vienoje vietoje galima valdyti iki 5 Edge 2 stotelių, Delta – be ribos.
+
+@guide m klaidos = Būsenos ir gedimai :: Stotelės šviesos reikšmės ir pirmi patikros žingsniai.
+## Stotelės šviesa
+| Šviesa | Reikšmė | Ką daryti |
+| ((orange blink)) Oranžinė pulsuoja | Nesukonfigūruota | Užbaik nustatymą programėlėje NexBlue Partner |
+| ((orange)) Oranžinė šviečia | Išjungta nustatymuose | Įjunk programėlėje |
+| ((white blink)) Balta pulsuoja | Budi, nėra interneto | Patikrink Wi-Fi, LAN |
+| ((white)) Balta šviečia | Budi, yra internetas | – |
+| ((lblue)) Žydra šviečia | Paruošta įkrauti | – |
+| ((lblue blink)) Žydra pulsuoja | Įkrauna | – |
+| ((green blink)) Žalia pulsuoja | Atnaujinama | Neišjunk maitinimo |
+| ((red)) Raudona šviečia | Bendra klaida | Pažiūrėk aprašymą programėlėje |
+| ((red blink)) Raudona mirksi | Kritinė klaida | Išjunk maitinimą, patikrink prijungimą |
+## Ką tikrinti
+- Ar PE prijungtas – stotelė tikrina įžeminimą.
+- Ar gnybtai priveržti 5 Nm.
+- Ar priekinė dalis nustumta iki galo ir neliko tarpų.
+- Ar fazių seka sutampa su skydeliu.
+Nuotėkio apsaugą stotelė pasitikrina pati prieš kiekvieną įkrovimą arba bent kas 24 valandas. Rankinei patikrai skirtas mygtukas apačioje dešinėje, naudojamas kartu su programėle.
+
+@guide n naudojimas = Kaip įkrauti :: Įkrovimas programėle, kortele arba tiesiog prijungus ir kabelio užraktas.
+## Pirmas kartas
+1. Įsidiek programėlę **myNexBlue** ir susikurk paskyrą.
+2. Priimk montuotojo perduotą stotelės nuosavybę.
+## Kaip pradėti
+1. Įkišk kabelį į stotelę ir automobilį.
+2. Pradėk pasirinktu būdu: programėle, RFID kortele iš komplekto arba automatiškai, jei taip nustatyta.
+3. Žydra pulsuojanti šviesa reiškia, kad įkrauna.
+## Kaip baigti
+1. Sustabdyk programėle, kortele arba automobilyje.
+2. Atrakink automobilį ir ištrauk kabelį.
+?? Programėlėje galima nustatyti, kad kabelis stotelėje liktų užrakintas nuolat. Tada jo nereikės nešiotis ir niekas nepaims.
+## Jei dingo internetas
+Stotelė turi integruotą 4G, todėl be Wi-Fi ryšys dažniausiai lieka.
+## Priežiūra
+Valyk drėgna mikropluošto šluoste ir švelniu valikliu. Nenaudok alkoholio, tirpiklių ir vandens srovės.
+
+@guide n indikatoriai = Ką reiškia šviesos :: Spalvos, mirksėjimas ir ką daryti pasirodžius raudonai.
+## Spalvos
+| Šviesa | Reikšmė |
+| ((white)) Balta šviečia | Laukia automobilio |
+| ((white blink)) Balta pulsuoja | Laukia automobilio, nėra interneto |
+| ((lblue)) Žydra šviečia | Paruošta įkrauti |
+| ((lblue blink)) Žydra pulsuoja | Įkrauna |
+| ((green blink)) Žalia pulsuoja | Atnaujinama – neišjunk |
+| ((orange)) Oranžinė | Stotelė išjungta arba nesukonfigūruota |
+| ((red)) Raudona šviečia | Klaida – aprašymą rasi programėlėje |
+| ((red blink)) Raudona mirksi | Rimta klaida |
+## Jei šviečia raudonai
+1. Atjunk automobilį.
+2. Perskaityk klaidos aprašymą programėlėje myNexBlue.
+3. Išjunk stotelės automatinį jungiklį minutei ir vėl įjunk.
+4. Jei raudona mirksi ir toliau, stotelės nenaudok ir susisiek su mumis.

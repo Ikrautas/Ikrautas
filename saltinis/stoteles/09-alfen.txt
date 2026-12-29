@@ -1,0 +1,117 @@
+slug: alfen-eve-single
+name: Alfen Eve Single
+brand: Alfen
+models: S-line ir Pro-line
+find: s-line pro-line eve connect
+img: alfen.webp
+shop: alfen-eve-single-pro-line
+intro: Patvari stotelė verslui ir namams. Pro-line turi ekraną, S-line būseną rodo šviesomis.
+spec: Srovė = 16 arba 32 A, 1 arba 3 fazės
+spec: Automatinis jungiklis = B arba C: 20 A (16 A įkrovimui), 40 A (32 A įkrovimui)
+spec: Nuotėkio relė = A arba B tipas, 4P, 30 mA, ne mažiau kaip 20 / 40 A
+spec: Kabelis (iki 50 m) = 1 fazė: 3×4 (16 A), 3×6 mm² (32 A); 3 fazės: 5×4 (16 A), 5×6 mm² (32 A)
+spec: Tinklas = TN-S, TT (iki 100 Ω); N būtinas
+spec: Montavimo aukštis = 800–1200 mm
+spec: Laisva erdvė = 300 mm iš visų pusių
+spec: Tvirtinimas prie rėmo = 10 Nm
+doc: Montavimo instrukcija PDF (EN) = https://alfen.com/media/1376/download
+doc: Naudotojo instrukcija PDF (EN) = https://alfen.com/media/1375/download
+doc: Eve Single S-line parduotuvėje = https://ikrautas.lt/produktas/alfen-eve-single-s-line/
+
+@guide m montavimas = Montavimas ir prijungimas :: Rėmas, kabelių paruošimas, gnybtai, skaitiklio ir tinklo jungtys.
+!! **Dėmesio.** Išjunk maitinimą ir patikrink, kad nėra įtampos. Jungti gali tik kvalifikuotas elektrikas.
+## Apsaugos ir kabelis
+>> Automatinis jungiklis = B/C 40 A (32 A įkrovimui) | Nuotėkio relė = A arba B, 4P 40 A, 30 mA | Kabelis (3 fazės) = 5×6 mm² | Stotelė = 32 A
+| Įkrovimo srovė | Automatas | 1 fazė | 3 fazės |
+| 16 A | 20 A | 3×4 mm² | 5×4 mm² |
+| 32 A | 40 A | 3×6 mm² | 5×6 mm² |
+Skerspjūviai tinka iki 50 m linijai. Neutralė būtina ir trifaziam prijungimui.
+## Rėmo tvirtinimas
+1. Pasirink vietą 800–1200 mm aukštyje, palik 300 mm iš visų pusių.
+2. Pritvirtink rėmą komplekto varžtais ir 5×50 mm kaiščiais (8 mm grąžtas).
+3. Jei kabeliai eina iš sienos, pažymėk skyles žemiau rėmo: duomenų kabeliui 50 mm, maitinimo – 100 mm.
+## Kabelių paruošimas
+1. Išleisk apie 500 mm kabelio, nuo maitinimo kabelio nuimk apie 250 mm išorinės izoliacijos.
+2. Prisuk sandariklį prie stotelės apačios. Duomenų kabelio sandariklį nupjauk pagal jo skersmenį.
+3. Kabelius įvesk 300 mm į stotelę. Įvade neturi likti tarpų.
+4. Pakabink stotelę ant rėmo ir priveržk **10 Nm**.
+5. Apačioje dešinėje prie rėmo prijunk įžeminimo laidą (M8 veržlė ir poveržlė).
+## Prijungimas
+1. Ant gyslų užspausk antgalius.
+2. Prijunk PE, N, L1 (L2, L3) pagal savo varianto schemą prie gnybtų. Naudok dinamometrinį atsuktuvą.
+3. Jei naudojami duomenų kabeliai:
+| Jungtis | Paskirtis |
+| RJ-45 | Internetas |
+| RJ-11 | Skaitiklio P1 prievadas |
+| RS-485 | Išorinis Modbus RTU skaitiklis |
+4. Priveržk sandariklį, patikrink tarpines.
+5. Pro-line: prijunk ekrano jungtį.
+6. Uždaryk korpusą (T20) ir įjunk maitinimą.
+?? Gnybtų priveržimo momentas instrukcijoje priklauso nuo modelio – ieškok jo techninių duomenų lentelėje.
+
+@guide m konfiguravimas = Paleidimas ir konfigūravimas :: MyEve ir ACE Service Installer, slaptažodžio kortelė, skaitiklis ir RFID.
+## Pirmas paleidimas
+S-line įjungus tris kartus blyksteli raudonai. Tai savitikra, ne klaida.
+## Prisijungimas
+1. Naudok programėlę **MyEve** arba kompiuterio programą **ACE Service Installer**. Abi skirtos montuotojams.
+2. Slaptažodį rasi pridėtoje kortelėje (QR kodas).
+3. Nustatyk didžiausią srovę pagal automatinį jungiklį.
+4. Nustatyk internetą ir valdymo sistemą, jei jungiama.
+5. Jei prijungtas skaitiklis, įjunk apkrovos balansavimą ir įvesk įvado srovę.
+6. Pasirink prieigą: **Plug & Charge** arba **RFID**.
+!! Slaptažodžio kortelę perduok savininkui. Be jos vėliau nustatymų pakeisti nepavyks.
+## RFID kortelės su Master Key
+1. Laikyk naują RFID kortelę prie skaitytuvo 10 sekundžių – ji tampa pagrindine (Master).
+2. Norėdamas pridėti arba pašalinti kortelę, nuskaityk Master, tada tą kortelę.
+Su Master kortele įkrauti negalima.
+
+@guide m klaidos = Klaidų kodai :: Pro-line ekrano kodai, S-line šviesos ir patikros.
+## Pro-line kodai
+| Kodas | Reikšmė | Ką tikrinti |
+| 302 | Automobilis ima daugiau srovės, nei leidžiama | Automobilį. Jei taip su visais – servisas |
+| 303 | Automobilis per dažnai pradeda ir stabdo įkrovimą | Automobilį ir kabelį |
+| 304 | Kabelis prijungtas ilgiau nei 2 min. nepradėjus įkrauti | Prijunk iš naujo ir pradėk per 2 min. |
+| 401 | Temperatūra virš 70 °C | Saulę, vėdinimą, gnybtus |
+| 402 | Temperatūra žemiau −40 °C | Aplinkos temperatūrą. Jei ji normali – servisas |
+| 404 | Neužsirakina kištukas | Lizdą ir kištuką |
+| 405 | Kabelis | Kitą įkrovimo kabelį |
+| 406 | Nėra ryšio su automobiliu | Kabelį, automobilį |
+## S-line šviesos
+| Šviesa | Reikšmė |
+| ((blue)) Mėlyna | Kortelė priimta, automobilis prijungtas |
+| ((blue blink)) Mėlyna mirksi | Derinasi su automobiliu arba įkrovimas baigtas |
+| ((purple)) Violetinė | Įkrauna |
+| ((red)) Raudona | Klaida |
+
+@guide n naudojimas = Kaip įkrauti :: Įkrovimas su RFID kortele arba Plug & Charge ir programėlė Eve Connect.
+## Su RFID kortele
+1. Nuskaityk kortelę.
+2. Įkišk kabelį į stotelę, tada į automobilį.
+3. Norėdamas baigti, vėl nuskaityk tą pačią kortelę ir ištrauk kabelį.
+## Plug & Charge
+1. Prijunk kabelį prie stotelės ir automobilio. Įkrovimas prasidės pats.
+2. Norėdamas baigti, atrakink automobilį ir ištrauk kabelį.
+## Kortelių valdymas
+Turėdamas Master kortelę, gali pats pridėti šeimos ar darbuotojų korteles: nuskaityk Master, tada naują kortelę. Taip pat ir pašalinsi. Pačia Master kortele įkrauti negalima.
+## Programėlė
+Naudotojams skirta **Eve Connect**. Programėlė MyEve skirta tik montuotojams.
+## Priežiūra
+Kartą per metus nuvalyk korpusą švelniu muilu ir drėgna šluoste.
+
+@guide n indikatoriai = Ką rodo ekranas ir šviesos :: S-line spalvos ir Pro-line klaidų kodai paprastai.
+## S-line šviesos
+| Šviesa | Reikšmė |
+| ((blue)) Mėlyna | Kortelė priimta arba automobilis prijungtas |
+| ((blue blink)) Mėlyna mirksi | Derinasi su automobiliu arba įkrovimas baigtas |
+| ((purple)) Violetinė | Įkrauna |
+| ((red)) Raudona | Klaida |
+## Pro-line kodai
+| Kodas | Ką daryti |
+| 401 | Stotelė perkaito. Palauk, kol atvės |
+| 404 | Įstumk kištuką iki galo |
+| 405 | Pabandyk kitą kabelį |
+| 406 | Ištrauk kabelį ir prijunk iš naujo |
+| 304 | Prijunk kabelį iš naujo ir pradėk įkrovimą per 2 minutes |
+| 303 | Patikrink kabelį ir automobilį, pabandyk vėl |
+| 302 | Jei kartojasi, kreipkis į automobilio servisą |
+| 402 | Per šalta. Įkrovimas tęsis, kai stotelė sušils |

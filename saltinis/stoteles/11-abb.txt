@@ -1,0 +1,174 @@
+slug: abb-terra-ac
+name: ABB Terra AC
+brand: ABB
+models: 7,4, 11 ir 22 kW, su lizdu arba kabeliu
+find: terra ac terraconfig chargersync dlm
+img: abb.svg
+intro: Sieninė ABB stotelė. Montuotojas ją konfigūruoja programėle TerraConfig, savininkas valdo su ChargerSync.
+spec: Galia = 3,7 / 7,4 kW (1 fazė), 11 kW (16 A), 22 kW (32 A)
+spec: Tinklas = TN-S, TN-C-S, TT, IT
+spec: Automatinis jungiklis = Ne mažiau kaip 16 A (11 kW), 32 A (22 kW)
+spec: Nuotėkio relė = A tipas, iki 30 mA (6 mA DC aptinka stotelė)
+spec: Laidai = 2,5–10 mm²; prie 32 A rekomenduojama 6 mm²
+spec: Maitinimo gnybtų momentas = 1,2 Nm
+spec: Aukštis iki apačios = 450–1200 mm viduje, 600–1200 mm lauke
+spec: Laisva erdvė = daugiau kaip 200 mm
+doc: Montavimo instrukcija PDF (DE) = https://library.e.abb.com/public/fa9fb3e42f284679a03ea4727c88c2e6/DE_Terra%20AC_CEPTB_Installationsanleitung_REV_C.pdf
+doc: ABB skaitiklis parduotuvėje = https://ikrautas.lt/produktas/abb-smart-meter-4-mod/
+
+@guide m montavimas = Montavimas ir prijungimas :: Apsaugos, tvirtinimas, maitinimo gnybtai (1,2 Nm), ryšio kabeliai ir pirmas įjungimas.
+!! **Dėmesio.** Išjunk maitinimą, palauk bent 1 minutę ir patikrink, kad nėra įtampos. Jungti gali tik kvalifikuotas elektrikas.
+## Apsaugos ir kabelis
+>> Automatinis jungiklis = 22 kW: C 32 A | Nuotėkio relė = A tipas, 40 A, 30 mA | Kabelis (22 kW) = 5×6 mm² | Stotelė = Terra AC
+| Galia | Nuotėkio relė (ABB pavyzdys) | Automatinis jungiklis (ABB pavyzdys) | Mažiausias laidas |
+| 11 kW | F204 A-25/0,03 | S203-C20 | 2,5 mm² |
+| 22 kW | F204 A-40/0,03 | S203-C32 | 6 mm² |
+Tinka ir A tipo nuotėkio automatas. 6 mA nuolatinės srovės nuotėkį stotelė aptinka pati.
+## Tvirtinimas
+1. Pridėk šabloną prie sienos ir išlygiuok. Siena – ne plonesnė kaip 89 mm. Aukštis iki stotelės apačios: 450–1200 mm viduje, 600–1200 mm lauke.
+2. Aplink palik daugiau kaip 200 mm.
+3. Išgręžk skyles ir įdėk kaiščius (viršuje 8×60, apačioje 10×60).
+4. Įsuk viršutinius M6×60 varžtus taip, kad liktų 6 mm.
+5. Pakabink stotelę, įsuk apatinius M6×120 varžtus ir priveržk **4,4 Nm**.
+6. Nuimk priekinį ir aptarnavimo dangčius.
+## Maitinimo prijungimas
+1. Sandariklyje išpjauk skylę pagal kabelį ir jį įvesk.
+2. Nuimk 10 mm izoliacijos, daugiagysles gyslas užspausk antgaliais.
+3. Prijunk PE, N, L1 (22 ir 11 kW – dar L2 ir L3).
+4. Priveržk **1,2 Nm** ir patrauk kiekvieną laidą.
+5. Pritvirtink kabelio laikiklį.
+!! Ankstesnėje šio gido versijoje buvo nurodytas 5–8 Nm momentas. Jis neteisingas ir gali sugadinti gnybtus. Teisingas – **1,2 Nm**.
+## Ryšys
+- Ethernet: Cat 5 arba geresnis, su RJ45.
+- 4G: įdėk nano SIM.
+- Skaitiklis: žiūrėk [galios valdymo gidą](dlm.html). Ryšio gnybtų momentas – 0,5 Nm.
+## Pirmas įjungimas
+1. Uždėk abu dangčius.
+2. Įjunk maitinimą. Stotelė atlieka savitikrą.
+3. Jei šviečia „Error“, išjunk maitinimą ir patikrink prijungimą. Žiūrėk [klaidas](klaidos.html).
+4. Jei viskas gerai, [konfigūruok su TerraConfig](konfiguravimas.html).
+
+@guide m konfiguravimas = Konfigūravimas su TerraConfig :: Žingsniai su ekrano vaizdais: PIN, programinė įranga, internetas, prieiga ir srovė.
+## Ko reikės
+- Telefono su programėle **TerraConfig**. Montuotojo paskyrą turi būti aktyvavęs ABB.
+- Stotelės PIN kodo. Jis yra lipduke arba kortelėje dėžėje.
+- Kelių minučių laukimo: įjungta stotelė pasileidžia maždaug per minutę.
+## Prisijungimas
+1. Atidaryk TerraConfig, leisk naudoti Bluetooth ir prisijunk.
+2. Spausk **Configure A Charger**.
+3. Sąraše pasirink stotelę. Serijinį numerį palygink su užrašytu ant dešinio stotelės šono.
+4. Įvesk PIN ir spausk **OK**.
+5. Spausk **Edit current configuration**. Prisijungus stotelė du kartus pypteli.
+![Configure A Charger](abb/k04.png)
+![PIN kodo įvedimas](abb/k06.png)
+![Edit current configuration](abb/k07.png)
+## Pirmiausia – programinė įranga
+1. Skiltyje **Firmware** spausk **Download**, tada **Install on charger**.
+2. Palauk apie 5 minutes. Telefoną laikyk šalia stotelės ir programėlės neuždaryk.
+3. Kartok, kol naujų versijų nebebus.
+![Firmware: yra naujesnė versija](abb/k08.png)
+## Internetas ir prieiga
+| Skiltis | Ką nustatyti |
+| Connections | Wi-Fi, Ethernet arba 4G. Wi-Fi pavadinimą įvesk tiksliai |
+| Free vending | **Įjungta** – įkrauna iškart prijungus (privatus garažas). **Išjungta** – reikia RFID arba programėlės (bendra aikštelė) |
+| OCPP Server | Nekeisk, jei stotelė nejungiama prie kitos valdymo sistemos |
+![Connections: Wi-Fi](abb/k09.png)
+![Free vending](abb/k10.png)
+![OCPP Server](abb/k11.png)
+## Srovė (Energy Management)
+1. Viršutinėje juostoje nustatyk linijos automatinio jungiklio nominalą.
+2. Apatinėje – didžiausią stotelės srovę. Ji negali viršyti automato.
+3. Pasirink tinklo tipą: **TT, TN** arba **IT**.
+4. Jei yra skaitiklis, įjunk **Modbus** ir tęsk pagal [galios valdymo gidą](dlm.html).
+![Energy Management](abb/k12.png)
+## Kitos skiltys
+- **Input/Output:** paprastai nekeičiama.
+- **External cards:** įjunk, jei savininkas naudos savo RFID korteles. Tada ir komplekto korteles reikės pridėti iš naujo.
+- **Schedule:** nustatyk tik savininkui paprašius. Įvesk laiką, dienas, srovę, spausk **ADD**, tada **Save**.
+## Išsaugojimas
+1. Spausk **CONFIRM CONFIGURATION** ir palauk apie minutę.
+2. Jei rodo klaidą, spausk **RETRY**. Jei klaida kartojasi ties Energy Management, tikrink skaitiklio prijungimą.
+3. Spausk **DONE**.
+4. Automatiniu jungikliu išjunk stotelę 10 sekundžių ir vėl įjunk.
+![Confirm configuration](abb/k17.png)
+![Konfigūracija baigta](abb/k19.png)
+
+@guide m dlm = Dinaminis galios valdymas :: Skaitiklio prijungimas per RS485, palaikomi modeliai ir nustatymai TerraConfig.
+## Kaip veikia
+>> Įvadas = Pastato įvadas | Skaitiklis = ABB, Siemens arba Schneider | RS485 = Ekranuota vyta pora | Stotelė = Terra AC
+Skaitiklis matuoja pastato srovę, o stotelė prireikus sumažina įkrovimą.
+## Palaikomi skaitikliai
+| Gamintojas | Modeliai |
+| ABB | B21, B23, B24, EV1, EV3, A41–A44 |
+| Siemens | PAC3100 |
+| Schneider | iEM3000, PM5300 |
+## Prijungimas
+1. Išjunk maitinimą ir sumontuok skaitiklį skydelyje už pastato įvado.
+2. Naudok ekranuotą vytą porą, 0,5–2,5 mm². Nuimk 5 mm izoliacijos.
+3. Prijunk ir priveržk **0,5 Nm**.
+| Stotelės gnybtas | Skaitiklis |
+| 485A | + / A / D0 |
+| 485B | − / B / D1 |
+4. Skaitiklyje nustatyk 9600 bps, lyginumas (parity) – none.
+?? A ir B žymėjimas tarp gamintojų skiriasi. Jei ryšio nėra, pirmiausia sukeisk šiuos du laidus.
+## Nustatymai TerraConfig
+1. Skiltyje **Energy Management** įjunk **Modbus**.
+2. Pasirink **Local Load Management**.
+3. Pasirink skaitiklio modelį ir įvesk **Grid Limit** – paprastai įvadinio automato nominalą.
+4. Spausk **SAVE** ir patvirtink konfigūraciją.
+![Modbus ir Local Load Management](abb/k13.png)
+## Kelios stotelės
+Ethernet kabeliu nuosekliai galima sujungti iki 10 stotelių.
+## Patikra
+Pradėk įkrovimą ir įjunk galingą prietaisą. Įkrovimo srovė turi sumažėti. Klaida 0x4000 reiškia, kad dingo ryšys su skaitikliu.
+
+@guide m klaidos = Klaidų kodai ir indikatoriai :: Keturios lemputės, kodai nuo 0x0002 iki 0x4000 ir ką tikrinti.
+## Klaidų kodai
+| Kodas | Reikšmė | Ką tikrinti |
+| 0x0002 | Nuotėkio srovė | Išjunk maitinimą, tikrink izoliaciją |
+| 0x0004 | Nėra PE arba sukeisti L ir N | Prijungimą |
+| 0x0008 | Per aukšta įtampa | Tinklą, N |
+| 0x0010 | Per žema įtampa | Tinklą, laido skerspjūvį |
+| 0x0020, 0x0040 | Per didelė srovė | Įkrovimo kabelį, automobilį |
+| 0x0080 | Per aukšta temperatūra | Aplinką, gnybtus |
+| 0x0400 | Relės gedimas | Servisas |
+| 0x0800 | Vidinis ryšys | Perkrauk, atnaujink programinę įrangą |
+| 0x1000 | Užrakto gedimas | Lizdą ir kištuką |
+| 0x2000 | Trūksta fazės | L1, L2, L3 |
+| 0x4000 | Nėra Modbus ryšio | RS485 laidus, 9600 bps, adresą |
+## Lemputės
+| Lemputė | Šviečia | Mirksi | Nešviečia |
+| Error | Klaida | – | Klaidos nėra |
+| Charging | Baigta | Įkrauna | Neįkrauna |
+| Cable / EV | Prijungta ir patvirtinta | Laukia patvirtinimo | Automobilio nėra |
+| Network | Yra internetas | Jungiasi | Nėra ryšio |
+| Power | Įjungta | Konfigūruojama | Nėra maitinimo |
+
+@guide n naudojimas = Kaip įkrauti :: Įkrovimas su RFID kortele, programėle ChargerSync arba automatiškai.
+## Kaip pradėti
+1. Prijunk kabelį prie stotelės ir automobilio. Jei kabelis pritvirtintas prie stotelės, tik prie automobilio.
+2. Jei mirksi **Cable / EV** lemputė, pridėk RFID kortelę arba patvirtink programėlėje **ChargerSync**.
+3. Mirksinti **Charging** lemputė reiškia, kad įkrauna.
+Jei montuotojas įjungė laisvą prieigą (Free vending), patvirtinti nereikia.
+## Kaip baigti
+1. Sustabdyk kortele, programėle arba automobilyje.
+2. Atrakink automobilį ir ištrauk kabelį.
+## Priežiūra
+Maždaug kas 4 mėnesius nuvalyk stotelę drėgna šluoste ir apžiūrėk kabelį.
+
+@guide n indikatoriai = Ką reiškia lemputės ir klaidos :: Power, Network, Cable, Charging ir Error lemputės paprastai.
+## Lemputės
+| Lemputė | Šviečia | Mirksi |
+| Power | Stotelė įjungta | Konfigūruojama |
+| Network | Yra internetas | Jungiasi |
+| Cable / EV | Automobilis patvirtintas | Laukia kortelės ar programėlės |
+| Charging | Įkrauta | Įkrauna |
+| Error | Klaida | – |
+## Jei šviečia „Error“
+Klaidos kodą pamatysi programėlėje ChargerSync.
+| Kodas | Ką daryti |
+| 0x0020, 0x0040 | Atjunk ir apžiūrėk kabelį, prijunk iš naujo |
+| 0x0080 | Leisk stotelei atvėsti |
+| 0x1000 | Įstumk kištuką iki galo |
+| Kiti | Išjunk stotelę minutei. Jei kartojasi – skambink mums |
+!! Pasirodžius 0x0002 arba 0x0004, atjunk automobilį, išjunk stotelės automatinį jungiklį ir jos nenaudok.

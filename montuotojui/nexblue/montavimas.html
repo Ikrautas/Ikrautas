@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NexBlue Edge 2 / Delta: Montavimas ir prijungimas | Įkrautas</title>
+<meta name="description" content="Nugarėlės tvirtinimas, gnybtai pagal tinklo tipą, ryšio kabeliai ir korpuso uždarymas.">
+<link rel="canonical" href="https://ikrautas.github.io/Ikrautas/montuotojui/nexblue/montavimas.html">
+<meta property="og:title" content="NexBlue Edge 2 / Delta: Montavimas ir prijungimas">
+<meta property="og:description" content="Nugarėlės tvirtinimas, gnybtai pagal tinklo tipą, ryšio kabeliai ir korpuso uždarymas.">
+<meta property="og:image" content="https://ikrautas.github.io/Ikrautas/assets/img/social.png">
+<meta name="theme-color" content="#001f49">
+<link rel="icon" href="../../assets/img/icon.png">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#turinys">Pereiti prie turinio</a>
+<header class="top"><div class="top-in">
+<a class="logo" href="../../index.html"><img src="../../assets/img/logo.png" alt="Įkrautas" width="300" height="45"></a>
+<nav><a href="../../montuotojui/index.html" aria-current="page">Montuotojui</a><a href="../../naudotojui/index.html">Naudotojui</a><a href="#pagalba">Kontaktai</a></nav>
+<div class="lang"><a href="../../index.html" hreflang="lt" aria-current="true">LT</a><a href="../../ru/index.html" hreflang="ru">RU</a></div>
+</div></header>
+<main id="turinys">
+<div class="wrap">
+<div class="head"><div class="crumbs"><a href="../../index.html">Gidai</a> / <a href="../index.html">Montuotojui</a> / <a href="index.html">NexBlue Edge 2 / Delta</a></div>
+<h1>Montavimas ir prijungimas</h1><p class="lead">Nugarėlės tvirtinimas, gnybtai pagal tinklo tipą, ryšio kabeliai ir korpuso uždarymas.</p></div>
+<div class="guide">
+<aside class="toc"><b>Šiame gide</b><ol><li><a href="#d1">Apsaugos</a></li><li><a href="#d2">Dėžėje</a></li><li><a href="#d3">Tvirtinimas</a></li><li><a href="#d4">Maitinimo prijungimas</a></li><li><a href="#d5">Ryšio kabeliai (jei reikia)</a></li><li><a href="#d6">Uždarymas</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Spausdinti</button></aside>
+<article class="body">
+<div class="note warn"><b>Dėmesio.</b> Išjunk maitinimą ir patikrink, kad nėra įtampos. Įjungus liniją nugarėlės gnybtuose yra įtampa, net kai priekinė dalis nuimta.</div>
+<h2 id="d1">Apsaugos</h2>
+<ul class="chain"><li><b>Automatinis jungiklis</b>Edge 2 iki 40 A, Delta iki 63 A</li><li><b>Nuotėkio relė</b>Pagal modelį ir objektą</li><li><b>Kabelis</b>2,5–16 mm²</li><li><b>Stotelė</b>6–32 A</li></ul>
+<div class="note"><b>Nuotėkio relė.</b> V2.0 instrukcijoje nurodyta vidinė 6 mA DC ir 30 mA AC apsauga, tačiau ar reikia išorinės relės, sprendžia montuotojas pagal objektą. Delta modeliui gamintojas numato išorinę A tipo relę. Prieš montuodamas pasitikrink <a href="https://nexblue.com/pages/rcd-technical-guide">NexBlue nuotėkio apsaugos gide</a>.</div>
+<h2 id="d2">Dėžėje</h2>
+<p>Varžtai 5×50 mm (T20) ir kaiščiai 8×40 mm – po 4 vnt., kabelio laikikliai, sandarinimo kamštis, apsauginiai varžtai, RFID kortelė.</p>
+<h2 id="d3">Tvirtinimas</h2>
+<ol>
+<li>Pastumk priekinę dalį (NexCore) <b>į kairę</b> pagal mėlynus lipdukus ir nuimk nuo nugarėlės.</li>
+<li>Pasirink vieną iš 6 kabelio įvadų. Rekomenduojamas 1 įvadas apačioje kairėje.</li>
+<li>Nupjauk sandarinimo kamštį pagal kabelio skersmenį.</li>
+<li>Pritvirtink nugarėlę 4 varžtais 120–170 cm aukštyje.</li>
+<li>Įvesk kabelį per kamštį ir užspausk laikikliu.</li>
+</ol>
+<h2 id="d4">Maitinimo prijungimas</h2>
+<p>Nuimk ne daugiau kaip 12 mm izoliacijos. Lanksčiam laidui naudok antgalius. Priveržk <b>5 Nm</b>.</p>
+<div class="tbl"><table><thead><tr><th scope="col">Tinklas</th><th scope="col">Gnybtai iš viršaus į apačią</th></tr></thead><tbody>
+<tr><td>TN / TT, 3 fazės</td><td>PE, L3, L2, L1, N</td></tr>
+<tr><td>TN / TT, 1 fazė</td><td>PE, –, –, L1, N</td></tr>
+<tr><td>IT, 3 fazės</td><td>PE, –, L2, L1, L3</td></tr>
+<tr><td>IT, 1 fazė</td><td>PE, –, –, L1, L3</td></tr>
+</tbody></table></div>
+<div class="note warn">Jei stotelės kelios, visose nugarėlėse fazių seka turi sutapti su skydelio seka. Kitaip galios valdymas veiks klaidingai.</div>
+<h2 id="d5">Ryšio kabeliai (jei reikia)</h2>
+<ul>
+<li>LAN kabelį įvesk per atskirą apatinį kamštį ir įkišk į RJ45 lizdą.</li>
+<li>Daugiafunkcis kištukas skirtas laidiniams transformatoriams, apkrovos atjungimui ir RS-485. Laidai 0,2–0,5 mm², su antgaliais. Kištukas į komplektą įeina ne visur.</li>
+</ul>
+<h2 id="d6">Uždarymas</h2>
+<ol>
+<li>Dar kartą patikrink laidus.</li>
+<li>Uždėk priekinę dalį ir pastumk <b>į dešinę</b>, kol neliks tarpų.</li>
+<li>Apačioje įsuk du apsauginius varžtus.</li>
+<li>Nuimk mėlynus lipdukus ir įjunk maitinimą.</li>
+</ol>
+<p>Oranžinė pulsuojanti šviesa reiškia, kad stotelė dar nesukonfigūruota – <a href="konfiguravimas.html">tęsk čia</a>.</p>
+<div class="src">Parengta pagal gamintojo dokumentaciją. Jei gidas ir gamintojo instrukcija skiriasi, vadovaukis instrukcija, pridėta prie tavo stotelės.<br>Gamintojo dokumentai: <a href="https://drive.google.com/file/d/14b_6vH6Hz8y19gpx9ypEIzjiepvJ1x-t/view">Montavimo ir naudojimo instrukcija V2.0</a> · <a href="https://nexblue.com/pages/document-and-manuals">Visi NexBlue dokumentai</a> · <a href="https://nexblue.com/pages/rcd-technical-guide">Nuotėkio apsaugos gidas (EN)</a> · <a href="https://cdn.shopify.com/s/files/1/0686/5276/1363/files/Manual_NexBlue_Zen_Smart_meter.pdf">Zen matuoklio instrukcija (EN)</a> · <a href="https://youtu.be/teCiGitxnjg">Vaizdo gidas montuotojui</a></div>
+<div class="next"><a class="btn" href="konfiguravimas.html">Kitas gidas: Konfigūravimas su Partner App</a><a class="btn btn-l" href="index.html">Visi šios stotelės gidai</a></div>
+</article></div></div>
+</main>
+<div class="help wrap" id="pagalba"><div class="help-in">
+<div><h2>Reikia pagalbos?</h2><p>Skambink <b>+370 647 00009</b> arba rašyk <b>info@ikrautas.lt</b>.</p></div>
+<div class="acts"><a class="btn" href="https://wkf.ms/3YCggw3">Pranešti apie gedimą</a><a class="btn btn-w" href="tel:+37064700009">Skambinti</a></div>
+</div></div>
+<footer><div class="wrap"><span>© Įkrautas</span><a href="https://ikrautas.lt/">ikrautas.lt</a><a href="https://ikrautas.lt/parduotuve/">Parduotuvė</a><a href="https://ikrautas.lt/duk/">DUK</a><a href="https://ikrautas.lt/kontaktai/">Kontaktai</a><a href="https://ikrautas.lt/privatumo-politika/">Privatumo politika</a></div></footer>
+</body>
+</html>

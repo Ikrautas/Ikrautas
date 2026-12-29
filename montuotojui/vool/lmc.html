@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VOOL: LMC valdiklio montavimas ir nustatymas | Įkrautas</title>
+<meta name="description" content="Dinaminis galios valdymas: transformatoriai, CAN ryšys su stotele, antenos ir objekto parametrai.">
+<link rel="canonical" href="https://ikrautas.github.io/Ikrautas/montuotojui/vool/lmc.html">
+<meta property="og:title" content="VOOL: LMC valdiklio montavimas ir nustatymas">
+<meta property="og:description" content="Dinaminis galios valdymas: transformatoriai, CAN ryšys su stotele, antenos ir objekto parametrai.">
+<meta property="og:image" content="https://ikrautas.github.io/Ikrautas/assets/img/social.png">
+<meta name="theme-color" content="#001f49">
+<link rel="icon" href="../../assets/img/icon.png">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#turinys">Pereiti prie turinio</a>
+<header class="top"><div class="top-in">
+<a class="logo" href="../../index.html"><img src="../../assets/img/logo.png" alt="Įkrautas" width="300" height="45"></a>
+<nav><a href="../../montuotojui/index.html" aria-current="page">Montuotojui</a><a href="../../naudotojui/index.html">Naudotojui</a><a href="#pagalba">Kontaktai</a></nav>
+<div class="lang"><a href="../../index.html" hreflang="lt" aria-current="true">LT</a><a href="../../ru/index.html" hreflang="ru">RU</a></div>
+</div></header>
+<main id="turinys">
+<div class="wrap">
+<div class="head"><div class="crumbs"><a href="../../index.html">Gidai</a> / <a href="../index.html">Montuotojui</a> / <a href="index.html">VOOL</a></div>
+<h1>LMC valdiklio montavimas ir nustatymas</h1><p class="lead">Dinaminis galios valdymas: transformatoriai, CAN ryšys su stotele, antenos ir objekto parametrai.</p></div>
+<div class="guide">
+<aside class="toc"><b>Šiame gide</b><ol><li><a href="#d1">Ko reikės</a></li><li><a href="#d2">Montavimas</a></li><li><a href="#d3">Ryšys su stotele (CAN)</a></li><li><a href="#d4">Skaitiklis per Modbus RTU</a></li><li><a href="#d5">Prisijungimas prie LMC</a></li><li><a href="#d6">Objekto nustatymai</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Spausdinti</button></aside>
+<article class="body">
+<h2 id="d1">Ko reikės</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Dalis</th><th scope="col">Reikalavimas</th></tr></thead><tbody>
+<tr><td>Vieta</td><td>3,5 modulio ant DIN bėgio</td></tr>
+<tr><td>Maitinimo apsauga</td><td>B 6 A 3P</td></tr>
+<tr><td>Transformatoriai</td><td>50, 100, 250, 600 arba 1000 A (skersmuo 10, 16, 24, 35, 45 mm)</td></tr>
+<tr><td>Ryšio kabelis</td><td>CAT6 iki stotelės</td></tr>
+</tbody></table></div>
+<h2 id="d2">Montavimas</h2>
+<ol>
+<li>Išjunk maitinimą ir uždėk LMC ant DIN bėgio.</li>
+<li>Prijunk L1, L2, L3, N per 6 A automatinį jungiklį.</li>
+<li><b>Pirma</b> įjunk transformatorių jungtį į LMC, <b>tik tada</b> dėk juos ant laidų.</li>
+<li>Transformatorius uždėk ant įvado L1, L2, L3. Rodyklė turi rodyti nuo tinklo į pastatą.</li>
+<li>Antenas iškelk už metalinio skydo, statyk vertikaliai, tarp jų palik bent 20 cm.</li>
+</ol>
+<div class="note warn">Niekada neatjunk transformatoriaus nuo LMC, kol jis uždėtas ant laido, kuriuo teka srovė.</div>
+<h2 id="d3">Ryšys su stotele (CAN)</h2>
+<ol>
+<li>Naudok CAT6 kabelio 4 ir 5 laidus.</li>
+<li>Kelias stoteles junk nuosekliai.</li>
+<li>Paskutinėje stotelėje įjunk linijos pabaigos rezistorių.</li>
+</ol>
+<div class="note">Rekomenduojama schema: stotelės su LMC jungiasi per CAN, o prie interneto – tik LMC. Tada stotelės nustatymuose OCPP šaltinis yra „LMC“.</div>
+<h2 id="d4">Skaitiklis per Modbus RTU</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Kontaktas</th><th scope="col">Paskirtis</th></tr></thead><tbody>
+<tr><td>1</td><td>B</td></tr>
+<tr><td>2</td><td>A</td></tr>
+<tr><td>3, 4</td><td>GND</td></tr>
+<tr><td>5</td><td>DI1</td></tr>
+</tbody></table></div>
+<h2 id="d5">Prisijungimas prie LMC</h2>
+<ul>
+<li><b>Pagaminti nuo 2025 m. rugpjūčio:</b> laikyk Bluetooth mygtuką bent 1 sekundę ir junkis programėle.</li>
+<li><b>Senesni:</b> junkis prie Wi-Fi „LMC ID…“ su slaptažodžiu <code>Vool1234</code> ir atidaryk <code>http://172.20.0.10</code>.</li>
+</ul>
+<p>Interneto pirmumas: Ethernet, tada Wi-Fi, tada LTE.</p>
+<h2 id="d6">Objekto nustatymai</h2>
+<ol>
+<li>Portale pridėk LMC pagal serijinį numerį ir PIN.</li>
+<li>Įvesk įvadinio saugiklio nominalą (<b>main fuse</b>).</li>
+<li>Pasirink transformatorių komplektą.</li>
+<li>Perkrauk LMC.</li>
+<li>Įjunk galingą prietaisą ir patikrink, ar portale matai teisingas sroves visose fazėse.</li>
+</ol>
+<p>Galios valdymas veikia ir be interneto.</p>
+<div class="src">Parengta pagal gamintojo dokumentaciją. Jei gidas ir gamintojo instrukcija skiriasi, vadovaukis instrukcija, pridėta prie tavo stotelės.<br>Gamintojo dokumentai: <a href="https://support.vool.com/en/articles/8259989-installation-guide-vool-charger">VOOL stotelės montavimas (EN)</a> · <a href="https://vairema.lt/wp-content/uploads/vool-charger_installation_manual-web-eng-apr24.pdf">Montavimo instrukcija PDF (EN)</a> · <a href="https://support.vool.com/en/articles/8304769-vool-lmc-installation-guide">LMC montavimas (EN)</a> · <a href="https://ikrautas.lt/produktas/vool-lmc-basic-dinaminis-valdiklis/">LMC valdiklis parduotuvėje</a></div>
+<div class="next"><a class="btn" href="klaidos.html">Kitas gidas: Klaidų kodai ir indikatoriai</a><a class="btn btn-l" href="index.html">Visi šios stotelės gidai</a></div>
+</article></div></div>
+</main>
+<div class="help wrap" id="pagalba"><div class="help-in">
+<div><h2>Reikia pagalbos?</h2><p>Skambink <b>+370 647 00009</b> arba rašyk <b>info@ikrautas.lt</b>.</p></div>
+<div class="acts"><a class="btn" href="https://wkf.ms/3YCggw3">Pranešti apie gedimą</a><a class="btn btn-w" href="tel:+37064700009">Skambinti</a></div>
+</div></div>
+<footer><div class="wrap"><span>© Įkrautas</span><a href="https://ikrautas.lt/">ikrautas.lt</a><a href="https://ikrautas.lt/parduotuve/">Parduotuvė</a><a href="https://ikrautas.lt/duk/">DUK</a><a href="https://ikrautas.lt/kontaktai/">Kontaktai</a><a href="https://ikrautas.lt/privatumo-politika/">Privatumo politika</a></div></footer>
+</body>
+</html>

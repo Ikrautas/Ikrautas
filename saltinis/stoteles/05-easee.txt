@@ -1,0 +1,101 @@
+slug: easee-charge-up
+name: Easee Charge Up
+brand: Easee
+models: Charge Up, Equalizer valdiklis
+find: easy equalizer charge
+img: easee.webp
+shop: easee-charge
+intro: Lengva stotelė su lizdu ir vidine nuotėkio apsauga. Galią pagal namo suvartojimą valdo Equalizer.
+spec: Galia = 1,4–22 kW, 6–32 A, 1 arba 3 fazės
+spec: Tinklas = TN, TT, IT (atpažįsta pati)
+spec: Automatinis jungiklis = iki 40 A
+spec: Vidinė nuotėkio apsauga = A tipas 30 mA + 6 mA DC
+spec: Laidai = 2,5–16 mm² arba 2× 2,5–10 mm²
+spec: Kabelio skersmuo = 8–22 mm
+spec: Gnybtų momentas = 5 Nm
+spec: Montavimo aukštis = 130–140 cm
+doc: Montavimo instrukcija (EN) = https://download.easee.com/m/1a77b7aa5bf8fc3c/original/EN_ChargeUp_InstallationGuide.pdf
+doc: Easee pagalba = https://support.easee.com
+doc: Equalizer parduotuvėje = https://ikrautas.lt/produktas/easee-equalizer-amp/
+
+@guide m montavimas = Montavimas ir prijungimas :: Nugarėlė, gnybtai pagal tinklo tipą, izoliacijos matavimas ir elektronikos modulio įstatymas.
+!! **Dėmesio.** Išjunk maitinimą ir patikrink, kad nėra įtampos. Jungti gali tik kvalifikuotas elektrikas.
+## Apsaugos ir kabelis
+>> Automatinis jungiklis = Iki 40 A, pagal kabelį | Nuotėkio relė = Viduje: A tipas 30 mA + 6 mA DC | Kabelis = 2,5–16 mm² | Stotelė = 6–32 A
+Išorinė nuotėkio relė reikalinga, jei grandinėje yra I klasės dalių (pvz., metalinis stovas) arba kitų vartotojų. Vietinės taisyklės gali reikalauti ir daugiau.
+## Tvirtinimas
+1. Specialiu įrankiu iš komplekto nuimk priekinį dangtį.
+2. Pastumk Type 2 lizdą aukštyn ir išimk elektronikos modulį (**Chargeberry**).
+3. Pažymėk 4 skyles: atstumai tarp centrų 160×125 mm, aukštis 130–140 cm. Žmonėms su negalia – 80–95 cm.
+4. Pritvirtink nugarėlę. Leistinas nuokrypis nuo vertikalės – 3°.
+5. Įstatyk sandarinimo kamštį ir įvesk kabelį. Bent 5 mm išorinės izoliacijos turi likti už laikiklio.
+## Prijungimas
+Nuimk 12 mm izoliacijos ir priveržk **5 Nm**.
+| Tinklas | Laidai |
+| TN / TT, 1 fazė | PE, N, L1 |
+| TN / TT, 3 fazės | PE, N, L1, L2, L3 |
+| IT, 1 fazė | PE, L1, L2 |
+1. Prijunk laidus ir patrauk kiekvieną.
+2. **Dabar** išmatuok izoliacijos varžą.
+!! Izoliacijos varžą matuok tik tada, kai Chargeberry modulis išimtas. Matavimo įtampa gali jį sugadinti.
+## Pabaiga
+1. Programėlėje Easee Installer sukurk objektą – žiūrėk [konfigūravimą](konfiguravimas.html).
+2. Įjunk maitinimą.
+3. Nusiklijuok ir išsaugok lipduką su PIN.
+4. Įspausk Chargeberry, kol spragtels.
+5. Uždėk dangtį, įsuk fiksavimo varžtą (T25) ir uždėk guminį dangtelį.
+
+@guide m konfiguravimas = Konfigūravimas su Installer App :: Objekto sukūrimas, saugiklio riba, kelios stotelės ir perdavimas savininkui.
+## Eiga
+1. Atidaryk programėlę **Easee Installer** ir prisijunk montuotojo paskyra.
+2. Sukurk naują objektą arba pasirink esamą.
+3. Priglausk telefoną prie nugarėlės (NFC) arba junkis per Bluetooth.
+4. Nustatyk linijos automatinio jungiklio nominalą.
+5. Prijunk Wi-Fi. Jei jo nėra, stotelė naudos mobilųjį ryšį.
+6. Atlik bandomąjį įkrovimą.
+7. Perduok objekto nuosavybę savininkui.
+## Kelios stotelės
+Vienoje grandinėje be papildomos įrangos gali veikti iki 3 stotelių. Jos pačios pasidalija galią. Fazių seka visose stotelėse turi būti nustatyta teisingai.
+## Equalizer
+Equalizer skaito namo skaitiklį ir sumažina įkrovimo srovę, kai namui reikia daugiau. Montuojamas prie skaitiklio, susiejamas su tuo pačiu objektu programėlėje Easee Installer. Prieš montuodamas pasitikrink, ar skaitiklio modelis palaikomas ir ar aktyvuotas jo prievadas.
+
+@guide m klaidos = Šviesos ir gedimai :: Ką rodo šviesos juosta ir ką tikrinti objekte.
+## Šviesos juosta
+| Šviesa | Reikšmė | Ką daryti |
+| ((yellow blink)) Geltona mirksi apačioje | Nesukonfigūruota | Užbaik nustatymą programėlėje |
+| ((white blink)) Balta mirksi apačioje | Ieško pagrindinės stotelės | Patikrink, ar įjungta kita stotelė |
+| ((green blink)) Žalia mirksi | Atnaujinama (iki 30 min.) | Atjunk automobilį ir palauk |
+| ((red)) Raudona šviečia | Bendra klaida | Ištrauk ir vėl įkišk kabelį |
+| ((red)) Raudona šviečia su garsu | Neteisingas prijungimas | Patikrink laidus ir tinklo tipą |
+| ((red blink)) Raudona pulsuoja | Neįprasta temperatūra | Patikrink gnybtų priveržimą, aplinką |
+| ((red blink)) Raudona mirksi su garsu | Kritinė klaida | Išjunk maitinimą, kreipkis į Easee |
+
+@guide n naudojimas = Kaip įkrauti :: Įkrovimas prijungus, RFID raktas, programėlė ir kabelio užraktas.
+## Kaip pradėti
+1. Įkišk kabelį į stotelę, tada į automobilį.
+2. Jei juosta mirksi balta, pridėk **Easee Key** raktą arba patvirtink programėlėje.
+3. Pulsuojanti šviesa reiškia, kad įkrauna.
+## Kaip baigti
+1. Sustabdyk automobilyje arba programėlėje Easee.
+2. Atrakink automobilį ir ištrauk kabelį.
+## Ką verta žinoti
+- Programėlėje gali nuolat užrakinti kabelį stotelėje.
+- Tvarkaraštis leidžia įkrauti pigesniu metu. Tada juosta šviečia mėlynai.
+- Gamintojas draudžia naudoti adapterius.
+- Lietimui jautri vieta ant korpuso įjungia Bluetooth.
+
+@guide n indikatoriai = Ką reiškia šviesos :: Balta, mėlyna, žalia ir raudona juosta paprastai.
+## Spalvos
+| Šviesa | Reikšmė |
+| ((white)) Balta tik apačioje | Laukia automobilio |
+| ((white)) Balta visa juosta | Automobilis prijungtas |
+| ((white blink)) Balta pulsuoja | Įkrauna |
+| ((white blink)) Balta mirksi | Laukia RFID rakto |
+| ((blue)) Mėlyna | Išmanusis įkrovimas įjungtas, laukia laiko |
+| ((blue blink)) Mėlyna pulsuoja | Vyksta išmanusis įkrovimas |
+| ((green blink)) Žalia mirksi | Atnaujinama, gali trukti iki 30 min. |
+| ((red)) Raudona | Klaida |
+## Jei šviečia raudonai
+1. Ištrauk kabelį ir įkišk iš naujo.
+2. Jei nepadėjo, išjunk stotelės automatinį jungiklį minutei.
+!! Jei raudona mirksi ir girdisi garsas, išjunk stotelės automatinį jungiklį, jos nenaudok ir skambink mums.

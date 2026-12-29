@@ -1,0 +1,159 @@
+slug: vool
+name: VOOL
+brand: VOOL
+models: Stotelė ir LMC valdiklis
+find: vool lmc basic dinaminis valdiklis
+img: vool.webp
+shop: vool
+intro: Stotelė su 6,5 m kabeliu. Kartu su LMC valdikliu galia derinama prie namo suvartojimo.
+spec: Galia = iki 22 kW, 6–32 A
+spec: Automatinis jungiklis = B 32 A 3P (22 kW) arba 16 A 3P (11 kW)
+spec: Nuotėkio relė = A tipas, 4P, 30 mA: 40 A (22 kW) arba 25 A (11 kW)
+spec: Vidinis aptikimas = 6 mA DC ir 30 mA AC
+spec: Kabelis = 5×6 mm² (22 kW)
+spec: Apsaugos klasė = IP55, IK10
+spec: Ryšys = 2,4 GHz Wi-Fi, LAN, 4G per LMC arba stotelę
+doc: VOOL stotelės montavimas (EN) = https://support.vool.com/en/articles/8259989-installation-guide-vool-charger
+doc: Montavimo instrukcija PDF (EN) = https://vairema.lt/wp-content/uploads/vool-charger_installation_manual-web-eng-apr24.pdf
+doc: LMC montavimas (EN) = https://support.vool.com/en/articles/8304769-vool-lmc-installation-guide
+doc: LMC valdiklis parduotuvėje = https://ikrautas.lt/produktas/vool-lmc-basic-dinaminis-valdiklis/
+
+@guide m montavimas = Stotelės montavimas ir prijungimas :: Apsaugos, kabelio paruošimas, gnybtai, valdiklis ir pirmas įjungimas.
+!! **Dėmesio.** Išjunk maitinimą ir patikrink, kad nėra įtampos. Jungti gali tik kvalifikuotas elektrikas.
+## Apsaugos ir kabelis
+>> Automatinis jungiklis = B 32 A 3P | Nuotėkio relė = A tipas, 40 A, 30 mA | Kabelis = 5×6 mm² | Stotelė = VOOL 22 kW
+11 kW linijai: automatinis jungiklis 16 A 3P, nuotėkio relė 25 A, A tipas, 30 mA.
+## Kabelio paruošimas
+1. Pasirink įvadą: iš apačios arba iš viršaus (kabelis eina kanalu už nugarėlės).
+2. Pritvirtink nugarėlę prie sienos, patikrink gulsčiuku.
+3. Nuimk apie 400 mm išorinės izoliacijos. Mažiausias lenkimo spindulys – 60 mm.
+4. Perkišk kabelį per sandariklį taip, kad virš stabdiklio liktų 5–10 mm išorinės izoliacijos.
+5. Daugiagysles gyslas užspausk antgaliais.
+## Prijungimas
+1. Junk šia tvarka: **PE, N, L1, L2, L3**.
+2. Patrauk kiekvieną laidą.
+3. Įstatyk įkrovimo valdiklį, kol spragtels.
+4. Prijunk gnybtų bloką prie kairiojo lizdo, įkrovimo kabelį – prie dešiniojo.
+5. Jei naudoji tinklo kabelį: **kairysis** lizdas skirtas LAN ir CAN, **dešinysis** – tik CAN.
+6. Prijunk dangčio laidą ir uždėk priekinį skydelį.
+?? Gamintojo instrukcijoje gnybtų priveržimo momentas nenurodytas. Ieškok jo ant gnybtų bloko arba teiraukis VOOL pagalbos.
+!! Jei stotelė veiks su LMC, fazių seka stotelėje ir LMC turi sutapti. Kitaip galios valdymas matuos ne tą fazę.
+## Pirmas įjungimas
+| Logotipas | Reikšmė |
+| ((green)) Žalias | Viskas gerai |
+| ((off)) Nešviečia | Nėra maitinimo |
+| ((red blink)) Mirksi raudonai | Neteisingas prijungimas |
+Toliau – [stotelės konfigūravimas](konfiguravimas.html).
+
+@guide m konfiguravimas = Stotelės konfigūravimas :: Stotelės pridėjimas VOOL portale arba programėlėje, ryšys ir automatinis paleidimas.
+## Ko reikės
+- Serijinio numerio ir PIN. Lipdukas yra po oranžiniu valdikliu ir instrukcijoje.
+- Paskyros VOOL portale arba programėlės VOOL.
+## Per portalą
+1. Atidaryk [app.vool.com](https://app.vool.com).
+2. Eik į **Sites** ir sukurk arba pasirink objektą.
+3. Spausk **Add a device**, įvesk serijinį numerį ir PIN.
+## Per programėlę
+1. Programėlės VOOL profilyje įjunk **Installer mode**.
+2. Pridėk stotelę pagal serijinį numerį ir PIN.
+3. Per Bluetooth atidaryk **Device settings → Basic settings**.
+4. Nustatyk ryšį: Wi-Fi (tik 2,4 GHz), LAN, 4G arba per LMC.
+5. Pasirink, ar įjungti **Autostart**. Tada įkrovimas prasideda prijungus automobilį.
+## Srovės riba
+Didžiausia stotelės srovė neturi viršyti automatinio jungiklio nominalo.
+## Patikra
+1. Logotipas šviečia žaliai arba mėlynai.
+2. Atlik bandomąjį įkrovimą.
+3. Perduok objektą savininkui portale.
+?? Be interneto stotelė su įjungtu Autostart vis tiek įkrauna.
+
+@guide m lmc = LMC valdiklio montavimas ir nustatymas :: Dinaminis galios valdymas: transformatoriai, CAN ryšys su stotele, antenos ir objekto parametrai.
+## Ko reikės
+| Dalis | Reikalavimas |
+| Vieta | 3,5 modulio ant DIN bėgio |
+| Maitinimo apsauga | B 6 A 3P |
+| Transformatoriai | 50, 100, 250, 600 arba 1000 A (skersmuo 10, 16, 24, 35, 45 mm) |
+| Ryšio kabelis | CAT6 iki stotelės |
+## Montavimas
+1. Išjunk maitinimą ir uždėk LMC ant DIN bėgio.
+2. Prijunk L1, L2, L3, N per 6 A automatinį jungiklį.
+3. **Pirma** įjunk transformatorių jungtį į LMC, **tik tada** dėk juos ant laidų.
+4. Transformatorius uždėk ant įvado L1, L2, L3. Rodyklė turi rodyti nuo tinklo į pastatą.
+5. Antenas iškelk už metalinio skydo, statyk vertikaliai, tarp jų palik bent 20 cm.
+!! Niekada neatjunk transformatoriaus nuo LMC, kol jis uždėtas ant laido, kuriuo teka srovė.
+## Ryšys su stotele (CAN)
+1. Naudok CAT6 kabelio 4 ir 5 laidus.
+2. Kelias stoteles junk nuosekliai.
+3. Paskutinėje stotelėje įjunk linijos pabaigos rezistorių.
+?? Rekomenduojama schema: stotelės su LMC jungiasi per CAN, o prie interneto – tik LMC. Tada stotelės nustatymuose OCPP šaltinis yra „LMC“.
+## Skaitiklis per Modbus RTU
+| Kontaktas | Paskirtis |
+| 1 | B |
+| 2 | A |
+| 3, 4 | GND |
+| 5 | DI1 |
+## Prisijungimas prie LMC
+- **Pagaminti nuo 2025 m. rugpjūčio:** laikyk Bluetooth mygtuką bent 1 sekundę ir junkis programėle.
+- **Senesni:** junkis prie Wi-Fi „LMC ID…“ su slaptažodžiu `Vool1234` ir atidaryk `http://172.20.0.10`.
+Interneto pirmumas: Ethernet, tada Wi-Fi, tada LTE.
+## Objekto nustatymai
+1. Portale pridėk LMC pagal serijinį numerį ir PIN.
+2. Įvesk įvadinio saugiklio nominalą (**main fuse**).
+3. Pasirink transformatorių komplektą.
+4. Perkrauk LMC.
+5. Įjunk galingą prietaisą ir patikrink, ar portale matai teisingas sroves visose fazėse.
+Galios valdymas veikia ir be interneto.
+
+@guide m klaidos = Klaidų kodai ir indikatoriai :: Klaidos 01–08, logotipo spalvos ir ką tikrinti.
+## Klaidų kodai
+| Kodas | Reikšmė | Ką daryti |
+| 01 | Automobilio informacija | Patikrink automobilį ir jo tvarkaraštį |
+| 02, 03 | Vidinė klaida | Išjunk maitinimą 30 s. Jei kartojasi – VOOL pagalba |
+| 04 | Nuotėkio srovė | Atjunk automobilį, patikrink kabelį ir izoliaciją |
+| 05 | Automobilio gedimas | Išbandyk su kitu automobiliu ar testeriu |
+| 06 | Per didelė srovė | Patikrink automobilį ir srovės nustatymą |
+| 07 | Kabelio trumpasis jungimas | Apžiūrėk kabelį ir kištuką |
+| 08 | Per aukšta temperatūra | Patikrink aplinką ir gnybtus |
+## Specialūs signalai
+| Šviesa | Reikšmė |
+| ((red)) Raudona apatinė juosta | Nėra ryšio su priekiniu skydeliu – patikrink dangčio laidą |
+| ((white)) Balta apatinė juosta | Stotelė išjungta nustatymuose |
+| ((yellow blink)) Bėganti geltona | Atnaujinama programinė įranga |
+
+@guide n naudojimas = Kaip įkrauti :: Kaip pradėti ir baigti įkrovimą, kada prireikia programėlės ar kortelės.
+## Kaip pradėti
+1. Prijunk stotelės kabelį prie automobilio.
+2. Jei įjungtas Autostart, įkrovimas prasidės pats. Taip nustatyta gamykloje.
+3. Jei Autostart išjungtas, pridėk RFID kortelę arba spausk pradžią programėlėje VOOL.
+## Kaip baigti
+1. Programėlėje spausk **Stop Charging** arba sustabdyk įkrovimą automobilyje.
+2. Atrakink automobilį ir ištrauk kištuką.
+3. Pakabink kabelį.
+## Jei nėra interneto
+Su Autostart stotelė įkraus ir be ryšio. Programėlė rodys duomenis, kai ryšys atsiras.
+## Jei įkrovimas neprasideda
+1. Ištrauk ir vėl prijunk kabelį.
+2. Patikrink įkrovimo tvarkaraštį automobilyje ir kitose programėlėse, kurios jį valdo.
+3. Išjunk stotelės automatinį jungiklį bent 30 sekundžių ir vėl įjunk.
+
+@guide n indikatoriai = Ką reiškia šviesos ir klaidos :: Logotipo spalvos ir klaidų kodai trumpai.
+## Logotipo spalvos
+Galioja stotelėms, pagamintoms po 2025 m. sausio. Senesnių spalvos gali skirtis.
+| Šviesa | Reikšmė |
+| ((green)) Žalia | Paruošta |
+| ((blue)) Mėlyna, šviečia | Automobilis prijungtas |
+| ((blue blink)) Mėlyna, mirksi | Įkrovimas prasideda |
+| ((blue blink)) Mėlyna, pulsuoja | Įkrauna |
+| ((blue blink)) Mėlyna, lėtai pulsuoja | Pristabdyta |
+| ((yellow blink)) Geltona, lėtai pulsuoja | Baigta |
+| ((white)) Baltas blyksnis | Nuskaityta kortelė |
+| ((yellow blink)) Geltona, bėga | Atnaujinama – neišjunk |
+| ((red)) Raudona | Gedimas |
+## Klaidų kodai
+| Kodas | Ką daryti |
+| 01, 05 | Patikrink automobilį, prijunk iš naujo |
+| 02, 03 | Išjunk stotelę 30 sekundžių ir vėl įjunk |
+| 04 | Atjunk automobilį ir skambink mums |
+| 06 | Sumažink srovę automobilyje, prijunk iš naujo |
+| 07 | Nenaudok kabelio, skambink mums |
+| 08 | Leisk stotelei atvėsti |

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABB Terra AC: Konfigūravimas su TerraConfig | Įkrautas</title>
+<meta name="description" content="Žingsniai su ekrano vaizdais: PIN, programinė įranga, internetas, prieiga ir srovė.">
+<link rel="canonical" href="https://ikrautas.github.io/Ikrautas/montuotojui/abb-terra-ac/konfiguravimas.html">
+<meta property="og:title" content="ABB Terra AC: Konfigūravimas su TerraConfig">
+<meta property="og:description" content="Žingsniai su ekrano vaizdais: PIN, programinė įranga, internetas, prieiga ir srovė.">
+<meta property="og:image" content="https://ikrautas.github.io/Ikrautas/assets/img/social.png">
+<meta name="theme-color" content="#001f49">
+<link rel="icon" href="../../assets/img/icon.png">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#turinys">Pereiti prie turinio</a>
+<header class="top"><div class="top-in">
+<a class="logo" href="../../index.html"><img src="../../assets/img/logo.png" alt="Įkrautas" width="300" height="45"></a>
+<nav><a href="../../montuotojui/index.html" aria-current="page">Montuotojui</a><a href="../../naudotojui/index.html">Naudotojui</a><a href="#pagalba">Kontaktai</a></nav>
+<div class="lang"><a href="../../index.html" hreflang="lt" aria-current="true">LT</a><a href="../../ru/index.html" hreflang="ru">RU</a></div>
+</div></header>
+<main id="turinys">
+<div class="wrap">
+<div class="head"><div class="crumbs"><a href="../../index.html">Gidai</a> / <a href="../index.html">Montuotojui</a> / <a href="index.html">ABB Terra AC</a></div>
+<h1>Konfigūravimas su TerraConfig</h1><p class="lead">Žingsniai su ekrano vaizdais: PIN, programinė įranga, internetas, prieiga ir srovė.</p></div>
+<div class="guide">
+<aside class="toc"><b>Šiame gide</b><ol><li><a href="#d1">Ko reikės</a></li><li><a href="#d2">Prisijungimas</a></li><li><a href="#d3">Pirmiausia – programinė įranga</a></li><li><a href="#d4">Internetas ir prieiga</a></li><li><a href="#d5">Srovė (Energy Management)</a></li><li><a href="#d6">Kitos skiltys</a></li><li><a href="#d7">Išsaugojimas</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Spausdinti</button></aside>
+<article class="body">
+<h2 id="d1">Ko reikės</h2>
+<ul>
+<li>Telefono su programėle <b>TerraConfig</b>. Montuotojo paskyrą turi būti aktyvavęs ABB.</li>
+<li>Stotelės PIN kodo. Jis yra lipduke arba kortelėje dėžėje.</li>
+<li>Kelių minučių laukimo: įjungta stotelė pasileidžia maždaug per minutę.</li>
+</ul>
+<h2 id="d2">Prisijungimas</h2>
+<ol>
+<li>Atidaryk TerraConfig, leisk naudoti Bluetooth ir prisijunk.</li>
+<li>Spausk <b>Configure A Charger</b>.</li>
+<li>Sąraše pasirink stotelę. Serijinį numerį palygink su užrašytu ant dešinio stotelės šono.</li>
+<li>Įvesk PIN ir spausk <b>OK</b>.</li>
+<li>Spausk <b>Edit current configuration</b>. Prisijungus stotelė du kartus pypteli.</li>
+</ol>
+<div class="shots"><figure><img src="../../assets/img/abb/k04.png" alt="Configure A Charger" loading="lazy"><figcaption>Configure A Charger</figcaption></figure>
+<figure><img src="../../assets/img/abb/k06.png" alt="PIN kodo įvedimas" loading="lazy"><figcaption>PIN kodo įvedimas</figcaption></figure>
+<figure><img src="../../assets/img/abb/k07.png" alt="Edit current configuration" loading="lazy"><figcaption>Edit current configuration</figcaption></figure>
+</div>
+<h2 id="d3">Pirmiausia – programinė įranga</h2>
+<ol>
+<li>Skiltyje <b>Firmware</b> spausk <b>Download</b>, tada <b>Install on charger</b>.</li>
+<li>Palauk apie 5 minutes. Telefoną laikyk šalia stotelės ir programėlės neuždaryk.</li>
+<li>Kartok, kol naujų versijų nebebus.</li>
+</ol>
+<div class="shots"><figure><img src="../../assets/img/abb/k08.png" alt="Firmware: yra naujesnė versija" loading="lazy"><figcaption>Firmware: yra naujesnė versija</figcaption></figure>
+</div>
+<h2 id="d4">Internetas ir prieiga</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Skiltis</th><th scope="col">Ką nustatyti</th></tr></thead><tbody>
+<tr><td>Connections</td><td>Wi-Fi, Ethernet arba 4G. Wi-Fi pavadinimą įvesk tiksliai</td></tr>
+<tr><td>Free vending</td><td><b>Įjungta</b> – įkrauna iškart prijungus (privatus garažas). <b>Išjungta</b> – reikia RFID arba programėlės (bendra aikštelė)</td></tr>
+<tr><td>OCPP Server</td><td>Nekeisk, jei stotelė nejungiama prie kitos valdymo sistemos</td></tr>
+</tbody></table></div>
+<div class="shots"><figure><img src="../../assets/img/abb/k09.png" alt="Connections: Wi-Fi" loading="lazy"><figcaption>Connections: Wi-Fi</figcaption></figure>
+<figure><img src="../../assets/img/abb/k10.png" alt="Free vending" loading="lazy"><figcaption>Free vending</figcaption></figure>
+<figure><img src="../../assets/img/abb/k11.png" alt="OCPP Server" loading="lazy"><figcaption>OCPP Server</figcaption></figure>
+</div>
+<h2 id="d5">Srovė (Energy Management)</h2>
+<ol>
+<li>Viršutinėje juostoje nustatyk linijos automatinio jungiklio nominalą.</li>
+<li>Apatinėje – didžiausią stotelės srovę. Ji negali viršyti automato.</li>
+<li>Pasirink tinklo tipą: <b>TT, TN</b> arba <b>IT</b>.</li>
+<li>Jei yra skaitiklis, įjunk <b>Modbus</b> ir tęsk pagal <a href="dlm.html">galios valdymo gidą</a>.</li>
+</ol>
+<div class="shots"><figure><img src="../../assets/img/abb/k12.png" alt="Energy Management" loading="lazy"><figcaption>Energy Management</figcaption></figure>
+</div>
+<h2 id="d6">Kitos skiltys</h2>
+<ul>
+<li><b>Input/Output:</b> paprastai nekeičiama.</li>
+<li><b>External cards:</b> įjunk, jei savininkas naudos savo RFID korteles. Tada ir komplekto korteles reikės pridėti iš naujo.</li>
+<li><b>Schedule:</b> nustatyk tik savininkui paprašius. Įvesk laiką, dienas, srovę, spausk <b>ADD</b>, tada <b>Save</b>.</li>
+</ul>
+<h2 id="d7">Išsaugojimas</h2>
+<ol>
+<li>Spausk <b>CONFIRM CONFIGURATION</b> ir palauk apie minutę.</li>
+<li>Jei rodo klaidą, spausk <b>RETRY</b>. Jei klaida kartojasi ties Energy Management, tikrink skaitiklio prijungimą.</li>
+<li>Spausk <b>DONE</b>.</li>
+<li>Automatiniu jungikliu išjunk stotelę 10 sekundžių ir vėl įjunk.</li>
+</ol>
+<div class="shots"><figure><img src="../../assets/img/abb/k17.png" alt="Confirm configuration" loading="lazy"><figcaption>Confirm configuration</figcaption></figure>
+<figure><img src="../../assets/img/abb/k19.png" alt="Konfigūracija baigta" loading="lazy"><figcaption>Konfigūracija baigta</figcaption></figure>
+</div>
+<div class="src">Parengta pagal gamintojo dokumentaciją. Jei gidas ir gamintojo instrukcija skiriasi, vadovaukis instrukcija, pridėta prie tavo stotelės.<br>Gamintojo dokumentai: <a href="https://library.e.abb.com/public/fa9fb3e42f284679a03ea4727c88c2e6/DE_Terra%20AC_CEPTB_Installationsanleitung_REV_C.pdf">Montavimo instrukcija PDF (DE)</a> · <a href="https://ikrautas.lt/produktas/abb-smart-meter-4-mod/">ABB skaitiklis parduotuvėje</a></div>
+<div class="next"><a class="btn" href="dlm.html">Kitas gidas: Dinaminis galios valdymas</a><a class="btn btn-l" href="index.html">Visi šios stotelės gidai</a></div>
+</article></div></div>
+</main>
+<div class="help wrap" id="pagalba"><div class="help-in">
+<div><h2>Reikia pagalbos?</h2><p>Skambink <b>+370 647 00009</b> arba rašyk <b>info@ikrautas.lt</b>.</p></div>
+<div class="acts"><a class="btn" href="https://wkf.ms/3YCggw3">Pranešti apie gedimą</a><a class="btn btn-w" href="tel:+37064700009">Skambinti</a></div>
+</div></div>
+<footer><div class="wrap"><span>© Įkrautas</span><a href="https://ikrautas.lt/">ikrautas.lt</a><a href="https://ikrautas.lt/parduotuve/">Parduotuvė</a><a href="https://ikrautas.lt/duk/">DUK</a><a href="https://ikrautas.lt/kontaktai/">Kontaktai</a><a href="https://ikrautas.lt/privatumo-politika/">Privatumo politika</a></div></footer>
+</body>
+</html>

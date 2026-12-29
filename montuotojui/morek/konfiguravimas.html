@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Konfigūravimas su Morek EV Tool | Įkrautas</title>
+<meta name="description" content="Prisijungimas per Bluetooth, internetas, srovės riba, įkrovimo režimas ir programinės įrangos atnaujinimas.">
+<link rel="canonical" href="https://ikrautas.github.io/Ikrautas/montuotojui/morek/konfiguravimas.html">
+<meta property="og:title" content="Konfigūravimas su Morek EV Tool">
+<meta property="og:description" content="Prisijungimas per Bluetooth, internetas, srovės riba, įkrovimo režimas ir programinės įrangos atnaujinimas.">
+<meta property="og:image" content="https://ikrautas.github.io/Ikrautas/assets/img/social.png">
+<meta name="theme-color" content="#001f49">
+<link rel="icon" href="../../assets/img/icon.png">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#turinys">Pereiti prie turinio</a>
+<header class="top"><div class="top-in">
+<a class="logo" href="../../index.html"><img src="../../assets/img/logo.png" alt="Įkrautas" width="300" height="45"></a>
+<nav><a href="../../montuotojui/index.html" aria-current="page">Montuotojui</a><a href="../../naudotojui/index.html">Naudotojui</a><a href="#pagalba">Kontaktai</a></nav>
+<div class="lang"><a href="../../index.html" hreflang="lt" aria-current="true">LT</a><a href="../../ru/index.html" hreflang="ru">RU</a></div>
+</div></header>
+<main id="turinys">
+<div class="wrap">
+<div class="head"><div class="crumbs"><a href="../../index.html">Gidai</a> / <a href="../index.html">Montuotojui</a> / <a href="index.html">Morek EV</a></div>
+<h1>Konfigūravimas su Morek EV Tool</h1><p class="lead">Prisijungimas per Bluetooth, internetas, srovės riba, įkrovimo režimas ir programinės įrangos atnaujinimas.</p></div>
+<div class="guide">
+<aside class="toc"><b>Šiame gide</b><ol><li><a href="#d1">Prisijungimas</a></li><li><a href="#d2">Pagrindiniai parametrai</a></li><li><a href="#d3">Galios valdymas be DLM Hub</a></li><li><a href="#d4">Programinės įrangos atnaujinimas</a></li><li><a href="#d5">Perdavimas savininkui</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Spausdinti</button></aside>
+<article class="body">
+<h2 id="d1">Prisijungimas</h2>
+<ol>
+<li>Įsidiek programėlę „Morek EV Tool“ ir įjunk Bluetooth.</li>
+<li>Sąraše pasirink stotelę – jos pavadinimas sutampa su serijiniu numeriu.</li>
+<li>Įvesk slaptažodį. Gamyklinis yra <code>12345678</code>.</li>
+</ol>
+<div class="note warn">Gamyklinį slaptažodį pakeisk iš karto. Kitaip prie stotelės galės prisijungti bet kas, esantis šalia.</div>
+<h2 id="d2">Pagrindiniai parametrai</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Parametras</th><th scope="col">Ką nustatyti</th></tr></thead><tbody>
+<tr><td>WiFi SSID / Password</td><td>Objekto 2,4 GHz tinklas</td></tr>
+<tr><td>4G APN</td><td>Operatoriaus APN, jei naudojamas 4G modulis</td></tr>
+<tr><td>LAN DHCP</td><td>Įjungta</td></tr>
+<tr><td>Output Current</td><td>16 A = 11 kW, 32 A = 22 kW. Ne daugiau už automatinį jungiklį</td></tr>
+<tr><td>Charge Mode</td><td>APP, RFID arba Plug&amp;Charge</td></tr>
+<tr><td>Server URL, CP Name, Authorization Key</td><td>Tik jei jungiama prie valdymo sistemos</td></tr>
+<tr><td>Phase Rotation</td><td>Pagal faktinę fazių seką</td></tr>
+</tbody></table></div>
+<p>Suvedęs spausk <b>Set</b> ir palauk užrašo „Set successfully“, tada perkrauk stotelę.</p>
+<h2 id="d3">Galios valdymas be DLM Hub</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Parametras</th><th scope="col">Ką nustatyti</th></tr></thead><tbody>
+<tr><td>Power Distribution Enable</td><td>Įjungti</td></tr>
+<tr><td>Sampling Method</td><td>CT – srovės transformatoriai, Meter – skaitiklis</td></tr>
+<tr><td>Home Power Current</td><td>Didžiausia pastatui leidžiama srovė</td></tr>
+<tr><td>Solar Mode</td><td>Tik jei yra saulės elektrinė</td></tr>
+</tbody></table></div>
+<div class="note"><b>Pavyzdys namui:</b> Charge Mode – Plug&amp;Charge, galios valdymas įjungtas su CT, Home Power Current – 30 A.</div>
+<h2 id="d4">Programinės įrangos atnaujinimas</h2>
+<ol>
+<li>Prijunk stotelę prie interneto.</li>
+<li>Nuslink į apačią ir spausk <b>Update Firmware</b>.</li>
+<li>Palauk apie 5 minutes ir neuždaryk programėlės.</li>
+<li>Atnaujinęs dar kartą patikrink galios valdymo nustatymus.</li>
+</ol>
+<h2 id="d5">Perdavimas savininkui</h2>
+<p>Savininkas pats prideda stotelę programėlėje „Morek EV“ pagal serijinį numerį ir PIN. Palik jam instrukciją su PIN.</p>
+<div class="src">Parengta pagal gamintojo dokumentaciją. Jei gidas ir gamintojo instrukcija skiriasi, vadovaukis instrukcija, pridėta prie tavo stotelės.<br>Gamintojo dokumentai: <a href="https://wiki.morek.eu/lt/support/solutions/204000006630">Morek žinių bazė (LT)</a> · <a href="https://wiki.morek.eu/lt/support/solutions/articles/204000001213">Montavimo instrukcija</a> · <a href="https://wiki.morek.eu/lt/support/solutions/articles/204000001210">Klaidų sąrašas</a></div>
+<div class="next"><a class="btn" href="dlm-hub.html">Kitas gidas: DLM Hub montavimas ir nustatymas</a><a class="btn btn-l" href="index.html">Visi šios stotelės gidai</a></div>
+</article></div></div>
+</main>
+<div class="help wrap" id="pagalba"><div class="help-in">
+<div><h2>Reikia pagalbos?</h2><p>Skambink <b>+370 647 00009</b> arba rašyk <b>info@ikrautas.lt</b>.</p></div>
+<div class="acts"><a class="btn" href="https://wkf.ms/3YCggw3">Pranešti apie gedimą</a><a class="btn btn-w" href="tel:+37064700009">Skambinti</a></div>
+</div></div>
+<footer><div class="wrap"><span>© Įkrautas</span><a href="https://ikrautas.lt/">ikrautas.lt</a><a href="https://ikrautas.lt/parduotuve/">Parduotuvė</a><a href="https://ikrautas.lt/duk/">DUK</a><a href="https://ikrautas.lt/kontaktai/">Kontaktai</a><a href="https://ikrautas.lt/privatumo-politika/">Privatumo politika</a></div></footer>
+</body>
+</html>

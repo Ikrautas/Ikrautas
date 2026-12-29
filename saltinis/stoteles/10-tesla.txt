@@ -1,0 +1,97 @@
+slug: tesla-wall-connector
+name: Tesla Wall Connector
+brand: Tesla
+models: Gen 3
+find: gen3 gen 3
+img: tesla.webp
+shop: tesla-gen-3-wall-connector
+intro: Trečios kartos Tesla stotelė su 7,3 m kabeliu. Tinka Tesla ir kitiems automobiliams su Type 2 lizdu.
+spec: Srovė = iki 32 A, 1 fazė (230 V) arba 3 fazės (400 V)
+spec: Tinklas = TN, TT, IT
+spec: Vidinė nuotėkio apsauga = A tipas + 6 mA DC
+spec: Kabelis = Ne mažiau kaip 4 mm²; gnybtai iki 25 mm²
+spec: Gnybtų momentas = 5,6 Nm
+spec: Montavimo aukštis = Rekomenduojama 1,15 m, daugiausia 1,52 m
+spec: Apsaugos klasė = IP55
+spec: Programėlė = Tesla One (montuotojui), Tesla (savininkui)
+doc: Montavimo instrukcija PDF (EN) = https://digitalassets.tesla.com/tesla-contents/image/upload/gen-3-wall-connector-manual-en.pdf
+doc: Trifazio modelio instrukcija PDF (EN) = https://energylibrary.tesla.com/docs/Public/Charging/WallConnector/Gen3/Install/3PT2/APAC/AUSNZ/g3_wc_install_ausnz.pdf
+
+@guide m montavimas = Montavimas ir prijungimas :: Montažinė dėžutė, kabelio įvadas, gnybtai ir stotelės uždėjimas.
+!! **Dėmesio.** Išjunk maitinimą ir patikrink, kad nėra įtampos. Jungti gali tik kvalifikuotas elektrikas.
+## Apsaugos ir kabelis
+>> Automatinis jungiklis = Pagal srovę, iki 32 A įkrovimui | Nuotėkio relė = Viduje: A tipas + 6 mA DC | Kabelis = Nuo 4 mm² | Stotelė = Wall Connector
+Kiekvienai stotelei reikia atskiros linijos. Ar papildomai reikia išorinės nuotėkio relės, sprendžia vietinės taisyklės.
+## Tvirtinimas
+1. Pasirink vietą: rekomenduojamas aukštis 1,15 m, daugiausia 1,52 m, mažiausia 0,45 m viduje ir 0,6 m lauke.
+2. Montažinę dėžutę (wirebox) naudok kaip šabloną.
+3. Pasirink įvadą: iš viršaus, apačios (28 mm) arba iš galo.
+4. Pritvirtink 4 varžtais su kaiščiais (6 mm grąžtas).
+## Prijungimas
+1. Nuimk apie 12 mm izoliacijos.
+2. Prijunk laidus pagal žymėjimą: L1, L2, L3, N, PE. Vienfaziame tinkle – L1, N, PE.
+3. Priveržk **5,6 Nm** ir patrauk kiekvieną laidą.
+4. Uždėk stotelę ant dėžutės ir įsuk varžtus.
+5. Įjunk maitinimą. Šviečianti geltona reiškia, kad galima konfigūruoti.
+!! Neišmesk Quick Start Guide lapo: jame yra QR kodas, be kurio stotelės nesukonfigūruosi.
+
+@guide m konfiguravimas = Konfigūravimas su Tesla One :: Prisijungimas prie stotelės, automato dydis, Wi-Fi, prieiga ir kelių stotelių grupė.
+## Eiga
+1. Įsidiek programėlę **Tesla One** (ne senesnę kaip 10.8).
+2. Nuskaityk QR kodą nuo Quick Start Guide.
+3. Jei stotelės tinklo nematyti, 5 sekundes laikyk rankenos mygtuką, kol ims pulsuoti žalia šviesa.
+4. Spausk **Join** ir prisijunk.
+5. Pasirink šalį ir **automatinio jungiklio nominalą**.
+6. Prijunk 2,4 GHz Wi-Fi.
+7. Atnaujink programinę įrangą ir užregistruok stotelę.
+8. Nustatyk, kas gali įkrauti: visi, tik Tesla ar tik pasirinkti automobiliai.
+## Kelios stotelės
+Iki 6 stotelių gali dalytis viena linija (group power management). Jos bendrauja belaidžiu ryšiu, viena nustatoma kaip pagrindinė.
+## Dinaminis valdymas pagal namo apkrovą
+Reikia Tesla palaikomo skaitiklio su srovės transformatoriais. Prie stotelės jis jungiamas RS485 kabeliu, ne ilgesniu kaip 120 m.
+
+@guide m klaidos = Šviesos ir klaidos :: Raudonų blyksnių skaičius ir ką tikrinti.
+## Raudona šviesa
+Suskaičiuok blyksnius tarp pauzių.
+| Blyksniai | Reikšmė | Ką daryti |
+| Šviečia nuolat | Vidinis gedimas | Išjunk automatą 5 s. Jei kartojasi – keisti |
+| 1 | Nuotėkis į žemę | Atjunk automobilį, tikrink kabelį |
+| 2 | Įžeminimo klaida | PE prijungimas |
+| 3 | Per aukšta temperatūra | Gnybtų momentas, aplinka |
+| 4 | Nėra interneto (įkrauti galima) | Wi-Fi signalas, slaptažodis |
+| 5 | Nėra ryšio stotelių grupėje | Pagrindinė stotelė |
+| 6 | Per aukšta įtampa | Įtampa ir N prijungimas |
+| 7 | Automobilis ima per didelę srovę | Automobilis |
+## Kitos spalvos
+| Šviesa | Reikšmė |
+| ((yellow)) Geltona šviečia | Laukia konfigūravimo |
+| ((green blink)) Žalia pulsuoja | Įjungtas stotelės Wi-Fi |
+| ((blue blink)) Du mėlyni blyksniai | Stotelė nepasiruošusi |
+
+@guide n naudojimas = Kaip įkrauti :: Prijungimas, atjungimas ir kabelio laikymas.
+## Kaip pradėti
+1. Jei turi Tesla, prikišk rankeną prie lizdo ir spausk jos mygtuką – dangtelis atsidarys.
+2. Įkišk kištuką iki galo. Bėganti žalia šviesa reiškia, kad įkrauna.
+## Kaip baigti
+1. Atrakink automobilį.
+2. Laikyk rankenos mygtuką ir ištrauk kištuką. Kito gamintojo automobilyje įkrovimą pirmiausia sustabdyk automobilyje.
+3. Suvyniok kabelį ant stotelės laisvomis kilpomis prieš laikrodžio rodyklę. Kilpos skersmuo – bent 60 cm.
+## Dingo elektra
+Įkrovimas pats tęsiamas per 1–3 minutes.
+## Tvarkaraštis
+Tesla savininkai laiką ir srovę nustato automobilyje arba programėlėje Tesla. Kitų gamintojų – savo automobilio programėlėje.
+
+@guide n indikatoriai = Ką reiškia šviesos :: Žalia, mėlyna ir raudona ant stotelės.
+## Spalvos
+| Šviesa | Reikšmė |
+| ((green)) Viršutinė žalia šviečia | Laukia automobilio |
+| ((green blink)) Žalia bėga | Įkrauna |
+| ((blue)) Mėlyna | Laukia automobilio atsakymo arba tvarkaraščio |
+| ((yellow)) Geltona | Stotelė nesukonfigūruota |
+| ((red)) Raudona | Klaida |
+## Jei raudona
+1. Suskaičiuok blyksnius tarp pauzių.
+2. 4 blyksniai reiškia, kad dingo internetas: patikrink namų Wi-Fi.
+3. 3 blyksniai – perkaitimas: palauk, kol atvės.
+4. 1, 2 arba 6 blyksniai: atjunk automobilį, išjunk stotelės automatinį jungiklį ir skambink mums.
+5. Kitais atvejais išjunk stotelę 5 sekundėms ir vėl įjunk.

@@ -1,198 +1,62 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <title>Morek – руководство по установке DLM Hub</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/x-icon" href="../../favicon.ico">
-  <link rel="stylesheet" href="../../style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morek EV: Монтаж DLM Hub | Įkrautas</title>
+<meta name="description" content="Управление мощностью нескольких станций: клеммы, RS485 и настройки.">
+<link rel="canonical" href="https://ikrautas.github.io/Ikrautas/ru/morek/dlm-hub-ustanovka.html">
+<meta property="og:title" content="Morek EV: Монтаж DLM Hub">
+<meta property="og:description" content="Управление мощностью нескольких станций: клеммы, RS485 и настройки.">
+<meta property="og:image" content="https://ikrautas.github.io/Ikrautas/assets/img/social.png">
+<meta name="theme-color" content="#001f49">
+<link rel="icon" href="../../assets/img/icon.png">
+<link rel="stylesheet" href="../../assets/style.css">
 </head>
 <body>
-<header class="site-header">
-  <div class="container header-inner">
-    <div class="logo">
-      <a href="../index.html">Руководства по зарядным станциям</a>
-    </div>
-    <nav class="main-nav">
-      <a href="../index.html#brands">Производители</a>
-    </nav>
-    <div class="lang-switch">
-      <a href="../../morek/index.html">LT</a>
-      <span class="lang-sep">/</span>
-      <a href="dlm-hub-ustanovka.html" class="lang-active">RU</a>
-    </div>
-  </div>
-</header>
-
-<section class="about guide-section">
-  <div class="container">
-    <h2>Руководство по установке Morek DLM Hub</h2>
-    <p>
-      В этом руководстве описывается установка и базовая конфигурация
-      <strong>Morek DLM Hub</strong> – модуля динамического управления мощностью,
-      который распределяет доступную мощность между зарядными станциями Morek.
-      Вся работа должна выполняться в соответствии с официальной документацией
-      Morek и схемами, представленными в
-      <a href="https://wiki.morek.eu/lt/support/solutions/204000006630" target="_blank">
-        Morek Wiki
-      </a>.
-    </p>
-
-    <!-- 1) Bendras DLM Hub vaizdas -->
-    <img src="IMG_URL_MOREK_DLM_OVERVIEW"
-         alt="Модуль Morek DLM Hub"
-         class="guide-image">
-    <div class="guide-image-caption">
-      1 рис. Модуль распределения мощности Morek DLM Hub.
-    </div>
-
-    <h3>Место установки DLM Hub</h3>
-    <ol>
-      <li><strong>Монтаж в распределительном щите</strong><br>
-        Обычно DLM‑концентратор устанавливается в <strong>электрическом щите
-        на DIN‑рейке</strong>.
-      </li>
-      <li><strong>Выбор места</strong><br>
-        Выберите место с достаточным пространством для подвода кабелей
-        и хорошей доступностью для обслуживания (визуальная проверка, замена,
-        обслуживание).
-      </li>
-      <li><strong>Условия окружающей среды</strong><br>
-        Убедитесь, что условия окружающей среды (температура, влажность,
-        степень защиты шкафа) соответствуют техническим характеристикам
-        устройства DLM Hub, указанным в документации.
-      </li>
-    </ol>
-
-    <!-- 2) Nuotrauka – DLM Hub ant DIN bėgio -->
-    <img src="IMG_URL_MOREK_DLM_IN_PANEL"
-         alt="Установка DLM Hub на DIN‑рейку"
-         class="guide-image">
-    <div class="guide-image-caption">
-      2 рис. Установка DLM Hub на DIN‑рейку в распределительном щите.
-    </div>
-
-    <h3>Подключение питания</h3>
-    <ol>
-      <li><strong>Схема подключения питания</strong><br>
-        Подключите клеммы питания DLM Hub в соответствии со
-        <strong>схемой Morek</strong> (например, к источнику питания
-        <strong>230 В AC</strong>, если это требуется для вашей модели).
-      </li>
-      <li><strong>Отдельная защита</strong><br>
-        Используйте отдельную защиту (автоматический выключатель)
-        для питания DLM Hub, если это предусмотрено в проекте
-        и/или указано в документации производителя.
-      </li>
-    </ol>
-
-    <!-- 3) Nuotrauka – DLM maitinimo gnybtai -->
-    <img src="IMG_URL_MOREK_DLM_POWER"
-         alt="Клеммы питания DLM Hub"
-         class="guide-image">
-    <div class="guide-image-caption">
-      3 рис. Клеммы питания на модуле DLM Hub.
-    </div>
-
-    <h3>Подключение DLM Hub к зарядной станции</h3>
-
-    <!-- 4) Nuotrauka – ryšio gnybtai / ports -->
-    <img src="IMG_URL_MOREK_DLM_COMM"
-         alt="Клеммы/порты связи DLM Hub"
-         class="guide-image">
-    <div class="guide-image-caption">
-      4 рис. Клеммы/порты подключения коммуникационного кабеля DLM Hub.
-    </div>
-
-    <ol>
-      <li><strong>Прокладка коммуникационного кабеля</strong><br>
-        Проложите коммуникационный кабель (например, <strong>RS‑485</strong> или другой
-        поддерживаемый интерфейс) между <strong>DLM Hub</strong> и каждой зарядной станцией
-        Morek. Обычно используется топология
-        <strong>«ведущий–ведомый» (master–slave)</strong>.
-      </li>
-      <li><strong>Подключение линий A/B</strong><br>
-        Подсоедините линии <strong>A/B</strong> к соответствующим клеммам на
-        концентраторе DLM и на зарядных станциях. Соблюдайте полярность линий
-        и маркировку, указанную в документации.
-      </li>
-      <li><strong>Оконечивание линии</strong><br>
-        При необходимости подключите <strong>оконечный резистор</strong> линии
-        в последней точке цепи (последняя станция в цепочке RS‑485), чтобы
-        обеспечить корректную работу шины связи.
-      </li>
-    </ol>
-
-    <h3>Подключение к умному счётчику (если используется)</h3>
-
-    <!-- 5) Nuotrauka – jungtis su išmaniu skaitikliu -->
-    <img src="IMG_URL_MOREK_DLM_METER"
-         alt="Подключение DLM Hub к счётчику электроэнергии"
-         class="guide-image">
-    <div class="guide-image-caption">
-      5 рис. Подключение DLM Hub к изнашему энергосчётчику.
-    </div>
-
-    <ol>
-      <li><strong>Сигнальные выходы счётчика</strong><br>
-        Подключите выходные сигналы измерительного прибора (измерительные
-        или коммуникационные линии) к <strong>клеммам измерения/связи</strong>
-        концентратора DLM Hub.
-      </li>
-      <li><strong>Проверка полярности</strong><br>
-        Проверьте <strong>полярность</strong> и соответствие подключений
-        <strong>схеме, предоставленной Morek</strong>. Неверная полярность
-        может привести к некорректным измерениям или отсутствию связи.
-      </li>
-    </ol>
-
-    <h3>Основы конфигурации DLM Hub</h3>
-
-    <!-- 6) Nuotrauka – DLM konfigūravimo sąsaja -->
-    <img src="IMG_URL_MOREK_DLM_UI"
-         alt="Интерфейс настройки DLM Hub"
-         class="guide-image">
-    <div class="guide-image-caption">
-      6 рис. Пример интерфейса настройки параметров DLM Hub.
-    </div>
-
-    <ol>
-      <li><strong>Включение устройства</strong><br>
-        Включите питание DLM Hub и дайте устройству полностью загрузиться.
-      </li>
-      <li><strong>Доступ к настройкам</strong><br>
-        Настройте DLM Hub через <strong>интерфейс станции</strong> или отдельный
-        веб/конфигурационный интерфейс (в зависимости от того, как это описано
-        в официальной документации Morek).
-      </li>
-      <li><strong>Основные параметры</strong><br>
-        Как правило, требуется задать:
-        <ul>
-          <li><strong>общий лимит входной мощности</strong> (максимальный ток/мощность,
-            доступные для всего объекта),</li>
-          <li><strong>количество станций</strong>, участвующих в DLM,</li>
-          <li><strong>приоритеты</strong> между станциями (если такая функция предусмотрена),
-            например, какая станция должна получать мощность в первую очередь.</li>
-        </ul>
-      </li>
-    </ol>
-
-    <p style="margin-top:1.5rem;">
-      <a href="index.html">← Вернуться к списку гидов Morek</a>
-    </p>
-  </div>
-</section>
-
-<footer class="site-footer">
-  <div class="container footer-inner">
-    <div class="footer-copy">
-      © <span id="year"></span> Руководства по зарядным станциям
-    </div>
-  </div>
-</footer>
-
-<script>
-  document.getElementById('year').textContent = new Date().getFullYear();
-</script>
+<a class="skip" href="#turinys">Перейти к содержанию</a>
+<header class="top"><div class="top-in">
+<a class="logo" href="../../ru/index.html"><img src="../../assets/img/logo.png" alt="Įkrautas" width="300" height="45"></a>
+<nav><a href="../../ru/index.html" aria-current="page">Руководства</a><a href="#pagalba">Контакты</a></nav>
+<div class="lang"><a href="../../index.html" hreflang="lt">LT</a><a href="../../ru/index.html" hreflang="ru" aria-current="true">RU</a></div>
+</div></header>
+<main id="turinys">
+<div class="wrap">
+<div class="head"><div class="crumbs"><a href="../index.html">Руководства</a> / <a href="index.html">Morek EV</a></div>
+<h1>Монтаж DLM Hub</h1><p class="lead">Управление мощностью нескольких станций: клеммы, RS485 и настройки.</p></div>
+<div class="guide">
+<aside class="toc"><b>Содержание</b><ol><li><a href="#d1">Клеммы</a></li><li><a href="#d2">Монтаж</a></li><li><a href="#d3">Настройка</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Печать</button></aside>
+<article class="body">
+<h2 id="d1">Клеммы</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Клемма</th><th scope="col">Назначение</th></tr></thead><tbody>
+<tr><td>1, 2, 3</td><td>RS485 станций: B, A, PG</td></tr>
+<tr><td>4, 5, 6</td><td>RS485 счётчика: B, A, PG</td></tr>
+<tr><td>7, 8, 9</td><td>Питание 100–277 В: PE, N, L</td></tr>
+<tr><td>10–18</td><td>Трансформаторы тока (PV, L3, L2, L1)</td></tr>
+</tbody></table></div>
+<div class="shots"><figure class="wide"><img src="../../assets/img/morek/m6.png" alt="Последовательное подключение, на последней станции – 120 Ом" loading="lazy"><figcaption>Последовательное подключение, на последней станции – 120 Ом</figcaption></figure>
+</div>
+<h2 id="d2">Монтаж</h2>
+<ol>
+<li>Отключите питание, установите Hub на DIN-рейку.</li>
+<li>Установите трансформаторы на ввод здания.</li>
+<li>Соедините станции последовательно витой парой, не длиннее 200 м.</li>
+<li>На последней станции включите резистор 120 Ом между A и B.</li>
+</ol>
+<h2 id="d3">Настройка</h2>
+<ol>
+<li>В Hub выберите число фаз, максимальный ток сети и способ измерения (CT или METER).</li>
+<li>В каждой станции включите <b>DLB Mode</b> и установите <b>Phase Rotation</b>.</li>
+</ol>
+<p>При потере связи с Hub станция через минуту покажет ошибку 13.</p>
+<div class="src">Подготовлено по документации производителя. При расхождениях руководствуйтесь инструкцией, приложенной к вашей станции.<br>Документы производителя: <a href="https://wiki.morek.eu/lt/support/solutions/204000006630">База знаний Morek</a></div>
+<div class="next"><a class="btn" href="4g-modul-ustanovka.html">Следующее руководство: Установка модуля 4G</a><a class="btn btn-l" href="index.html">Все руководства для станции</a></div>
+</article></div></div>
+</main>
+<div class="help wrap" id="pagalba"><div class="help-in">
+<div><h2>Нужна помощь?</h2><p>Звоните <b>+370 647 00009</b> или пишите <b>info@ikrautas.lt</b>.</p></div>
+<div class="acts"><a class="btn" href="https://wkf.ms/3YCggw3">Сообщить о неисправности</a><a class="btn btn-w" href="tel:+37064700009">Позвонить</a></div>
+</div></div>
+<footer><div class="wrap"><span>© Įkrautas</span><a href="https://ikrautas.lt/">ikrautas.lt</a><a href="https://ikrautas.lt/parduotuve/">Parduotuvė</a><a href="https://ikrautas.lt/duk/">DUK</a><a href="https://ikrautas.lt/kontaktai/">Контакты</a><a href="https://ikrautas.lt/privatumo-politika/">Privatumo politika</a></div></footer>
 </body>
 </html>

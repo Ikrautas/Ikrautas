@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABB Terra AC: Dinaminis galios valdymas | Įkrautas</title>
+<meta name="description" content="Skaitiklio prijungimas per RS485, palaikomi modeliai ir nustatymai TerraConfig.">
+<link rel="canonical" href="https://ikrautas.github.io/Ikrautas/montuotojui/abb-terra-ac/dlm.html">
+<meta property="og:title" content="ABB Terra AC: Dinaminis galios valdymas">
+<meta property="og:description" content="Skaitiklio prijungimas per RS485, palaikomi modeliai ir nustatymai TerraConfig.">
+<meta property="og:image" content="https://ikrautas.github.io/Ikrautas/assets/img/social.png">
+<meta name="theme-color" content="#001f49">
+<link rel="icon" href="../../assets/img/icon.png">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#turinys">Pereiti prie turinio</a>
+<header class="top"><div class="top-in">
+<a class="logo" href="../../index.html"><img src="../../assets/img/logo.png" alt="Įkrautas" width="300" height="45"></a>
+<nav><a href="../../montuotojui/index.html" aria-current="page">Montuotojui</a><a href="../../naudotojui/index.html">Naudotojui</a><a href="#pagalba">Kontaktai</a></nav>
+<div class="lang"><a href="../../index.html" hreflang="lt" aria-current="true">LT</a><a href="../../ru/index.html" hreflang="ru">RU</a></div>
+</div></header>
+<main id="turinys">
+<div class="wrap">
+<div class="head"><div class="crumbs"><a href="../../index.html">Gidai</a> / <a href="../index.html">Montuotojui</a> / <a href="index.html">ABB Terra AC</a></div>
+<h1>Dinaminis galios valdymas</h1><p class="lead">Skaitiklio prijungimas per RS485, palaikomi modeliai ir nustatymai TerraConfig.</p></div>
+<div class="guide">
+<aside class="toc"><b>Šiame gide</b><ol><li><a href="#d1">Kaip veikia</a></li><li><a href="#d2">Palaikomi skaitikliai</a></li><li><a href="#d3">Prijungimas</a></li><li><a href="#d4">Nustatymai TerraConfig</a></li><li><a href="#d5">Kelios stotelės</a></li><li><a href="#d6">Patikra</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Spausdinti</button></aside>
+<article class="body">
+<h2 id="d1">Kaip veikia</h2>
+<ul class="chain"><li><b>Įvadas</b>Pastato įvadas</li><li><b>Skaitiklis</b>ABB, Siemens arba Schneider</li><li><b>RS485</b>Ekranuota vyta pora</li><li><b>Stotelė</b>Terra AC</li></ul>
+<p>Skaitiklis matuoja pastato srovę, o stotelė prireikus sumažina įkrovimą.</p>
+<h2 id="d2">Palaikomi skaitikliai</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Gamintojas</th><th scope="col">Modeliai</th></tr></thead><tbody>
+<tr><td>ABB</td><td>B21, B23, B24, EV1, EV3, A41–A44</td></tr>
+<tr><td>Siemens</td><td>PAC3100</td></tr>
+<tr><td>Schneider</td><td>iEM3000, PM5300</td></tr>
+</tbody></table></div>
+<h2 id="d3">Prijungimas</h2>
+<ol>
+<li>Išjunk maitinimą ir sumontuok skaitiklį skydelyje už pastato įvado.</li>
+<li>Naudok ekranuotą vytą porą, 0,5–2,5 mm². Nuimk 5 mm izoliacijos.</li>
+<li>Prijunk ir priveržk <b>0,5 Nm</b>.</li>
+</ol>
+<div class="tbl"><table><thead><tr><th scope="col">Stotelės gnybtas</th><th scope="col">Skaitiklis</th></tr></thead><tbody>
+<tr><td>485A</td><td>+ / A / D0</td></tr>
+<tr><td>485B</td><td>− / B / D1</td></tr>
+</tbody></table></div>
+<ol style="counter-reset:s 3">
+<li>Skaitiklyje nustatyk 9600 bps, lyginumas (parity) – none.</li>
+</ol>
+<div class="note">A ir B žymėjimas tarp gamintojų skiriasi. Jei ryšio nėra, pirmiausia sukeisk šiuos du laidus.</div>
+<h2 id="d4">Nustatymai TerraConfig</h2>
+<ol>
+<li>Skiltyje <b>Energy Management</b> įjunk <b>Modbus</b>.</li>
+<li>Pasirink <b>Local Load Management</b>.</li>
+<li>Pasirink skaitiklio modelį ir įvesk <b>Grid Limit</b> – paprastai įvadinio automato nominalą.</li>
+<li>Spausk <b>SAVE</b> ir patvirtink konfigūraciją.</li>
+</ol>
+<div class="shots"><figure><img src="../../assets/img/abb/k13.png" alt="Modbus ir Local Load Management" loading="lazy"><figcaption>Modbus ir Local Load Management</figcaption></figure>
+</div>
+<h2 id="d5">Kelios stotelės</h2>
+<p>Ethernet kabeliu nuosekliai galima sujungti iki 10 stotelių.</p>
+<h2 id="d6">Patikra</h2>
+<p>Pradėk įkrovimą ir įjunk galingą prietaisą. Įkrovimo srovė turi sumažėti. Klaida 0x4000 reiškia, kad dingo ryšys su skaitikliu.</p>
+<div class="src">Parengta pagal gamintojo dokumentaciją. Jei gidas ir gamintojo instrukcija skiriasi, vadovaukis instrukcija, pridėta prie tavo stotelės.<br>Gamintojo dokumentai: <a href="https://library.e.abb.com/public/fa9fb3e42f284679a03ea4727c88c2e6/DE_Terra%20AC_CEPTB_Installationsanleitung_REV_C.pdf">Montavimo instrukcija PDF (DE)</a> · <a href="https://ikrautas.lt/produktas/abb-smart-meter-4-mod/">ABB skaitiklis parduotuvėje</a></div>
+<div class="next"><a class="btn" href="klaidos.html">Kitas gidas: Klaidų kodai ir indikatoriai</a><a class="btn btn-l" href="index.html">Visi šios stotelės gidai</a></div>
+</article></div></div>
+</main>
+<div class="help wrap" id="pagalba"><div class="help-in">
+<div><h2>Reikia pagalbos?</h2><p>Skambink <b>+370 647 00009</b> arba rašyk <b>info@ikrautas.lt</b>.</p></div>
+<div class="acts"><a class="btn" href="https://wkf.ms/3YCggw3">Pranešti apie gedimą</a><a class="btn btn-w" href="tel:+37064700009">Skambinti</a></div>
+</div></div>
+<footer><div class="wrap"><span>© Įkrautas</span><a href="https://ikrautas.lt/">ikrautas.lt</a><a href="https://ikrautas.lt/parduotuve/">Parduotuvė</a><a href="https://ikrautas.lt/duk/">DUK</a><a href="https://ikrautas.lt/kontaktai/">Kontaktai</a><a href="https://ikrautas.lt/privatumo-politika/">Privatumo politika</a></div></footer>
+</body>
+</html>
