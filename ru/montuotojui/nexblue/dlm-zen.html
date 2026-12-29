@@ -27,7 +27,7 @@
 <div class="head"><div class="crumbs"><a href="../../index.html">Руководства</a> / <a href="../index.html">Монтажнику</a> / <a href="index.html">NexBlue Edge 2 / Delta</a></div>
 <h1>Управление мощностью с Zen</h1><p class="lead">Подключение измерителя Zen к счётчику, место, индикаторы, сопряжение и ошибка «Fallback waiting».</p></div>
 <div class="guide">
-<aside class="toc"><b>Содержание</b><ol><li><a href="#d1">Какой способ измерения выбрать</a></li><li><a href="#d2">Длина кабеля</a></li><li><a href="#d3">Монтаж</a></li><li><a href="#d4">Zen 2 и Zen Pro с датчиками тока</a></li><li><a href="#d5">Индикаторы Zen</a></li><li><a href="#d6">Проверка</a></li><li><a href="#d7">Ошибка «Fallback waiting»</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Печать</button></aside>
+<aside class="toc"><b>Содержание</b><ol><li><a href="#d1">Какой способ измерения выбрать</a></li><li><a href="#d2">Длина кабеля</a></li><li><a href="#d3">Монтаж</a></li><li><a href="#d4">Zen 2 и Zen Pro с датчиками тока</a></li><li><a href="#d5">Индикаторы Zen</a></li><li><a href="#d6">Проверка</a></li><li><a href="#d7">Режимы зарядки с солнечной станцией</a></li><li><a href="#d8">Ошибка «Fallback waiting»</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Печать</button></aside>
 <article class="body">
 <h2 id="d1">Какой способ измерения выбрать</h2>
 <p>Изображения Zen в оригинальной инструкции: <a href="https://cdn.shopify.com/s/files/1/0686/5276/1363/files/Manual_NexBlue_Zen_Smart_meter.pdf#page=8">подключение к счётчику, стр. 8</a>, <a href="https://cdn.shopify.com/s/files/1/0686/5276/1363/files/Manual_NexBlue_Zen_Smart_meter.pdf#page=9">место в щите, стр. 9</a></p>
@@ -78,6 +78,10 @@
 <figure class="wide"><img src="../../../assets/img/nexblue/z6.png" alt="С солнечной электростанцией" loading="lazy"><figcaption>С солнечной электростанцией</figcaption></figure>
 </div>
 <div class="note warn">В однофазной сети датчики L2 и L3 не используются.</div>
+<h3>Настройка Zen в приложении</h3>
+<div class="shots"><figure class="wide"><img src="../../../assets/img/nexblue/p-zen1.jpg" alt="Сеть: Wi-Fi или Ethernet" loading="lazy"><figcaption>Сеть: Wi-Fi или Ethernet</figcaption></figure>
+<figure class="wide"><img src="../../../assets/img/nexblue/p-zen2.jpg" alt="Фазы, тип датчиков и солнечная станция" loading="lazy"><figcaption>Фазы, тип датчиков и солнечная станция</figcaption></figure>
+</div>
 <h2 id="d5">Индикаторы Zen</h2>
 <div class="tbl"><table><thead><tr><th scope="col">Свет</th><th scope="col">Значение</th></tr></thead><tbody>
 <tr><td><span class="led blue"></span> Синий</td><td>Работает</td></tr>
@@ -87,7 +91,15 @@
 </tbody></table></div>
 <h2 id="d6">Проверка</h2>
 <p>Включите мощный прибор и посмотрите, растёт ли в приложении ток дома и снижается ли ток зарядки. На одном объекте можно управлять до 5 станциями Edge 2, Delta – без ограничения.</p>
-<h2 id="d7">Ошибка «Fallback waiting»</h2>
+<h2 id="d7">Режимы зарядки с солнечной станцией</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Режим</th><th scope="col">Как работает</th></tr></thead><tbody>
+<tr><td><b>Dynamic load balance</b></td><td>Заряжает как можно быстрее, насколько позволяет ввод</td></tr>
+<tr><td><b>Solar surplus only</b></td><td>Заряжает только излишком солнца. Если его меньше 6 А, останавливается и позже продолжает</td></tr>
+<tr><td><b>Solar surplus first</b></td><td>Заряжает излишком солнца, а если его меньше 6 А, недостающее берёт из сети</td></tr>
+</tbody></table></div>
+<div class="shots"><figure><img src="../../../assets/img/nexblue/p-sol.jpg" alt="Выбор режима в приложении" loading="lazy"><figcaption>Выбор режима в приложении</figcaption></figure>
+</div>
+<h2 id="d8">Ошибка «Fallback waiting»</h2>
 <p>Станция не получает данные от Zen, поэтому из соображений безопасности не заряжает.</p>
 <ul>
 <li>Одна станция с одним Zen может работать и без интернета, если устройства близко друг к другу (на открытом месте до 50 м).</li>
@@ -95,6 +107,8 @@
 <li>Если быстро восстановить связь не удастся: снизьте ток станции настолько, чтобы ввод выдержал худший случай, затем в разделе объекта <b>Operator</b> выберите <b>NexBlue</b> вместо <b>NexBlue Zen</b>. Починив Zen, верните настройки.</li>
 </ul>
 <div class="note warn">Без Zen ток здания никто не ограничивает. Выбирайте ток с учётом всех приборов в доме.</div>
+<div class="shots"><figure class="wide"><img src="../../../assets/img/nexblue/p-fb.jpg" alt="Operator: NexBlue и Activate the operator" loading="lazy"><figcaption>Operator: NexBlue и Activate the operator</figcaption></figure>
+</div>
 <div class="src">Подготовлено по документации производителя. При расхождениях руководствуйтесь инструкцией, приложенной к вашей станции.<br>Документы производителя: <a href="https://drive.google.com/file/d/14b_6vH6Hz8y19gpx9ypEIzjiepvJ1x-t/view">Инструкция по монтажу и использованию V2.0</a> · <a href="https://nexblue.com/pages/document-and-manuals">Все документы NexBlue</a> · <a href="https://nexblue.com/pages/rcd-technical-guide">Руководство по защите от утечки (EN)</a> · <a href="https://cdn.shopify.com/s/files/1/0686/5276/1363/files/Manual_NexBlue_Zen_Smart_meter.pdf">Инструкция измерителя Zen (EN)</a> · <a href="https://youtu.be/teCiGitxnjg">Видео для монтажника</a> · <a href="https://nexblue.com/apps/hc">Центр помощи NexBlue (EN)</a></div>
 <div class="next"><a class="btn" href="klaidos.html">Следующее руководство: Состояния и неисправности</a><a class="btn btn-l" href="index.html">Все руководства для станции</a></div>
 </article></div></div>

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alfen Eve Single: Paleidimas ir konfigūravimas | Įkrautas</title>
-<meta name="description" content="MyEve ir ACE Service Installer, slaptažodžio kortelė, skaitiklis ir RFID.">
+<meta name="description" content="ACE Service Installer, srovė, Plug &amp; Charge, RFID, OCPP sistema ir skaitiklis.">
 <link rel="canonical" href="https://ikrautas.github.io/Ikrautas/montuotojui/alfen-eve-single/konfiguravimas.html">
 <link rel="alternate" hreflang="lt" href="https://ikrautas.github.io/Ikrautas/montuotojui/alfen-eve-single/konfiguravimas.html">
 <link rel="alternate" hreflang="ru" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/alfen-eve-single/konfiguravimas.html">
 <meta property="og:title" content="Alfen Eve Single: Paleidimas ir konfigūravimas">
-<meta property="og:description" content="MyEve ir ACE Service Installer, slaptažodžio kortelė, skaitiklis ir RFID.">
+<meta property="og:description" content="ACE Service Installer, srovė, Plug &amp; Charge, RFID, OCPP sistema ir skaitiklis.">
 <meta property="og:image" content="https://ikrautas.github.io/Ikrautas/assets/img/social.png">
 <meta name="theme-color" content="#001f49">
 <link rel="icon" href="../../assets/img/icon.png">
@@ -25,44 +25,97 @@
 <main id="turinys">
 <div class="wrap">
 <div class="head"><div class="crumbs"><a href="../../index.html">Gidai</a> / <a href="../index.html">Montuotojui</a> / <a href="index.html">Alfen Eve Single</a></div>
-<h1>Paleidimas ir konfigūravimas</h1><p class="lead">MyEve ir ACE Service Installer, slaptažodžio kortelė, skaitiklis ir RFID.</p></div>
+<h1>Paleidimas ir konfigūravimas</h1><p class="lead">ACE Service Installer, srovė, Plug &amp; Charge, RFID, OCPP sistema ir skaitiklis.</p></div>
 <div class="guide">
-<aside class="toc"><b>Šiame gide</b><ol><li><a href="#d1">Pirmas paleidimas</a></li><li><a href="#d2">Prisijungimas</a></li><li><a href="#d3">Laidinis ryšys su telefonu ar kompiuteriu</a></li><li><a href="#d4">RFID kortelės su Master Key</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Spausdinti</button></aside>
+<aside class="toc"><b>Šiame gide</b><ol><li><a href="#d1">Kaip valdoma stotelė</a></li><li><a href="#d2">Pirmas paleidimas</a></li><li><a href="#d3">Prisijungimas</a></li><li><a href="#d4">Srovė</a></li><li><a href="#d5">Plug &amp; Charge</a></li><li><a href="#d6">RFID kortelių sąrašas</a></li><li><a href="#d7">Trečiosios šalies OCPP sistema</a></li><li><a href="#d8">Galios valdymas su skaitikliu</a></li><li><a href="#d9">Atnaujinimas</a></li><li><a href="#d10">RFID kortelės su Master Key</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Spausdinti</button></aside>
 <article class="body">
-<h2 id="d1">Pirmas paleidimas</h2>
-<p>S-line įjungus tris kartus blyksteli raudonai. Tai savitikra, ne klaida.</p>
-<h2 id="d2">Prisijungimas</h2>
-<ol>
-<li>Naudok programėlę <b>MyEve</b> arba kompiuterio programą <b>ACE Service Installer</b>. Abi skirtos montuotojams.</li>
-<li>Slaptažodį rasi pridėtoje kortelėje (QR kodas).</li>
-<li>Nustatyk didžiausią srovę pagal automatinį jungiklį.</li>
-<li>Nustatyk internetą ir valdymo sistemą, jei jungiama.</li>
-<li>Jei prijungtas skaitiklis, įjunk apkrovos balansavimą ir įvesk įvado srovę.</li>
-<li>Pasirink prieigą: <b>Plug &amp; Charge</b> arba <b>RFID</b>.</li>
-</ol>
-<div class="note warn">Slaptažodžio kortelę perduok savininkui. Be jos vėliau nustatymų pakeisti nepavyks.</div>
-<h2 id="d3">Laidinis ryšys su telefonu ar kompiuteriu</h2>
-<div class="tbl"><table><thead><tr><th scope="col">Įrenginys</th><th scope="col">Ko reikia</th></tr></thead><tbody>
-<tr><td>Windows 10 arba 11</td><td>Tinklo kabelio (RJ45). Papildomai nustatyti paprastai nieko nereikia</td></tr>
-<tr><td>iPhone, iPad</td><td>Lightning arba USB-C tinklo adapterio</td></tr>
-<tr><td>Android</td><td>USB tinklo adapterio ir įjungto <b>Ethernet tethering</b></td></tr>
+<h2 id="d1">Kaip valdoma stotelė</h2>
+<p>Savo programėlės naudotojams Alfen nebeturi. Pasirink vieną iš trijų būdų:</p>
+<div class="tbl"><table><thead><tr><th scope="col">Būdas</th><th scope="col">Kam tinka</th></tr></thead><tbody>
+<tr><td>RFID kortelė</td><td>Įkrauna tik turintys kortelę</td></tr>
+<tr><td>Plug &amp; Charge</td><td>Įkrauna iškart prijungus, privačiai vietai</td></tr>
+<tr><td>Trečiosios šalies OCPP sistema</td><td>Kai reikia programėlės, ataskaitų ar valdymo nuotoliu</td></tr>
 </tbody></table></div>
-<p>„Android“ telefone:</p>
+<p>Visus tris nustato montuotojas programa <b>ACE Service Installer</b>.</p>
+<h2 id="d2">Pirmas paleidimas</h2>
+<p>S-line įjungus tris kartus blyksteli raudonai. Tai savitikra, ne klaida.</p>
+<h2 id="d3">Prisijungimas</h2>
 <ol>
-<li>Adapteriu ir tinklo kabeliu sujunk telefoną su stotele.</li>
-<li>Atidaryk <b>Network &amp; internet → Hotspot &amp; tethering</b>.</li>
-<li>Įjunk <b>Ethernet tethering</b> ir atidaryk programėlę – stotelė turi atsirasti sąraše.</li>
+<li>Atsisiųsk <b>ACE Service Installer</b> iš Alfen svetainės. Ji veikia tik „Windows“ kompiuteryje, reikia Alfen paskyros.</li>
+<li>Tinklo kabeliu sujunk kompiuterį tiesiai su stotele arba prijunk abu prie to paties tinklo. Jungiantis tiesiai, IP adresas kompiuteryje turi būti gaunamas automatiškai.</li>
+<li>Programoje pasirink stotelę ir prisijunk slaptažodžiu iš pridėtos kortelės.</li>
+<li>Prieš keisdamas nustatymus išsaugok kopiją: <b>Device → Save Settings As</b>.</li>
 </ol>
-<div class="shots"><figure><img src="../../assets/img/alfen/1.png" alt="Network &amp; internet" loading="lazy"><figcaption>Network &amp; internet</figcaption></figure>
-<figure><img src="../../assets/img/alfen/2.png" alt="Ethernet tethering" loading="lazy"><figcaption>Ethernet tethering</figcaption></figure>
+<div class="shots"><figure><img src="../../assets/img/alfen/ace-kopija.png" alt="Save Settings As" loading="lazy"><figcaption>Save Settings As</figcaption></figure>
 </div>
-<h2 id="d4">RFID kortelės su Master Key</h2>
+<div class="note warn">Slaptažodžio kortelę perduok savininkui. Be jos vėliau nustatymų pakeisti nepavyks.</div>
+<h2 id="d4">Srovė</h2>
+<ol>
+<li>Atidaryk <b>Power settings → Installation</b> ir įrašyk <b>Station maximum current</b>. Gamyklinė reikšmė – 16 A.</li>
+<li>Skiltyje <b>Connector 1</b> įrašyk <b>Max current</b>.</li>
+<li>Nė viena reikšmė negali viršyti automatinio jungiklio.</li>
+<li>Vienfaziame tinkle <b>Maximum Allowed Phases</b> pasirink 1-Phase.</li>
+</ol>
+<div class="shots"><figure><img src="../../assets/img/alfen/ace-srove.png" alt="Station maximum current" loading="lazy"><figcaption>Station maximum current</figcaption></figure>
+</div>
+<div class="note">32 A reikia licencijos. Ją geriausia užsakyti kartu su stotele.</div>
+<h2 id="d5">Plug &amp; Charge</h2>
+<ol>
+<li>Atidaryk <b>Authorization → Authorization</b>.</li>
+<li><b>Authorization mode</b> pasirink <b>Plug &amp; Charge</b>.</li>
+<li>Lauke <b>Plug &amp; charge ID</b> įrašyk savo sugalvotą unikalų kodą iš skaičių 0–9 ir raidžių A–F.</li>
+</ol>
+<div class="shots"><figure><img src="../../assets/img/alfen/ace-pc.png" alt="Plug &amp; Charge nustatymas" loading="lazy"><figcaption>Plug &amp; Charge nustatymas</figcaption></figure>
+</div>
+<h2 id="d6">RFID kortelių sąrašas</h2>
+<ol>
+<li><b>Authorization mode</b> pasirink <b>RFID</b>.</li>
+<li>Atidaryk <b>Whitelist</b> ir pridėk korteles mygtuku <b>+</b> arba spausk <b>Auto add</b> ir nuskaityk jas prie stotelės.</li>
+</ol>
+<div class="shots"><figure><img src="../../assets/img/alfen/ace-sarasas.png" alt="Kortelių sąrašas (kodai uždengti)" loading="lazy"><figcaption>Kortelių sąrašas (kodai uždengti)</figcaption></figure>
+</div>
+<h2 id="d7">Trečiosios šalies OCPP sistema</h2>
+<ol>
+<li>Prijunk stotelę prie interneto: tinklo kabeliu arba SIM kortele.</li>
+<li>Atidaryk <b>Connectivity</b> ir <b>Backoffice preset</b> sąraše pasirink savo sistemą. Jei jos nėra, serverio duomenis gausi iš sistemos valdytojo.</li>
+<li>Ryšį patikrink čia: <b>Live monitoring → Connectivity</b>, laukas <b>OCPP Boot notification state</b>.</li>
+</ol>
+<div class="tbl"><table><thead><tr><th scope="col">Būsena</th><th scope="col">Reikšmė</th></tr></thead><tbody>
+<tr><td>ACCEPTED, COMPLETED</td><td>Prijungta</td></tr>
+<tr><td>NOT_SENT</td><td>Nėra interneto</td></tr>
+<tr><td>PENDING, REJECTED</td><td>Kreipkis į sistemos valdytoją</td></tr>
+</tbody></table></div>
+<p>Jei sistemos nenaudosi, palik <b>Standalone</b>.</p>
+<div class="shots"><figure><img src="../../assets/img/alfen/ace-ocpp.png" alt="Backoffice preset" loading="lazy"><figcaption>Backoffice preset</figcaption></figure>
+<figure><img src="../../assets/img/alfen/ace-rysys.png" alt="Ryšio būsena" loading="lazy"><figcaption>Ryšio būsena</figcaption></figure>
+<figure><img src="../../assets/img/alfen/ace-sim.jpg" alt="SIM kortelės vieta plokštėje" loading="lazy"><figcaption>SIM kortelės vieta plokštėje</figcaption></figure>
+</div>
+<h2 id="d8">Galios valdymas su skaitikliu</h2>
+<ol>
+<li>Reikia licencijos <b>Active Load Balancing</b> ir Modbus skaitiklio: RTU per RS485 arba TCP/IP tinkle.</li>
+<li>Atidaryk <b>Load balancing</b> ir įjunk <b>Active Load Balancing</b>, <b>Data Source</b> – Meter, <b>Protocol Selection</b> – pagal skaitiklį.</li>
+<li><b>Maximum smart meter current</b> – įvado nominalas, <b>Safe current</b> – srovė dingus ryšiui su skaitikliu.</li>
+<li><b>Received Measurements:</b> „Include charging EV“, jei skaitiklis matuoja ir stotelę.</li>
+<li>Skaitikliui TCP/IP reikia pastovaus IP tame pačiame tinkle, prievadas 502. Klaida 210 reiškia, kad ryšio nėra.</li>
+<li>Spausk <b>Test smart meter</b> ir palygink sroves su skaitiklio ekranu.</li>
+</ol>
+<div class="shots"><figure><img src="../../assets/img/alfen/ace-alb.png" alt="Active Load Balancing" loading="lazy"><figcaption>Active Load Balancing</figcaption></figure>
+<figure><img src="../../assets/img/alfen/ace-testas.png" alt="Skaitiklio patikros pavyzdys" loading="lazy"><figcaption>Skaitiklio patikros pavyzdys</figcaption></figure>
+</div>
+<h2 id="d9">Atnaujinimas</h2>
+<ol>
+<li>Skiltyje <b>General</b> spausk <b>Upload Firmware</b>.</li>
+<li>Pasirink versiją ir spausk <b>Start upload</b>. Stotelė persikraus.</li>
+</ol>
+<div class="shots"><figure><img src="../../assets/img/alfen/ace-atnaujinti.png" alt="Start upload" loading="lazy"><figcaption>Start upload</figcaption></figure>
+</div>
+<h2 id="d10">RFID kortelės su Master Key</h2>
 <ol>
 <li>Laikyk naują RFID kortelę prie skaitytuvo 10 sekundžių – ji tampa pagrindine (Master).</li>
 <li>Norėdamas pridėti arba pašalinti kortelę, nuskaityk Master, tada tą kortelę.</li>
 </ol>
 <p>Su Master kortele įkrauti negalima.</p>
-<div class="src">Parengta pagal gamintojo dokumentaciją. Jei gidas ir gamintojo instrukcija skiriasi, vadovaukis instrukcija, pridėta prie tavo stotelės.<br>Gamintojo dokumentai: <a href="https://alfen.com/media/1376/download">Montavimo instrukcija PDF (EN)</a> · <a href="https://alfen.com/media/1375/download">Naudotojo instrukcija PDF (EN)</a> · <a href="https://ikrautas.lt/produktas/alfen-eve-single-s-line/">Eve Single S-line parduotuvėje</a></div>
+<div class="src">Parengta pagal gamintojo dokumentaciją. Jei gidas ir gamintojo instrukcija skiriasi, vadovaukis instrukcija, pridėta prie tavo stotelės.<br>Gamintojo dokumentai: <a href="https://alfen.com/media/1376/download">Montavimo instrukcija PDF (EN)</a> · <a href="https://alfen.com/media/1375/download">Naudotojo instrukcija PDF (EN)</a> · <a href="https://knowledge.alfen.com/products/eve-single-pro-line">Alfen žinių bazė (EN)</a> · <a href="https://ikrautas.lt/produktas/alfen-eve-single-s-line/">Eve Single S-line parduotuvėje</a></div>
 <div class="next"><a class="btn" href="klaidos.html">Kitas gidas: Klaidų kodai</a><a class="btn btn-l" href="index.html">Visi šios stotelės gidai</a></div>
 </article></div></div>
 </main>

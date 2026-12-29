@@ -27,7 +27,7 @@
 <div class="head"><div class="crumbs"><a href="../../index.html">Gidai</a> / <a href="../index.html">Montuotojui</a> / <a href="index.html">Alfen Eve Single</a></div>
 <h1>Montavimas ir prijungimas</h1><p class="lead">Rėmas, kabelių paruošimas, gnybtai, skaitiklio ir tinklo jungtys.</p></div>
 <div class="guide">
-<aside class="toc"><b>Šiame gide</b><ol><li><a href="#d1">Apsaugos ir kabelis</a></li><li><a href="#d2">Rėmo tvirtinimas</a></li><li><a href="#d3">Kabelių paruošimas</a></li><li><a href="#d4">Prijungimas</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Spausdinti</button></aside>
+<aside class="toc"><b>Šiame gide</b><ol><li><a href="#d1">Apsaugos ir kabelis</a></li><li><a href="#d2">Rėmo tvirtinimas</a></li><li><a href="#d3">Kabelių paruošimas</a></li><li><a href="#d4">Prijungimas</a></li><li><a href="#d5">Pastovus įkrovimo kabelis</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Spausdinti</button></aside>
 <article class="body">
 <div class="note warn"><b>Dėmesio.</b> Išjunk maitinimą ir patikrink, kad nėra įtampos. Jungti gali tik kvalifikuotas elektrikas.</div>
 <h2 id="d1">Apsaugos ir kabelis</h2>
@@ -46,6 +46,11 @@
 <li>Pritvirtink rėmą komplekto varžtais ir 5×50 mm kaiščiais (8 mm grąžtas).</li>
 <li>Jei kabeliai eina iš sienos, pažymėk skyles žemiau rėmo: duomenų kabeliui 50 mm, maitinimo – 100 mm.</li>
 </ol>
+<div class="shots"><figure><img src="../../assets/img/alfen/m-vieta.jpg" alt="Laisva vieta ir aukštis" loading="lazy"><figcaption>Laisva vieta ir aukštis</figcaption></figure>
+<figure><img src="../../assets/img/alfen/m-zymejimas.png" alt="Skylių žymėjimas" loading="lazy"><figcaption>Skylių žymėjimas</figcaption></figure>
+<figure><img src="../../assets/img/alfen/m-remas.png" alt="Rėmo tvirtinimas" loading="lazy"><figcaption>Rėmo tvirtinimas</figcaption></figure>
+<figure><img src="../../assets/img/alfen/m-iskirpimas.png" alt="Kabeliai iš sienos: 50 ir 100 mm žemiau rėmo" loading="lazy"><figcaption>Kabeliai iš sienos: 50 ir 100 mm žemiau rėmo</figcaption></figure>
+</div>
 <h2 id="d3">Kabelių paruošimas</h2>
 <ol>
 <li>Išleisk apie 500 mm kabelio, nuo maitinimo kabelio nuimk apie 250 mm išorinės izoliacijos.</li>
@@ -54,8 +59,24 @@
 <li>Pakabink stotelę ant rėmo ir priveržk <b>10 Nm</b>.</li>
 <li>Apačioje dešinėje prie rėmo prijunk įžeminimo laidą (M8 veržlė ir poveržlė).</li>
 </ol>
+<div class="shots"><figure><img src="../../assets/img/alfen/m-kabeliai.png" alt="Kabelių ilgis – 500 mm" loading="lazy"><figcaption>Kabelių ilgis – 500 mm</figcaption></figure>
+<figure><img src="../../assets/img/alfen/m-ivedimas.jpg" alt="Kabelių įvedimas" loading="lazy"><figcaption>Kabelių įvedimas</figcaption></figure>
+<figure><img src="../../assets/img/alfen/m-pakabinimas.jpg" alt="Pakabinimas ir įžeminimas" loading="lazy"><figcaption>Pakabinimas ir įžeminimas</figcaption></figure>
+</div>
 <h2 id="d4">Prijungimas</h2>
-<p>Rėmo, gnybtų ir duomenų jungčių vaizdai yra <a href="https://alfen.com/media/1376/download">originalioje Alfen montavimo instrukcijoje (EN)</a>.</p>
+<div class="shots"><figure><img src="../../assets/img/alfen/m-vidus.jpg" alt="Stotelės vidus" loading="lazy"><figcaption>Stotelės vidus</figcaption></figure>
+<figure><img src="../../assets/img/alfen/m-gnybtai.jpg" alt="Maitinimo gnybtai: viena ir trys fazės" loading="lazy"><figcaption>Maitinimo gnybtai: viena ir trys fazės</figcaption></figure>
+</div>
+<div class="tbl"><table><thead><tr><th scope="col">Nr.</th><th scope="col">Kas tai</th></tr></thead><tbody>
+<tr><td>3</td><td>RJ-45, internetas</td></tr>
+<tr><td>4</td><td>RJ-11, skaitiklio P1</td></tr>
+<tr><td>5</td><td>Maitinimo gnybtai</td></tr>
+<tr><td>6</td><td>Įkrovimo kabelio gnybtai</td></tr>
+<tr><td>7</td><td>RS-485, Modbus skaitiklis</td></tr>
+<tr><td>8</td><td>SIM kortelės vieta</td></tr>
+</tbody></table></div>
+<p>Nuo laidų nuimk 11 mm izoliacijos. Tinka iki 10 mm² vienvieliai arba iki 6 mm² daugiavieliai laidai su antgaliais.</p>
+<div class="note warn">Trifazę stotelę jungdamas prie vienos fazės, naudok tik L1. Fazių gnybtų tarpusavyje nesujunk.</div>
 <ol>
 <li>Ant gyslų užspausk antgalius.</li>
 <li>Prijunk PE, N, L1 (L2, L3) pagal savo varianto schemą prie gnybtų. Naudok dinamometrinį atsuktuvą.</li>
@@ -66,13 +87,29 @@
 <tr><td>RJ-11</td><td>Skaitiklio P1 prievadas</td></tr>
 <tr><td>RS-485</td><td>Išorinis Modbus RTU skaitiklis</td></tr>
 </tbody></table></div>
+<p>P1 prievadas naudojamas Nyderlanduose ir Belgijoje. Lietuvoje jungiamas atskiras Modbus skaitiklis.</p>
+<div class="shots"><figure><img src="../../assets/img/alfen/m-duomenys.jpg" alt="Duomenų jungtys" loading="lazy"><figcaption>Duomenų jungtys</figcaption></figure>
+</div>
 <ol style="counter-reset:s 3">
 <li>Priveržk sandariklį, patikrink tarpines.</li>
 <li>Pro-line: prijunk ekrano jungtį.</li>
 <li>Uždaryk korpusą (T20) ir įjunk maitinimą.</li>
 </ol>
+<div class="shots"><figure><img src="../../assets/img/alfen/m-surinkimas.jpg" alt="Vidinio rėmo tvirtinimas 3 varžtais" loading="lazy"><figcaption>Vidinio rėmo tvirtinimas 3 varžtais</figcaption></figure>
+<figure><img src="../../assets/img/alfen/m-dangtis.jpg" alt="Dangtis, 6 varžtai ir tarpinė" loading="lazy"><figcaption>Dangtis, 6 varžtai ir tarpinė</figcaption></figure>
+</div>
 <div class="note">Gnybtų priveržimo momentas instrukcijoje priklauso nuo modelio – ieškok jo techninių duomenų lentelėje.</div>
-<div class="src">Parengta pagal gamintojo dokumentaciją. Jei gidas ir gamintojo instrukcija skiriasi, vadovaukis instrukcija, pridėta prie tavo stotelės.<br>Gamintojo dokumentai: <a href="https://alfen.com/media/1376/download">Montavimo instrukcija PDF (EN)</a> · <a href="https://alfen.com/media/1375/download">Naudotojo instrukcija PDF (EN)</a> · <a href="https://ikrautas.lt/produktas/alfen-eve-single-s-line/">Eve Single S-line parduotuvėje</a></div>
+<h2 id="d5">Pastovus įkrovimo kabelis</h2>
+<ol>
+<li>Išimk aklę, įstatyk kabelio sandariklį ir įvesk kabelį.</li>
+<li>Prijunk PE, N, L1 (L2, L3) prie įkrovimo kabelio gnybtų.</li>
+<li>Prijunk <b>CP</b> laido jungtį. Be jos stotelė nemato automobilio.</li>
+<li>Priveržk sandariklį ir patrauk kabelį.</li>
+</ol>
+<div class="shots"><figure><img src="../../assets/img/alfen/m-kabelis1.jpg" alt="Kabelio įvedimas" loading="lazy"><figcaption>Kabelio įvedimas</figcaption></figure>
+<figure><img src="../../assets/img/alfen/m-kabelis2.jpg" alt="Kabelio laidai ir CP jungtis" loading="lazy"><figcaption>Kabelio laidai ir CP jungtis</figcaption></figure>
+</div>
+<div class="src">Parengta pagal gamintojo dokumentaciją. Jei gidas ir gamintojo instrukcija skiriasi, vadovaukis instrukcija, pridėta prie tavo stotelės.<br>Gamintojo dokumentai: <a href="https://alfen.com/media/1376/download">Montavimo instrukcija PDF (EN)</a> · <a href="https://alfen.com/media/1375/download">Naudotojo instrukcija PDF (EN)</a> · <a href="https://knowledge.alfen.com/products/eve-single-pro-line">Alfen žinių bazė (EN)</a> · <a href="https://ikrautas.lt/produktas/alfen-eve-single-s-line/">Eve Single S-line parduotuvėje</a></div>
 <div class="next"><a class="btn" href="konfiguravimas.html">Kitas gidas: Paleidimas ir konfigūravimas</a><a class="btn btn-l" href="index.html">Visi šios stotelės gidai</a></div>
 </article></div></div>
 </main>

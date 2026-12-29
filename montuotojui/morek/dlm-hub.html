@@ -44,7 +44,9 @@
 <tr><td>7, 8, 9</td><td>Maitinimas: PE, N, L</td></tr>
 <tr><td>10–18</td><td>Srovės transformatoriai (PV, L3, L2, L1)</td></tr>
 </tbody></table></div>
-<div class="shots"><figure class="wide"><img src="../../assets/img/morek/m6.png" alt="Hub ir stotelių jungimas nuosekliai; paskutinėje stotelėje – 120 Ω" loading="lazy"><figcaption>Hub ir stotelių jungimas nuosekliai; paskutinėje stotelėje – 120 Ω</figcaption></figure>
+<div class="shots"><figure class="wide"><img src="../../assets/img/morek/m6.jpg" alt="Hub ir stotelių jungimas nuosekliai; paskutinėje stotelėje – 120 Ω" loading="lazy"><figcaption>Hub ir stotelių jungimas nuosekliai; paskutinėje stotelėje – 120 Ω</figcaption></figure>
+<figure><img src="../../assets/img/morek/w-hub.jpg" alt="Hub ir jo jungtys" loading="lazy"><figcaption>Hub ir jo jungtys</figcaption></figure>
+<figure><img src="../../assets/img/morek/w-hubgn.png" alt="Hub gnybtai" loading="lazy"><figcaption>Hub gnybtai</figcaption></figure>
 </div>
 <h2 id="d3">Montavimas</h2>
 <ol>
@@ -54,12 +56,21 @@
 <li>Paskutinėje stotelėje tarp A ir B įjunk 120 Ω rezistorių.</li>
 <li>Prijunk Hub maitinimą ir įjunk.</li>
 </ol>
+<div class="shots"><figure><img src="../../assets/img/morek/w-rs.jpg" alt="RS485 A ir B gnybtai stotelėje" loading="lazy"><figcaption>RS485 A ir B gnybtai stotelėje</figcaption></figure>
+<figure><img src="../../assets/img/morek/w-r120.jpg" alt="120 Ω rezistorius paskutinėje stotelėje" loading="lazy"><figcaption>120 Ω rezistorius paskutinėje stotelėje</figcaption></figure>
+</div>
 <h2 id="d4">Hub nustatymai</h2>
 <ol>
 <li>Pasirink fazių skaičių.</li>
 <li>Nustatyk didžiausią tinklo srovę (max grid current).</li>
 <li>Pasirink matavimo būdą: CT ir santykį arba METER ir skaitiklio spartą.</li>
 </ol>
+<p>Reikšmes keisi Hub mygtukais: vienas perjungia puslapį, kiti keičia reikšmę ir ją patvirtina. CT santykį rinkis 0–3000 ribose, o su skaitikliu nurodyk jo spartą.</p>
+<div class="shots"><figure><img src="../../assets/img/morek/w-hsrove.png" alt="Set current – didžiausia tinklo srovė" loading="lazy"><figcaption>Set current – didžiausia tinklo srovė</figcaption></figure>
+<figure><img src="../../assets/img/morek/w-hfaze.png" alt="Set phase – fazių skaičius" loading="lazy"><figcaption>Set phase – fazių skaičius</figcaption></figure>
+<figure><img src="../../assets/img/morek/w-hct.png" alt="Set method – transformatoriai (CT)" loading="lazy"><figcaption>Set method – transformatoriai (CT)</figcaption></figure>
+<figure><img src="../../assets/img/morek/w-hmet.png" alt="Set method – skaitiklis (METER)" loading="lazy"><figcaption>Set method – skaitiklis (METER)</figcaption></figure>
+</div>
 <h2 id="d5">Stotelių nustatymai</h2>
 <ol>
 <li>Kiekvienoje stotelėje įjunk <b>DLB Mode</b>.</li>
@@ -71,12 +82,17 @@
 <tr><td>Vienos fazės L2</td><td>SRT arba STR</td></tr>
 <tr><td>Vienos fazės L3</td><td>TRS arba TSR</td></tr>
 </tbody></table></div>
+<div class="shots"><figure class="wide"><img src="../../assets/img/morek/w-fazes.png" alt="Fazių sukeitimas tarp kelių stotelių" loading="lazy"><figcaption>Fazių sukeitimas tarp kelių stotelių</figcaption></figure>
+</div>
 <h2 id="d6">Indikatoriai</h2>
 <div class="tbl"><table><thead><tr><th scope="col">Lemputė</th><th scope="col">Reikšmė</th></tr></thead><tbody>
 <tr><td><span class="led green"></span> Žalia</td><td>Yra maitinimas</td></tr>
 <tr><td><span class="led blue"></span> Mėlyna</td><td>Vyksta ryšys</td></tr>
 <tr><td><span class="led red"></span> Raudona</td><td>Gedimas</td></tr>
 </tbody></table></div>
+<p>Suskaičiuok raudonos lemputės blyksnius: 1 – L1, 2 – L2, 3 – L3 fazės problema, 4 – ryšio klaida. Įvykus klaidai, stotelės apribojamos iki 6 A.</p>
+<div class="shots"><figure><img src="../../assets/img/morek/w-hled.png" alt="Hub indikatoriai" loading="lazy"><figcaption>Hub indikatoriai</figcaption></figure>
+</div>
 <p>Dingus ryšiui su Hub, stotelė po 1 minutės rodo 13 klaidą ir tris kartus pypteli.</p>
 <div class="src">Parengta pagal gamintojo dokumentaciją. Jei gidas ir gamintojo instrukcija skiriasi, vadovaukis instrukcija, pridėta prie tavo stotelės.<br>Gamintojo dokumentai: <a href="https://wiki.morek.eu/lt/support/solutions/204000006630">Morek žinių bazė (LT)</a> · <a href="https://wiki.morek.eu/lt/support/solutions/articles/204000001213">Montavimo instrukcija</a> · <a href="https://wiki.morek.eu/lt/support/solutions/articles/204000001210">Klaidų sąrašas</a> · <a href="https://wiki.morek.eu/en/support/solutions/204000006630">Konfigūravimo parametrai (EN)</a></div>
 <div class="next"><a class="btn" href="4g-modulis.html">Kitas gidas: 4G modulio montavimas</a><a class="btn btn-l" href="index.html">Visi šios stotelės gidai</a></div>

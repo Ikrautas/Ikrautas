@@ -30,7 +30,7 @@
 <aside class="toc"><b>Содержание</b><ol><li><a href="#d1">Как работает</a></li><li><a href="#d2">Поддерживаемые счётчики</a></li><li><a href="#d3">Подключение</a></li><li><a href="#d4">Настройки TerraConfig</a></li><li><a href="#d5">Несколько станций</a></li><li><a href="#d6">Проверка</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Печать</button></aside>
 <article class="body">
 <h2 id="d1">Как работает</h2>
-<p>Вид клемм счётчика: <a href="https://library.e.abb.com/public/fa9fb3e42f284679a03ea4727c88c2e6/DE_Terra%20AC_CEPTB_Installationsanleitung_REV_C.pdf#page=43">инструкция ABB, стр. 43</a></p>
+<p>Счётчик измеряет ток здания, а станция по нему уменьшает или увеличивает ток зарядки.</p>
 <div class="shots"><figure><img src="../../../assets/img/foto/abb-skaitiklis.jpg" alt="Счётчик ABB для управления мощностью" loading="lazy"><figcaption>Счётчик ABB для управления мощностью</figcaption></figure>
 <figure class="wide"><img src="../../../assets/img/abb/g-d1.png" alt="Подключение B23, 3 фазы" loading="lazy"><figcaption>Подключение B23, 3 фазы</figcaption></figure>
 <figure class="wide"><img src="../../../assets/img/abb/g-d2.png" alt="Подключение B21, 1 фаза" loading="lazy"><figcaption>Подключение B21, 1 фаза</figcaption></figure>
@@ -54,8 +54,8 @@
 <ol style="counter-reset:s 3">
 <li>В счётчике задайте 9600 бит/с, чётность (parity) – none.</li>
 </ol>
-<div class="shots"><figure class="wide"><img src="../../../assets/img/abb/g-d3.png" alt="Клеммы 35, 36, 37 счётчика ABB и разъём станции" loading="lazy"><figcaption>Клеммы 35, 36, 37 счётчика ABB и разъём станции</figcaption></figure>
-<figure class="wide"><img src="../../../assets/img/abb/g-d4.png" alt="Подключённые счётчик и станция" loading="lazy"><figcaption>Подключённые счётчик и станция</figcaption></figure>
+<div class="shots"><figure class="wide"><img src="../../../assets/img/abb/g-d3.jpg" alt="Клеммы 35, 36, 37 счётчика ABB и разъём станции" loading="lazy"><figcaption>Клеммы 35, 36, 37 счётчика ABB и разъём станции</figcaption></figure>
+<figure class="wide"><img src="../../../assets/img/abb/g-d4.jpg" alt="Подключённые счётчик и станция" loading="lazy"><figcaption>Подключённые счётчик и станция</figcaption></figure>
 <figure class="wide"><img src="../../../assets/img/abb/g-d9.png" alt="Резисторы 120 Ω на концах линии" loading="lazy"><figcaption>Резисторы 120 Ω на концах линии</figcaption></figure>
 </div>
 <div class="note">Обозначения A и B у производителей различаются. Если связи нет, сначала поменяйте эти два провода местами.</div>
@@ -67,16 +67,17 @@
 <li>Нажмите <b>SAVE</b> и подтвердите конфигурацию.</li>
 </ol>
 <div class="shots"><figure><img src="../../../assets/img/abb/k13.png" alt="Modbus и Local Load Management" loading="lazy"><figcaption>Modbus и Local Load Management</figcaption></figure>
-<figure class="wide"><img src="../../../assets/img/abb/g-d5.png" alt="Load Balancing и включение Modbus" loading="lazy"><figcaption>Load Balancing и включение Modbus</figcaption></figure>
+<figure class="wide"><img src="../../../assets/img/abb/g-d5.jpg" alt="Load Balancing и включение Modbus" loading="lazy"><figcaption>Load Balancing и включение Modbus</figcaption></figure>
 <figure class="wide"><img src="../../../assets/img/abb/g-d6.png" alt="Modbus RTU и пределы мощности" loading="lazy"><figcaption>Modbus RTU и пределы мощности</figcaption></figure>
 <figure><img src="../../../assets/img/abb/g-d7.png" alt="Успешно" loading="lazy"><figcaption>Успешно</figcaption></figure>
 <figure><img src="../../../assets/img/abb/g-d8.png" alt="Не удалось: что проверить" loading="lazy"><figcaption>Не удалось: что проверить</figcaption></figure>
 </div>
 <h2 id="d5">Несколько станций</h2>
 <p>Кабелем Ethernet последовательно можно соединить до 10 станций.</p>
+<p>Так передаётся только интернет, между собой станции не общаются. Для этого нужна модель с двумя гнёздами Ethernet.</p>
 <h2 id="d6">Проверка</h2>
 <p>Начните зарядку и включите мощный прибор. Ток зарядки должен снизиться. Ошибка 0x4000 означает, что пропала связь со счётчиком.</p>
-<div class="src">Подготовлено по документации производителя. При расхождениях руководствуйтесь инструкцией, приложенной к вашей станции.<br>Документы производителя: <a href="https://library.e.abb.com/public/fa9fb3e42f284679a03ea4727c88c2e6/DE_Terra%20AC_CEPTB_Installationsanleitung_REV_C.pdf">Инструкция по монтажу PDF (DE)</a> · <a href="https://ikrautas.lt/wp-content/uploads/2024/09/ChargerSync_gidas_LT.pdf">Руководство ChargerSync PDF (LT)</a> · <a href="https://ikrautas.lt/produktas/abb-smart-meter-4-mod/">Счётчик ABB в магазине</a></div>
+<div class="src">Подготовлено по документации производителя. При расхождениях руководствуйтесь инструкцией, приложенной к вашей станции.<br>Документы производителя: <a href="https://library.e.abb.com/public/fa9fb3e42f284679a03ea4727c88c2e6/DE_Terra%20AC_CEPTB_Installationsanleitung_REV_C.pdf">Инструкция по монтажу PDF (DE)</a> · <a href="https://search.abb.com/library/Download.aspx?DocumentID=9AKK108468A6910">Инструкция по монтажу PDF (EN)</a> · <a href="https://ikrautas.lt/wp-content/uploads/2024/09/ChargerSync_gidas_LT.pdf">Руководство ChargerSync PDF (LT)</a> · <a href="https://ikrautas.lt/produktas/abb-smart-meter-4-mod/">Счётчик ABB в магазине</a></div>
 <div class="next"><a class="btn" href="klaidos.html">Следующее руководство: Коды ошибок и индикаторы</a><a class="btn btn-l" href="index.html">Все руководства для станции</a></div>
 </article></div></div>
 </main>

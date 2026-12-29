@@ -46,7 +46,7 @@
 <tr><td>IP Address, Subnet Mask, Default Gateway, DNS</td><td>Pildyk tik išjungęs DHCP</td></tr>
 </tbody></table></div>
 <h2 id="d3">Įkrovimas</h2>
-<p>Programėlės ekranų vaizdai yra <a href="https://wiki.morek.eu/en/support/solutions/204000006630">Morek žinių bazėje (EN)</a>. Pavyzdys: 22 kW stotelė, 25 A įvadas, srovės transformatoriai – <b>Output Current</b> 32, <b>Home Power Current</b> 25, <b>Sampling Method</b> CT.</p>
+<p>Pavyzdys: 22 kW stotelė, 25 A įvadas, srovės transformatoriai – <b>Output Current</b> 32, <b>Home Power Current</b> 25, <b>Sampling Method</b> CT.</p>
 <div class="tbl"><table><thead><tr><th scope="col">Parametras</th><th scope="col">Ką nustatyti</th></tr></thead><tbody>
 <tr><td>Output Current</td><td>Didžiausia srovė vienai fazei: 16 A = 11 kW, 32 A = 22 kW. Ne daugiau už automatinį jungiklį</td></tr>
 <tr><td>Charge Mode: <b>Plug&amp;Charge</b></td><td>Įkrauna iškart prijungus, patvirtinti nereikia</td></tr>
@@ -74,12 +74,26 @@
 </tbody></table></div>
 <div class="shots"><figure><img src="../../assets/img/morek/ek2.png" alt="Galios valdymo ir saulės laukai, matuojamos srovės ir įtampos" loading="lazy"><figcaption>Galios valdymo ir saulės laukai, matuojamos srovės ir įtampos</figcaption></figure>
 </div>
+<p>Kad saulės režimas veiktų, nustatyk taip:</p>
+<ol>
+<li><b>Power Distribution Enable</b> – įjungta, <b>Sampling Method</b> – CT.</li>
+<li><b>Home Power Current</b> – įvadinio automato nominalas.</li>
+<li><b>Solar Mode</b> – ECO.</li>
+<li><b>Solar Current From Grid</b> – 0 (tik saulės perteklius) arba 6–32 A.</li>
+<li><b>Solar Stable Time</b> – 10–3600 s.</li>
+<li>Patikra: kai saulės elektrinė gamina daugiau, nei suvartojama, transformatorių srovės programėlėje turi būti neigiamos.</li>
+</ol>
+<div class="shots"><figure class="wide"><img src="../../assets/img/morek/w-saule1.png" alt="Transformatorių vieta, kai yra saulės elektrinė" loading="lazy"><figcaption>Transformatorių vieta, kai yra saulės elektrinė</figcaption></figure>
+<figure><img src="../../assets/img/morek/w-saule2.png" alt="Saulės režimo laukai" loading="lazy"><figcaption>Saulės režimo laukai</figcaption></figure>
+</div>
 <h2 id="d6">Išsaugojimas</h2>
 <ol>
 <li>Spausk <b>Set</b> ir palauk užrašo „Set successfully“.</li>
 <li>Uždaryk programėlę. Priklausomai nuo pakeitimų, stotelė persikraus.</li>
 <li>Vienas pyptelėjimas reiškia, kad stotelė vėl paruošta.</li>
 </ol>
+<div class="shots"><figure><img src="../../assets/img/morek/w-set.png" alt="Mygtukas Set programėlės apačioje" loading="lazy"><figcaption>Mygtukas Set programėlės apačioje</figcaption></figure>
+</div>
 <h2 id="d7">Programinės įrangos atnaujinimas</h2>
 <ol>
 <li>Prijunk stotelę prie interneto.</li>
@@ -87,6 +101,10 @@
 <li>Palauk apie 5 minutes ir neuždaryk programėlės.</li>
 <li>Atnaujinęs dar kartą patikrink galios valdymo nustatymus.</li>
 </ol>
+<div class="shots"><figure><img src="../../assets/img/morek/w-atn1.png" alt="Atnaujinimo mygtukas" loading="lazy"><figcaption>Atnaujinimo mygtukas</figcaption></figure>
+<figure><img src="../../assets/img/morek/w-atn2.png" alt="Atnaujinimo eiga" loading="lazy"><figcaption>Atnaujinimo eiga</figcaption></figure>
+</div>
+<p>Jei interneto objekte nėra, atnaujink <a href="dip-sd.html">SD kortele</a>.</p>
 <h2 id="d8">Perdavimas savininkui</h2>
 <p>Savininkas pats prideda stotelę programėlėje <b>Morek EV</b> pagal serijinį numerį ir PIN. Kad ji veiktų: Server URL – <b>MOREK WSS</b>, CP Name – serijinis numeris, Charge Mode – <b>APP</b>. Palik savininkui instrukciją su PIN.</p>
 <div class="src">Parengta pagal gamintojo dokumentaciją. Jei gidas ir gamintojo instrukcija skiriasi, vadovaukis instrukcija, pridėta prie tavo stotelės.<br>Gamintojo dokumentai: <a href="https://wiki.morek.eu/lt/support/solutions/204000006630">Morek žinių bazė (LT)</a> · <a href="https://wiki.morek.eu/lt/support/solutions/articles/204000001213">Montavimo instrukcija</a> · <a href="https://wiki.morek.eu/lt/support/solutions/articles/204000001210">Klaidų sąrašas</a> · <a href="https://wiki.morek.eu/en/support/solutions/204000006630">Konfigūravimo parametrai (EN)</a></div>

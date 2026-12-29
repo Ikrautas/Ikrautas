@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morek EV: DIP jungikliai, SD kortelė ir RFID sąrašas | Įkrautas</title>
+<meta name="description" content="Jungiklių padėtys, atnaujinimas be interneto ir daug kortelių vienu kartu.">
+<link rel="canonical" href="https://ikrautas.github.io/Ikrautas/montuotojui/morek/dip-sd.html">
+<link rel="alternate" hreflang="lt" href="https://ikrautas.github.io/Ikrautas/montuotojui/morek/dip-sd.html">
+<link rel="alternate" hreflang="ru" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/morek/dip-sd.html">
+<meta property="og:title" content="Morek EV: DIP jungikliai, SD kortelė ir RFID sąrašas">
+<meta property="og:description" content="Jungiklių padėtys, atnaujinimas be interneto ir daug kortelių vienu kartu.">
+<meta property="og:image" content="https://ikrautas.github.io/Ikrautas/assets/img/social.png">
+<meta name="theme-color" content="#001f49">
+<link rel="icon" href="../../assets/img/icon.png">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#turinys">Pereiti prie turinio</a>
+<header class="top"><div class="top-in">
+<a class="logo" href="../../index.html"><img src="../../assets/img/logo.png" alt="Įkrautas" width="300" height="45"></a>
+<nav><a href="../../montuotojui/index.html" aria-current="page">Montuotojui</a><a href="../../naudotojui/index.html">Naudotojui</a><a href="../../daei/index.html">DAEI</a><a href="#pagalba">Kontaktai</a></nav>
+<div class="lang"><a href="../../montuotojui/morek/dip-sd.html" hreflang="lt" aria-current="true">LT</a><a href="../../ru/montuotojui/morek/dip-sd.html" hreflang="ru">RU</a></div>
+</div></header>
+<main id="turinys">
+<div class="wrap">
+<div class="head"><div class="crumbs"><a href="../../index.html">Gidai</a> / <a href="../index.html">Montuotojui</a> / <a href="index.html">Morek EV</a></div>
+<h1>DIP jungikliai, SD kortelė ir RFID sąrašas</h1><p class="lead">Jungiklių padėtys, atnaujinimas be interneto ir daug kortelių vienu kartu.</p></div>
+<div class="guide">
+<aside class="toc"><b>Šiame gide</b><ol><li><a href="#d1">DIP jungikliai</a></li><li><a href="#d2">Atnaujinimas SD kortele</a></li><li><a href="#d3">Daug RFID kortelių vienu kartu</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Spausdinti</button></aside>
+<article class="body">
+<div class="note warn"><b>Dėmesio.</b> Prieš atidarydamas korpusą išjunk maitinimą ir palauk ne trumpiau kaip 5 minutes.</div>
+<h2 id="d1">DIP jungikliai</h2>
+<p>Jungikliai yra pagrindinėje plokštėje: po ekranu, virš LAN jungties. „Plug&amp;Go“ modeliuose – virš maitinimo gnybtų. Padėtis viršuje reiškia ON.</p>
+<div class="tbl"><table><thead><tr><th scope="col">Jungiklis</th><th scope="col">OFF</th><th scope="col">ON</th></tr></thead><tbody>
+<tr><td>DIP1</td><td>Stotelė su lizdu</td><td>Stotelė su kabeliu</td></tr>
+<tr><td>DIP2</td><td>16 A (11 kW)</td><td>32 A (22 kW)</td></tr>
+<tr><td>DIP3 (Smart)</td><td>Be MID skaitiklio</td><td>Su MID skaitikliu, jo rodmenys siunčiami per OCPP</td></tr>
+<tr><td>DIP3 (Plug&amp;Go)</td><td>Plug&amp;Charge</td><td>RFID</td></tr>
+</tbody></table></div>
+<div class="shots"><figure><img src="../../assets/img/morek/w-dip.jpg" alt="Jungiklių vieta plokštėje" loading="lazy"><figcaption>Jungiklių vieta plokštėje</figcaption></figure>
+<figure><img src="../../assets/img/morek/w-dipjung.png" alt="Jungiklių padėtys" loading="lazy"><figcaption>Jungiklių padėtys</figcaption></figure>
+</div>
+<div class="note warn">DIP1 ir DIP2 turi atitikti stotelės tipą ir liniją. Keisk tik išjungęs maitinimą.</div>
+<h2 id="d2">Atnaujinimas SD kortele</h2>
+<ol>
+<li>Paimk „Micro SD“ kortelę: 8 GB, Class 10. Suformatuok ją <b>FAT32</b>.</li>
+<li>Išpakuok gautą programinės įrangos paketą tiesiai į kortelę, ne į aplanką.</li>
+<li>Išjunk maitinimą. Lizdas yra po LAN jungtimi. Įdėk kortelę kontaktais žemyn.</li>
+<li>Įjunk maitinimą. Atnaujinant ekranas mirksi, o baigusi stotelė pypteli.</li>
+<li>Išjunk maitinimą ir <b>išimk kortelę</b>. Kitaip stotelė atsinaujins kaskart įjungus.</li>
+</ol>
+<div class="shots"><figure><img src="../../assets/img/morek/w-fat32.png" alt="FAT32 formatavimas" loading="lazy"><figcaption>FAT32 formatavimas</figcaption></figure>
+<figure><img src="../../assets/img/morek/w-sdfailai.png" alt="Failai kortelėje" loading="lazy"><figcaption>Failai kortelėje</figcaption></figure>
+<figure><img src="../../assets/img/morek/w-sdpries.jpg" alt="Lizdas po LAN jungtimi" loading="lazy"><figcaption>Lizdas po LAN jungtimi</figcaption></figure>
+<figure><img src="../../assets/img/morek/w-sdideta.jpg" alt="Įdėta kortelė" loading="lazy"><figcaption>Įdėta kortelė</figcaption></figure>
+</div>
+<h2 id="d3">Daug RFID kortelių vienu kartu</h2>
+<ol>
+<li>Paruošk CSV failą: vienoje eilutėje vienas kortelės UID, be antraštės. Tinka 4 arba 7 baitų UID, iki 50 vienu kartu.</li>
+<li>„Morek EV Tool“ atidaryk <b>Enter RFID Whitelist</b>.</li>
+<li>Spausk <b>Add From File</b>, pasirink failą ir patvirtink <b>Add</b>.</li>
+</ol>
+<div class="shots"><figure><img src="../../assets/img/morek/w-rfid1.png" alt="Enter RFID Whitelist" loading="lazy"><figcaption>Enter RFID Whitelist</figcaption></figure>
+<figure><img src="../../assets/img/morek/w-rfid2.png" alt="Add From File" loading="lazy"><figcaption>Add From File</figcaption></figure>
+</div>
+<div class="src">Parengta pagal gamintojo dokumentaciją. Jei gidas ir gamintojo instrukcija skiriasi, vadovaukis instrukcija, pridėta prie tavo stotelės.<br>Gamintojo dokumentai: <a href="https://wiki.morek.eu/lt/support/solutions/204000006630">Morek žinių bazė (LT)</a> · <a href="https://wiki.morek.eu/lt/support/solutions/articles/204000001213">Montavimo instrukcija</a> · <a href="https://wiki.morek.eu/lt/support/solutions/articles/204000001210">Klaidų sąrašas</a> · <a href="https://wiki.morek.eu/en/support/solutions/204000006630">Konfigūravimo parametrai (EN)</a></div>
+<div class="next"><a class="btn" href="keitimas.html">Kitas gidas: Plokštės ir užrakto keitimas</a><a class="btn btn-l" href="index.html">Visi šios stotelės gidai</a></div>
+</article></div></div>
+</main>
+<div class="help wrap" id="pagalba"><div class="help-in">
+<div><h2>Reikia pagalbos?</h2><p>Skambink <a href="tel:+37061248105">+370 612 48105</a> arba rašyk <a href="mailto:support@ikrautas.lt">support@ikrautas.lt</a>.</p></div>
+<div class="acts"><a class="btn" href="https://wkf.ms/3YCggw3">Pranešti apie gedimą</a><a class="btn btn-w" href="tel:+37061248105">Skambinti</a></div>
+</div></div>
+<footer><div class="wrap"><span>© Įkrautas</span><a href="https://ikrautas.lt/">ikrautas.lt</a><a href="https://ikrautas.lt/parduotuve/">Parduotuvė</a><a href="https://ikrautas.lt/duk/">DUK</a><a href="https://ikrautas.lt/kontaktai/">Kontaktai</a><a href="https://ikrautas.lt/privatumo-politika/">Privatumo politika</a></div></footer>
+</body>
+</html>

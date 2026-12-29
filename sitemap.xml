@@ -11,6 +11,8 @@
 <url><loc>https://ikrautas.github.io/Ikrautas/montuotojui/morek/ocpp.html</loc></url>
 <url><loc>https://ikrautas.github.io/Ikrautas/montuotojui/morek/dlm-hub.html</loc></url>
 <url><loc>https://ikrautas.github.io/Ikrautas/montuotojui/morek/4g-modulis.html</loc></url>
+<url><loc>https://ikrautas.github.io/Ikrautas/montuotojui/morek/dip-sd.html</loc></url>
+<url><loc>https://ikrautas.github.io/Ikrautas/montuotojui/morek/keitimas.html</loc></url>
 <url><loc>https://ikrautas.github.io/Ikrautas/montuotojui/morek/klaidos.html</loc></url>
 <url><loc>https://ikrautas.github.io/Ikrautas/montuotojui/morek/</loc></url>
 <url><loc>https://ikrautas.github.io/Ikrautas/montuotojui/vool/montavimas.html</loc></url>
@@ -24,6 +26,7 @@
 <url><loc>https://ikrautas.github.io/Ikrautas/montuotojui/nexblue/klaidos.html</loc></url>
 <url><loc>https://ikrautas.github.io/Ikrautas/montuotojui/nexblue/</loc></url>
 <url><loc>https://ikrautas.github.io/Ikrautas/montuotojui/elinta-homebox/montavimas.html</loc></url>
+<url><loc>https://ikrautas.github.io/Ikrautas/montuotojui/elinta-homebox/lite.html</loc></url>
 <url><loc>https://ikrautas.github.io/Ikrautas/montuotojui/elinta-homebox/konfiguravimas.html</loc></url>
 <url><loc>https://ikrautas.github.io/Ikrautas/montuotojui/elinta-homebox/dlm.html</loc></url>
 <url><loc>https://ikrautas.github.io/Ikrautas/montuotojui/elinta-homebox/klaidos.html</loc></url>
@@ -72,6 +75,7 @@
 <url><loc>https://ikrautas.github.io/Ikrautas/naudotojui/vool/indikatoriai.html</loc></url>
 <url><loc>https://ikrautas.github.io/Ikrautas/naudotojui/vool/</loc></url>
 <url><loc>https://ikrautas.github.io/Ikrautas/naudotojui/nexblue/naudojimas.html</loc></url>
+<url><loc>https://ikrautas.github.io/Ikrautas/naudotojui/nexblue/programele.html</loc></url>
 <url><loc>https://ikrautas.github.io/Ikrautas/naudotojui/nexblue/indikatoriai.html</loc></url>
 <url><loc>https://ikrautas.github.io/Ikrautas/naudotojui/nexblue/</loc></url>
 <url><loc>https://ikrautas.github.io/Ikrautas/naudotojui/elinta-homebox/naudojimas.html</loc></url>
@@ -126,6 +130,8 @@
 <url><loc>https://ikrautas.github.io/Ikrautas/ru/montuotojui/morek/ocpp.html</loc></url>
 <url><loc>https://ikrautas.github.io/Ikrautas/ru/montuotojui/morek/dlm-hub.html</loc></url>
 <url><loc>https://ikrautas.github.io/Ikrautas/ru/montuotojui/morek/4g-modulis.html</loc></url>
+<url><loc>https://ikrautas.github.io/Ikrautas/ru/montuotojui/morek/dip-sd.html</loc></url>
+<url><loc>https://ikrautas.github.io/Ikrautas/ru/montuotojui/morek/keitimas.html</loc></url>
 <url><loc>https://ikrautas.github.io/Ikrautas/ru/montuotojui/morek/klaidos.html</loc></url>
 <url><loc>https://ikrautas.github.io/Ikrautas/ru/montuotojui/morek/</loc></url>
 <url><loc>https://ikrautas.github.io/Ikrautas/ru/montuotojui/vool/montavimas.html</loc></url>
@@ -139,6 +145,7 @@
 <url><loc>https://ikrautas.github.io/Ikrautas/ru/montuotojui/nexblue/klaidos.html</loc></url>
 <url><loc>https://ikrautas.github.io/Ikrautas/ru/montuotojui/nexblue/</loc></url>
 <url><loc>https://ikrautas.github.io/Ikrautas/ru/montuotojui/elinta-homebox/montavimas.html</loc></url>
+<url><loc>https://ikrautas.github.io/Ikrautas/ru/montuotojui/elinta-homebox/lite.html</loc></url>
 <url><loc>https://ikrautas.github.io/Ikrautas/ru/montuotojui/elinta-homebox/konfiguravimas.html</loc></url>
 <url><loc>https://ikrautas.github.io/Ikrautas/ru/montuotojui/elinta-homebox/dlm.html</loc></url>
 <url><loc>https://ikrautas.github.io/Ikrautas/ru/montuotojui/elinta-homebox/klaidos.html</loc></url>
@@ -187,6 +194,7 @@
 <url><loc>https://ikrautas.github.io/Ikrautas/ru/naudotojui/vool/indikatoriai.html</loc></url>
 <url><loc>https://ikrautas.github.io/Ikrautas/ru/naudotojui/vool/</loc></url>
 <url><loc>https://ikrautas.github.io/Ikrautas/ru/naudotojui/nexblue/naudojimas.html</loc></url>
+<url><loc>https://ikrautas.github.io/Ikrautas/ru/naudotojui/nexblue/programele.html</loc></url>
 <url><loc>https://ikrautas.github.io/Ikrautas/ru/naudotojui/nexblue/indikatoriai.html</loc></url>
 <url><loc>https://ikrautas.github.io/Ikrautas/ru/naudotojui/nexblue/</loc></url>
 <url><loc>https://ikrautas.github.io/Ikrautas/ru/naudotojui/elinta-homebox/naudojimas.html</loc></url>

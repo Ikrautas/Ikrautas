@@ -44,7 +44,9 @@
 <tr><td>7, 8, 9</td><td>Питание: PE, N, L</td></tr>
 <tr><td>10–18</td><td>Трансформаторы тока (PV, L3, L2, L1)</td></tr>
 </tbody></table></div>
-<div class="shots"><figure class="wide"><img src="../../../assets/img/morek/m6.png" alt="Последовательное соединение Hub и станций; у последней станции – 120 Ом" loading="lazy"><figcaption>Последовательное соединение Hub и станций; у последней станции – 120 Ом</figcaption></figure>
+<div class="shots"><figure class="wide"><img src="../../../assets/img/morek/m6.jpg" alt="Последовательное соединение Hub и станций; у последней станции – 120 Ом" loading="lazy"><figcaption>Последовательное соединение Hub и станций; у последней станции – 120 Ом</figcaption></figure>
+<figure><img src="../../../assets/img/morek/w-hub.jpg" alt="Hub и его разъёмы" loading="lazy"><figcaption>Hub и его разъёмы</figcaption></figure>
+<figure><img src="../../../assets/img/morek/w-hubgn.png" alt="Клеммы Hub" loading="lazy"><figcaption>Клеммы Hub</figcaption></figure>
 </div>
 <h2 id="d3">Монтаж</h2>
 <ol>
@@ -54,12 +56,21 @@
 <li>У последней станции между A и B включите резистор 120 Ом.</li>
 <li>Подключите питание Hub и включите.</li>
 </ol>
+<div class="shots"><figure><img src="../../../assets/img/morek/w-rs.jpg" alt="Клеммы RS485 A и B в станции" loading="lazy"><figcaption>Клеммы RS485 A и B в станции</figcaption></figure>
+<figure><img src="../../../assets/img/morek/w-r120.jpg" alt="Резистор 120 Ом в последней станции" loading="lazy"><figcaption>Резистор 120 Ом в последней станции</figcaption></figure>
+</div>
 <h2 id="d4">Настройки Hub</h2>
 <ol>
 <li>Выберите число фаз.</li>
 <li>Установите максимальный ток сети (max grid current).</li>
 <li>Выберите способ измерения: CT и коэффициент или METER и скорость счётчика.</li>
 </ol>
+<p>Значения меняются кнопками Hub: одна переключает страницу, другие меняют значение и подтверждают его. Коэффициент CT выбирайте в пределах 0–3000, а для счётчика укажите его скорость.</p>
+<div class="shots"><figure><img src="../../../assets/img/morek/w-hsrove.png" alt="Set current – максимальный ток сети" loading="lazy"><figcaption>Set current – максимальный ток сети</figcaption></figure>
+<figure><img src="../../../assets/img/morek/w-hfaze.png" alt="Set phase – число фаз" loading="lazy"><figcaption>Set phase – число фаз</figcaption></figure>
+<figure><img src="../../../assets/img/morek/w-hct.png" alt="Set method – трансформаторы (CT)" loading="lazy"><figcaption>Set method – трансформаторы (CT)</figcaption></figure>
+<figure><img src="../../../assets/img/morek/w-hmet.png" alt="Set method – счётчик (METER)" loading="lazy"><figcaption>Set method – счётчик (METER)</figcaption></figure>
+</div>
 <h2 id="d5">Настройки станций</h2>
 <ol>
 <li>В каждой станции включите <b>DLB Mode</b>.</li>
@@ -71,12 +82,17 @@
 <tr><td>Одной фазе L2</td><td>SRT или STR</td></tr>
 <tr><td>Одной фазе L3</td><td>TRS или TSR</td></tr>
 </tbody></table></div>
+<div class="shots"><figure class="wide"><img src="../../../assets/img/morek/w-fazes.png" alt="Чередование фаз между станциями" loading="lazy"><figcaption>Чередование фаз между станциями</figcaption></figure>
+</div>
 <h2 id="d6">Индикаторы</h2>
 <div class="tbl"><table><thead><tr><th scope="col">Индикатор</th><th scope="col">Значение</th></tr></thead><tbody>
 <tr><td><span class="led green"></span> Зелёный</td><td>Есть питание</td></tr>
 <tr><td><span class="led blue"></span> Синий</td><td>Идёт обмен данными</td></tr>
 <tr><td><span class="led red"></span> Красный</td><td>Неисправность</td></tr>
 </tbody></table></div>
+<p>Посчитайте вспышки красного индикатора: 1 – проблема фазы L1, 2 – L2, 3 – L3, 4 – ошибка связи. При ошибке ток станций ограничивается до 6 А.</p>
+<div class="shots"><figure><img src="../../../assets/img/morek/w-hled.png" alt="Индикаторы Hub" loading="lazy"><figcaption>Индикаторы Hub</figcaption></figure>
+</div>
 <p>При потере связи с Hub станция через 1 минуту показывает ошибку 13 и подаёт три сигнала.</p>
 <div class="src">Подготовлено по документации производителя. При расхождениях руководствуйтесь инструкцией, приложенной к вашей станции.<br>Документы производителя: <a href="https://wiki.morek.eu/en/support/solutions/204000006630">База знаний Morek (EN)</a> · <a href="https://wiki.morek.eu/lt/support/solutions/articles/204000001213">Инструкция по монтажу (LT)</a> · <a href="https://wiki.morek.eu/lt/support/solutions/articles/204000001210">Список ошибок (LT)</a></div>
 <div class="next"><a class="btn" href="4g-modulis.html">Следующее руководство: Установка модуля 4G</a><a class="btn btn-l" href="index.html">Все руководства для станции</a></div>

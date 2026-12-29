@@ -27,7 +27,7 @@
 <div class="head"><div class="crumbs"><a href="../../index.html">Gidai</a> / <a href="../index.html">Montuotojui</a> / <a href="index.html">VOOL</a></div>
 <h1>LMC valdiklio montavimas ir nustatymas</h1><p class="lead">Dinaminis galios valdymas: transformatoriai, CAN ryšys su stotele, jungimo variantai ir automatinis konfigūravimas.</p></div>
 <div class="guide">
-<aside class="toc"><b>Šiame gide</b><ol><li><a href="#d1">Ko reikės</a></li><li><a href="#d2">Montavimas</a></li><li><a href="#d3">Ryšys su stotele (CAN)</a></li><li><a href="#d4">Kurį jungimo variantą rinktis</a></li><li><a href="#d5">Skaitiklis per Modbus</a></li><li><a href="#d6">Prisijungimas prie LMC</a></li><li><a href="#d7">Objekto nustatymai</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Spausdinti</button></aside>
+<aside class="toc"><b>Šiame gide</b><ol><li><a href="#d1">Ko reikės</a></li><li><a href="#d2">Montavimas</a></li><li><a href="#d3">Ryšys su stotele (CAN)</a></li><li><a href="#d4">Kurį jungimo variantą rinktis</a></li><li><a href="#d5">Skaitiklis per Modbus</a></li><li><a href="#d6">Prisijungimas prie LMC</a></li><li><a href="#d7">Objekto nustatymai</a></li><li><a href="#d8">LMC lemputės</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Spausdinti</button></aside>
 <article class="body">
 <h2 id="d1">Ko reikės</h2>
 <div class="tbl"><table><thead><tr><th scope="col">Dalis</th><th scope="col">Reikalavimas</th></tr></thead><tbody>
@@ -38,7 +38,12 @@
 </tbody></table></div>
 <p>Transformatorių rinkis pagal įvado srovę ir kabelio storį <b>su izoliacija</b>.</p>
 <h2 id="d2">Montavimas</h2>
-<p>Prijungimo vaizdai – <a href="https://support.vool.com/en/articles/8304769-vool-lmc-installation-guide">VOOL LMC montavimo gide (EN)</a>.</p>
+<div class="shots"><figure><img src="../../assets/img/vool/v-lmc.jpg" alt="LMC valdiklis ir jo dalys" loading="lazy"><figcaption>LMC valdiklis ir jo dalys</figcaption></figure>
+<figure><img src="../../assets/img/vool/v-din.png" alt="LMC ant DIN bėgio" loading="lazy"><figcaption>LMC ant DIN bėgio</figcaption></figure>
+<figure><img src="../../assets/img/vool/v-lgn3.png" alt="Trys fazės" loading="lazy"><figcaption>Trys fazės</figcaption></figure>
+<figure><img src="../../assets/img/vool/v-lgn1.png" alt="Viena fazė" loading="lazy"><figcaption>Viena fazė</figcaption></figure>
+</div>
+<p>LMC maitinimo gnybtų eilė: PE, N, L3, L2, L1. Vienfaziame tinkle – PE, N ir L1.</p>
 <ol>
 <li>Išjunk maitinimą ir uždėk LMC ant DIN bėgio.</li>
 <li>Prijunk L1, L2, L3, N ir PE per 6 A automatinį jungiklį.</li>
@@ -46,6 +51,8 @@
 <li>Transformatorius uždėk ant įvado L1, L2, L3. Rodyklė turi rodyti nuo tinklo į pastatą.</li>
 <li>Antenas iškelk už metalinio skydo, statyk vertikaliai, tarp jų palik bent 20 cm.</li>
 </ol>
+<div class="shots"><figure><img src="../../assets/img/vool/v-ct.png" alt="Transformatoriai ant įvado laidų" loading="lazy"><figcaption>Transformatoriai ant įvado laidų</figcaption></figure>
+</div>
 <div class="note warn">Niekada neatjunk transformatoriaus nuo LMC, kol jis uždėtas ant laido, kuriuo teka srovė.</div>
 <h2 id="d3">Ryšys su stotele (CAN)</h2>
 <ol>
@@ -53,7 +60,7 @@
 <li>Kelias stoteles junk nuosekliai.</li>
 <li>Paskutinėje stotelėje įjunk linijos pabaigos rezistorių.</li>
 </ol>
-<div class="shots"><figure class="wide"><img src="../../assets/img/vool/g-5.png" alt="Linijos pabaigos rezistorius stotelės lizde" loading="lazy"><figcaption>Linijos pabaigos rezistorius stotelės lizde</figcaption></figure>
+<div class="shots"><figure class="wide"><img src="../../assets/img/vool/g-5.jpg" alt="Linijos pabaigos rezistorius stotelės lizde" loading="lazy"><figcaption>Linijos pabaigos rezistorius stotelės lizde</figcaption></figure>
 </div>
 <h2 id="d4">Kurį jungimo variantą rinktis</h2>
 <div class="tbl"><table><thead><tr><th scope="col">Variantas</th><th scope="col">Kada tinka</th></tr></thead><tbody>
@@ -65,7 +72,7 @@
 </tbody></table></div>
 <p>Rekomenduojamame variante stotelės nustatymuose OCPP šaltinis yra „LMC“. Stotelė, praradusi ryšį su LMC, galios valdyme nebedalyvauja.</p>
 <div class="shots"><figure class="wide"><img src="../../assets/img/vool/g-3.png" alt="Per CAN, internetas tik LMC" loading="lazy"><figcaption>Per CAN, internetas tik LMC</figcaption></figure>
-<figure class="wide"><img src="../../assets/img/vool/g-4.png" alt="Per CAN, stotelės su savo Wi-Fi ar 4G" loading="lazy"><figcaption>Per CAN, stotelės su savo Wi-Fi ar 4G</figcaption></figure>
+<figure class="wide"><img src="../../assets/img/vool/g-4.jpg" alt="Per CAN, stotelės su savo Wi-Fi ar 4G" loading="lazy"><figcaption>Per CAN, stotelės su savo Wi-Fi ar 4G</figcaption></figure>
 <figure class="wide"><img src="../../assets/img/vool/g-1.png" alt="Viskas kabeliais per maršrutizatorių" loading="lazy"><figcaption>Viskas kabeliais per maršrutizatorių</figcaption></figure>
 <figure class="wide"><img src="../../assets/img/vool/g-2.png" alt="Viskas per Wi-Fi" loading="lazy"><figcaption>Viskas per Wi-Fi</figcaption></figure>
 </div>
@@ -77,6 +84,8 @@
 <tr><td>3, 4</td><td>GND</td></tr>
 <tr><td>5</td><td>DI1</td></tr>
 </tbody></table></div>
+<div class="shots"><figure><img src="../../assets/img/vool/v-skait.png" alt="Skaitiklio prijungimas per Modbus" loading="lazy"><figcaption>Skaitiklio prijungimas per Modbus</figcaption></figure>
+</div>
 <h2 id="d6">Prisijungimas prie LMC</h2>
 <ul>
 <li><b>Pagaminti po 2025 m. rugpjūčio:</b> laikyk Bluetooth mygtuką bent 1 sekundę, kol ryšio lemputė taps mėlyna, ir junkis programėle.</li>
@@ -97,7 +106,21 @@
 <div class="shots"><figure><img src="../../assets/img/vool/g-15.png" alt="LMC nustatymai programėlėje" loading="lazy"><figcaption>LMC nustatymai programėlėje</figcaption></figure>
 </div>
 <p>Galios valdymas veikia ir be interneto.</p>
-<div class="src">Parengta pagal gamintojo dokumentaciją. Jei gidas ir gamintojo instrukcija skiriasi, vadovaukis instrukcija, pridėta prie tavo stotelės.<br>Gamintojo dokumentai: <a href="https://support.vool.com/en/articles/8259989-installation-guide-vool-charger">VOOL stotelės montavimas (EN)</a> · <a href="https://vairema.lt/wp-content/uploads/vool-charger_installation_manual-web-eng-apr24.pdf">Montavimo instrukcija PDF (EN)</a> · <a href="https://support.vool.com/en/articles/8304769-vool-lmc-installation-guide">LMC montavimas (EN)</a> · <a href="https://ikrautas.lt/produktas/vool-lmc-basic-dinaminis-valdiklis/">LMC valdiklis parduotuvėje</a> · <a href="https://support.vool.com/en/articles/11374455-vool-user-roles-and-permissions">Vaidmenys ir teisės (EN)</a></div>
+<p>Prijungęs LMC prie interneto, palik jį įjungtą bent 15 minučių: per tą laiką jis atsinaujina.</p>
+<h2 id="d8">LMC lemputės</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Lemputė</th><th scope="col">Kaip mirksi</th><th scope="col">Reikšmė</th></tr></thead><tbody>
+<tr><td>LED1</td><td>Šviečia</td><td>Yra maitinimas</td></tr>
+<tr><td>LED2</td><td>Lėtai pulsuoja</td><td>Viskas gerai</td></tr>
+<tr><td>LED2</td><td>Lėtai mirksi</td><td>Įspėjimas</td></tr>
+<tr><td>LED2</td><td>Greitai mirksi</td><td>Gedimas</td></tr>
+<tr><td>LED3</td><td>Du trumpi blyksniai kas 2 s</td><td>Stotelių nerasta</td></tr>
+<tr><td>LED3</td><td>Lėtai, kas sekundę</td><td>Laukia</td></tr>
+<tr><td>LED3</td><td>Greitai</td><td>Valdo įkrovimą</td></tr>
+</tbody></table></div>
+<div class="shots"><figure><img src="../../assets/img/vool/v-led.png" alt="LMC lemputės" loading="lazy"><figcaption>LMC lemputės</figcaption></figure>
+</div>
+<p>CAN jungties geltona lemputė reiškia, kad ryšys yra, o žalia blyksi keičiantis duomenims.</p>
+<div class="src">Parengta pagal gamintojo dokumentaciją. Jei gidas ir gamintojo instrukcija skiriasi, vadovaukis instrukcija, pridėta prie tavo stotelės.<br>Gamintojo dokumentai: <a href="https://support.vool.com/en/articles/8259989-installation-guide-vool-charger">VOOL stotelės montavimas (EN)</a> · <a href="https://vairema.lt/wp-content/uploads/vool-charger_installation_manual-web-eng-apr24.pdf">Montavimo instrukcija PDF (EN)</a> · <a href="https://support.vool.com/en/articles/10256983-lithuanian-manuals-installation-guide">VOOL instrukcijos lietuviškai</a> · <a href="https://support.vool.com/en/articles/8304769-vool-lmc-installation-guide">LMC montavimas (EN)</a> · <a href="https://ikrautas.lt/produktas/vool-lmc-basic-dinaminis-valdiklis/">LMC valdiklis parduotuvėje</a> · <a href="https://support.vool.com/en/articles/11374455-vool-user-roles-and-permissions">Vaidmenys ir teisės (EN)</a></div>
 <div class="next"><a class="btn" href="klaidos.html">Kitas gidas: Klaidų kodai ir indikatoriai</a><a class="btn btn-l" href="index.html">Visi šios stotelės gidai</a></div>
 </article></div></div>
 </main>

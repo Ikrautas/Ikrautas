@@ -27,7 +27,7 @@
 <div class="head"><div class="crumbs"><a href="../../index.html">Gidai</a> / <a href="../index.html">Montuotojui</a> / <a href="index.html">NexBlue Edge 2 / Delta</a></div>
 <h1>Galios valdymas su Zen</h1><p class="lead">Zen matuoklio prijungimas prie skaitiklio, vieta, šviesos, susiejimas ir klaida „Fallback waiting“.</p></div>
 <div class="guide">
-<aside class="toc"><b>Šiame gide</b><ol><li><a href="#d1">Kokį matavimo būdą rinktis</a></li><li><a href="#d2">Kabelio ilgis</a></li><li><a href="#d3">Montavimas</a></li><li><a href="#d4">Zen 2 ir Zen Pro su srovės jutikliais</a></li><li><a href="#d5">Zen šviesos</a></li><li><a href="#d6">Patikra</a></li><li><a href="#d7">Klaida „Fallback waiting“</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Spausdinti</button></aside>
+<aside class="toc"><b>Šiame gide</b><ol><li><a href="#d1">Kokį matavimo būdą rinktis</a></li><li><a href="#d2">Kabelio ilgis</a></li><li><a href="#d3">Montavimas</a></li><li><a href="#d4">Zen 2 ir Zen Pro su srovės jutikliais</a></li><li><a href="#d5">Zen šviesos</a></li><li><a href="#d6">Patikra</a></li><li><a href="#d7">Įkrovimo režimai su saulės elektrine</a></li><li><a href="#d8">Klaida „Fallback waiting“</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Spausdinti</button></aside>
 <article class="body">
 <h2 id="d1">Kokį matavimo būdą rinktis</h2>
 <p>Zen matuoklio vaizdai originalioje instrukcijoje: <a href="https://cdn.shopify.com/s/files/1/0686/5276/1363/files/Manual_NexBlue_Zen_Smart_meter.pdf#page=8">jungimas prie skaitiklio, 8 psl.</a>, <a href="https://cdn.shopify.com/s/files/1/0686/5276/1363/files/Manual_NexBlue_Zen_Smart_meter.pdf#page=9">vieta skydelyje, 9 psl.</a></p>
@@ -78,6 +78,10 @@
 <figure class="wide"><img src="../../assets/img/nexblue/z6.png" alt="Su saulės elektrine" loading="lazy"><figcaption>Su saulės elektrine</figcaption></figure>
 </div>
 <div class="note warn">Vienfaziame tinkle L2 ir L3 jutikliai nenaudojami.</div>
+<h3>Zen nustatymas programėlėje</h3>
+<div class="shots"><figure class="wide"><img src="../../assets/img/nexblue/p-zen1.jpg" alt="Tinklas: Wi-Fi arba Ethernet" loading="lazy"><figcaption>Tinklas: Wi-Fi arba Ethernet</figcaption></figure>
+<figure class="wide"><img src="../../assets/img/nexblue/p-zen2.jpg" alt="Fazės, jutiklių tipas ir saulės elektrinė" loading="lazy"><figcaption>Fazės, jutiklių tipas ir saulės elektrinė</figcaption></figure>
+</div>
 <h2 id="d5">Zen šviesos</h2>
 <div class="tbl"><table><thead><tr><th scope="col">Šviesa</th><th scope="col">Reikšmė</th></tr></thead><tbody>
 <tr><td><span class="led blue"></span> Mėlyna</td><td>Veikia</td></tr>
@@ -87,7 +91,15 @@
 </tbody></table></div>
 <h2 id="d6">Patikra</h2>
 <p>Įjunk galingą prietaisą ir stebėk, ar programėlėje kyla namo srovė ir mažėja įkrovimo srovė. Vienoje vietoje galima valdyti iki 5 Edge 2 stotelių, Delta – be ribos.</p>
-<h2 id="d7">Klaida „Fallback waiting“</h2>
+<h2 id="d7">Įkrovimo režimai su saulės elektrine</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Režimas</th><th scope="col">Kaip veikia</th></tr></thead><tbody>
+<tr><td><b>Dynamic load balance</b></td><td>Krauna kuo greičiau, kiek leidžia įvadas</td></tr>
+<tr><td><b>Solar surplus only</b></td><td>Krauna tik saulės pertekliumi. Jei jo mažiau nei 6 A, sustoja ir vėliau tęsia</td></tr>
+<tr><td><b>Solar surplus first</b></td><td>Krauna saulės pertekliumi, o kai jo mažiau nei 6 A, trūkumą ima iš tinklo</td></tr>
+</tbody></table></div>
+<div class="shots"><figure><img src="../../assets/img/nexblue/p-sol.jpg" alt="Režimo pasirinkimas programėlėje" loading="lazy"><figcaption>Režimo pasirinkimas programėlėje</figcaption></figure>
+</div>
+<h2 id="d8">Klaida „Fallback waiting“</h2>
 <p>Stotelė negauna duomenų iš Zen, todėl saugumo sumetimais neįkrauna.</p>
 <ul>
 <li>Viena stotelė su vienu Zen gali veikti ir be interneto, jei įrenginiai netoli vienas kito (atviroje vietoje iki 50 m).</li>
@@ -95,6 +107,8 @@
 <li>Jei ryšio greitai atkurti nepavyks: sumažink stotelės srovę tiek, kad įvadas atlaikytų blogiausiu atveju, tada objekto skiltyje <b>Operator</b> pasirink <b>NexBlue</b> vietoj <b>NexBlue Zen</b>. Sutvarkęs Zen, grąžink nustatymus.</li>
 </ul>
 <div class="note warn">Išjungus Zen, pastato srovės niekas neriboja. Srovę parink įvertinęs visus namo prietaisus.</div>
+<div class="shots"><figure class="wide"><img src="../../assets/img/nexblue/p-fb.jpg" alt="Operator: NexBlue ir Activate the operator" loading="lazy"><figcaption>Operator: NexBlue ir Activate the operator</figcaption></figure>
+</div>
 <div class="src">Parengta pagal gamintojo dokumentaciją. Jei gidas ir gamintojo instrukcija skiriasi, vadovaukis instrukcija, pridėta prie tavo stotelės.<br>Gamintojo dokumentai: <a href="https://drive.google.com/file/d/14b_6vH6Hz8y19gpx9ypEIzjiepvJ1x-t/view">Montavimo ir naudojimo instrukcija V2.0</a> · <a href="https://nexblue.com/pages/document-and-manuals">Visi NexBlue dokumentai</a> · <a href="https://nexblue.com/pages/rcd-technical-guide">Nuotėkio apsaugos gidas (EN)</a> · <a href="https://cdn.shopify.com/s/files/1/0686/5276/1363/files/Manual_NexBlue_Zen_Smart_meter.pdf">Zen matuoklio instrukcija (EN)</a> · <a href="https://youtu.be/teCiGitxnjg">Vaizdo gidas montuotojui</a> · <a href="https://nexblue.com/apps/hc">NexBlue pagalbos centras (EN)</a></div>
 <div class="next"><a class="btn" href="klaidos.html">Kitas gidas: Būsenos ir gedimai</a><a class="btn btn-l" href="index.html">Visi šios stotelės gidai</a></div>
 </article></div></div>

@@ -27,7 +27,7 @@
 <div class="head"><div class="crumbs"><a href="../../index.html">Руководства</a> / <a href="../index.html">Монтажнику</a> / <a href="index.html">VOOL</a></div>
 <h1>Монтаж и настройка контроллера LMC</h1><p class="lead">Динамическое управление мощностью: трансформаторы, связь CAN со станцией, варианты подключения и автонастройка.</p></div>
 <div class="guide">
-<aside class="toc"><b>Содержание</b><ol><li><a href="#d1">Что понадобится</a></li><li><a href="#d2">Монтаж</a></li><li><a href="#d3">Связь со станцией (CAN)</a></li><li><a href="#d4">Какой вариант подключения выбрать</a></li><li><a href="#d5">Счётчик по Modbus</a></li><li><a href="#d6">Подключение к LMC</a></li><li><a href="#d7">Настройки объекта</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Печать</button></aside>
+<aside class="toc"><b>Содержание</b><ol><li><a href="#d1">Что понадобится</a></li><li><a href="#d2">Монтаж</a></li><li><a href="#d3">Связь со станцией (CAN)</a></li><li><a href="#d4">Какой вариант подключения выбрать</a></li><li><a href="#d5">Счётчик по Modbus</a></li><li><a href="#d6">Подключение к LMC</a></li><li><a href="#d7">Настройки объекта</a></li><li><a href="#d8">Индикаторы LMC</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Печать</button></aside>
 <article class="body">
 <h2 id="d1">Что понадобится</h2>
 <div class="tbl"><table><thead><tr><th scope="col">Часть</th><th scope="col">Требование</th></tr></thead><tbody>
@@ -38,7 +38,12 @@
 </tbody></table></div>
 <p>Трансформаторы выбирайте по току ввода и толщине кабеля <b>с изоляцией</b>.</p>
 <h2 id="d2">Монтаж</h2>
-<p>Изображения подключения – в <a href="https://support.vool.com/en/articles/8304769-vool-lmc-installation-guide">руководстве по монтажу VOOL LMC (EN)</a>.</p>
+<div class="shots"><figure><img src="../../../assets/img/vool/v-lmc.jpg" alt="Контроллер LMC и его части" loading="lazy"><figcaption>Контроллер LMC и его части</figcaption></figure>
+<figure><img src="../../../assets/img/vool/v-din.png" alt="LMC на DIN-рейке" loading="lazy"><figcaption>LMC на DIN-рейке</figcaption></figure>
+<figure><img src="../../../assets/img/vool/v-lgn3.png" alt="Три фазы" loading="lazy"><figcaption>Три фазы</figcaption></figure>
+<figure><img src="../../../assets/img/vool/v-lgn1.png" alt="Одна фаза" loading="lazy"><figcaption>Одна фаза</figcaption></figure>
+</div>
+<p>Порядок клемм питания LMC: PE, N, L3, L2, L1. В однофазной сети – PE, N и L1.</p>
 <ol>
 <li>Отключите питание и установите LMC на DIN-рейку.</li>
 <li>Подключите L1, L2, L3, N и PE через автомат 6 А.</li>
@@ -46,6 +51,8 @@
 <li>Трансформаторы наденьте на ввод L1, L2, L3. Стрелка должна указывать от сети к зданию.</li>
 <li>Антенны выведите из металлического щита, ставьте вертикально, между ними оставьте не менее 20 см.</li>
 </ol>
+<div class="shots"><figure><img src="../../../assets/img/vool/v-ct.png" alt="Трансформаторы на проводах ввода" loading="lazy"><figcaption>Трансформаторы на проводах ввода</figcaption></figure>
+</div>
 <div class="note warn">Никогда не отсоединяйте трансформатор от LMC, пока он надет на провод под током.</div>
 <h2 id="d3">Связь со станцией (CAN)</h2>
 <ol>
@@ -53,7 +60,7 @@
 <li>Несколько станций соединяйте последовательно.</li>
 <li>В последней станции включите оконечный резистор линии.</li>
 </ol>
-<div class="shots"><figure class="wide"><img src="../../../assets/img/vool/g-5.png" alt="Концевой резистор в гнезде станции" loading="lazy"><figcaption>Концевой резистор в гнезде станции</figcaption></figure>
+<div class="shots"><figure class="wide"><img src="../../../assets/img/vool/g-5.jpg" alt="Концевой резистор в гнезде станции" loading="lazy"><figcaption>Концевой резистор в гнезде станции</figcaption></figure>
 </div>
 <h2 id="d4">Какой вариант подключения выбрать</h2>
 <div class="tbl"><table><thead><tr><th scope="col">Вариант</th><th scope="col">Когда подходит</th></tr></thead><tbody>
@@ -65,7 +72,7 @@
 </tbody></table></div>
 <p>В рекомендуемом варианте в настройках станции источник OCPP – «LMC». Станция, потерявшая связь с LMC, в управлении мощностью больше не участвует.</p>
 <div class="shots"><figure class="wide"><img src="../../../assets/img/vool/g-3.png" alt="По CAN, интернет только у LMC" loading="lazy"><figcaption>По CAN, интернет только у LMC</figcaption></figure>
-<figure class="wide"><img src="../../../assets/img/vool/g-4.png" alt="По CAN, у станций свой Wi-Fi или 4G" loading="lazy"><figcaption>По CAN, у станций свой Wi-Fi или 4G</figcaption></figure>
+<figure class="wide"><img src="../../../assets/img/vool/g-4.jpg" alt="По CAN, у станций свой Wi-Fi или 4G" loading="lazy"><figcaption>По CAN, у станций свой Wi-Fi или 4G</figcaption></figure>
 <figure class="wide"><img src="../../../assets/img/vool/g-1.png" alt="Всё кабелями через роутер" loading="lazy"><figcaption>Всё кабелями через роутер</figcaption></figure>
 <figure class="wide"><img src="../../../assets/img/vool/g-2.png" alt="Всё по Wi-Fi" loading="lazy"><figcaption>Всё по Wi-Fi</figcaption></figure>
 </div>
@@ -77,6 +84,8 @@
 <tr><td>3, 4</td><td>GND</td></tr>
 <tr><td>5</td><td>DI1</td></tr>
 </tbody></table></div>
+<div class="shots"><figure><img src="../../../assets/img/vool/v-skait.png" alt="Подключение счётчика по Modbus" loading="lazy"><figcaption>Подключение счётчика по Modbus</figcaption></figure>
+</div>
 <h2 id="d6">Подключение к LMC</h2>
 <ul>
 <li><b>Выпущенные после августа 2025 г.:</b> удерживайте кнопку Bluetooth не менее 1 секунды, пока индикатор связи не станет синим, и подключайтесь в приложении.</li>
@@ -97,7 +106,21 @@
 <div class="shots"><figure><img src="../../../assets/img/vool/g-15.png" alt="Настройки LMC в приложении" loading="lazy"><figcaption>Настройки LMC в приложении</figcaption></figure>
 </div>
 <p>Управление мощностью работает и без интернета.</p>
-<div class="src">Подготовлено по документации производителя. При расхождениях руководствуйтесь инструкцией, приложенной к вашей станции.<br>Документы производителя: <a href="https://support.vool.com/en/articles/8259989-installation-guide-vool-charger">Монтаж станции VOOL (EN)</a> · <a href="https://vairema.lt/wp-content/uploads/vool-charger_installation_manual-web-eng-apr24.pdf">Инструкция по монтажу PDF (EN)</a> · <a href="https://support.vool.com/en/articles/8304769-vool-lmc-installation-guide">Монтаж LMC (EN)</a> · <a href="https://ikrautas.lt/produktas/vool-lmc-basic-dinaminis-valdiklis/">Контроллер LMC в магазине</a> · <a href="https://support.vool.com/en/articles/11374455-vool-user-roles-and-permissions">Роли и права (EN)</a></div>
+<p>Подключив LMC к интернету, оставьте его включённым не менее 15 минут: за это время он обновится.</p>
+<h2 id="d8">Индикаторы LMC</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Индикатор</th><th scope="col">Как мигает</th><th scope="col">Значение</th></tr></thead><tbody>
+<tr><td>LED1</td><td>Горит</td><td>Есть питание</td></tr>
+<tr><td>LED2</td><td>Медленно пульсирует</td><td>Всё в порядке</td></tr>
+<tr><td>LED2</td><td>Медленно мигает</td><td>Предупреждение</td></tr>
+<tr><td>LED2</td><td>Быстро мигает</td><td>Неисправность</td></tr>
+<tr><td>LED3</td><td>Две короткие вспышки каждые 2 с</td><td>Станции не найдены</td></tr>
+<tr><td>LED3</td><td>Медленно, раз в секунду</td><td>Ожидает</td></tr>
+<tr><td>LED3</td><td>Быстро</td><td>Управляет зарядкой</td></tr>
+</tbody></table></div>
+<div class="shots"><figure><img src="../../../assets/img/vool/v-led.png" alt="Индикаторы LMC" loading="lazy"><figcaption>Индикаторы LMC</figcaption></figure>
+</div>
+<p>Жёлтый индикатор разъёма CAN означает, что связь есть, а зелёный мигает при обмене данными.</p>
+<div class="src">Подготовлено по документации производителя. При расхождениях руководствуйтесь инструкцией, приложенной к вашей станции.<br>Документы производителя: <a href="https://support.vool.com/en/articles/8259989-installation-guide-vool-charger">Монтаж станции VOOL (EN)</a> · <a href="https://vairema.lt/wp-content/uploads/vool-charger_installation_manual-web-eng-apr24.pdf">Инструкция по монтажу PDF (EN)</a> · <a href="https://support.vool.com/en/articles/10256983-lithuanian-manuals-installation-guide">Инструкции VOOL на литовском</a> · <a href="https://support.vool.com/en/articles/8304769-vool-lmc-installation-guide">Монтаж LMC (EN)</a> · <a href="https://ikrautas.lt/produktas/vool-lmc-basic-dinaminis-valdiklis/">Контроллер LMC в магазине</a> · <a href="https://support.vool.com/en/articles/11374455-vool-user-roles-and-permissions">Роли и права (EN)</a></div>
 <div class="next"><a class="btn" href="klaidos.html">Следующее руководство: Коды ошибок и индикаторы</a><a class="btn btn-l" href="index.html">Все руководства для станции</a></div>
 </article></div></div>
 </main>

@@ -38,9 +38,9 @@ Varžtai 5×50 mm (T20) ir kaiščiai 8×40 mm – po 4 vnt., kabelio laikikliai
 3. Nupjauk sandarinimo kamštį pagal kabelio skersmenį.
 4. Pritvirtink nugarėlę 4 varžtais 120–170 cm aukštyje.
 5. Įvesk kabelį per kamštį ir užspausk laikikliu.
-![Kabelio įvadai: rekomenduojamas 1](nexblue/2.png)
-![Nugarėlės tvirtinimas](nexblue/3.png)
-![Kabelis per kamštį ir laikiklis](nexblue/4.png)
+![Kabelio įvadai: rekomenduojamas 1](nexblue/2.jpg)
+![Nugarėlės tvirtinimas](nexblue/3.jpg)
+![Kabelis per kamštį ir laikiklis](nexblue/4.jpg)
 ![Priekinės dalies nuėmimas](nexblue/1.png wide)
 ## Maitinimo prijungimas
 Prijungimo vaizdai yra originalioje [NexBlue instrukcijoje V2.0](https://drive.google.com/file/d/14b_6vH6Hz8y19gpx9ypEIzjiepvJ1x-t/view), visa eiga parodyta [NexBlue vaizdo įraše](https://youtu.be/teCiGitxnjg).
@@ -50,13 +50,13 @@ Nuimk ne daugiau kaip 12 mm izoliacijos. Lanksčiam laidui naudok antgalius. Pri
 | TN / TT, 1 fazė | PE, –, –, L1, N |
 | IT, 3 fazės | PE, –, L2, L1, L3 |
 | IT, 1 fazė | PE, –, –, L1, L3 |
-![Gnybtai: TN/TT 3 ir 1 fazė, IT 3 ir 1 fazė](nexblue/5.png wide)
+![Gnybtai: TN/TT 3 ir 1 fazė, IT 3 ir 1 fazė](nexblue/5.jpg wide)
 !! Jei stotelės kelios, visose nugarėlėse fazių seka turi sutapti su skydelio seka. Kitaip galios valdymas veiks klaidingai.
 ## Ryšio kabeliai (jei reikia)
 - LAN kabelį įvesk per atskirą apatinį kamštį ir įkišk į RJ45 lizdą.
 - Daugiafunkcis kištukas skirtas laidiniams transformatoriams, apkrovos atjungimui ir RS-485. Laidai 0,2–0,5 mm², su antgaliais. Kištukas į komplektą įeina ne visur.
 ![Ryšio kabelio kelias ir jungtys](nexblue/6.png wide)
-![Daugiafunkcio kištuko kontaktai](nexblue/7.png wide)
+![Daugiafunkcio kištuko kontaktai](nexblue/7.jpg wide)
 ## Uždarymas
 1. Dar kartą patikrink laidus.
 2. Uždėk priekinę dalį ir pastumk **į dešinę**, kol neliks tarpų.
@@ -75,28 +75,69 @@ Oranžinė pulsuojanti šviesa reiškia, kad stotelė dar nesukonfigūruota – 
 1. Sukurk naują objektą (**Location**) arba pasirink esamą.
 2. Įvesk pagrindinį saugiklį (**main fuse**). Ši riba galioja visoms objekto stotelėms kartu.
 3. Sukurk grandinę ir įvesk stotelės linijos automato nominalą.
+4. **Main fuse limit** – kiek procentų įvado gali naudoti visos stotelės kartu. **Fallback current** – srovė, kuria stotelės krauna, jei nepasiekia NexBlue debesies.
+![Objektas: adresas, kategorija, šalis](nexblue/p-loc1.png)
+![Įvado saugiklis ir jo riba](nexblue/p-loc2.png)
+![Grandinės automatas ir didžiausia srovė](nexblue/p-circ.png)
 ## 2. Stotelė ir internetas
 1. Spausk pridėti, nuskenuok QR kodą arba pasirink **Add Manually**.
 2. Įvesk PIN.
 3. Pasirink Wi-Fi (2,4 GHz) ir įvesk slaptažodį.
 4. Jei Wi-Fi silpnas ar jo nėra, praleisk žingsnį (**configure Wi-Fi later**). Tada stotelė naudos integruotą 4G eSIM.
 ?? Jei Wi-Fi nustatytas, stotelė jo laikosi, net kai signalas silpnas. Vėliau į 4G perjungsi portale: stotelės skiltis **General**, tinklo pirmumas.
+![Locations, objektas ir Add new product](nexblue/p-add1.png wide)
+![Produktas, QR kodas arba serijos numeris ir PIN](nexblue/p-add2.jpg wide)
+![Configure Wi-Fi later – liks 4G](nexblue/p-4g1.png)
+![Portale: Network priority, Wi-Fi arba 4G](nexblue/p-4g2.png wide)
 ## 3. Fazių seka ir kontrolinis sąrašas
 1. Nustatyk fazių seką taip, kaip laidai prijungti iš tikrųjų.
 2. Jei nori, užpildyk įrengimo sąrašą programėlėje: skydelis, nugarėlė, stotelė. Prie kiekvienos dalies galima pridėti nuotrauką.
 3. Jei montuoji Zen matuoklį, pridėk jį prie to paties objekto. Žiūrėk [galios valdymo gidą](dlm-zen.html).
+![Fazių seka: pasirink taip, kaip prijungta](nexblue/p-phase.png wide)
+Įrengimo sąrašas ([Installation Checklist](https://nexblue.com/apps/hc/nexblue-partner-app/installation-checklist)) neprivalomas. Jį rasi pridėjęs stotelę, mygtuku **Review installation checklist**.
+| Dalis | Ką pažymėti |
+| **Distribution box** (skydelis) | Tinkamas automatas ir A tipo nuotėkio relė, įžeminimas pagal vietos taisykles, programėlėje įvestas grandinės nominalas |
+| **Backplate** (nugarėlė) | Pritvirtinta keturiais varžtais prie vertikalios sienos, nenaudojami kabelių įvadai užkimšti |
+| **Charger** (stotelė) | Priekinė dalis užsidariusi be tarpų, abu apsauginiai varžtai apačioje priveržti, lipdukas nuimtas |
+![Skydelis](nexblue/p-ch1.png)
+![Nugarėlė](nexblue/p-ch2.png)
+![Stotelė](nexblue/p-ch3.png)
 ## 4. Nuotėkio apsaugos testas
 1. Stotelės nustatymuose apačioje pasirink **RCD test**.
 2. Kai programėlė paprašo, paspausk mygtuką stotelės apačioje.
 3. Palauk 3–10 sekundžių, kol pasirodys rezultatas.
+![RCD test nustatymuose](nexblue/p-rcd1.png)
+![Mygtukas stotelės apačioje](nexblue/p-rcd2.jpg)
+![Testas pavyko](nexblue/p-rcd3.png)
 ## 5. Perdavimas savininkui
 | Būdas | Kaip |
 | QR kodas vietoje | **Finish and transfer ownership → Transfer by QR code**. Savininkas nuskenuoja programėle **myNexBlue** |
 | El. paštu | **Transfer by email**. Savininkas gaus QR kodą laiške |
 | Vėliau | Skiltyje **Locations** prie objekto spausk **Transfer** |
 Prieš perduodamas atlik bandomąjį įkrovimą. PIN kodą palik savininkui.
+![QR kodu arba el. paštu](nexblue/p-own1.png)
+![QR kodas savininkui](nexblue/p-own2.png)
+![Vėliau: Locations → Transfer](nexblue/p-own3.png)
+## 6. Objekto perdavimas kitam savininkui
+Prireiks, kai parduodamas namas arba įmonėje keičiasi atsakingas asmuo. Stotelės iš naujo konfigūruoti nereikia.
+1. Skiltyje **Locations** atidaryk objektą ir viršuje dešinėje spausk tris taškus.
+2. Pasirink **Manage ownership**.
+3. Pasirink, ką daryti su įkrovimo istorija: **Transfer and delete data** (ištrinti) arba **Transfer and keep data** (palikti).
+4. Įvesk naujo savininko el. paštą ir spausk **Continue**.
+5. Naujas savininkas programėlėje **myNexBlue** priima objektą.
+![Objektas ir Manage ownership](nexblue/p-xf1.jpg wide)
+![Duomenys, el. paštas ir patvirtinimas](nexblue/p-xf2.jpg wide)
+!! Ištrintos istorijos grąžinti nepavyks. Privačiam namui dažniausiai tinka ištrinti, įmonei – palikti.
+Kol naujas savininkas objekto nepriima, jį mato ankstesnis. Priėmus, ankstesnis prieigos nebeturi. Šaltinis: [NexBlue pagalbos centras (EN)](https://nexblue.com/apps/hc/nexblue-partner-app/how-to-transfer-a-location-between-end-users).
 ## Nuotolinė priežiūra
 Stoteles, jų būseną, klaidas ir pamirštą PIN matysi portale [partner.nexblue.com](https://partner.nexblue.com). Objektą kolegai pasidalysi per **Permissions → Invite partner**.
+| Ką padaryti | Kur portale |
+| Pakeisti įvado saugiklį | **Locations → Details → Circuits → Main fuse**. Visos objekto stotelės turi būti prisijungusios |
+| Rasti pamirštą PIN | **Products → Chargers**, ieškok pagal serijos numerį, skiltis **General** |
+| Grąžinti gamyklinius nustatymus | Stotelės skiltis **General → Operations → Delete** |
+![Įvado saugiklio keitimas](nexblue/p-fuse.png wide)
+![PIN vieta, čia uždengtas](nexblue/p-pin.png wide)
+!! **Delete** atšaukti negalima, po jo stotelę reikės konfigūruoti iš naujo.
 ## Įmonės tinklas
 Jei stotelė įmonės tinkle nerodoma kaip prisijungusi, IT skyrius turi leisti išeinantį ryšį: TCP 443, TCP 8883, TCP 8888, UDP 53 ir ICMP (ping). Įeinančių prievadų nereikia.
 
@@ -141,6 +182,9 @@ Jei po 120 sekundžių šviesa neužsidega, skaitiklio maitinimo nepakanka: prij
 ![Viena fazė](nexblue/z5.png wide)
 ![Su saulės elektrine](nexblue/z6.png wide)
 !! Vienfaziame tinkle L2 ir L3 jutikliai nenaudojami.
+### Zen nustatymas programėlėje
+![Tinklas: Wi-Fi arba Ethernet](nexblue/p-zen1.jpg wide)
+![Fazės, jutiklių tipas ir saulės elektrinė](nexblue/p-zen2.jpg wide)
 ## Zen šviesos
 | Šviesa | Reikšmė |
 | ((blue)) Mėlyna | Veikia |
@@ -149,12 +193,19 @@ Jei po 120 sekundžių šviesa neužsidega, skaitiklio maitinimo nepakanka: prij
 | ((red)) Raudona | Klaida |
 ## Patikra
 Įjunk galingą prietaisą ir stebėk, ar programėlėje kyla namo srovė ir mažėja įkrovimo srovė. Vienoje vietoje galima valdyti iki 5 Edge 2 stotelių, Delta – be ribos.
+## Įkrovimo režimai su saulės elektrine
+| Režimas | Kaip veikia |
+| **Dynamic load balance** | Krauna kuo greičiau, kiek leidžia įvadas |
+| **Solar surplus only** | Krauna tik saulės pertekliumi. Jei jo mažiau nei 6 A, sustoja ir vėliau tęsia |
+| **Solar surplus first** | Krauna saulės pertekliumi, o kai jo mažiau nei 6 A, trūkumą ima iš tinklo |
+![Režimo pasirinkimas programėlėje](nexblue/p-sol.jpg)
 ## Klaida „Fallback waiting“
 Stotelė negauna duomenų iš Zen, todėl saugumo sumetimais neįkrauna.
 - Viena stotelė su vienu Zen gali veikti ir be interneto, jei įrenginiai netoli vienas kito (atviroje vietoje iki 50 m).
 - Kelioms stotelėms Zen internetas būtinas. Grąžink Wi-Fi arba LAN ryšį.
 - Jei ryšio greitai atkurti nepavyks: sumažink stotelės srovę tiek, kad įvadas atlaikytų blogiausiu atveju, tada objekto skiltyje **Operator** pasirink **NexBlue** vietoj **NexBlue Zen**. Sutvarkęs Zen, grąžink nustatymus.
 !! Išjungus Zen, pastato srovės niekas neriboja. Srovę parink įvertinęs visus namo prietaisus.
+![Operator: NexBlue ir Activate the operator](nexblue/p-fb.jpg wide)
 
 @guide m klaidos = Būsenos ir gedimai :: Stotelės šviesos reikšmės ir pirmi patikros žingsniai.
 ## Stotelės šviesa
@@ -180,6 +231,11 @@ Nuotėkio apsaugą stotelė pasitikrina pati prieš kiekvieną įkrovimą arba b
 ## Pirmas kartas
 1. Įsidiek programėlę **myNexBlue** ir susikurk paskyrą.
 2. Priimk montuotojo perduotą stotelės nuosavybę.
+3. Programėlėje spausk **Add new product → Accept from installer** ir nuskaityk QR kodą iš montuotojo telefono arba laiško.
+![Add new product](nexblue/u-acc1.png)
+![Accept from installer](nexblue/u-acc2.png)
+![Objekto kodas ir patvirtinimas](nexblue/u-acc3.png)
+Lipdukas su QR kodu ant pačios stotelės skirtas montuotojui, jo skenuoti nereikia. Kitas funkcijas rasi [programėlės gide](programele.html).
 ## Kaip pradėti
 1. Įkišk kabelį į stotelę ir automobilį.
 2. Pradėk pasirinktu būdu: programėle, RFID kortele iš komplekto arba automatiškai, jei taip nustatyta.
@@ -192,6 +248,60 @@ Nuotėkio apsaugą stotelė pasitikrina pati prieš kiekvieną įkrovimą arba b
 Stotelė turi integruotą 4G, todėl be Wi-Fi ryšys dažniausiai lieka.
 ## Priežiūra
 Valyk drėgna mikropluošto šluoste ir švelniu valikliu. Nenaudok alkoholio, tirpiklių ir vandens srovės.
+
+@guide n programele = Programėlė myNexBlue :: Wi-Fi, tvarkaraštis, kortelės, bendrinimas, srovė, kabelio užraktas ir perdavimas naujam savininkui.
+## Wi-Fi
+Skiltyje **Dashboard** spausk krumpliaratį, tada **Network**, pasirink tinklą ir įvesk slaptažodį.
+![Nustatymai, Network, tinklas](nexblue/u-wifi.png wide)
+## Tvarkaraštis
+1. Spausk **Schedule → Create a schedule**.
+2. Nustatyk pradžią, pabaigą ir savaitės dienas.
+3. Spausk **Save schedule**. Ištrinsi pabraukęs įrašą į kairę.
+?? Jei stotelė neprisijungusi prie interneto, prieik arčiau – programėlė susijungs per Bluetooth.
+![Schedule](nexblue/u-sch1.png)
+![Create a schedule](nexblue/u-sch2.png)
+![Laikas ir dienos](nexblue/u-sch3.png)
+## Įkrovimo srovė ir fazės
+Srovė: krumpliaratis → **Max charging current** → **Save**. Viena fazė: krumpliaratis → **Phase charging → Single-phase**.
+![Max charging current](nexblue/u-cur1.png)
+![Srovės pasirinkimas](nexblue/u-cur2.png)
+![Trys fazės arba viena](nexblue/u-one.png)
+## Kabelio užraktas
+Krumpliaratis → **Cable lock mode**. **Always locked** laiko kabelį stotelėje nuolat, **Lock while charging** – tik įkraunant. Vienam kartui atrakinsi spynos ženklu.
+![Cable lock mode](nexblue/u-lock1.jpg wide)
+![Atrakinti vienam kartui](nexblue/u-lock2.png)
+## RFID kortelės
+1. Krumpliaratis → **RFID card → Add card**.
+2. Pasirink tipą: **Admin** valdo visus įkrovimus, **Guest** – tik savo.
+3. Priglausk kortelę prie kairiojo viršutinio stotelės kampo ir spausk **Save**.
+Kortelė priskiriama vienai stotelei, bet tą pačią gali pridėti prie kelių. Tinka ir kitos ISO 14443 kortelės.
+![RFID card, Add card, kortelės tipas](nexblue/u-rf1.jpg wide)
+![Skenavimas ir išsaugojimas](nexblue/u-rf2.png wide)
+## Bendrinimas su kitu žmogumi
+1. Kitas žmogus susikuria **myNexBlue** paskyrą.
+2. Viršuje dešinėje spausk bendrinimo ženklą, tada **Share charger**.
+3. Įvesk to žmogaus el. paštą ir spausk **Continue**.
+Prieigą panaikinsi tame pačiame lange: pabrauk įrašą į kairę ir spausk ištrinti.
+![Bendrinimo ženklas](nexblue/u-sh1.png)
+![Share charger](nexblue/u-sh2.png)
+![El. paštas](nexblue/u-sh3.png)
+## Šviesos ryškumas
+Krumpliaratis → **LED brightness**.
+![LED brightness](nexblue/u-led.jpg wide)
+## Ataskaita
+1. Viršuje kairėje spausk grafiko ženklą.
+2. Pasirink **Custom** ir nurodyk datas.
+3. Spausk **Export to file**.
+Ataskaitas PDF ir „Excel“ formatu gausi portale [my.nexblue.com](https://my.nexblue.com), objekto skiltyje **Consumption**.
+![Grafikas, Custom, Export to file](nexblue/u-exp1.jpg wide)
+## Persikraustai? Perduok stotelę
+1. Skiltyje **Locations** atidaryk objektą ir spausk tris taškus viršuje.
+2. Pasirink **Manage ownership**.
+3. Pasirink **Transfer and delete data** (istorija ištrinama) arba **Transfer and keep data** (istorija lieka naujam savininkui).
+4. Įvesk naujo savininko el. paštą ir spausk **Continue**.
+![Objektas ir Manage ownership](nexblue/u-xf1.jpg wide)
+![Duomenys, el. paštas ir patvirtinimas](nexblue/u-xf2.jpg wide)
+!! Ištrintos istorijos grąžinti nepavyks. Kai naujas savininkas priims objektą, stotelės savo programėlėje nebematysi.
 
 @guide n indikatoriai = Ką reiškia šviesos :: Spalvos, mirksėjimas ir ką daryti pasirodžius raudonai.
 ## Spalvos

@@ -37,7 +37,20 @@
 <tr><td>11 кВт</td><td>16 А 3P, характеристика не ниже B</td><td>Тип A, 4P, 25 А, 30 мА</td></tr>
 <tr><td>22 кВт</td><td>32 А 3P, характеристика не ниже B</td><td>Тип A, 4P, 40 А, 30 мА</td></tr>
 </tbody></table></div>
+<p>Минимальное сечение медного провода для линии до 15 м:</p>
+<div class="tbl"><table><thead><tr><th scope="col">Ток</th><th scope="col">Провод</th></tr></thead><tbody>
+<tr><td>10 А</td><td>2,5 мм²</td></tr>
+<tr><td>16 А (11 кВт)</td><td>2,5 мм²</td></tr>
+<tr><td>20 А</td><td>4 мм²</td></tr>
+<tr><td>25 А</td><td>6 мм²</td></tr>
+<tr><td>32 А (22 кВт)</td><td>6 мм²</td></tr>
+</tbody></table></div>
+<p>Для однофазной станции нужен автомат 1P B: 16 А (3,7 кВт) или 32 А (7,4 кВт).</p>
 <h2 id="d2">Крепление и ввод кабеля</h2>
+<div class="shots"><figure><img src="../../../assets/img/vool/v-dez.jpg" alt="Что в коробке" loading="lazy"><figcaption>Что в коробке</figcaption></figure>
+<figure><img src="../../../assets/img/vool/v-korp.jpg" alt="Между отверстиями: 138 мм по ширине и 234 мм по высоте" loading="lazy"><figcaption>Между отверстиями: 138 мм по ширине и 234 мм по высоте</figcaption></figure>
+<figure><img src="../../../assets/img/vool/v-kab.jpg" alt="Кабель снизу или сверху" loading="lazy"><figcaption>Кабель снизу или сверху</figcaption></figure>
+</div>
 <ol>
 <li>Приложите корпус к стене как шаблон, выровняйте по уровню и отметьте отверстия.</li>
 <li>Просверлите, вставьте дюбели.</li>
@@ -47,10 +60,17 @@
 <li>Заведите кабель <b>до</b> крепления корпуса к стене, затем закрепите корпус.</li>
 <li>Затяните держатель кабеля двумя винтами. Над ним оставьте 5–10 мм внешней изоляции.</li>
 </ol>
+<div class="shots"><figure><img src="../../../assets/img/vool/v-lauz.jpg" alt="Выламываемая верхняя часть" loading="lazy"><figcaption>Выламываемая верхняя часть</figcaption></figure>
+<figure><img src="../../../assets/img/vool/v-ilg.png" alt="Длина зачистки и изгиб" loading="lazy"><figcaption>Длина зачистки и изгиб</figcaption></figure>
+</div>
 <h2 id="d3">Подключение питания</h2>
 <div class="shots"><figure><img src="../../../assets/img/foto/vool-viduje.jpg" alt="Корпус VOOL без крышки: внутри оранжевый контроллер" loading="lazy"><figcaption>Корпус VOOL без крышки: внутри оранжевый контроллер</figcaption></figure>
 </div>
-<p>Изображения подключения в оригинальной инструкции VOOL: <a href="https://vairema.lt/wp-content/uploads/vool-charger_installation_manual-web-eng-apr24.pdf#page=21">одна фаза, стр. 21</a>, <a href="https://vairema.lt/wp-content/uploads/vool-charger_installation_manual-web-eng-apr24.pdf#page=22">три фазы, стр. 22</a>, <a href="https://vairema.lt/wp-content/uploads/vool-charger_installation_manual-web-eng-apr24.pdf#page=23">разъёмы контроллера, стр. 23</a> В однофазной сети подключаются PE, N и L1.</p>
+<p>В однофазной сети подключаются PE, N и L1.</p>
+<div class="shots"><figure><img src="../../../assets/img/vool/v-gn1.jpg" alt="Одна фаза" loading="lazy"><figcaption>Одна фаза</figcaption></figure>
+<figure><img src="../../../assets/img/vool/v-gn3.jpg" alt="Три фазы" loading="lazy"><figcaption>Три фазы</figcaption></figure>
+<figure><img src="../../../assets/img/vool/v-vald.jpg" alt="Слева – разъём питания, справа – зарядного кабеля" loading="lazy"><figcaption>Слева – разъём питания, справа – зарядного кабеля</figcaption></figure>
+</div>
 <ol>
 <li>Ослабьте винты клемм. Жёсткие провода вставляйте прямо, многожильные – с наконечниками.</li>
 <li>Подключайте в таком порядке: <b>PE, N, L1, L2, L3</b>. Затяните и потяните каждый провод.</li>
@@ -65,7 +85,12 @@
 <li><b>Левый</b> разъём предназначен для LAN и CAN, <b>правый</b> – только для CAN.</li>
 <li>Кабелем CAN станции можно соединять одну за другой. LAN так не соединяют: каждой станции нужен свой кабель до роутера.</li>
 <li>Подключите провод крышки к плате под крышкой контроллера и наденьте переднюю панель.</li>
+<li>Под крышкой контроллера вставьте тонкий провод <b>CP</b> зарядного кабеля в его гнездо. Если он не подключён, станция не заметит автомобиль.</li>
 </ol>
+<div class="shots"><figure><img src="../../../assets/img/vool/v-lan.jpg" alt="Разъёмы LAN и CAN" loading="lazy"><figcaption>Разъёмы LAN и CAN</figcaption></figure>
+<figure><img src="../../../assets/img/vool/v-cp.jpg" alt="Гнездо провода CP" loading="lazy"><figcaption>Гнездо провода CP</figcaption></figure>
+<figure><img src="../../../assets/img/vool/v-dang.jpg" alt="Установка крышки" loading="lazy"><figcaption>Установка крышки</figcaption></figure>
+</div>
 <h2 id="d5">Первое включение</h2>
 <div class="tbl"><table><thead><tr><th scope="col">Логотип</th><th scope="col">Значение</th></tr></thead><tbody>
 <tr><td><span class="led green"></span> Зелёный</td><td>Всё в порядке</td></tr>
@@ -73,7 +98,7 @@
 <tr><td><span class="led red blink"></span> Мигает красным</td><td>Неправильное подключение</td></tr>
 </tbody></table></div>
 <p>Далее – <a href="konfiguravimas.html">настройка станции</a>.</p>
-<div class="src">Подготовлено по документации производителя. При расхождениях руководствуйтесь инструкцией, приложенной к вашей станции.<br>Документы производителя: <a href="https://support.vool.com/en/articles/8259989-installation-guide-vool-charger">Монтаж станции VOOL (EN)</a> · <a href="https://vairema.lt/wp-content/uploads/vool-charger_installation_manual-web-eng-apr24.pdf">Инструкция по монтажу PDF (EN)</a> · <a href="https://support.vool.com/en/articles/8304769-vool-lmc-installation-guide">Монтаж LMC (EN)</a> · <a href="https://ikrautas.lt/produktas/vool-lmc-basic-dinaminis-valdiklis/">Контроллер LMC в магазине</a> · <a href="https://support.vool.com/en/articles/11374455-vool-user-roles-and-permissions">Роли и права (EN)</a></div>
+<div class="src">Подготовлено по документации производителя. При расхождениях руководствуйтесь инструкцией, приложенной к вашей станции.<br>Документы производителя: <a href="https://support.vool.com/en/articles/8259989-installation-guide-vool-charger">Монтаж станции VOOL (EN)</a> · <a href="https://vairema.lt/wp-content/uploads/vool-charger_installation_manual-web-eng-apr24.pdf">Инструкция по монтажу PDF (EN)</a> · <a href="https://support.vool.com/en/articles/10256983-lithuanian-manuals-installation-guide">Инструкции VOOL на литовском</a> · <a href="https://support.vool.com/en/articles/8304769-vool-lmc-installation-guide">Монтаж LMC (EN)</a> · <a href="https://ikrautas.lt/produktas/vool-lmc-basic-dinaminis-valdiklis/">Контроллер LMC в магазине</a> · <a href="https://support.vool.com/en/articles/11374455-vool-user-roles-and-permissions">Роли и права (EN)</a></div>
 <div class="next"><a class="btn" href="konfiguravimas.html">Следующее руководство: Настройка станции</a><a class="btn btn-l" href="index.html">Все руководства для станции</a></div>
 </article></div></div>
 </main>

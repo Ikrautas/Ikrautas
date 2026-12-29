@@ -27,7 +27,7 @@ doc: OCPP gidas (EN) = https://wiki.teltonika-energy.com/view/OCPP_1.6_JSON_guid
 | 1 | B tipo nuotėkio automatas (RCBO), 30 mA, 32 A |
 | 2 | B tipo nuotėkio relė, 30 mA + atskiras 32 A automatinis jungiklis |
 ## Tvirtinimas
-![Stotelės dalys: su lizdu ir su kabeliu](teltocharge/g-12.png wide)
+![Stotelės dalys: su lizdu ir su kabeliu](teltocharge/g-12.jpg wide)
 1. Pažymėk 3 skyles pagal šabloną ir patikrink gulsčiuku.
 2. Išgręžk 6 mm skyles, įdėk 6×35 mm kaiščius.
 3. Nuimk priekinį ir vidurinį skydelius. Ant vidurinio yra lipdukas su **montuotojo kodu** – nufotografuok.
@@ -37,16 +37,17 @@ doc: OCPP gidas (EN) = https://wiki.teltonika-energy.com/view/OCPP_1.6_JSON_guid
 ![Gręžimas ir kaiščiai](teltocharge/g-2.png wide)
 ![Kištuko laikiklio montavimas](teltocharge/g-9.png wide)
 ## Prijungimas
-Vaizdai originalioje Teltonika instrukcijoje: [gręžimas ir tvirtinimas, 13 psl.](https://wiki.teltonika-energy.com/images/a/ae/TeltoCharge_InstallationManual.pdf#page=13), [gnybtai, 14 psl.](https://wiki.teltonika-energy.com/images/a/ae/TeltoCharge_InstallationManual.pdf#page=14), [skydelių uždėjimas, 15 psl.](https://wiki.teltonika-energy.com/images/a/ae/TeltoCharge_InstallationManual.pdf#page=15) Vienfaziame tinkle jungiami L1, N ir PE.
-![Gnybtai: A – 1 fazė, B – 3 fazės](teltocharge/g-4.png wide)
+Vienfaziame tinkle jungiami L1, N ir PE.
+![Gnybtai: A – 1 fazė, B – 3 fazės](teltocharge/g-4.jpg wide)
 ![Tinklo kabelio RJ45 lizdas](teltocharge/g-5.png)
+![SIM kortelės lizdas](teltocharge/t-sim.jpg)
 1. Įvesk maitinimo kabelį per sandariklį.
 2. Prijunk L1 (L2, L3), N ir PE. Laidų skerspjūvis – 6–7,5 mm².
 3. Jei bus galios valdymas, prijunk skaitiklio RS485 kabelį.
 4. Jei naudosi mobilųjį ryšį, įdėk nano SIM.
 5. Uždėk skydelius ir įsuk M3×8 varžtus.
-![Vidurinio skydelio tvirtinimas](teltocharge/g-7.png wide)
-![Priekinio skydelio uždėjimas](teltocharge/g-8.png wide)
+![Vidurinio skydelio tvirtinimas](teltocharge/g-7.jpg wide)
+![Priekinio skydelio uždėjimas](teltocharge/g-8.jpg wide)
 ?? Gnybtų priveržimo momentas instrukcijoje nenurodytas. Teiraukis Teltonika Energy pagalbos.
 
 @guide m konfiguravimas = Konfigūravimas ir galios valdymas :: Stotelės pridėjimas, montuotojo meniu, leidžiama galia, DLB ir skaitiklio prijungimas.
@@ -61,8 +62,9 @@ Vaizdai originalioje Teltonika instrukcijoje: [gręžimas ir tvirtinimas, 13 psl
 2. Nustatyk **Max power from grid**. Be galios valdymo – ne daugiau kaip linijos automatas (16 A – 11 kW, 32 A – 7,4 ir 22 kW stotelei). Su galios valdymu – įvadinio automato nominalas.
 3. Trifaziame tinkle įjunk **Three phase charging**. Gamykloje jis **išjungtas**.
 4. Pagrindiniame meniu patikrink **Load balancing**: 6–32 A. Gamyklinė reikšmė – 10 A.
-![Kelias iki Installer menu](teltocharge/g-11.png wide)
-![Montuotojo meniu nustatymai](teltocharge/g-10.png wide)
+![Kelias iki Installer menu](teltocharge/g-11.jpg wide)
+![Montuotojo meniu nustatymai](teltocharge/g-10.jpg wide)
+![Lipdukas: montuotojui – visi 9 skaitmenys, susiejimui – paskutiniai 6](teltocharge/t-kod.png)
 !! Jei stotelė įkrauna lėtai, pirmiausia patikrink šias tris reikšmes: gamykloje nustatyta tik 10 A ir viena fazė.
 ## Visi montuotojo parametrai
 | Parametras | Gamyklinė reikšmė | Kada keisti |
@@ -83,11 +85,12 @@ Vaizdai originalioje Teltonika instrukcijoje: [gręžimas ir tvirtinimas, 13 psl
 Atkūrimas skiltyje **Device info** montuotojo nustatymų netrina.
 ## Dinaminis valdymas (DLB)
 Skaitiklio prijungimo vaizdas: [Teltonika instrukcija, 20 psl.](https://wiki.teltonika-energy.com/images/a/ae/TeltoCharge_InstallationManual.pdf#page=20)
-![Skaitiklio RS485 jungimo pavyzdys](teltocharge/g-6.png)
+![Skaitiklio RS485 jungimo pavyzdys](teltocharge/g-6.jpg)
 1. Prijunk palaikomą skaitiklį per RS485. Gnybtus junk pagal pavadinimus, nes skaitikliuose jų vietos skiriasi. Modelių sąrašas yra Teltonika Energy Wiki.
 2. Programėlėje pasirink skaitiklio modelį ir tipą, įjunk **Dynamic load balancing**.
 3. Įjunk galingą prietaisą ir patikrink, ar įkrovimo srovė mažėja.
 Su skaitikliu veikia ir saulės energijos režimai: Solar only, ECO, ECO+.
+![Galios valdymo nustatymai](teltocharge/t-lb.jpg)
 
 @guide m rysys-ocpp = Ryšys ir OCPP :: Wi-Fi, Ethernet, SIM kortelė, OCPP adresas, būsenos ir kas po to išsijungia.
 ## Internetas
@@ -97,8 +100,9 @@ Su skaitikliu veikia ir saulės energijos režimai: Solar only, ECO, ECO+.
 | Mobile | Išjungtas | Įdėk nano SIM, **Connectivity → Mobile**, jei reikia – APN, naudotojas, PIN |
 | Bluetooth | Įjungtas | – |
 Mobilusis ryšys yra ne visuose modeliuose.
+![Wi-Fi, mobilusis ryšys ir Ethernet programėlėje](teltocharge/t-rys.jpg wide)
 ## OCPP
-Ekranų vaizdai – [Teltonika OCPP gide (EN)](https://wiki.teltonika-energy.com/view/OCPP_1.6_JSON_guide).
+![OCPP skiltis programėlėje](teltocharge/t-ocpp.png)
 1. Atidaryk **Connectivity → OCPP**.
 2. Įrašyk serverio adresą. Jis **turi baigtis** pasviruoju brūkšniu `/`.
 3. Įrašyk **Charge point identity** – dažniausiai serijinį numerį.
@@ -120,14 +124,36 @@ Jungiant prie „Įkrautas“ paskyros, eik per [DAEI prijungimo gidą](../../da
 @guide m klaidos = Klaidų reikšmės :: Raudonų LED kombinacijų grupės A–G ir ką tikrinti.
 ## Klaidų grupės
 | Grupė | Reikšmė | Ką tikrinti |
-| A | Įėjimo įtampa | Įtampą visose fazėse, N |
-| B | Išėjimas | Automobilį, kabelį |
-| C | Nuotėkis | Izoliaciją, drėgmę, PE |
-| D | Ryšys arba kabelis | Kabelio jungtis |
-| E | Temperatūra | Aplinką, gnybtus |
-| F | Vidinė klaida | Perkrauk. Jei kartojasi – servisas |
-| G | Ryšys su automobiliu | Kištuką, CP signalą |
-Kuri LED kombinacija kurią grupę reiškia, parodyta [montavimo instrukcijoje](https://wiki.teltonika-energy.com/images/a/ae/TeltoCharge_InstallationManual.pdf), skyriuje „LED indicators (errors)“.
+| A | Įėjimo įtampa arba neteisingas prijungimas | Visų fazių įtampą, N ir PE |
+| B | Išėjimo įtampa arba srovė | Automobilį, kabelį |
+| C | Nuotėkis | Atjunk automobilį. Kabelį, ar lizdas švarus, ar plokštės be dulkių ir drėgmės |
+| D | Kabelio užraktas arba automobilio diodas | Ar girdisi užrakto spragtelėjimas. Prijunk iš naujo |
+| E | Temperatūra pasiekė ribą | Vėdinimą, gnybtus. Temperatūra matoma **Device info** |
+| F | Vidinis maitinimas | Perkrauk. Jei kartojasi – servisas |
+| G | CP signalas | Kištuką, prijunk iš naujo |
+Grupę parodo ir raudoni šviesos diodai:
+![A – įėjimo įtampa](teltocharge/t-eA.jpg)
+![B – išėjimas](teltocharge/t-eB.jpg)
+![C – nuotėkis](teltocharge/t-eC.jpg)
+![D – kabelis](teltocharge/t-eD.jpg)
+![E – temperatūra](teltocharge/t-eE.jpg)
+![F – vidinė klaida](teltocharge/t-eF.jpg)
+![G – CP signalas](teltocharge/t-eG.jpg)
+## Kitos šviesos
+| Šviesa | Reikšmė |
+| ((white blink)) Balta bėga į viršų | Stotelė įsijungia |
+| ((green blink)) Visi žali pulsuoja | Ruošiasi įkrauti |
+| ((white blink)) Balta pulsuoja | Laukia automobilio |
+| ((yellow blink)) Geltona pulsuoja | Laukia automobilio, nustatymai dar gamykliniai |
+| ((yellow)) Visi geltoni šviečia | Automobiliui reikia supaprastintos įkrovimo sekos |
+| ((purple)) Visi violetiniai šviečia | Automobilis reikalauja vėdinimo |
+| ((red)) Keturi viduriniai raudoni | Sistema nepatvirtino įkrovimo |
+| ((green)) Keturi viduriniai žali | Sistema patvirtino įkrovimą |
+Geltonai šviečiant, montuotojo meniu įjunk **Allow simplified charging sequence**. Violetinei – **Charging location is ventilated**, jei vieta tikrai vėdinama.
+![Raudona per vidurį, balta ir geltona pulsuoja](teltocharge/t-led1.jpg)
+![Kortelės pridėjimas, laukimas, supaprastinta seka](teltocharge/t-led2.jpg)
+![Ruošiasi, laukia patvirtinimo, baigta](teltocharge/t-led3.jpg)
+![Vėdinimas, paleidimas, patvirtinta](teltocharge/t-led4.jpg)
 
 @guide n pradzia = Pirmas prisijungimas prie stotelės :: Programėlė Teltonika Energy, susiejimo kodas, autorizacija, kortelė ir atnaujinimas.
 ## Ko reikės
@@ -179,6 +205,16 @@ Kortelė netinka? Stotelės nustatymuose patikrink, ar ji yra sąraše, ir, jei 
 | ECO, ECO+ | Tarpiniai saulės energijos režimai. Kuo skiriasi, parašyta programėlėje |
 Saulės režimams reikia skaitiklio.
 ?? Suplanuotas įkrovimas gali prasidėti iki 10 minučių vėliau. Taip saugomas tinklas. Jei nenori laukti, spausk **Charge now**.
+## Ką rodo šviesos
+| Šviesa | Reikšmė |
+| ((white blink)) Balta pulsuoja | Laukia automobilio |
+| ((blue blink)) Visi mėlyni pulsuoja | Patvirtink kortele arba programėle |
+| ((blue)) Mėlyna sklinda iš vidurio | Laukia, kol automobilis pradės |
+| ((green blink)) Žalia bėga į viršų | Įkrauna |
+| ((green)) Visi žali šviečia | Baigta |
+| ((red)) Raudona | [Klaida](klaidos.html) |
+![Žalia bėga į viršų – įkrauna](teltocharge/t-led5.png)
+![Būsenos programėlėje](teltocharge/t-bus.png)
 
 @guide n nepavyksta-prisijungti = Nepavyksta prisijungti prie stotelės :: Atsiejimas, Bluetooth, perkrovimas ir pridėjimas iš naujo.
 ## Pasiruošk kodą
@@ -189,6 +225,11 @@ Reikės susiejimo kodo (**Pairing code**). Lipdukas yra ant naudotojo instrukcij
 2. Telefono Bluetooth nustatymuose pasirink **TeltoCharge-xxxxxx** ir spausk **Forget This Device** („Pamiršti įrenginį“).
 3. Skydelyje išjunk stotelės automatinį jungiklį, palauk minutę ir vėl įjunk.
 4. Pridėk stotelę iš naujo: [pirmas prisijungimas](pradzia.html#d2). Jei nustatymai išliko, tuos žingsnius praleisk.
+## Jei stotelė susieta su kitu telefonu
+1. Išjunk ir vėl įjunk stotelės automatinį jungiklį. Po to turi 5 minutes naujam telefonui susieti.
+2. Pridėk stotelę su susiejimo kodu.
+3. Pasirink, ką daryti su duomenimis: **Pair this device and keep all history** palieka istoriją, **Restore to default settings** viską ištrina.
+![Atkūrimo pasirinkimas](teltocharge/t-rec.jpg)
 
 @guide n klaidos = Jei šviečia raudonai :: Ką daryti pagal klaidos grupę programėlėje.
 ## Ką daryti

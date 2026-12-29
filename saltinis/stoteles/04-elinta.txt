@@ -41,12 +41,12 @@ Dinamometrinis atsuktuvas, plokščias 5 mm ir PH2 (bent 100 mm ilgio) antgaliai
 5. Įvesk maitinimo kabelį ir, jei reikia, atskirus LAN bei DLM kabelius.
 ![Gręžimo šablonas](elinta/g-m2.png)
 ![Kabelio sandariklis](elinta/g-m4.png)
-![6 dangčio varžtai ir atidaryta stotelė](elinta/g-m1.png wide)
+![6 dangčio varžtai ir atidaryta stotelė](elinta/g-m1.jpg wide)
 ## Prijungimas
 Atidarytos stotelės ir gnybtų vaizdai yra originalioje [HomeBox Slim instrukcijoje (EN)](https://drive.google.com/file/d/12AR37yW3Z166ezQzPzUktRnwYNrFgtf4/view).
 ![Gnybtai: L1, L2, L3, N, PE](elinta/g-m5.png)
 ![LAN kabelio kelias iki RJ45](elinta/g-m7.png)
-![Srovės parinkimo jungiklis plokštėje](elinta/g-m6.png)
+![Srovės parinkimo jungiklis plokštėje](elinta/g-m6.jpg)
 ![Bendra jungimo schema su skaitikliu](elinta/g-m3.png wide)
 1. Lankstaus laido galus užspausk antgaliais.
 2. PE junk prie geltonai žalio gnybto, N – prie mėlyno, L1 (L2, L3) – prie pilkų.
@@ -58,7 +58,59 @@ Atidarytos stotelės ir gnybtų vaizdai yra originalioje [HomeBox Slim instrukci
 2. Vienfazėje stotelėje įjunk vidinį nuotėkio automatą.
 3. Uždaryk dangtį, tada įjunk automatą ir nuotėkio relę skydelyje.
 4. Palauk **5–10 minučių**, kol stotelė pasileis.
-?? HomeBox Lite korpusas ir dangtis skiriasi, todėl tvirtinimą tikrink pagal Lite instrukciją dėžėje.
+?? HomeBox Lite viduje kitokia. Jai skirtas atskiras [HomeBox Lite montavimo gidas](lite.html).
+
+@guide m lite = HomeBox Lite montavimas :: Dangtis, gnybtai su svirtelėmis, LAN, DIP jungikliai ir pirmas įjungimas.
+!! **Dėmesio.** Išjunk maitinimą ir patikrink, kad kabelyje nėra įtampos. Jungti gali tik kvalifikuotas elektrikas.
+## Modeliai ir duomenys
+„Lite“ turi lizdą, „Lite Plus“ – pritvirtintą „Type 2“ kabelį.
+| Savybė | Reikšmė |
+| Matmenys, svoris | 440×160×130 mm, 5,5 kg |
+| Apsauga | IP54, IK08 |
+| Temperatūra | nuo −30 iki +50 °C |
+| Tinklas | TN-S, TN-C-S arba TT. TN-C ir IT netinka |
+| Įžeminimo varža | iki 10 Ω |
+| Didžiausias laidas | 16 mm² |
+![RFID skaitytuvas, būsenos lemputė ir lizdas](elinta/l-dalys.jpg)
+![Stotelės vidus](elinta/l-vidus.jpg)
+## Kabelis
+| Galia | Srovė | Gamintojo rekomenduojamas varis |
+| 3,7 kW | 16 A, 1 fazė | 3×2,5 mm² |
+| 7,4 kW | 32 A, 1 fazė | 3×6 mm² |
+| 11 kW | 16 A, 3 fazės | 5×2,5 mm² |
+| 22 kW | 32 A, 3 fazės | 5×6 mm² |
+Skaičiuota linijai iki 50 m, laidams vamzdyje ir net 7 % įtampos kritimui. Savo linijai skerspjūvį [paskaičiuok atskirai](../bendri/pries-montuojant.html#d4), dažnai prireiks storesnio.
+## Tvirtinimas
+1. Atsuk 6 dangčio varžtus.
+2. Abiem rankomis pakelk dangtį ir padėk šalia. Neleisk jam kaboti ant laidų.
+3. Prie sienos pridėk šabloną, išlygiuok ir išgręžk 6 mm skyles.
+4. Įdėk kaiščius ir prisuk stotelę.
+![6 dangčio varžtai](elinta/l-varztai.png)
+![Dangtis padėtas šalia](elinta/l-dangtis.jpg)
+![Gręžimas pagal šabloną](elinta/l-grezimas.jpg)
+## Maitinimo prijungimas
+1. Kabelį įvesk iš apačios per sandariklį.
+2. Pakelk visas 5 oranžines gnybtų svirteles.
+3. Įkišk laidus. Eilė iš kairės: **PE, N, L3, L2, L1**. Vienfaziame tinkle – PE, N ir L1.
+4. Nuleisk svirteles ir patrauk kiekvieną laidą.
+![Sandariklio dalys](elinta/l-riebokslis.png)
+![Gnybtų eilė: PE, N, L3, L2, L1](elinta/l-gnybtai.png)
+![Pakeltos svirtelės](elinta/l-svirtys.jpg)
+![Prijungti laidai](elinta/l-laidai.jpg)
+!! Fazių eilė atvirkštinė nei įprasta: L1 yra dešinėje. Vadovaukis užrašais ant plokštės.
+## LAN
+1. Išjungęs maitinimą, įkišk kabelį į RJ45 lizdą viršutinėje plokštėje.
+2. Nustatyk DIP: 1 – OFF, 2 – OFF, 3 – ON, 4 – ON.
+3. Įjunk stotelę. Lemputė lėtai mirksi, kol jungiasi. Kai nustoja, ryšys yra.
+![RJ45 lizdas](elinta/l-lan.jpg)
+![DIP padėtis LAN ryšiui](elinta/l-landip.png)
+## Wi-Fi
+DIP jungikliai yra viršutinėje (Logic) plokštėje. Paveiksle – padėtis Wi-Fi nustatymui. Toliau eik per [Wi-Fi žingsnius](konfiguravimas.html#d2). Tinka tik 2,4 GHz tinklas.
+![DIP jungiklių vieta](elinta/l-dip.jpg)
+## Pirmas įjungimas
+1. Uždaryk dangtį, įjunk automatą ir nuotėkio relę.
+2. Apie 10 sekundžių lemputė nešviečia, tada trumpai sužiba ((green)) žalia ir ((red)) raudona.
+3. Kai lieka šviesti ((green)) žalia, stotelė paruošta.
 
 @guide m konfiguravimas = Ryšys ir konfigūravimas :: Wi-Fi, 4G ir LAN prijungimas, DIP jungiklių padėtys ir vietiniai nustatymai.
 !! **Dėmesio.** DIP jungiklius perjunk tik išjungęs maitinimą. Prieš keisdamas nufotografuok esamą padėtį.
@@ -66,6 +118,7 @@ Atidarytos stotelės ir gnybtų vaizdai yra originalioje [HomeBox Slim instrukci
 | Paskirtis | 1 | 2 | 3 | 4 |
 | Wi-Fi nustatymas | ON | ON | OFF | ON |
 | Įprastas darbas nustačius Wi-Fi | OFF | OFF | OFF | ON |
+| Darbas per LAN (HomeBox Lite) | OFF | OFF | ON | ON |
 | Vietinė prieiga per maršrutizatorių (DHCP) | OFF | OFF | OFF | OFF |
 | Vietinė prieiga tiesiai kompiuteriu | ON | ON | OFF | OFF |
 ## Wi-Fi
@@ -76,10 +129,11 @@ Atidarytos stotelės ir gnybtų vaizdai yra originalioje [HomeBox Slim instrukci
 5. Pasirink objekto Wi-Fi ir įvesk jo slaptažodį.
 6. Išjunk stotelę, nustatyk DIP: OFF, OFF, OFF, ON, ir įjunk.
 Sėkmingai prisijungus, tinklas „CC Config“ dingsta.
-![DIP padėtis Wi-Fi nustatymui](elinta/g-d4.png)
+Stotelė mato tik 2,4 GHz tinklus.
+![DIP padėtis Wi-Fi nustatymui](elinta/g-d4.jpg)
 ![Tinklas CC Config](elinta/g-d5.png)
 ![Manage router](elinta/g-d6.png)
-![Prisijungimas prie ELIOS](elinta/g-d7.png)
+![Prisijungimas prie ELIOS](elinta/g-d7.jpg)
 ![Wi-Fi duomenų įvedimas](elinta/g-k1.png)
 ![Sėkmingai išsaugota](elinta/g-k2.png)
 ![DIP įprastam darbui](elinta/g-k3.png)
@@ -96,12 +150,43 @@ Skirta stotelėms be debesies: srovės ribai, DLM ar tinklo parametrams keisti. 
 3. Naršyklėje atidaryk stotelės IP adresą. Jį rasi Elios Cloud: **Stations → Hardware**.
 4. Prisijunk: naudotojas `admin`, slaptažodis `admin123`.
 5. Baigęs grąžink DIP į ankstesnę padėtį, kitaip stotelė neveiks.
+![DIP jungiklių vieta plokštėse: CC, HB ir Lite Logic](elinta/v-dip.jpg wide)
+![Prisijungimo langas](elinta/v-login.png)
+![Pagrindinis meniu](elinta/v-meniu.jpg)
+Pakeitimai įsigalioja tik perkrovus stotelę.
+### Srovė ir DLM (Standalone → Power & DLM)
+![Power configuration](elinta/v-galia.png)
 | Nustatymas | Reikšmė |
 | Charger current total | Didžiausia visos stotelės srovė |
 | Socket current min | Ne mažiau kaip 6 A |
 | Socket current max | Didžiausia vieno lizdo srovė |
-| Session activation mode | Be RFID arba su RFID |
-| Session start / stop mode | Kada užrakinamas kabelis ir baigiama sesija |
+| DLM max input | Įvadinio automato nominalas |
+| DLM max reserve | Rezervas pastatui, apie 10 % įvado |
+| DLM max capacity | Didžiausia visų stotelių srovė kartu |
+| Local balancing | Srovės dalijimas tarp dviejų lizdų. Įjungus DLM turi būti išjungta |
+| DLM balancing | Įjunk, kai yra skaitiklis arba kelios stotelės |
+| DLM master | Įjunk tik stotelėje, prie kurios prijungtas skaitiklis |
+### Įkrovimo pradžia ir pabaiga (Standalone → Activation)
+| Nustatymas | Pasirinkimai |
+| Session activation mode | „Without RFID“ – be patvirtinimo. „With any RFID“ – tik su Elinta Charge tiekiamomis kortelėmis darbui be ryšio |
+| Session start mode | „When cable plugged in“ – įkišus kabelį į stotelę (tik su lizdu). „When car connected“ – prijungus automobilį |
+| Session stop mode | Kada baigiama: ištraukus kabelį iš stotelės arba automobilio, pasibaigus laikui, po bet kokio trikdžio (Always) arba niekada (Never) |
+![Activation configuration](elinta/v-akt.png)
+### Ryšys (Network → Adapters)
+| Laukas | Reikšmė |
+| Adapter | Kaip jungiamasi: Ethernet, WiFi arba Offline |
+| Mode | „Cloud“ – per Elios Cloud, „Standalone“ – be debesies |
+!! Lauko **Ethernet** neišjunk: šis meniu taptų nebepasiekiamas.
+![Adapter settings](elinta/v-rysys.png)
+### Kita OCPP sistema (Standalone → OCPP)
+1. **Version** pasirink savo modelį, pvz., 1.6J (HomeBox Slim).
+2. **WebSocket host** – serverio adresas be `ws://`.
+3. **WebSocket path** – turi prasidėti `/` ir baigtis stotelės ID.
+4. **SSL** ir prisijungimo duomenis pildyk tik jei to prašo sistemos valdytojas.
+![OCPP configuration](elinta/v-ocpp.png)
+### Perkrovimas
+Baigęs spausk **Reboot → Standard**. **Factory Reset** ištrina nustatymus, todėl jo nenaudok be reikalo.
+![Reboot](elinta/v-restart.png)
 
 @guide m dlm = Dinaminis galios valdymas (DLM) :: Skaitiklio prijungimas, duomenų laidai, pagrindinė stotelė ir Elios Cloud nustatymai.
 ## Skaitiklis
@@ -116,12 +201,12 @@ Skaitiklis montuojamas skydelyje ir su pagrindine stotele sujungiamas Cat 5 arba
 3. **DLM B:** įtampą prijunk prie 10 (L1), 12 (L2), 14 (L3) ir UN gnybtų. Transformatorius uždėk ant įvado, rodyklė – link apkrovos.
 4. **DLM B:** patikrink, ar skaitiklio pusėje yra 120 Ω rezistorius.
 ![DLM H jungimo schema](elinta/g-d1.png wide)
-![DLM B: įtampos gnybtai ir transformatoriai](elinta/g-d8.png wide)
+![DLM B: įtampos gnybtai ir transformatoriai](elinta/g-d8.jpg wide)
 ## Ryšys
 1. Nuo skaitiklio 22 ir 23 gnybtų vyta pora nuvesk laidus iki stotelės.
 2. Stotelės apačioje prijunk prie raudono ir juodo gnybtų. Spalvos abiejuose galuose turi sutapti.
-![Skaitiklio 22 ir 23 gnybtai, 120 Ω rezistorius](elinta/g-d2.png wide)
-![DLM jungtys stotelės apačioje](elinta/g-k6.png)
+![Skaitiklio 22 ir 23 gnybtai, 120 Ω rezistorius](elinta/g-d2.jpg wide)
+![DLM jungtys stotelės apačioje](elinta/g-k6.jpg)
 3. Ši stotelė yra **pagrindinė (Master)**. Jos CP-Box įjunk 3 DIP jungiklį (ON).
 4. Kitas stoteles (Slave) su pagrindine sujunk LAN kabeliais per tinklo komutatorių. Tada DLM veiks ir dingus internetui.
 ## Elios Cloud
@@ -143,6 +228,7 @@ Skaitiklis montuojamas skydelyje ir su pagrindine stotele sujungiamas Cat 5 arba
 | Neišeina sustabdyti | Turi būti ta pati RFID kortelė, kuria pradėta |
 | Dingsta ryšys su serveriu | Wi-Fi arba 4G signalo stiprumą |
 | Išsijungia pradedant įkrauti | Įkrovimo kabelį ir automobilį |
+| Įkrauna lėtai | Srovės ribą nustatymuose, DLM, kitą automobilį |
 Dingus ir vėl atsiradus elektrai, stotelė įkrovimą tęsia po 120–720 sekundžių. Taip apsaugomas tinklas, tai ne gedimas.
 ## Priežiūra
 | Darbas | Dažnis |

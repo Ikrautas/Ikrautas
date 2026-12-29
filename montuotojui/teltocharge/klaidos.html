@@ -27,19 +27,44 @@
 <div class="head"><div class="crumbs"><a href="../../index.html">Gidai</a> / <a href="../index.html">Montuotojui</a> / <a href="index.html">TeltoCharge</a></div>
 <h1>Klaidų reikšmės</h1><p class="lead">Raudonų LED kombinacijų grupės A–G ir ką tikrinti.</p></div>
 <div class="guide">
-<aside class="toc"><b>Šiame gide</b><ol><li><a href="#d1">Klaidų grupės</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Spausdinti</button></aside>
+<aside class="toc"><b>Šiame gide</b><ol><li><a href="#d1">Klaidų grupės</a></li><li><a href="#d2">Kitos šviesos</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Spausdinti</button></aside>
 <article class="body">
 <h2 id="d1">Klaidų grupės</h2>
 <div class="tbl"><table><thead><tr><th scope="col">Grupė</th><th scope="col">Reikšmė</th><th scope="col">Ką tikrinti</th></tr></thead><tbody>
-<tr><td>A</td><td>Įėjimo įtampa</td><td>Įtampą visose fazėse, N</td></tr>
-<tr><td>B</td><td>Išėjimas</td><td>Automobilį, kabelį</td></tr>
-<tr><td>C</td><td>Nuotėkis</td><td>Izoliaciją, drėgmę, PE</td></tr>
-<tr><td>D</td><td>Ryšys arba kabelis</td><td>Kabelio jungtis</td></tr>
-<tr><td>E</td><td>Temperatūra</td><td>Aplinką, gnybtus</td></tr>
-<tr><td>F</td><td>Vidinė klaida</td><td>Perkrauk. Jei kartojasi – servisas</td></tr>
-<tr><td>G</td><td>Ryšys su automobiliu</td><td>Kištuką, CP signalą</td></tr>
+<tr><td>A</td><td>Įėjimo įtampa arba neteisingas prijungimas</td><td>Visų fazių įtampą, N ir PE</td></tr>
+<tr><td>B</td><td>Išėjimo įtampa arba srovė</td><td>Automobilį, kabelį</td></tr>
+<tr><td>C</td><td>Nuotėkis</td><td>Atjunk automobilį. Kabelį, ar lizdas švarus, ar plokštės be dulkių ir drėgmės</td></tr>
+<tr><td>D</td><td>Kabelio užraktas arba automobilio diodas</td><td>Ar girdisi užrakto spragtelėjimas. Prijunk iš naujo</td></tr>
+<tr><td>E</td><td>Temperatūra pasiekė ribą</td><td>Vėdinimą, gnybtus. Temperatūra matoma <b>Device info</b></td></tr>
+<tr><td>F</td><td>Vidinis maitinimas</td><td>Perkrauk. Jei kartojasi – servisas</td></tr>
+<tr><td>G</td><td>CP signalas</td><td>Kištuką, prijunk iš naujo</td></tr>
 </tbody></table></div>
-<p>Kuri LED kombinacija kurią grupę reiškia, parodyta <a href="https://wiki.teltonika-energy.com/images/a/ae/TeltoCharge_InstallationManual.pdf">montavimo instrukcijoje</a>, skyriuje „LED indicators (errors)“.</p>
+<p>Grupę parodo ir raudoni šviesos diodai:</p>
+<div class="shots"><figure><img src="../../assets/img/teltocharge/t-eA.jpg" alt="A – įėjimo įtampa" loading="lazy"><figcaption>A – įėjimo įtampa</figcaption></figure>
+<figure><img src="../../assets/img/teltocharge/t-eB.jpg" alt="B – išėjimas" loading="lazy"><figcaption>B – išėjimas</figcaption></figure>
+<figure><img src="../../assets/img/teltocharge/t-eC.jpg" alt="C – nuotėkis" loading="lazy"><figcaption>C – nuotėkis</figcaption></figure>
+<figure><img src="../../assets/img/teltocharge/t-eD.jpg" alt="D – kabelis" loading="lazy"><figcaption>D – kabelis</figcaption></figure>
+<figure><img src="../../assets/img/teltocharge/t-eE.jpg" alt="E – temperatūra" loading="lazy"><figcaption>E – temperatūra</figcaption></figure>
+<figure><img src="../../assets/img/teltocharge/t-eF.jpg" alt="F – vidinė klaida" loading="lazy"><figcaption>F – vidinė klaida</figcaption></figure>
+<figure><img src="../../assets/img/teltocharge/t-eG.jpg" alt="G – CP signalas" loading="lazy"><figcaption>G – CP signalas</figcaption></figure>
+</div>
+<h2 id="d2">Kitos šviesos</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Šviesa</th><th scope="col">Reikšmė</th></tr></thead><tbody>
+<tr><td><span class="led white blink"></span> Balta bėga į viršų</td><td>Stotelė įsijungia</td></tr>
+<tr><td><span class="led green blink"></span> Visi žali pulsuoja</td><td>Ruošiasi įkrauti</td></tr>
+<tr><td><span class="led white blink"></span> Balta pulsuoja</td><td>Laukia automobilio</td></tr>
+<tr><td><span class="led yellow blink"></span> Geltona pulsuoja</td><td>Laukia automobilio, nustatymai dar gamykliniai</td></tr>
+<tr><td><span class="led yellow"></span> Visi geltoni šviečia</td><td>Automobiliui reikia supaprastintos įkrovimo sekos</td></tr>
+<tr><td><span class="led purple"></span> Visi violetiniai šviečia</td><td>Automobilis reikalauja vėdinimo</td></tr>
+<tr><td><span class="led red"></span> Keturi viduriniai raudoni</td><td>Sistema nepatvirtino įkrovimo</td></tr>
+<tr><td><span class="led green"></span> Keturi viduriniai žali</td><td>Sistema patvirtino įkrovimą</td></tr>
+</tbody></table></div>
+<p>Geltonai šviečiant, montuotojo meniu įjunk <b>Allow simplified charging sequence</b>. Violetinei – <b>Charging location is ventilated</b>, jei vieta tikrai vėdinama.</p>
+<div class="shots"><figure><img src="../../assets/img/teltocharge/t-led1.jpg" alt="Raudona per vidurį, balta ir geltona pulsuoja" loading="lazy"><figcaption>Raudona per vidurį, balta ir geltona pulsuoja</figcaption></figure>
+<figure><img src="../../assets/img/teltocharge/t-led2.jpg" alt="Kortelės pridėjimas, laukimas, supaprastinta seka" loading="lazy"><figcaption>Kortelės pridėjimas, laukimas, supaprastinta seka</figcaption></figure>
+<figure><img src="../../assets/img/teltocharge/t-led3.jpg" alt="Ruošiasi, laukia patvirtinimo, baigta" loading="lazy"><figcaption>Ruošiasi, laukia patvirtinimo, baigta</figcaption></figure>
+<figure><img src="../../assets/img/teltocharge/t-led4.jpg" alt="Vėdinimas, paleidimas, patvirtinta" loading="lazy"><figcaption>Vėdinimas, paleidimas, patvirtinta</figcaption></figure>
+</div>
 <div class="src">Parengta pagal gamintojo dokumentaciją. Jei gidas ir gamintojo instrukcija skiriasi, vadovaukis instrukcija, pridėta prie tavo stotelės.<br>Gamintojo dokumentai: <a href="https://wiki.teltonika-energy.com/images/a/ae/TeltoCharge_InstallationManual.pdf">Montavimo instrukcija PDF (EN)</a> · <a href="https://wiki.teltonika-energy.com/view/Installation_process">Teltonika Energy Wiki (EN)</a> · <a href="https://wiki.teltonika-energy.com/view/Functionalities">Visos funkcijos (EN)</a> · <a href="https://wiki.teltonika-energy.com/view/OCPP_1.6_JSON_guide">OCPP gidas (EN)</a></div>
 <div class="next"><a class="btn btn-l" href="index.html">Visi šios stotelės gidai</a></div>
 </article></div></div>

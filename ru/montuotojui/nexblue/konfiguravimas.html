@@ -27,7 +27,7 @@
 <div class="head"><div class="crumbs"><a href="../../index.html">Руководства</a> / <a href="../index.html">Монтажнику</a> / <a href="index.html">NexBlue Edge 2 / Delta</a></div>
 <h1>Настройка в Partner App</h1><p class="lead">Объект, предел цепи, PIN, Wi-Fi или 4G, порядок фаз, тест УЗО и передача владельцу.</p></div>
 <div class="guide">
-<aside class="toc"><b>Содержание</b><ol><li><a href="#d1">Что понадобится</a></li><li><a href="#d2">1. Объект и цепь</a></li><li><a href="#d3">2. Станция и интернет</a></li><li><a href="#d4">3. Порядок фаз и контрольный список</a></li><li><a href="#d5">4. Тест защиты от утечки</a></li><li><a href="#d6">5. Передача владельцу</a></li><li><a href="#d7">Удалённое обслуживание</a></li><li><a href="#d8">Корпоративная сеть</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Печать</button></aside>
+<aside class="toc"><b>Содержание</b><ol><li><a href="#d1">Что понадобится</a></li><li><a href="#d2">1. Объект и цепь</a></li><li><a href="#d3">2. Станция и интернет</a></li><li><a href="#d4">3. Порядок фаз и контрольный список</a></li><li><a href="#d5">4. Тест защиты от утечки</a></li><li><a href="#d6">5. Передача владельцу</a></li><li><a href="#d7">6. Передача объекта другому владельцу</a></li><li><a href="#d8">Удалённое обслуживание</a></li><li><a href="#d9">Корпоративная сеть</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Печать</button></aside>
 <article class="body">
 <h2 id="d1">Что понадобится</h2>
 <ul>
@@ -41,7 +41,12 @@
 <li>Создайте новый объект (<b>Location</b>) или выберите существующий.</li>
 <li>Введите главный предохранитель (<b>main fuse</b>). Этот предел действует для всех станций объекта вместе.</li>
 <li>Создайте цепь и введите номинал автомата линии станции.</li>
+<li><b>Main fuse limit</b> – сколько процентов ввода могут использовать все станции вместе. <b>Fallback current</b> – ток, которым станции заряжают, если нет связи с облаком NexBlue.</li>
 </ol>
+<div class="shots"><figure><img src="../../../assets/img/nexblue/p-loc1.png" alt="Объект: адрес, категория, страна" loading="lazy"><figcaption>Объект: адрес, категория, страна</figcaption></figure>
+<figure><img src="../../../assets/img/nexblue/p-loc2.png" alt="Вводной предохранитель и его предел" loading="lazy"><figcaption>Вводной предохранитель и его предел</figcaption></figure>
+<figure><img src="../../../assets/img/nexblue/p-circ.png" alt="Автомат цепи и максимальный ток" loading="lazy"><figcaption>Автомат цепи и максимальный ток</figcaption></figure>
+</div>
 <h2 id="d3">2. Станция и интернет</h2>
 <ol>
 <li>Нажмите «добавить», отсканируйте QR-код или выберите <b>Add Manually</b>.</li>
@@ -50,18 +55,39 @@
 <li>Если Wi-Fi слабый или его нет, пропустите шаг (<b>configure Wi-Fi later</b>). Тогда станция будет использовать встроенную 4G eSIM.</li>
 </ol>
 <div class="note">Если Wi-Fi настроен, станция держится за него даже при слабом сигнале. Позже переключиться на 4G можно на портале: раздел станции <b>General</b>, приоритет сети.</div>
+<div class="shots"><figure class="wide"><img src="../../../assets/img/nexblue/p-add1.png" alt="Locations, объект и Add new product" loading="lazy"><figcaption>Locations, объект и Add new product</figcaption></figure>
+<figure class="wide"><img src="../../../assets/img/nexblue/p-add2.jpg" alt="Продукт, QR-код или серийный номер и PIN" loading="lazy"><figcaption>Продукт, QR-код или серийный номер и PIN</figcaption></figure>
+<figure><img src="../../../assets/img/nexblue/p-4g1.png" alt="Configure Wi-Fi later – останется 4G" loading="lazy"><figcaption>Configure Wi-Fi later – останется 4G</figcaption></figure>
+<figure class="wide"><img src="../../../assets/img/nexblue/p-4g2.png" alt="На портале: Network priority, Wi-Fi или 4G" loading="lazy"><figcaption>На портале: Network priority, Wi-Fi или 4G</figcaption></figure>
+</div>
 <h2 id="d4">3. Порядок фаз и контрольный список</h2>
 <ol>
 <li>Установите порядок фаз так, как провода подключены на самом деле.</li>
 <li>При желании заполните в приложении список установки: щит, задняя панель, станция. К каждой части можно добавить фото.</li>
 <li>Если монтируете измеритель Zen, добавьте его к тому же объекту. Смотрите <a href="dlm-zen.html">руководство по управлению мощностью</a>.</li>
 </ol>
+<div class="shots"><figure class="wide"><img src="../../../assets/img/nexblue/p-phase.png" alt="Порядок фаз: выберите так, как подключено" loading="lazy"><figcaption>Порядок фаз: выберите так, как подключено</figcaption></figure>
+</div>
+<p>Список установки (<a href="https://nexblue.com/apps/hc/nexblue-partner-app/installation-checklist">Installation Checklist</a>) необязателен. Он открывается после добавления станции кнопкой <b>Review installation checklist</b>.</p>
+<div class="tbl"><table><thead><tr><th scope="col">Часть</th><th scope="col">Что отметить</th></tr></thead><tbody>
+<tr><td><b>Distribution box</b> (щит)</td><td>Подходящий автомат и УЗО типа A, заземление по местным правилам, в приложении введён номинал цепи</td></tr>
+<tr><td><b>Backplate</b> (задняя панель)</td><td>Закреплена четырьмя винтами на вертикальной стене, неиспользуемые кабельные вводы заглушены</td></tr>
+<tr><td><b>Charger</b> (станция)</td><td>Передняя часть закрыта без зазоров, оба защитных винта внизу затянуты, наклейка снята</td></tr>
+</tbody></table></div>
+<div class="shots"><figure><img src="../../../assets/img/nexblue/p-ch1.png" alt="Щит" loading="lazy"><figcaption>Щит</figcaption></figure>
+<figure><img src="../../../assets/img/nexblue/p-ch2.png" alt="Задняя панель" loading="lazy"><figcaption>Задняя панель</figcaption></figure>
+<figure><img src="../../../assets/img/nexblue/p-ch3.png" alt="Станция" loading="lazy"><figcaption>Станция</figcaption></figure>
+</div>
 <h2 id="d5">4. Тест защиты от утечки</h2>
 <ol>
 <li>В настройках станции внизу выберите <b>RCD test</b>.</li>
 <li>Когда приложение попросит, нажмите кнопку внизу станции.</li>
 <li>Подождите 3–10 секунд, пока появится результат.</li>
 </ol>
+<div class="shots"><figure><img src="../../../assets/img/nexblue/p-rcd1.png" alt="RCD test в настройках" loading="lazy"><figcaption>RCD test в настройках</figcaption></figure>
+<figure><img src="../../../assets/img/nexblue/p-rcd2.jpg" alt="Кнопка внизу станции" loading="lazy"><figcaption>Кнопка внизу станции</figcaption></figure>
+<figure><img src="../../../assets/img/nexblue/p-rcd3.png" alt="Тест пройден" loading="lazy"><figcaption>Тест пройден</figcaption></figure>
+</div>
 <h2 id="d6">5. Передача владельцу</h2>
 <div class="tbl"><table><thead><tr><th scope="col">Способ</th><th scope="col">Как</th></tr></thead><tbody>
 <tr><td>QR-код на месте</td><td><b>Finish and transfer ownership → Transfer by QR code</b>. Владелец сканирует его в приложении <b>myNexBlue</b></td></tr>
@@ -69,9 +95,36 @@
 <tr><td>Позже</td><td>В разделе <b>Locations</b> у объекта нажмите <b>Transfer</b></td></tr>
 </tbody></table></div>
 <p>Перед передачей выполните пробную зарядку. PIN-код оставьте владельцу.</p>
-<h2 id="d7">Удалённое обслуживание</h2>
+<div class="shots"><figure><img src="../../../assets/img/nexblue/p-own1.png" alt="По QR-коду или эл. почте" loading="lazy"><figcaption>По QR-коду или эл. почте</figcaption></figure>
+<figure><img src="../../../assets/img/nexblue/p-own2.png" alt="QR-код для владельца" loading="lazy"><figcaption>QR-код для владельца</figcaption></figure>
+<figure><img src="../../../assets/img/nexblue/p-own3.png" alt="Позже: Locations → Transfer" loading="lazy"><figcaption>Позже: Locations → Transfer</figcaption></figure>
+</div>
+<h2 id="d7">6. Передача объекта другому владельцу</h2>
+<p>Нужна, когда продаётся дом или в компании меняется ответственный. Настраивать станцию заново не требуется.</p>
+<ol>
+<li>В разделе <b>Locations</b> откройте объект и вверху справа нажмите три точки.</li>
+<li>Выберите <b>Manage ownership</b>.</li>
+<li>Выберите, что делать с историей зарядок: <b>Transfer and delete data</b> (удалить) или <b>Transfer and keep data</b> (оставить).</li>
+<li>Введите эл. почту нового владельца и нажмите <b>Continue</b>.</li>
+<li>Новый владелец принимает объект в приложении <b>myNexBlue</b>.</li>
+</ol>
+<div class="shots"><figure class="wide"><img src="../../../assets/img/nexblue/p-xf1.jpg" alt="Объект и Manage ownership" loading="lazy"><figcaption>Объект и Manage ownership</figcaption></figure>
+<figure class="wide"><img src="../../../assets/img/nexblue/p-xf2.jpg" alt="Данные, эл. почта и подтверждение" loading="lazy"><figcaption>Данные, эл. почта и подтверждение</figcaption></figure>
+</div>
+<div class="note warn">Удалённую историю вернуть нельзя. Для частного дома обычно подходит удаление, для компании – сохранение.</div>
+<p>Пока новый владелец не принял объект, его видит прежний. После принятия у прежнего доступа больше нет. Источник: <a href="https://nexblue.com/apps/hc/nexblue-partner-app/how-to-transfer-a-location-between-end-users">центр помощи NexBlue (EN)</a>.</p>
+<h2 id="d8">Удалённое обслуживание</h2>
 <p>Станции, их состояние, ошибки и забытый PIN видны на портале <a href="https://partner.nexblue.com">partner.nexblue.com</a>. Поделиться объектом с коллегой можно через <b>Permissions → Invite partner</b>.</p>
-<h2 id="d8">Корпоративная сеть</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Что сделать</th><th scope="col">Где на портале</th></tr></thead><tbody>
+<tr><td>Изменить вводной предохранитель</td><td><b>Locations → Details → Circuits → Main fuse</b>. Все станции объекта должны быть в сети</td></tr>
+<tr><td>Найти забытый PIN</td><td><b>Products → Chargers</b>, поиск по серийному номеру, раздел <b>General</b></td></tr>
+<tr><td>Вернуть заводские настройки</td><td>Раздел станции <b>General → Operations → Delete</b></td></tr>
+</tbody></table></div>
+<div class="shots"><figure class="wide"><img src="../../../assets/img/nexblue/p-fuse.png" alt="Изменение вводного предохранителя" loading="lazy"><figcaption>Изменение вводного предохранителя</figcaption></figure>
+<figure class="wide"><img src="../../../assets/img/nexblue/p-pin.png" alt="Где виден PIN, здесь скрыт" loading="lazy"><figcaption>Где виден PIN, здесь скрыт</figcaption></figure>
+</div>
+<div class="note warn"><b>Delete</b> нельзя отменить, после него станцию нужно настраивать заново.</div>
+<h2 id="d9">Корпоративная сеть</h2>
 <p>Если станция в корпоративной сети не отображается подключённой, IT-отдел должен разрешить исходящие соединения: TCP 443, TCP 8883, TCP 8888, UDP 53 и ICMP (ping). Входящие порты не нужны.</p>
 <div class="src">Подготовлено по документации производителя. При расхождениях руководствуйтесь инструкцией, приложенной к вашей станции.<br>Документы производителя: <a href="https://drive.google.com/file/d/14b_6vH6Hz8y19gpx9ypEIzjiepvJ1x-t/view">Инструкция по монтажу и использованию V2.0</a> · <a href="https://nexblue.com/pages/document-and-manuals">Все документы NexBlue</a> · <a href="https://nexblue.com/pages/rcd-technical-guide">Руководство по защите от утечки (EN)</a> · <a href="https://cdn.shopify.com/s/files/1/0686/5276/1363/files/Manual_NexBlue_Zen_Smart_meter.pdf">Инструкция измерителя Zen (EN)</a> · <a href="https://youtu.be/teCiGitxnjg">Видео для монтажника</a> · <a href="https://nexblue.com/apps/hc">Центр помощи NexBlue (EN)</a></div>
 <div class="next"><a class="btn" href="dlm-zen.html">Следующее руководство: Управление мощностью с Zen</a><a class="btn btn-l" href="index.html">Все руководства для станции</a></div>

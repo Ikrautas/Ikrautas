@@ -30,7 +30,7 @@
 <aside class="toc"><b>Šiame gide</b><ol><li><a href="#d1">Kaip veikia</a></li><li><a href="#d2">Palaikomi skaitikliai</a></li><li><a href="#d3">Prijungimas</a></li><li><a href="#d4">Nustatymai TerraConfig</a></li><li><a href="#d5">Kelios stotelės</a></li><li><a href="#d6">Patikra</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Spausdinti</button></aside>
 <article class="body">
 <h2 id="d1">Kaip veikia</h2>
-<p>Skaitiklio gnybtų vaizdas: <a href="https://library.e.abb.com/public/fa9fb3e42f284679a03ea4727c88c2e6/DE_Terra%20AC_CEPTB_Installationsanleitung_REV_C.pdf#page=43">ABB instrukcija, 43 psl.</a></p>
+<p>Skaitiklis matuoja pastato srovę, o stotelė pagal ją mažina arba didina įkrovimo srovę.</p>
 <div class="shots"><figure><img src="../../assets/img/foto/abb-skaitiklis.jpg" alt="ABB skaitiklis galios valdymui" loading="lazy"><figcaption>ABB skaitiklis galios valdymui</figcaption></figure>
 <figure class="wide"><img src="../../assets/img/abb/g-d1.png" alt="B23 jungimas, 3 fazės" loading="lazy"><figcaption>B23 jungimas, 3 fazės</figcaption></figure>
 <figure class="wide"><img src="../../assets/img/abb/g-d2.png" alt="B21 jungimas, 1 fazė" loading="lazy"><figcaption>B21 jungimas, 1 fazė</figcaption></figure>
@@ -54,8 +54,8 @@
 <ol style="counter-reset:s 3">
 <li>Skaitiklyje nustatyk 9600 bps, lyginumas (parity) – none.</li>
 </ol>
-<div class="shots"><figure class="wide"><img src="../../assets/img/abb/g-d3.png" alt="ABB skaitiklio 35, 36, 37 gnybtai ir stotelės jungtis" loading="lazy"><figcaption>ABB skaitiklio 35, 36, 37 gnybtai ir stotelės jungtis</figcaption></figure>
-<figure class="wide"><img src="../../assets/img/abb/g-d4.png" alt="Prijungtas skaitiklis ir stotelė" loading="lazy"><figcaption>Prijungtas skaitiklis ir stotelė</figcaption></figure>
+<div class="shots"><figure class="wide"><img src="../../assets/img/abb/g-d3.jpg" alt="ABB skaitiklio 35, 36, 37 gnybtai ir stotelės jungtis" loading="lazy"><figcaption>ABB skaitiklio 35, 36, 37 gnybtai ir stotelės jungtis</figcaption></figure>
+<figure class="wide"><img src="../../assets/img/abb/g-d4.jpg" alt="Prijungtas skaitiklis ir stotelė" loading="lazy"><figcaption>Prijungtas skaitiklis ir stotelė</figcaption></figure>
 <figure class="wide"><img src="../../assets/img/abb/g-d9.png" alt="120 Ω rezistoriai linijos galuose" loading="lazy"><figcaption>120 Ω rezistoriai linijos galuose</figcaption></figure>
 </div>
 <div class="note">A ir B žymėjimas tarp gamintojų skiriasi. Jei ryšio nėra, pirmiausia sukeisk šiuos du laidus.</div>
@@ -67,16 +67,17 @@
 <li>Spausk <b>SAVE</b> ir patvirtink konfigūraciją.</li>
 </ol>
 <div class="shots"><figure><img src="../../assets/img/abb/k13.png" alt="Modbus ir Local Load Management" loading="lazy"><figcaption>Modbus ir Local Load Management</figcaption></figure>
-<figure class="wide"><img src="../../assets/img/abb/g-d5.png" alt="Load Balancing ir Modbus įjungimas" loading="lazy"><figcaption>Load Balancing ir Modbus įjungimas</figcaption></figure>
+<figure class="wide"><img src="../../assets/img/abb/g-d5.jpg" alt="Load Balancing ir Modbus įjungimas" loading="lazy"><figcaption>Load Balancing ir Modbus įjungimas</figcaption></figure>
 <figure class="wide"><img src="../../assets/img/abb/g-d6.png" alt="Modbus RTU ir galios ribos" loading="lazy"><figcaption>Modbus RTU ir galios ribos</figcaption></figure>
 <figure><img src="../../assets/img/abb/g-d7.png" alt="Pavyko" loading="lazy"><figcaption>Pavyko</figcaption></figure>
 <figure><img src="../../assets/img/abb/g-d8.png" alt="Nepavyko: ką tikrinti" loading="lazy"><figcaption>Nepavyko: ką tikrinti</figcaption></figure>
 </div>
 <h2 id="d5">Kelios stotelės</h2>
 <p>Ethernet kabeliu nuosekliai galima sujungti iki 10 stotelių.</p>
+<p>Taip dalijamasi tik internetu, stotelės tarpusavyje nebendrauja. Tam reikia modelio su dviem Ethernet lizdais.</p>
 <h2 id="d6">Patikra</h2>
 <p>Pradėk įkrovimą ir įjunk galingą prietaisą. Įkrovimo srovė turi sumažėti. Klaida 0x4000 reiškia, kad dingo ryšys su skaitikliu.</p>
-<div class="src">Parengta pagal gamintojo dokumentaciją. Jei gidas ir gamintojo instrukcija skiriasi, vadovaukis instrukcija, pridėta prie tavo stotelės.<br>Gamintojo dokumentai: <a href="https://library.e.abb.com/public/fa9fb3e42f284679a03ea4727c88c2e6/DE_Terra%20AC_CEPTB_Installationsanleitung_REV_C.pdf">Montavimo instrukcija PDF (DE)</a> · <a href="https://ikrautas.lt/wp-content/uploads/2024/09/ChargerSync_gidas_LT.pdf">ChargerSync vartotojo gidas PDF (LT)</a> · <a href="https://ikrautas.lt/produktas/abb-smart-meter-4-mod/">ABB skaitiklis parduotuvėje</a></div>
+<div class="src">Parengta pagal gamintojo dokumentaciją. Jei gidas ir gamintojo instrukcija skiriasi, vadovaukis instrukcija, pridėta prie tavo stotelės.<br>Gamintojo dokumentai: <a href="https://library.e.abb.com/public/fa9fb3e42f284679a03ea4727c88c2e6/DE_Terra%20AC_CEPTB_Installationsanleitung_REV_C.pdf">Montavimo instrukcija PDF (DE)</a> · <a href="https://search.abb.com/library/Download.aspx?DocumentID=9AKK108468A6910">Montavimo instrukcija PDF (EN)</a> · <a href="https://ikrautas.lt/wp-content/uploads/2024/09/ChargerSync_gidas_LT.pdf">ChargerSync vartotojo gidas PDF (LT)</a> · <a href="https://ikrautas.lt/produktas/abb-smart-meter-4-mod/">ABB skaitiklis parduotuvėje</a></div>
 <div class="next"><a class="btn" href="klaidos.html">Kitas gidas: Klaidų kodai ir indikatoriai</a><a class="btn btn-l" href="index.html">Visi šios stotelės gidai</a></div>
 </article></div></div>
 </main>

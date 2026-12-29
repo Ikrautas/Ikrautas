@@ -27,7 +27,7 @@
 <div class="head"><div class="crumbs"><a href="../../index.html">Gidai</a> / <a href="../index.html">Montuotojui</a> / <a href="index.html">ABB Terra AC</a></div>
 <h1>Klaidų kodai ir indikatoriai</h1><p class="lead">Keturios lemputės, kodai nuo 0x0002 iki 0x4000 ir ką tikrinti.</p></div>
 <div class="guide">
-<aside class="toc"><b>Šiame gide</b><ol><li><a href="#d1">Klaidų kodai</a></li><li><a href="#d2">Lemputės</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Spausdinti</button></aside>
+<aside class="toc"><b>Šiame gide</b><ol><li><a href="#d1">Klaidų kodai</a></li><li><a href="#d2">Lemputės</a></li><li><a href="#d3">Įkrovimo kabelio keitimas</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Spausdinti</button></aside>
 <article class="body">
 <h2 id="d1">Klaidų kodai</h2>
 <div class="tbl"><table><thead><tr><th scope="col">Kodas</th><th scope="col">Reikšmė</th><th scope="col">Ką tikrinti</th></tr></thead><tbody>
@@ -51,7 +51,19 @@
 <tr><td>Network</td><td>Yra internetas</td><td>Jungiasi</td><td>Nėra ryšio</td></tr>
 <tr><td>Power</td><td>Įjungta</td><td>Konfigūruojama</td><td>Nėra maitinimo</td></tr>
 </tbody></table></div>
-<div class="src">Parengta pagal gamintojo dokumentaciją. Jei gidas ir gamintojo instrukcija skiriasi, vadovaukis instrukcija, pridėta prie tavo stotelės.<br>Gamintojo dokumentai: <a href="https://library.e.abb.com/public/fa9fb3e42f284679a03ea4727c88c2e6/DE_Terra%20AC_CEPTB_Installationsanleitung_REV_C.pdf">Montavimo instrukcija PDF (DE)</a> · <a href="https://ikrautas.lt/wp-content/uploads/2024/09/ChargerSync_gidas_LT.pdf">ChargerSync vartotojo gidas PDF (LT)</a> · <a href="https://ikrautas.lt/produktas/abb-smart-meter-4-mod/">ABB skaitiklis parduotuvėje</a></div>
+<div class="shots"><figure><img src="../../assets/img/abb/i-led.png" alt="A – Error, B – Charging, C – Cable / EV, D – Network, E – Power" loading="lazy"><figcaption>A – Error, B – Charging, C – Cable / EV, D – Network, E – Power</figcaption></figure>
+</div>
+<h2 id="d3">Įkrovimo kabelio keitimas</h2>
+<ol>
+<li>Išjunk automatinį jungiklį ir palauk bent 1 minutę.</li>
+<li>Nuimk priekinį ir vidinį dangčius, atjunk 2 kontaktų CP/PP jungtį (A).</li>
+<li>Atlaisvink gnybtus (B) ir ištrauk seną kabelį.</li>
+<li>Prijunk naują ta pačia tvarka ir priveržk <b>1,2 Nm</b>. Trifazio kabelio eilė iš kairės: N, L2, PE, L3, L1.</li>
+<li>Prijunk CP/PP jungtį ir uždėk dangčius.</li>
+</ol>
+<div class="shots"><figure><img src="../../assets/img/abb/i-kab.png" alt="Trifazis kabelis: D – N, E – L2, F – PE, G – L3, H – L1" loading="lazy"><figcaption>Trifazis kabelis: D – N, E – L2, F – PE, G – L3, H – L1</figcaption></figure>
+</div>
+<div class="src">Parengta pagal gamintojo dokumentaciją. Jei gidas ir gamintojo instrukcija skiriasi, vadovaukis instrukcija, pridėta prie tavo stotelės.<br>Gamintojo dokumentai: <a href="https://library.e.abb.com/public/fa9fb3e42f284679a03ea4727c88c2e6/DE_Terra%20AC_CEPTB_Installationsanleitung_REV_C.pdf">Montavimo instrukcija PDF (DE)</a> · <a href="https://search.abb.com/library/Download.aspx?DocumentID=9AKK108468A6910">Montavimo instrukcija PDF (EN)</a> · <a href="https://ikrautas.lt/wp-content/uploads/2024/09/ChargerSync_gidas_LT.pdf">ChargerSync vartotojo gidas PDF (LT)</a> · <a href="https://ikrautas.lt/produktas/abb-smart-meter-4-mod/">ABB skaitiklis parduotuvėje</a></div>
 <div class="next"><a class="btn btn-l" href="index.html">Visi šios stotelės gidai</a></div>
 </article></div></div>
 </main>

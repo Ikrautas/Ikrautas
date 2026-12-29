@@ -27,7 +27,7 @@
 <div class="head"><div class="crumbs"><a href="../../index.html">Руководства</a> / <a href="../index.html">Монтажнику</a> / <a href="index.html">Alfen Eve Single</a></div>
 <h1>Монтаж и подключение</h1><p class="lead">Рама, подготовка кабелей, клеммы, разъёмы счётчика и сети.</p></div>
 <div class="guide">
-<aside class="toc"><b>Содержание</b><ol><li><a href="#d1">Защита и кабель</a></li><li><a href="#d2">Крепление рамы</a></li><li><a href="#d3">Подготовка кабелей</a></li><li><a href="#d4">Подключение</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Печать</button></aside>
+<aside class="toc"><b>Содержание</b><ol><li><a href="#d1">Защита и кабель</a></li><li><a href="#d2">Крепление рамы</a></li><li><a href="#d3">Подготовка кабелей</a></li><li><a href="#d4">Подключение</a></li><li><a href="#d5">Постоянный зарядный кабель</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Печать</button></aside>
 <article class="body">
 <div class="note warn"><b>Внимание.</b> Отключите питание и проверьте отсутствие напряжения. Подключать может только квалифицированный электрик.</div>
 <h2 id="d1">Защита и кабель</h2>
@@ -46,6 +46,11 @@
 <li>Закрепите раму винтами из комплекта и дюбелями 5×50 мм (сверло 8 мм).</li>
 <li>Если кабели выходят из стены, отметьте отверстия ниже рамы: для кабеля данных 50 мм, для питания – 100 мм.</li>
 </ol>
+<div class="shots"><figure><img src="../../../assets/img/alfen/m-vieta.jpg" alt="Свободное место и высота" loading="lazy"><figcaption>Свободное место и высота</figcaption></figure>
+<figure><img src="../../../assets/img/alfen/m-zymejimas.png" alt="Разметка отверстий" loading="lazy"><figcaption>Разметка отверстий</figcaption></figure>
+<figure><img src="../../../assets/img/alfen/m-remas.png" alt="Крепление рамы" loading="lazy"><figcaption>Крепление рамы</figcaption></figure>
+<figure><img src="../../../assets/img/alfen/m-iskirpimas.png" alt="Кабели из стены: на 50 и 100 мм ниже рамы" loading="lazy"><figcaption>Кабели из стены: на 50 и 100 мм ниже рамы</figcaption></figure>
+</div>
 <h2 id="d3">Подготовка кабелей</h2>
 <ol>
 <li>Выпустите около 500 мм кабеля, с кабеля питания снимите около 250 мм внешней изоляции.</li>
@@ -54,8 +59,24 @@
 <li>Повесьте станцию на раму и затяните <b>10 Нм</b>.</li>
 <li>Внизу справа подключите к раме провод заземления (гайка M8 и шайба).</li>
 </ol>
+<div class="shots"><figure><img src="../../../assets/img/alfen/m-kabeliai.png" alt="Длина кабелей – 500 мм" loading="lazy"><figcaption>Длина кабелей – 500 мм</figcaption></figure>
+<figure><img src="../../../assets/img/alfen/m-ivedimas.jpg" alt="Ввод кабелей" loading="lazy"><figcaption>Ввод кабелей</figcaption></figure>
+<figure><img src="../../../assets/img/alfen/m-pakabinimas.jpg" alt="Навешивание и заземление" loading="lazy"><figcaption>Навешивание и заземление</figcaption></figure>
+</div>
 <h2 id="d4">Подключение</h2>
-<p>Изображения рамы, клемм и разъёмов данных есть в <a href="https://alfen.com/media/1376/download">оригинальной инструкции Alfen по монтажу (EN)</a>.</p>
+<div class="shots"><figure><img src="../../../assets/img/alfen/m-vidus.jpg" alt="Внутри станции" loading="lazy"><figcaption>Внутри станции</figcaption></figure>
+<figure><img src="../../../assets/img/alfen/m-gnybtai.jpg" alt="Клеммы питания: одна и три фазы" loading="lazy"><figcaption>Клеммы питания: одна и три фазы</figcaption></figure>
+</div>
+<div class="tbl"><table><thead><tr><th scope="col">№</th><th scope="col">Что это</th></tr></thead><tbody>
+<tr><td>3</td><td>RJ-45, интернет</td></tr>
+<tr><td>4</td><td>RJ-11, P1 счётчика</td></tr>
+<tr><td>5</td><td>Клеммы питания</td></tr>
+<tr><td>6</td><td>Клеммы зарядного кабеля</td></tr>
+<tr><td>7</td><td>RS-485, счётчик Modbus</td></tr>
+<tr><td>8</td><td>Место SIM-карты</td></tr>
+</tbody></table></div>
+<p>Снимите с проводов 11 мм изоляции. Подходят одножильные провода до 10 мм² или многожильные до 6 мм² с наконечниками.</p>
+<div class="note warn">Если трёхфазная станция подключается к одной фазе, используйте только L1. Клеммы фаз между собой не соединяйте.</div>
 <ol>
 <li>Обожмите жилы наконечниками.</li>
 <li>Подключите PE, N, L1 (L2, L3) по схеме своего варианта у клемм. Используйте динамометрическую отвёртку.</li>
@@ -66,13 +87,29 @@
 <tr><td>RJ-11</td><td>Порт P1 счётчика</td></tr>
 <tr><td>RS-485</td><td>Внешний счётчик Modbus RTU</td></tr>
 </tbody></table></div>
+<p>Порт P1 используется в Нидерландах и Бельгии. В Литве подключается отдельный счётчик Modbus.</p>
+<div class="shots"><figure><img src="../../../assets/img/alfen/m-duomenys.jpg" alt="Разъёмы данных" loading="lazy"><figcaption>Разъёмы данных</figcaption></figure>
+</div>
 <ol style="counter-reset:s 3">
 <li>Затяните уплотнитель, проверьте прокладки.</li>
 <li>Pro-line: подключите разъём экрана.</li>
 <li>Закройте корпус (T20) и включите питание.</li>
 </ol>
+<div class="shots"><figure><img src="../../../assets/img/alfen/m-surinkimas.jpg" alt="Крепление внутренней рамы 3 винтами" loading="lazy"><figcaption>Крепление внутренней рамы 3 винтами</figcaption></figure>
+<figure><img src="../../../assets/img/alfen/m-dangtis.jpg" alt="Крышка, 6 винтов и прокладка" loading="lazy"><figcaption>Крышка, 6 винтов и прокладка</figcaption></figure>
+</div>
 <div class="note">Момент затяжки клемм в инструкции зависит от модели – ищите его в таблице технических данных.</div>
-<div class="src">Подготовлено по документации производителя. При расхождениях руководствуйтесь инструкцией, приложенной к вашей станции.<br>Документы производителя: <a href="https://alfen.com/media/1376/download">Инструкция по монтажу PDF (EN)</a> · <a href="https://alfen.com/media/1375/download">Инструкция пользователя PDF (EN)</a> · <a href="https://ikrautas.lt/produktas/alfen-eve-single-s-line/">Eve Single S-line в магазине</a></div>
+<h2 id="d5">Постоянный зарядный кабель</h2>
+<ol>
+<li>Снимите заглушку, установите кабельный ввод и заведите кабель.</li>
+<li>Подключите PE, N, L1 (L2, L3) к клеммам зарядного кабеля.</li>
+<li>Подключите разъём провода <b>CP</b>. Без него станция не видит автомобиль.</li>
+<li>Затяните ввод и потяните кабель.</li>
+</ol>
+<div class="shots"><figure><img src="../../../assets/img/alfen/m-kabelis1.jpg" alt="Ввод кабеля" loading="lazy"><figcaption>Ввод кабеля</figcaption></figure>
+<figure><img src="../../../assets/img/alfen/m-kabelis2.jpg" alt="Провода кабеля и разъём CP" loading="lazy"><figcaption>Провода кабеля и разъём CP</figcaption></figure>
+</div>
+<div class="src">Подготовлено по документации производителя. При расхождениях руководствуйтесь инструкцией, приложенной к вашей станции.<br>Документы производителя: <a href="https://alfen.com/media/1376/download">Инструкция по монтажу PDF (EN)</a> · <a href="https://alfen.com/media/1375/download">Инструкция пользователя PDF (EN)</a> · <a href="https://knowledge.alfen.com/products/eve-single-pro-line">База знаний Alfen (EN)</a> · <a href="https://ikrautas.lt/produktas/alfen-eve-single-s-line/">Eve Single S-line в магазине</a></div>
 <div class="next"><a class="btn" href="konfiguravimas.html">Следующее руководство: Запуск и настройка</a><a class="btn btn-l" href="index.html">Все руководства для станции</a></div>
 </article></div></div>
 </main>

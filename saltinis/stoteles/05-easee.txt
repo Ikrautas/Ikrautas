@@ -14,7 +14,8 @@ spec: Laidai = 2,5–16 mm² arba 2× 2,5–10 mm²
 spec: Kabelio skersmuo = 8–22 mm
 spec: Gnybtų momentas = 5 Nm
 spec: Montavimo aukštis = 130–140 cm
-doc: Montavimo instrukcija (EN) = https://download.easee.com/m/1a77b7aa5bf8fc3c/original/EN_ChargeUp_InstallationGuide.pdf
+doc: Montavimo instrukcija (EN) = https://download.easee.com/asset/662f12f6-46e7-48e5-ada1-877a13150afd/EN_ChargeUp_InstallationGuide.pdf
+doc: Naudotojo instrukcija (EN) = https://download.easee.com/asset/be686fe8-4f19-42d3-8e11-c66ac882e6f5/EN_ChargeUp_UserGuide.pdf
 doc: Easee pagalba = https://support.easee.com
 doc: Equalizer parduotuvėje = https://ikrautas.lt/produktas/easee-equalizer-amp/
 doc: Įrengimo planavimas (EN) = https://support.easee.com/hc/en-gb/articles/9076837273745
@@ -26,10 +27,10 @@ doc: Įrengimo planavimas (EN) = https://support.easee.com/hc/en-gb/articles/907
 Automatinis jungiklis – iki 40 A, laidai – 2,5–16 mm². Nuotėkio apsauga yra stotelės viduje: A tipas 30 mA ir 6 mA DC.
 Išorinė nuotėkio relė reikalinga, jei grandinėje yra I klasės dalių (pvz., metalinis stovas) arba kitų vartotojų. Vietinės taisyklės gali reikalauti ir daugiau. Trumpojo jungimo srovė prijungimo vietoje – ne didesnė kaip 10 kA.
 ## Tvirtinimas
-![Dangčio nuėmimas ir modulio ištraukimas](easee/e1-atidarymas.png wide)
-![Nugarėlė tvirtinama 4 varžtais](easee/e2-tvirtinimas.png wide)
-![Kabelio įvedimas, laikiklis ir kamščiai](easee/e3-kabelis.png wide)
-Vaizdai iš Easee One instrukcijos: korpusas ir tvirtinimas tokie patys.
+![Stotelės dalys ir komplektas](easee/c-dalys.png)
+![Dangčio nuėmimas ir modulio ištraukimas](easee/c-atid.png)
+![Galinės plokštės tvirtinimas](easee/c-tvirt.png)
+![Kabelio įvedimas ir laikiklis](easee/c-kab.png)
 1. Specialiu įrankiu iš komplekto nuimk priekinį dangtį.
 2. Pastumk Type 2 lizdą aukštyn ir išimk elektronikos modulį (**Chargeberry**).
 3. Pažymėk 4 skyles: atstumai tarp centrų 160×125 mm, aukštis 130–140 cm. Žmonėms su negalia – 80–95 cm.
@@ -37,8 +38,7 @@ Vaizdai iš Easee One instrukcijos: korpusas ir tvirtinimas tokie patys.
 5. Įstatyk sandarinimo kamštį ir įvesk kabelį. Bent 5 mm išorinės izoliacijos turi likti už laikiklio.
 6. Nenaudojamus įvadus uždaryk aklinais kamščiais.
 ## Prijungimas
-Gnybtų vaizdas kiekvienam tinklo tipui: [Easee instrukcija, 11 psl.](https://download.easee.com/m/1a77b7aa5bf8fc3c/original/EN_ChargeUp_InstallationGuide.pdf#page=11)
-![TN/TT gnybtai: 3 fazės ir 1 fazė](easee/g-1.png wide)
+![Gnybtai pagal tinklo tipą](easee/c-gnyb.png wide)
 Nuimk 12 mm izoliacijos ir priveržk **5 Nm**.
 | Tinklas | Laidai |
 | TN / TT, 1 fazė | PE, N, L1 |
@@ -54,8 +54,9 @@ Nuimk 12 mm izoliacijos ir priveržk **5 Nm**.
 3. Nusiklijuok ir išsaugok lipduką su PIN ir serijiniu numeriu, pvz., skydelyje.
 4. Įspausk Chargeberry, kol spragtels.
 5. Uždėk dangtį, įsuk fiksavimo varžtą (T25) ir uždėk guminį dangtelį.
-![Chargeberry modulio įstatymas](easee/e4-modulis.png wide)
-![Dangčio uždėjimas ir varžtas](easee/e5-dangtis.png wide)
+![Konfigūravimas programėle prieš įdedant modulį](easee/c-konf.png)
+![Chargeberry modulio įdėjimas](easee/c-modul.png)
+![Dangčio uždėjimas ir varžtas](easee/c-dang.png)
 
 @guide m konfiguravimas = Konfigūravimas su Installer App :: Objektas, grandinė, nugarėlės nuskaitymas, kelios stotelės, montuotojo įmonė ir perdavimas savininkui.
 ## Ko reikės
@@ -69,10 +70,10 @@ Nuimk 12 mm izoliacijos ir priveržk **5 Nm**.
 4. Įvesk Wi-Fi (2,4 GHz) duomenis. Jei jo nėra, stotelė naudos integruotą mobilųjį ryšį.
 5. Objekto nustatymuose nurodyk montuotojo įmonę. Kitaip perdavęs objektą neteksi prieigos.
 6. Atlik bandomąjį įkrovimą.
-![Objekto sukūrimas, tipas ir duomenys](easee/g-2.png wide)
-![Įvado ir grandinės automatai](easee/g-3.png wide)
-![Wi-Fi, NFC nuskaitymas ir žyma nugarėlėje](easee/g-4.png wide)
-![Dar viena nugarėlė arba pabaiga](easee/g-5.png wide)
+![Objekto sukūrimas, tipas ir duomenys](easee/g-2.jpg wide)
+![Įvado ir grandinės automatai](easee/g-3.jpg wide)
+![Wi-Fi, NFC nuskaitymas ir žyma nugarėlėje](easee/g-4.jpg wide)
+![Dar viena nugarėlė arba pabaiga](easee/g-5.jpg wide)
 ![Upload to Cloud](easee/g-6.png)
 ?? Jei vėliau pakeisi grandinę, automatą ar Wi-Fi, nugarėles reikės nuskaityti iš naujo.
 ## Kelios stotelės
@@ -90,7 +91,7 @@ Nuimk 12 mm izoliacijos ir priveržk **5 Nm**.
 4. Savininkas kvietimą patvirtina programėlėje Easee. Iki tol nuosavybė neperduota.
 Perdavęs nebebūsi objekto naudotojas, bet įmonė liks jo montuotoja, jei ją nurodei.
 Jei objektą sukūrei programėlėje Easee Installer, nuosavybę gali perduoti ir joje: **Upload to Cloud → Transfer ownership**.
-![Įkėlimas ir nuosavybės perdavimas](easee/g-10.png wide)
+![Įkėlimas ir nuosavybės perdavimas](easee/g-10.jpg wide)
 
 @guide m equalizer = Equalizer Amp montavimas :: Galios valdymas su srovės transformatoriais: vieta skydelyje, kryptis, jungtys ir susiejimas programėlėje.
 !! **Dėmesio.** Išjunk maitinimą. Darbą skydelyje gali atlikti tik kvalifikuotas elektrikas.
@@ -111,7 +112,7 @@ Equalizer matuoja pastato įvadą ir per Wi-Fi praneša pagrindinei stotelei, ki
 4. Spausk **Scan Equalizer** ir priglausk telefoną.
 5. Skaitiklio tipas – **Easee Amp**.
 6. Įjunk Equalizer ir, jei programėlė siūlo, atnaujink programinę įrangą.
-![Add Equalizer, Wi-Fi, nuskaitymas, skaitiklio tipas](easee/g-7.png wide)
+![Add Equalizer, Wi-Fi, nuskaitymas, skaitiklio tipas](easee/g-7.jpg wide)
 ## Patikra
 - Įvadinio saugiklio nominalas objekto nustatymuose teisingas.
 - Įjungus galingą prietaisą, programėlėje kyla tos pačios fazės srovė, o įkrovimo srovė mažėja.
@@ -127,6 +128,8 @@ Equalizer matuoja pastato įvadą ir per Wi-Fi praneša pagrindinei stotelei, ki
 | ((red)) Raudona šviečia su garsu | Neteisingas prijungimas | Patikrink laidus ir tinklo tipą |
 | ((red blink)) Raudona pulsuoja | Neįprasta temperatūra | Patikrink gnybtų priveržimą, aplinką |
 | ((red blink)) Raudona mirksi su garsu | Kritinė klaida | Išjunk maitinimą, kreipkis į Easee |
+Laukiant automobilio, juostos apačioje šviečia 2 diodai, jei stotelė pagrindinė, ir 1, jei antrinė.
+!! Jei raudona mirksi, net ir be garso, tai kritinė klaida: stotelė užblokuota ir ją reikia keisti.
 
 @guide n naudojimas = Kaip įkrauti :: Įkrovimas prijungus, RFID raktas, programėlė ir kabelio užraktas.
 ![Kabelis prijungtas, įkrovimas matomas telefone](foto/easee-naudojimas.jpg)
@@ -134,6 +137,7 @@ Equalizer matuoja pastato įvadą ir per Wi-Fi praneša pagrindinei stotelei, ki
 1. Įkišk kabelį į stotelę, tada į automobilį.
 2. Jei juosta mirksi balta, pridėk **Easee Key** raktą arba patvirtink programėlėje.
 3. Pulsuojanti šviesa reiškia, kad įkrauna.
+![1 – lietimo mygtukas, 2 – šviesos juosta, 3 – RFID vieta, 4 – lizdas](easee/c-dalys2.png)
 ## Kaip baigti
 1. Sustabdyk automobilyje arba programėlėje Easee.
 2. Atrakink automobilį ir ištrauk kabelį.
@@ -142,6 +146,15 @@ Equalizer matuoja pastato įvadą ir per Wi-Fi praneša pagrindinei stotelei, ki
 - Tvarkaraštis leidžia įkrauti pigesniu metu. Tada juosta šviečia mėlynai.
 - Gamintojas draudžia naudoti adapterius.
 - Lietimui jautri vieta ant korpuso įjungia Bluetooth.
+- Lizdą galima užrakinti pakabinama spyna.
+## Kokia galia įkrauna
+| Srovė | 1 fazė | 3 fazės |
+| 6 A | 1,4 kW | 4,1 kW |
+| 16 A | 3,7 kW | 11 kW |
+| 32 A | 7,4 kW | 22 kW |
+Galia priklauso ir nuo to, kiek gali priimti automobilis.
+## Priežiūra
+Stotelę valyk drėgna šluoste. Aukšto slėgio plovimo įrangos nenaudok.
 
 @guide n indikatoriai = Ką reiškia šviesos :: Balta, mėlyna, žalia ir raudona juosta paprastai.
 ## Spalvos

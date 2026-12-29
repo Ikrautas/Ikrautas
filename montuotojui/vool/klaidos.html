@@ -27,7 +27,7 @@
 <div class="head"><div class="crumbs"><a href="../../index.html">Gidai</a> / <a href="../index.html">Montuotojui</a> / <a href="index.html">VOOL</a></div>
 <h1>Klaidų kodai ir indikatoriai</h1><p class="lead">Klaidos 01–08, logotipo spalvos ir ką tikrinti.</p></div>
 <div class="guide">
-<aside class="toc"><b>Šiame gide</b><ol><li><a href="#d1">Klaidų kodai</a></li><li><a href="#d2">Specialūs signalai</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Spausdinti</button></aside>
+<aside class="toc"><b>Šiame gide</b><ol><li><a href="#d1">Klaidų kodai</a></li><li><a href="#d2">Specialūs signalai</a></li><li><a href="#d3">Valdiklio lemputės (nuėmus dangtį)</a></li><li><a href="#d4">Ką tikrinti objekte</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Spausdinti</button></aside>
 <article class="body">
 <h2 id="d1">Klaidų kodai</h2>
 <div class="tbl"><table><thead><tr><th scope="col">Kodas</th><th scope="col">Reikšmė</th><th scope="col">Ką daryti</th></tr></thead><tbody>
@@ -45,7 +45,30 @@
 <tr><td><span class="led white"></span> Balta apatinė juosta</td><td>Stotelė išjungta nustatymuose</td></tr>
 <tr><td><span class="led yellow blink"></span> Bėganti geltona</td><td>Atnaujinama programinė įranga</td></tr>
 </tbody></table></div>
-<div class="src">Parengta pagal gamintojo dokumentaciją. Jei gidas ir gamintojo instrukcija skiriasi, vadovaukis instrukcija, pridėta prie tavo stotelės.<br>Gamintojo dokumentai: <a href="https://support.vool.com/en/articles/8259989-installation-guide-vool-charger">VOOL stotelės montavimas (EN)</a> · <a href="https://vairema.lt/wp-content/uploads/vool-charger_installation_manual-web-eng-apr24.pdf">Montavimo instrukcija PDF (EN)</a> · <a href="https://support.vool.com/en/articles/8304769-vool-lmc-installation-guide">LMC montavimas (EN)</a> · <a href="https://ikrautas.lt/produktas/vool-lmc-basic-dinaminis-valdiklis/">LMC valdiklis parduotuvėje</a> · <a href="https://support.vool.com/en/articles/11374455-vool-user-roles-and-permissions">Vaidmenys ir teisės (EN)</a></div>
+<h2 id="d3">Valdiklio lemputės (nuėmus dangtį)</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Šviesa</th><th scope="col">Reikšmė</th></tr></thead><tbody>
+<tr><td><span class="led green blink"></span> Žalia lėtai mirksi</td><td>Paruošta</td></tr>
+<tr><td><span class="led blue blink"></span> Mėlyna pulsuoja</td><td>Automobilis prijungtas</td></tr>
+<tr><td><span class="led green blink"></span> Žalia greitai mirksi</td><td>Įkrovimas prasideda</td></tr>
+<tr><td><span class="led green blink"></span> Žalia pulsuoja</td><td>Įkrauna</td></tr>
+<tr><td><span class="led blue blink"></span> Mėlyna lėtai mirksi</td><td>Pristabdė automobilis</td></tr>
+<tr><td><span class="led red"></span> Raudona šviečia</td><td>Pristabdė stotelė arba nėra ryšio su priekiniu skydeliu</td></tr>
+<tr><td><span class="led white blink"></span> Balta</td><td>Įspėjimas</td></tr>
+<tr><td><span class="led red blink"></span> Raudona lėtai mirksi</td><td>Gedimas</td></tr>
+<tr><td><span class="led red blink"></span> Raudona greitai mirksi</td><td>Kritinis gedimas</td></tr>
+<tr><td><span class="led yellow blink"></span> Geltona greitai mirksi</td><td>Atnaujinama</td></tr>
+</tbody></table></div>
+<p>Vienas pyptelėjimas – stotelė įjungta, du – įkrovimas prasidėjo.</p>
+<h2 id="d4">Ką tikrinti objekte</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Požymis</th><th scope="col">Ką tikrinti</th></tr></thead><tbody>
+<tr><td>Valdiklis visai nešviečia</td><td>Maitinimą ir laidus. Vienfaziame tinkle – ar prijungta L1</td></tr>
+<tr><td>Prijungus automobilį niekas nevyksta</td><td>CP laidą po valdiklio dangteliu</td></tr>
+<tr><td>Būsena „Paused EVSE“</td><td>LMC nustatymus ir ar lieka bent 6 A</td></tr>
+<tr><td>Per žema arba per aukšta įtampa</td><td>Laidų skerspjūvį ir jungtis</td></tr>
+<tr><td>Dingsta ryšys</td><td>Signalą – jis turi būti stipresnis kaip 30 %</td></tr>
+<tr><td>Neranda per Bluetooth</td><td>Perkrauk telefoną, leisk Bluetooth. Kai kuriuose „Android“ reikia įjungti ir GPS</td></tr>
+</tbody></table></div>
+<div class="src">Parengta pagal gamintojo dokumentaciją. Jei gidas ir gamintojo instrukcija skiriasi, vadovaukis instrukcija, pridėta prie tavo stotelės.<br>Gamintojo dokumentai: <a href="https://support.vool.com/en/articles/8259989-installation-guide-vool-charger">VOOL stotelės montavimas (EN)</a> · <a href="https://vairema.lt/wp-content/uploads/vool-charger_installation_manual-web-eng-apr24.pdf">Montavimo instrukcija PDF (EN)</a> · <a href="https://support.vool.com/en/articles/10256983-lithuanian-manuals-installation-guide">VOOL instrukcijos lietuviškai</a> · <a href="https://support.vool.com/en/articles/8304769-vool-lmc-installation-guide">LMC montavimas (EN)</a> · <a href="https://ikrautas.lt/produktas/vool-lmc-basic-dinaminis-valdiklis/">LMC valdiklis parduotuvėje</a> · <a href="https://support.vool.com/en/articles/11374455-vool-user-roles-and-permissions">Vaidmenys ir teisės (EN)</a></div>
 <div class="next"><a class="btn btn-l" href="index.html">Visi šios stotelės gidai</a></div>
 </article></div></div>
 </main>

@@ -7,13 +7,14 @@ img: abb.png
 intro: Sieninė ABB stotelė. Montuotojas ją konfigūruoja programėle TerraConfig, savininkas valdo su ChargerSync.
 spec: Galia = 3,7 / 7,4 kW (1 fazė), 11 kW (16 A), 22 kW (32 A)
 spec: Tinklas = TN-S, TN-C-S, TT, IT
-spec: Automatinis jungiklis = Ne mažiau kaip 16 A (11 kW), 32 A (22 kW)
+spec: Automatinis jungiklis = C tipas, ABB rekomendacija: 20 A (16 A stotelei), 40 A (32 A stotelei)
 spec: Nuotėkio relė = A tipas, iki 30 mA (6 mA DC aptinka stotelė)
 spec: Laidai = 2,5–10 mm²; prie 32 A rekomenduojama 6 mm²
 spec: Maitinimo gnybtų momentas = 1,2 Nm
 spec: Aukštis iki apačios = 450–1200 mm viduje, 600–1200 mm lauke
 spec: Laisva erdvė = daugiau kaip 200 mm
 doc: Montavimo instrukcija PDF (DE) = https://library.e.abb.com/public/fa9fb3e42f284679a03ea4727c88c2e6/DE_Terra%20AC_CEPTB_Installationsanleitung_REV_C.pdf
+doc: Montavimo instrukcija PDF (EN) = https://search.abb.com/library/Download.aspx?DocumentID=9AKK108468A6910
 doc: ChargerSync vartotojo gidas PDF (LT) = https://ikrautas.lt/wp-content/uploads/2024/09/ChargerSync_gidas_LT.pdf
 doc: ABB skaitiklis parduotuvėje = https://ikrautas.lt/produktas/abb-smart-meter-4-mod/
 
@@ -25,8 +26,11 @@ doc: ABB skaitiklis parduotuvėje = https://ikrautas.lt/produktas/abb-smart-mete
 | 11 kW | F204 A-25/0,03 | S203-C20 | 2,5 mm² |
 | 22 kW | F204 A-40/0,03 | S203-C32 | 6 mm² |
 Tinka ir A tipo nuotėkio automatas. 6 mA nuolatinės srovės nuotėkį stotelė aptinka pati.
+Lentelėje – ABB pavyzdys su C32. Naujesnėje instrukcijoje 32 A stotelei nurodytas C40, 16 A stotelei – C20. Nominalą parenka elektrikas pagal kabelio skerspjūvį ir ilgį: automatas turi apsaugoti kabelį.
 ## Tvirtinimas
-Stotelės apačia turi būti 0,45–1,2 m aukštyje viduje ir 0,6–1,2 m lauke. Vaizdai originalioje ABB instrukcijoje: [skylės, 36 psl.](https://library.e.abb.com/public/fa9fb3e42f284679a03ea4727c88c2e6/DE_Terra%20AC_CEPTB_Installationsanleitung_REV_C.pdf#page=36), [tvirtinimas, 37 psl.](https://library.e.abb.com/public/fa9fb3e42f284679a03ea4727c88c2e6/DE_Terra%20AC_CEPTB_Installationsanleitung_REV_C.pdf#page=37)
+Stotelės apačia turi būti 0,45–1,2 m aukštyje viduje ir 0,6–1,2 m lauke. Matmenys: 195×320×110 mm, su lizdu gylis dar 33 mm. Svoris – 3 kg su lizdu, 7 kg su kabeliu.
+![Z1 – daugiau kaip 200 mm, Z2 – aukštis iki apačios](abb/i-atstumai.png)
+![Matmenys](abb/i-matmenys.png)
 1. Pridėk šabloną prie sienos ir išlygiuok. Siena – ne plonesnė kaip 89 mm.
 2. Aplink palik daugiau kaip 200 mm.
 3. Išgręžk skyles ir įdėk kaiščius (viršuje 8×60, apačioje 10×60).
@@ -39,7 +43,10 @@ Stotelės apačia turi būti 0,45–1,2 m aukštyje viduje ir 0,6–1,2 m lauke.
 ![Priekinis dangtis](abb/g-m3.png)
 ![Aptarnavimo dangtis](abb/g-m5.png)
 ## Maitinimo prijungimas
-Gnybtų vaizdai originalioje ABB instrukcijoje: [viena fazė, 39 psl.](https://library.e.abb.com/public/fa9fb3e42f284679a03ea4727c88c2e6/DE_Terra%20AC_CEPTB_Installationsanleitung_REV_C.pdf#page=39), [trys fazės, 40 psl.](https://library.e.abb.com/public/fa9fb3e42f284679a03ea4727c88c2e6/DE_Terra%20AC_CEPTB_Installationsanleitung_REV_C.pdf#page=40)
+Trifazės stotelės gnybtų eilė iš kairės: **L1, PE, N, L2, L3**. Vienfazės – L1, PE, N.
+![Viena fazė: E – L1, C – PE, D – N](abb/i-gn1.png)
+![Trys fazės: E – L1, C – PE, D – N, F – L2, G – L3](abb/i-gn3.png)
+![Gnybtų eilė TN ir TT tinkle](abb/i-tvarka.png)
 1. Sandariklyje išpjauk skylę pagal kabelį ir jį įvesk.
 2. Nuimk 10 mm izoliacijos, daugiagysles gyslas užspausk antgaliais.
 3. Prijunk PE, N, L1 (22 ir 11 kW – dar L2 ir L3).
@@ -49,12 +56,21 @@ Gnybtų vaizdai originalioje ABB instrukcijoje: [viena fazė, 39 psl.](https://l
 ![Maitinimo gnybtai](abb/g-m7.png)
 ![Kabelio laikiklis](abb/g-m8.png)
 ![Atidaryta Terra AC: maitinimo gnybtai, Ethernet ir skaitiklio jungtis](abb/g-foto.jpg)
+![Stotelės vidus](abb/i-vidus.jpg)
+| Raidė | Dalis |
+| A | Aptarnavimo dangtis |
+| B | Ethernet |
+| C | SIM kortelės lizdas |
+| D | Skaitiklio jungtis (Modbus RTU, RS485) |
+| E | Bepotencialiai kontaktai |
+| F | Maitinimo gnybtai |
+| G | Įkrovimo kabelio arba lizdo gnybtai |
 !! Ankstesnėje šio gido versijoje buvo nurodytas 5–8 Nm momentas. Jis neteisingas ir gali sugadinti gnybtus. Teisingas – **1,2 Nm**.
 ## Ryšys
 - Ethernet: Cat 5 arba geresnis, su RJ45.
 - 4G: įdėk nano SIM.
 - Skaitiklis: žiūrėk [galios valdymo gidą](dlm.html). Ryšio gnybtų momentas – 0,5 Nm.
-- Stotelė turi ir valdymo įėjimą be potencialo: juo išorinis įrenginys gali uždrausti įkrovimą.
+- Bepotencialių kontaktų naujesnėje ABB instrukcijoje naudoti nenumatyta, todėl prieš jungdamas prie jų pasitark su ABB.
 ![Ethernet jungtys](abb/g-m9.png)
 ![Skaitiklio kabelio įvedimas](abb/g-m10.png)
 ![Skaitiklio ryšio gnybtai](abb/g-m11.png)
@@ -89,7 +105,7 @@ Gnybtų vaizdai originalioje ABB instrukcijoje: [viena fazė, 39 psl.](https://l
 | Connections | Wi-Fi, Ethernet arba 4G. Wi-Fi pavadinimą įvesk tiksliai |
 | Free vending | **Įjungta** – įkrauna iškart prijungus (privatus garažas). **Išjungta** – reikia RFID arba programėlės (bendra aikštelė) |
 | OCPP Server | Nekeisk, jei stotelė nejungiama prie kitos valdymo sistemos |
-![Connections: Wi-Fi](abb/k09.png)
+![Connections: Wi-Fi](abb/k09.jpg)
 ![Free vending](abb/k10.png)
 ![OCPP Server](abb/k11.png)
 ## Srovė (Energy Management)
@@ -144,7 +160,7 @@ Prijungus kitą OCPP serverį, ABB programėlė **ChargerSync** ir ABB portalas 
 
 @guide m dlm = Dinaminis galios valdymas :: Skaitiklio prijungimas per RS485, palaikomi modeliai ir nustatymai TerraConfig.
 ## Kaip veikia
-Skaitiklio gnybtų vaizdas: [ABB instrukcija, 43 psl.](https://library.e.abb.com/public/fa9fb3e42f284679a03ea4727c88c2e6/DE_Terra%20AC_CEPTB_Installationsanleitung_REV_C.pdf#page=43)
+Skaitiklis matuoja pastato srovę, o stotelė pagal ją mažina arba didina įkrovimo srovę.
 ![ABB skaitiklis galios valdymui](foto/abb-skaitiklis.jpg)
 ![B23 jungimas, 3 fazės](abb/g-d1.png wide)
 ![B21 jungimas, 1 fazė](abb/g-d2.png wide)
@@ -161,8 +177,8 @@ Skaitiklio gnybtų vaizdas: [ABB instrukcija, 43 psl.](https://library.e.abb.com
 | 485A | + / A / D0 |
 | 485B | − / B / D1 |
 4. Skaitiklyje nustatyk 9600 bps, lyginumas (parity) – none.
-![ABB skaitiklio 35, 36, 37 gnybtai ir stotelės jungtis](abb/g-d3.png wide)
-![Prijungtas skaitiklis ir stotelė](abb/g-d4.png wide)
+![ABB skaitiklio 35, 36, 37 gnybtai ir stotelės jungtis](abb/g-d3.jpg wide)
+![Prijungtas skaitiklis ir stotelė](abb/g-d4.jpg wide)
 ![120 Ω rezistoriai linijos galuose](abb/g-d9.png wide)
 ?? A ir B žymėjimas tarp gamintojų skiriasi. Jei ryšio nėra, pirmiausia sukeisk šiuos du laidus.
 ## Nustatymai TerraConfig
@@ -171,12 +187,13 @@ Skaitiklio gnybtų vaizdas: [ABB instrukcija, 43 psl.](https://library.e.abb.com
 3. Pasirink skaitiklio modelį ir įvesk **Grid Limit** – paprastai įvadinio automato nominalą.
 4. Spausk **SAVE** ir patvirtink konfigūraciją.
 ![Modbus ir Local Load Management](abb/k13.png)
-![Load Balancing ir Modbus įjungimas](abb/g-d5.png wide)
+![Load Balancing ir Modbus įjungimas](abb/g-d5.jpg wide)
 ![Modbus RTU ir galios ribos](abb/g-d6.png wide)
 ![Pavyko](abb/g-d7.png)
 ![Nepavyko: ką tikrinti](abb/g-d8.png)
 ## Kelios stotelės
 Ethernet kabeliu nuosekliai galima sujungti iki 10 stotelių.
+Taip dalijamasi tik internetu, stotelės tarpusavyje nebendrauja. Tam reikia modelio su dviem Ethernet lizdais.
 ## Patikra
 Pradėk įkrovimą ir įjunk galingą prietaisą. Įkrovimo srovė turi sumažėti. Klaida 0x4000 reiškia, kad dingo ryšys su skaitikliu.
 
@@ -201,6 +218,14 @@ Pradėk įkrovimą ir įjunk galingą prietaisą. Įkrovimo srovė turi sumažė
 | Cable / EV | Prijungta ir patvirtinta | Laukia patvirtinimo | Automobilio nėra |
 | Network | Yra internetas | Jungiasi | Nėra ryšio |
 | Power | Įjungta | Konfigūruojama | Nėra maitinimo |
+![A – Error, B – Charging, C – Cable / EV, D – Network, E – Power](abb/i-led.png)
+## Įkrovimo kabelio keitimas
+1. Išjunk automatinį jungiklį ir palauk bent 1 minutę.
+2. Nuimk priekinį ir vidinį dangčius, atjunk 2 kontaktų CP/PP jungtį (A).
+3. Atlaisvink gnybtus (B) ir ištrauk seną kabelį.
+4. Prijunk naują ta pačia tvarka ir priveržk **1,2 Nm**. Trifazio kabelio eilė iš kairės: N, L2, PE, L3, L1.
+5. Prijunk CP/PP jungtį ir uždėk dangčius.
+![Trifazis kabelis: D – N, E – L2, F – PE, G – L3, H – L1](abb/i-kab.png)
 
 @guide n pradzia = Pirmas prisijungimas su ChargerSync :: PIN kodas, paskyra, stotelės pridėjimas ir internetas.
 ## Ko reikės
@@ -214,7 +239,7 @@ Pradėk įkrovimą ir įjunk galingą prietaisą. Įkrovimo srovė turi sumažė
 4. Jei nori, pakeisk pavadinimą. Pasirink šalį.
 ![Stotelės pasirinkimas](abb/cs1-prijungti.png)
 ![PIN kodo įvedimas](abb/cs2-pin.png)
-![Šalies pasirinkimas](abb/cs3-salis.png)
+![Šalies pasirinkimas](abb/cs3-salis.jpg)
 Kitą stotelę pridėsi čia: **Mano įkrovikliai → Pridėti įkroviklį**. Vienoje paskyroje telpa iki 5 stotelių.
 ## Internetas
 Internetas nebūtinas: būdamas šalia, stotelę valdysi per Bluetooth. Norėdamas valdyti iš toliau:
@@ -231,8 +256,8 @@ Internetas nebūtinas: būdamas šalia, stotelę valdysi per Bluetooth. Norėdam
 3. Mirksinti **Charging** lemputė reiškia, kad įkrauna.
 Jei montuotojas įjungė laisvą prieigą (Free vending), patvirtinti nereikia.
 Programėle: prijunk kabelį ir spausk pradžios mygtuką, kuris tada tampa aktyvus. Galią ir įkrautą energiją matysi ekrane.
-![Įkrovimo pradžios ir sustabdymo mygtukas](abb/cs5-pradeti.png)
-![Galia ir įkrauta energija](abb/cs6-galia.png)
+![Įkrovimo pradžios ir sustabdymo mygtukas](abb/cs5-pradeti.jpg)
+![Galia ir įkrauta energija](abb/cs6-galia.jpg)
 ## Kaip baigti
 1. Sustabdyk kortele, programėle arba automobilyje.
 2. Atrakink automobilį ir ištrauk kabelį.
@@ -259,7 +284,7 @@ Tinka ISO/IEC 14443A ir MIFARE Classic (1K, 4K) kortelės.
 ![Energijos planas](abb/cs9-kaina.png)
 ## Programinės įrangos atnaujinimas
 Programėlė pati praneša apie naują versiją. Atnaujink būdamas prie stotelės, su įjungtu Bluetooth.
-![Programinės įrangos atnaujinimas](abb/cs11-naujinimas.png)
+![Programinės įrangos atnaujinimas](abb/cs11-naujinimas.jpg)
 ## PIN keitimas ir atsiejimas
 Atidaryk **Mano įkrovikliai → Įkroviklių sąrašas** ir pasirink stotelę. Čia gali pakeisti PIN (**Atkurti PIN kodą**) arba atsieti stotelę nuo paskyros.
 ## Kalba ir pranešimai
@@ -274,6 +299,12 @@ Visi ekranai parodyti [ChargerSync vartotojo gide (PDF)](https://ikrautas.lt/wp-
 | Cable / EV | Automobilis patvirtintas | Laukia kortelės ar programėlės |
 | Charging | Įkrauta | Įkrauna |
 | Error | Klaida | – |
+## Jei stotelė su ekranu
+![Pridėk kortelę arba patvirtink programėlėje](abb/i-kortele.png)
+![Patvirtinta, prijunk automobilį](abb/i-prijunk.png)
+![Įkrauna: galia, energija ir laikas](abb/i-ikrauna.png)
+![Klaida: atjunk ir vėl prijunk kabelį](abb/i-kl1.png)
+![Gedimas: skambink mums](abb/i-kl2.png)
 ## Jei šviečia „Error“
 Klaidos kodą pamatysi programėlėje ChargerSync.
 | Kodas | Ką daryti |

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alfen Eve Single: Запуск и настройка | Įkrautas</title>
-<meta name="description" content="MyEve и ACE Service Installer, карточка с паролем, счётчик и RFID.">
+<meta name="description" content="ACE Service Installer, ток, Plug &amp; Charge, RFID, система OCPP и счётчик.">
 <link rel="canonical" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/alfen-eve-single/konfiguravimas.html">
 <link rel="alternate" hreflang="lt" href="https://ikrautas.github.io/Ikrautas/montuotojui/alfen-eve-single/konfiguravimas.html">
 <link rel="alternate" hreflang="ru" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/alfen-eve-single/konfiguravimas.html">
 <meta property="og:title" content="Alfen Eve Single: Запуск и настройка">
-<meta property="og:description" content="MyEve и ACE Service Installer, карточка с паролем, счётчик и RFID.">
+<meta property="og:description" content="ACE Service Installer, ток, Plug &amp; Charge, RFID, система OCPP и счётчик.">
 <meta property="og:image" content="https://ikrautas.github.io/Ikrautas/assets/img/social.png">
 <meta name="theme-color" content="#001f49">
 <link rel="icon" href="../../../assets/img/icon.png">
@@ -25,44 +25,97 @@
 <main id="turinys">
 <div class="wrap">
 <div class="head"><div class="crumbs"><a href="../../index.html">Руководства</a> / <a href="../index.html">Монтажнику</a> / <a href="index.html">Alfen Eve Single</a></div>
-<h1>Запуск и настройка</h1><p class="lead">MyEve и ACE Service Installer, карточка с паролем, счётчик и RFID.</p></div>
+<h1>Запуск и настройка</h1><p class="lead">ACE Service Installer, ток, Plug &amp; Charge, RFID, система OCPP и счётчик.</p></div>
 <div class="guide">
-<aside class="toc"><b>Содержание</b><ol><li><a href="#d1">Первый запуск</a></li><li><a href="#d2">Подключение</a></li><li><a href="#d3">Проводное подключение к телефону или компьютеру</a></li><li><a href="#d4">RFID-карты с Master Key</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Печать</button></aside>
+<aside class="toc"><b>Содержание</b><ol><li><a href="#d1">Как управляется станция</a></li><li><a href="#d2">Первый запуск</a></li><li><a href="#d3">Подключение</a></li><li><a href="#d4">Ток</a></li><li><a href="#d5">Plug &amp; Charge</a></li><li><a href="#d6">Список RFID-карт</a></li><li><a href="#d7">Сторонняя система OCPP</a></li><li><a href="#d8">Управление мощностью со счётчиком</a></li><li><a href="#d9">Обновление</a></li><li><a href="#d10">RFID-карты с Master Key</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Печать</button></aside>
 <article class="body">
-<h2 id="d1">Первый запуск</h2>
-<p>S-line после включения три раза мигает красным. Это самопроверка, а не ошибка.</p>
-<h2 id="d2">Подключение</h2>
-<ol>
-<li>Используйте приложение <b>MyEve</b> или программу для компьютера <b>ACE Service Installer</b>. Обе предназначены для монтажников.</li>
-<li>Пароль указан на приложенной карточке (QR-код).</li>
-<li>Установите максимальный ток по автомату.</li>
-<li>Настройте интернет и систему управления, если она подключается.</li>
-<li>Если подключён счётчик, включите балансировку нагрузки и введите ток ввода.</li>
-<li>Выберите доступ: <b>Plug &amp; Charge</b> или <b>RFID</b>.</li>
-</ol>
-<div class="note warn">Карточку с паролем передайте владельцу. Без неё позже изменить настройки не получится.</div>
-<h2 id="d3">Проводное подключение к телефону или компьютеру</h2>
-<div class="tbl"><table><thead><tr><th scope="col">Устройство</th><th scope="col">Что нужно</th></tr></thead><tbody>
-<tr><td>Windows 10 или 11</td><td>Сетевой кабель (RJ45). Дополнительная настройка обычно не нужна</td></tr>
-<tr><td>iPhone, iPad</td><td>Сетевой адаптер Lightning или USB-C</td></tr>
-<tr><td>Android</td><td>Сетевой USB-адаптер и включённый <b>Ethernet tethering</b></td></tr>
+<h2 id="d1">Как управляется станция</h2>
+<p>Своего приложения для пользователей у Alfen больше нет. Выберите один из трёх способов:</p>
+<div class="tbl"><table><thead><tr><th scope="col">Способ</th><th scope="col">Кому подходит</th></tr></thead><tbody>
+<tr><td>RFID-карта</td><td>Заряжают только владельцы карт</td></tr>
+<tr><td>Plug &amp; Charge</td><td>Заряжает сразу после подключения, для частного места</td></tr>
+<tr><td>Сторонняя система OCPP</td><td>Когда нужны приложение, отчёты или удалённое управление</td></tr>
 </tbody></table></div>
-<p>На телефоне Android:</p>
+<p>Все три настраивает монтажник в программе <b>ACE Service Installer</b>.</p>
+<h2 id="d2">Первый запуск</h2>
+<p>S-line после включения три раза мигает красным. Это самопроверка, а не ошибка.</p>
+<h2 id="d3">Подключение</h2>
 <ol>
-<li>Соедините телефон со станцией через адаптер и сетевой кабель.</li>
-<li>Откройте <b>Network &amp; internet → Hotspot &amp; tethering</b>.</li>
-<li>Включите <b>Ethernet tethering</b> и откройте приложение – станция должна появиться в списке.</li>
+<li>Скачайте <b>ACE Service Installer</b> с сайта Alfen. Программа работает только на компьютере с «Windows», нужна учётная запись Alfen.</li>
+<li>Сетевым кабелем соедините компьютер прямо со станцией или подключите оба к одной сети. При прямом подключении компьютер должен получать IP-адрес автоматически.</li>
+<li>В программе выберите станцию и войдите с паролем с приложенной карточки.</li>
+<li>Перед изменениями сохраните копию: <b>Device → Save Settings As</b>.</li>
 </ol>
-<div class="shots"><figure><img src="../../../assets/img/alfen/1.png" alt="Network &amp; internet" loading="lazy"><figcaption>Network &amp; internet</figcaption></figure>
-<figure><img src="../../../assets/img/alfen/2.png" alt="Ethernet tethering" loading="lazy"><figcaption>Ethernet tethering</figcaption></figure>
+<div class="shots"><figure><img src="../../../assets/img/alfen/ace-kopija.png" alt="Save Settings As" loading="lazy"><figcaption>Save Settings As</figcaption></figure>
 </div>
-<h2 id="d4">RFID-карты с Master Key</h2>
+<div class="note warn">Карточку с паролем передайте владельцу. Без неё позже изменить настройки не получится.</div>
+<h2 id="d4">Ток</h2>
+<ol>
+<li>Откройте <b>Power settings → Installation</b> и введите <b>Station maximum current</b>. Заводское значение – 16 А.</li>
+<li>В разделе <b>Connector 1</b> введите <b>Max current</b>.</li>
+<li>Ни одно значение не должно превышать номинал автомата.</li>
+<li>В однофазной сети в <b>Maximum Allowed Phases</b> выберите 1-Phase.</li>
+</ol>
+<div class="shots"><figure><img src="../../../assets/img/alfen/ace-srove.png" alt="Station maximum current" loading="lazy"><figcaption>Station maximum current</figcaption></figure>
+</div>
+<div class="note">Для 32 А нужна лицензия. Лучше заказать её вместе со станцией.</div>
+<h2 id="d5">Plug &amp; Charge</h2>
+<ol>
+<li>Откройте <b>Authorization → Authorization</b>.</li>
+<li>В <b>Authorization mode</b> выберите <b>Plug &amp; Charge</b>.</li>
+<li>В поле <b>Plug &amp; charge ID</b> введите придуманный Вами уникальный код из цифр 0–9 и букв A–F.</li>
+</ol>
+<div class="shots"><figure><img src="../../../assets/img/alfen/ace-pc.png" alt="Настройка Plug &amp; Charge" loading="lazy"><figcaption>Настройка Plug &amp; Charge</figcaption></figure>
+</div>
+<h2 id="d6">Список RFID-карт</h2>
+<ol>
+<li>В <b>Authorization mode</b> выберите <b>RFID</b>.</li>
+<li>Откройте <b>Whitelist</b> и добавьте карты кнопкой <b>+</b> или нажмите <b>Auto add</b> и отсканируйте их у станции.</li>
+</ol>
+<div class="shots"><figure><img src="../../../assets/img/alfen/ace-sarasas.png" alt="Список карт (коды скрыты)" loading="lazy"><figcaption>Список карт (коды скрыты)</figcaption></figure>
+</div>
+<h2 id="d7">Сторонняя система OCPP</h2>
+<ol>
+<li>Подключите станцию к интернету: сетевым кабелем или SIM-картой.</li>
+<li>Откройте <b>Connectivity</b> и в списке <b>Backoffice preset</b> выберите свою систему. Если её нет, данные сервера предоставит оператор системы.</li>
+<li>Связь проверьте здесь: <b>Live monitoring → Connectivity</b>, поле <b>OCPP Boot notification state</b>.</li>
+</ol>
+<div class="tbl"><table><thead><tr><th scope="col">Состояние</th><th scope="col">Значение</th></tr></thead><tbody>
+<tr><td>ACCEPTED, COMPLETED</td><td>Подключено</td></tr>
+<tr><td>NOT_SENT</td><td>Нет интернета</td></tr>
+<tr><td>PENDING, REJECTED</td><td>Обратитесь к оператору системы</td></tr>
+</tbody></table></div>
+<p>Если система не используется, оставьте <b>Standalone</b>.</p>
+<div class="shots"><figure><img src="../../../assets/img/alfen/ace-ocpp.png" alt="Backoffice preset" loading="lazy"><figcaption>Backoffice preset</figcaption></figure>
+<figure><img src="../../../assets/img/alfen/ace-rysys.png" alt="Состояние связи" loading="lazy"><figcaption>Состояние связи</figcaption></figure>
+<figure><img src="../../../assets/img/alfen/ace-sim.jpg" alt="Место SIM-карты на плате" loading="lazy"><figcaption>Место SIM-карты на плате</figcaption></figure>
+</div>
+<h2 id="d8">Управление мощностью со счётчиком</h2>
+<ol>
+<li>Нужны лицензия <b>Active Load Balancing</b> и счётчик Modbus: RTU по RS485 или TCP/IP в сети.</li>
+<li>Откройте <b>Load balancing</b> и включите <b>Active Load Balancing</b>, <b>Data Source</b> – Meter, <b>Protocol Selection</b> – по счётчику.</li>
+<li><b>Maximum smart meter current</b> – номинал ввода, <b>Safe current</b> – ток при потере связи со счётчиком.</li>
+<li><b>Received Measurements:</b> «Include charging EV», если счётчик измеряет и станцию.</li>
+<li>Счётчику TCP/IP нужен постоянный IP в той же сети, порт 502. Ошибка 210 означает, что связи нет.</li>
+<li>Нажмите <b>Test smart meter</b> и сравните токи с экраном счётчика.</li>
+</ol>
+<div class="shots"><figure><img src="../../../assets/img/alfen/ace-alb.png" alt="Active Load Balancing" loading="lazy"><figcaption>Active Load Balancing</figcaption></figure>
+<figure><img src="../../../assets/img/alfen/ace-testas.png" alt="Пример проверки счётчика" loading="lazy"><figcaption>Пример проверки счётчика</figcaption></figure>
+</div>
+<h2 id="d9">Обновление</h2>
+<ol>
+<li>В разделе <b>General</b> нажмите <b>Upload Firmware</b>.</li>
+<li>Выберите версию и нажмите <b>Start upload</b>. Станция перезагрузится.</li>
+</ol>
+<div class="shots"><figure><img src="../../../assets/img/alfen/ace-atnaujinti.png" alt="Start upload" loading="lazy"><figcaption>Start upload</figcaption></figure>
+</div>
+<h2 id="d10">RFID-карты с Master Key</h2>
 <ol>
 <li>Держите новую RFID-карту у считывателя 10 секунд – она становится главной (Master).</li>
 <li>Чтобы добавить или удалить карту, отсканируйте Master, затем эту карту.</li>
 </ol>
 <p>Картой Master заряжать нельзя.</p>
-<div class="src">Подготовлено по документации производителя. При расхождениях руководствуйтесь инструкцией, приложенной к вашей станции.<br>Документы производителя: <a href="https://alfen.com/media/1376/download">Инструкция по монтажу PDF (EN)</a> · <a href="https://alfen.com/media/1375/download">Инструкция пользователя PDF (EN)</a> · <a href="https://ikrautas.lt/produktas/alfen-eve-single-s-line/">Eve Single S-line в магазине</a></div>
+<div class="src">Подготовлено по документации производителя. При расхождениях руководствуйтесь инструкцией, приложенной к вашей станции.<br>Документы производителя: <a href="https://alfen.com/media/1376/download">Инструкция по монтажу PDF (EN)</a> · <a href="https://alfen.com/media/1375/download">Инструкция пользователя PDF (EN)</a> · <a href="https://knowledge.alfen.com/products/eve-single-pro-line">База знаний Alfen (EN)</a> · <a href="https://ikrautas.lt/produktas/alfen-eve-single-s-line/">Eve Single S-line в магазине</a></div>
 <div class="next"><a class="btn" href="klaidos.html">Следующее руководство: Коды ошибок</a><a class="btn btn-l" href="index.html">Все руководства для станции</a></div>
 </article></div></div>
 </main>

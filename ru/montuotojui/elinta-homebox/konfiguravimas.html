@@ -34,6 +34,7 @@
 <div class="tbl"><table><thead><tr><th scope="col">Назначение</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th></tr></thead><tbody>
 <tr><td>Настройка Wi-Fi</td><td>ON</td><td>ON</td><td>OFF</td><td>ON</td></tr>
 <tr><td>Обычная работа после настройки Wi-Fi</td><td>OFF</td><td>OFF</td><td>OFF</td><td>ON</td></tr>
+<tr><td>Работа по LAN (HomeBox Lite)</td><td>OFF</td><td>OFF</td><td>ON</td><td>ON</td></tr>
 <tr><td>Локальный доступ через роутер (DHCP)</td><td>OFF</td><td>OFF</td><td>OFF</td><td>OFF</td></tr>
 <tr><td>Локальный доступ напрямую с компьютера</td><td>ON</td><td>ON</td><td>OFF</td><td>OFF</td></tr>
 </tbody></table></div>
@@ -47,10 +48,11 @@
 <li>Отключите станцию, установите DIP: OFF, OFF, OFF, ON, и включите.</li>
 </ol>
 <p>При успешном подключении сеть «CC Config» исчезает.</p>
-<div class="shots"><figure><img src="../../../assets/img/elinta/g-d4.png" alt="Положение DIP для настройки Wi-Fi" loading="lazy"><figcaption>Положение DIP для настройки Wi-Fi</figcaption></figure>
+<p>Станция видит только сети 2,4 ГГц.</p>
+<div class="shots"><figure><img src="../../../assets/img/elinta/g-d4.jpg" alt="Положение DIP для настройки Wi-Fi" loading="lazy"><figcaption>Положение DIP для настройки Wi-Fi</figcaption></figure>
 <figure><img src="../../../assets/img/elinta/g-d5.png" alt="Сеть CC Config" loading="lazy"><figcaption>Сеть CC Config</figcaption></figure>
 <figure><img src="../../../assets/img/elinta/g-d6.png" alt="Manage router" loading="lazy"><figcaption>Manage router</figcaption></figure>
-<figure><img src="../../../assets/img/elinta/g-d7.png" alt="Вход в ELIOS" loading="lazy"><figcaption>Вход в ELIOS</figcaption></figure>
+<figure><img src="../../../assets/img/elinta/g-d7.jpg" alt="Вход в ELIOS" loading="lazy"><figcaption>Вход в ELIOS</figcaption></figure>
 <figure><img src="../../../assets/img/elinta/g-k1.png" alt="Ввод данных Wi-Fi" loading="lazy"><figcaption>Ввод данных Wi-Fi</figcaption></figure>
 <figure><img src="../../../assets/img/elinta/g-k2.png" alt="Успешно сохранено" loading="lazy"><figcaption>Успешно сохранено</figcaption></figure>
 <figure><img src="../../../assets/img/elinta/g-k3.png" alt="DIP для обычной работы" loading="lazy"><figcaption>DIP для обычной работы</figcaption></figure>
@@ -71,13 +73,54 @@
 <li>Войдите: пользователь <code>admin</code>, пароль <code>admin123</code>.</li>
 <li>Закончив, верните DIP в прежнее положение, иначе станция не будет работать.</li>
 </ol>
+<div class="shots"><figure class="wide"><img src="../../../assets/img/elinta/v-dip.jpg" alt="Место DIP-переключателей на платах: CC, HB и Lite Logic" loading="lazy"><figcaption>Место DIP-переключателей на платах: CC, HB и Lite Logic</figcaption></figure>
+<figure><img src="../../../assets/img/elinta/v-login.png" alt="Окно входа" loading="lazy"><figcaption>Окно входа</figcaption></figure>
+<figure><img src="../../../assets/img/elinta/v-meniu.jpg" alt="Главное меню" loading="lazy"><figcaption>Главное меню</figcaption></figure>
+</div>
+<p>Изменения действуют только после перезагрузки станции.</p>
+<h3>Ток и DLM (Standalone → Power &amp; DLM)</h3>
+<div class="shots"><figure><img src="../../../assets/img/elinta/v-galia.png" alt="Power configuration" loading="lazy"><figcaption>Power configuration</figcaption></figure>
+</div>
 <div class="tbl"><table><thead><tr><th scope="col">Настройка</th><th scope="col">Значение</th></tr></thead><tbody>
 <tr><td>Charger current total</td><td>Максимальный ток всей станции</td></tr>
 <tr><td>Socket current min</td><td>Не менее 6 А</td></tr>
 <tr><td>Socket current max</td><td>Максимальный ток одной розетки</td></tr>
-<tr><td>Session activation mode</td><td>Без RFID или с RFID</td></tr>
-<tr><td>Session start / stop mode</td><td>Когда запирается кабель и заканчивается сессия</td></tr>
+<tr><td>DLM max input</td><td>Номинал вводного автомата</td></tr>
+<tr><td>DLM max reserve</td><td>Резерв для здания, около 10 % ввода</td></tr>
+<tr><td>DLM max capacity</td><td>Максимальный ток всех станций вместе</td></tr>
+<tr><td>Local balancing</td><td>Деление тока между двумя розетками. При включённом DLM должно быть отключено</td></tr>
+<tr><td>DLM balancing</td><td>Включите, если есть счётчик или несколько станций</td></tr>
+<tr><td>DLM master</td><td>Включите только на станции, к которой подключён счётчик</td></tr>
 </tbody></table></div>
+<h3>Начало и конец зарядки (Standalone → Activation)</h3>
+<div class="tbl"><table><thead><tr><th scope="col">Настройка</th><th scope="col">Варианты</th></tr></thead><tbody>
+<tr><td>Session activation mode</td><td>«Without RFID» – без подтверждения. «With any RFID» – только картами Elinta Charge для работы без связи</td></tr>
+<tr><td>Session start mode</td><td>«When cable plugged in» – при подключении кабеля к станции (только с розеткой). «When car connected» – при подключении автомобиля</td></tr>
+<tr><td>Session stop mode</td><td>Когда завершается: при отключении кабеля от станции или автомобиля, по времени, после любого сбоя (Always) или никогда (Never)</td></tr>
+</tbody></table></div>
+<div class="shots"><figure><img src="../../../assets/img/elinta/v-akt.png" alt="Activation configuration" loading="lazy"><figcaption>Activation configuration</figcaption></figure>
+</div>
+<h3>Связь (Network → Adapters)</h3>
+<div class="tbl"><table><thead><tr><th scope="col">Поле</th><th scope="col">Значение</th></tr></thead><tbody>
+<tr><td>Adapter</td><td>Способ подключения: Ethernet, WiFi или Offline</td></tr>
+<tr><td>Mode</td><td>«Cloud» – через Elios Cloud, «Standalone» – без облака</td></tr>
+</tbody></table></div>
+<div class="note warn">Поле <b>Ethernet</b> не отключайте: это меню станет недоступным.</div>
+<div class="shots"><figure><img src="../../../assets/img/elinta/v-rysys.png" alt="Adapter settings" loading="lazy"><figcaption>Adapter settings</figcaption></figure>
+</div>
+<h3>Другая система OCPP (Standalone → OCPP)</h3>
+<ol>
+<li>В <b>Version</b> выберите свою модель, например, 1.6J (HomeBox Slim).</li>
+<li><b>WebSocket host</b> – адрес сервера без <code>ws://</code>.</li>
+<li><b>WebSocket path</b> – должен начинаться с <code>/</code> и заканчиваться ID станции.</li>
+<li><b>SSL</b> и данные входа заполняйте, только если этого требует оператор системы.</li>
+</ol>
+<div class="shots"><figure><img src="../../../assets/img/elinta/v-ocpp.png" alt="OCPP configuration" loading="lazy"><figcaption>OCPP configuration</figcaption></figure>
+</div>
+<h3>Перезагрузка</h3>
+<p>В конце нажмите <b>Reboot → Standard</b>. <b>Factory Reset</b> удаляет настройки, поэтому без необходимости его не используйте.</p>
+<div class="shots"><figure><img src="../../../assets/img/elinta/v-restart.png" alt="Reboot" loading="lazy"><figcaption>Reboot</figcaption></figure>
+</div>
 <div class="src">Подготовлено по документации производителя. При расхождениях руководствуйтесь инструкцией, приложенной к вашей станции.<br>Документы производителя: <a href="https://drive.google.com/file/d/12AR37yW3Z166ezQzPzUktRnwYNrFgtf4/view">Инструкция HomeBox Slim (EN)</a> · <a href="https://ikrautas.lt/wp-content/uploads/2024/07/Elinta-HomeBox-Lite_DATASHEET.pdf">Технические данные HomeBox Lite</a> · <a href="https://elintacharge.com/content-library">Документы Elinta Charge</a></div>
 <div class="next"><a class="btn" href="dlm.html">Следующее руководство: Динамическое управление мощностью (DLM)</a><a class="btn btn-l" href="index.html">Все руководства для станции</a></div>
 </article></div></div>

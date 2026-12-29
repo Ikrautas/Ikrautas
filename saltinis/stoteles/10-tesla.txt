@@ -24,19 +24,35 @@ doc: Trifazio modelio instrukcija PDF (EN) = https://energylibrary.tesla.com/doc
 ![Wall Connector ir ant jo suvyniotas kabelis](foto/tesla-siena.jpg)
 Nuotėkio apsauga yra stotelės viduje: A tipas ir 6 mA DC. Automatinį jungiklį rinkis pagal įkrovimo srovę, kabelį – nuo 4 mm², 32 A srovei 6 mm².
 Kiekvienai stotelei reikia atskiros linijos. Ar papildomai reikia išorinės nuotėkio relės, sprendžia vietinės taisyklės.
+![Kas yra dėžėje](tesla/deze.png wide)
 ## Tvirtinimas
 1. Pasirink vietą: rekomenduojamas aukštis 1,15 m, daugiausia 1,52 m, mažiausia 0,45 m viduje ir 0,6 m lauke.
 2. Montažinę dėžutę (wirebox) naudok kaip šabloną.
 3. Pasirink įvadą: iš viršaus, apačios (28 mm) arba iš galo.
-4. Pritvirtink 4 varžtais su kaiščiais (6 mm grąžtas).
+4. Dėžutėje išgręžk dvi 5 mm skyles ir pritvirtink ją **2** komplekto varžtais 4×50 mm (sienoje – 6 mm kaiščiai, medyje – 2,5 mm skylės). Galiniam įvadui reikia 29 mm pakopinio grąžto.
+5. Sandariklio (silikono) nenaudok.
+![Montavimo aukštis](tesla/aukstis.png)
+![Kabelio įvadai: 1 – viršus, 2 – galas, 3 – apačia](tesla/ivadai.png)
+![Tvirtinimas pagal kabelio įvadą](tesla/tvirt.jpg)
 ## Prijungimas
-Dėžutės ir gnybtų vaizdai yra [originalioje Tesla instrukcijoje (EN)](https://digitalassets.tesla.com/tesla-contents/image/upload/gen-3-wall-connector-manual-en.pdf).
-1. Nuimk apie 12 mm izoliacijos.
-2. Prijunk laidus pagal žymėjimą: L1, L2, L3, N, PE. Vienfaziame tinkle – L1, N, PE.
+![Gnybtų vietos ir įtampos](tesla/gnybtai.jpg)
+![Laidai, kai kabelis iš viršaus](tesla/laidai-v.png)
+![Laidai, kai kabelis iš apačios arba galo](tesla/laidai-a.jpg)
+| Laidas | Kur jungti |
+| N, L3 | Viršutiniai gnybtai: kairėje N, dešinėje L3 |
+| L2, L1 | Apatiniai gnybtai: kairėje L2, dešinėje L1 |
+| PE | Atskiras gnybtas apačioje dešinėje |
+1. Nuimk apie 12 mm izoliacijos. Tinka 4–25 mm² daugiavieliai ir 1,5–25 mm² vienvieliai laidai. Plonesniems nei 4 mm² reikia antgalių.
+2. Prijunk laidus. Vienfaziame tinkle – L1, N, PE.
 3. Priveržk **5,6 Nm** ir patrauk kiekvieną laidą.
-4. Uždėk stotelę ant dėžutės ir įsuk varžtus.
+4. Uždėk stotelę ant dėžutės ir **ranka**, be suktuko, įsuk 4 varžtus (4 mm šešiakampis antgalis yra komplekte).
 5. Įjunk maitinimą. Šviečianti geltona reiškia, kad galima konfigūruoti.
+![Priveržimo momentas](tesla/momentas.jpg)
+![Stotelė uždedama ant dėžutės](tesla/prisuk.png)
+![4 varžtai](tesla/varztai.png)
+![Stotelės ir dėžutės vidus](tesla/vidus.jpg wide)
 !! Neišmesk Quick Start Guide lapo: jame yra QR kodas, be kurio stotelės nesukonfigūruosi.
+![Tinklo duomenų lipdukas: stotelės galinėje pusėje ir Quick Start Guide](tesla/etikete.png)
 
 @guide m konfiguravimas = Konfigūravimas su Tesla One :: Prisijungimas prie stotelės, automato dydis, Wi-Fi, prieiga ir kelių stotelių grupė.
 ## Eiga
@@ -48,10 +64,29 @@ Dėžutės ir gnybtų vaizdai yra [originalioje Tesla instrukcijoje (EN)](https:
 6. Prijunk 2,4 GHz Wi-Fi.
 7. Atnaujink programinę įrangą ir užregistruok stotelę.
 8. Nustatyk, kas gali įkrauti: visi, tik Tesla ar tik pasirinkti automobiliai.
+![More → Tesla Device Setup](tesla/one-meniu.png)
+![QR kodo nuskaitymas](tesla/one-qr.png)
+![Mygtukas Join](tesla/one-join.jpg)
+![Laukia konfigūravimo: Installation Settings](tesla/one-laukia.png)
+![Wi-Fi](tesla/one-wifi.png)
+![Kas gali įkrauti](tesla/one-prieiga.png)
+Ekranai yra iš JAV versijos, todėl srovės juose kitokios. Tu pasirink savo šalį ir savo automato nominalą.
+?? TT ir IT tinkluose stotelė gali klaidingai rodyti įžeminimo klaidą. Tada nustatymuose galima išjungti įžeminimo stebėjimą (earth assurance), bet tik patikrinus, kad PE tvarkingas. TN tinkle jis visada įjungtas.
 ## Kelios stotelės
 Iki 6 stotelių gali dalytis viena linija (group power management). Jos bendrauja belaidžiu ryšiu, viena nustatoma kaip pagrindinė.
+![Power Sharing: pagrindinė ir kitos stotelės](tesla/one-grupe.png)
 ## Dinaminis valdymas pagal namo apkrovą
 Reikia Tesla palaikomo skaitiklio su srovės transformatoriais. Prie stotelės jis jungiamas RS485 kabeliu, ne ilgesniu kaip 120 m.
+Naudojamas rinkinys „Tesla Remote Meter“: skaitiklis, 200 A transformatoriai, įtampos laidai ir RS485 kabelis. Stotelės programinė įranga turi būti ne senesnė kaip 25.42.1.
+1. Išjunk maitinimą ir sumontuok skaitiklį skydelyje.
+2. Įtampos laidus prijunk prie L1, L2, L3 ir N.
+3. Transformatorius uždėk ant įvado: L1 – į 1 arba 4 prievadą, L2 – į 2, L3 – į 3. Užrašas **SOURCE THIS SIDE** turi būti nukreiptas į tinklo pusę.
+4. RS485 raudoną laidą junk prie raudono stotelės lizdo, juodą – prie balto. Naudok ekranuotą vytą porą, 1,5 mm².
+5. Įjunk maitinimą ir „Tesla One“ atidaryk **Meter**. Kol derini, išjunk saulės elektrinės inverterį.
+![Rinkinio dalys](tesla/matuoklis.png)
+![Trifazis prijungimas skydelyje](tesla/skydas.png)
+![Transformatoriaus kryptis](tesla/ct.png)
+![RS485 lizdai stotelėje](tesla/rs485.jpg)
 
 @guide m klaidos = Šviesos ir klaidos :: Raudonų blyksnių skaičius ir ką tikrinti.
 ## Raudona šviesa
@@ -80,6 +115,7 @@ Suskaičiuok blyksnius tarp pauzių.
 1. Atrakink automobilį.
 2. Laikyk rankenos mygtuką ir ištrauk kištuką. Kito gamintojo automobilyje įkrovimą pirmiausia sustabdyk automobilyje.
 3. Suvyniok kabelį ant stotelės laisvomis kilpomis prieš laikrodžio rodyklę. Kilpos skersmuo – bent 60 cm.
+![Tvarkingai suvyniotas kabelis](tesla/kabelis.png)
 ## Dingo elektra
 Įkrovimas pats tęsiamas per 1–3 minutes.
 ## Tvarkaraštis
@@ -93,6 +129,7 @@ Tesla savininkai laiką ir srovę nustato automobilyje arba programėlėje Tesla
 | ((blue)) Mėlyna | Laukia automobilio atsakymo arba tvarkaraščio |
 | ((yellow)) Geltona | Stotelė nesukonfigūruota |
 | ((red)) Raudona | Klaida |
+![Iš kairės: laukia konfigūravimo, laukia automobilio, įkrauna, įjungtas stotelės Wi-Fi, laukia įkrovimo](tesla/sviesos.jpg wide)
 ## Jei raudona
 1. Suskaičiuok blyksnius tarp pauzių.
 2. 4 blyksniai reiškia, kad dingo internetas: patikrink namų Wi-Fi.

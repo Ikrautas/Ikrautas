@@ -40,10 +40,34 @@
 <li>Обновите прошивку и зарегистрируйте станцию.</li>
 <li>Задайте, кто может заряжать: все, только Tesla или только выбранные автомобили.</li>
 </ol>
+<div class="shots"><figure><img src="../../../assets/img/tesla/one-meniu.png" alt="More → Tesla Device Setup" loading="lazy"><figcaption>More → Tesla Device Setup</figcaption></figure>
+<figure><img src="../../../assets/img/tesla/one-qr.png" alt="Сканирование QR-кода" loading="lazy"><figcaption>Сканирование QR-кода</figcaption></figure>
+<figure><img src="../../../assets/img/tesla/one-join.jpg" alt="Кнопка Join" loading="lazy"><figcaption>Кнопка Join</figcaption></figure>
+<figure><img src="../../../assets/img/tesla/one-laukia.png" alt="Ожидает настройки: Installation Settings" loading="lazy"><figcaption>Ожидает настройки: Installation Settings</figcaption></figure>
+<figure><img src="../../../assets/img/tesla/one-wifi.png" alt="Wi-Fi" loading="lazy"><figcaption>Wi-Fi</figcaption></figure>
+<figure><img src="../../../assets/img/tesla/one-prieiga.png" alt="Кто может заряжать" loading="lazy"><figcaption>Кто может заряжать</figcaption></figure>
+</div>
+<p>Экраны взяты из версии для США, поэтому токи на них другие. Выберите свою страну и номинал своего автомата.</p>
+<div class="note">В сетях TT и IT станция может ошибочно показывать ошибку заземления. Тогда в настройках можно отключить контроль заземления (earth assurance), но только после проверки исправности PE. В сети TN он всегда включён.</div>
 <h2 id="d2">Несколько станций</h2>
 <p>До 6 станций могут делить одну линию (group power management). Они общаются по радио, одна назначается главной.</p>
+<div class="shots"><figure><img src="../../../assets/img/tesla/one-grupe.png" alt="Power Sharing: главная и остальные станции" loading="lazy"><figcaption>Power Sharing: главная и остальные станции</figcaption></figure>
+</div>
 <h2 id="d3">Динамическое управление по нагрузке дома</h2>
 <p>Нужен поддерживаемый Tesla счётчик с трансформаторами тока. К станции он подключается кабелем RS485 не длиннее 120 м.</p>
+<p>Используется комплект «Tesla Remote Meter»: счётчик, трансформаторы 200 А, провода напряжения и кабель RS485. Прошивка станции должна быть не старше 25.42.1.</p>
+<ol>
+<li>Отключите питание и установите счётчик в щите.</li>
+<li>Провода напряжения подключите к L1, L2, L3 и N.</li>
+<li>Трансформаторы наденьте на ввод: L1 – в порт 1 или 4, L2 – в 2, L3 – в 3. Надпись <b>SOURCE THIS SIDE</b> должна быть обращена к сети.</li>
+<li>Красный провод RS485 подключите к красному гнезду станции, чёрный – к белому. Используйте экранированную витую пару, 1,5 мм².</li>
+<li>Включите питание и в «Tesla One» откройте <b>Meter</b>. На время наладки отключите инвертор солнечной станции.</li>
+</ol>
+<div class="shots"><figure><img src="../../../assets/img/tesla/matuoklis.png" alt="Части комплекта" loading="lazy"><figcaption>Части комплекта</figcaption></figure>
+<figure><img src="../../../assets/img/tesla/skydas.png" alt="Трёхфазное подключение в щите" loading="lazy"><figcaption>Трёхфазное подключение в щите</figcaption></figure>
+<figure><img src="../../../assets/img/tesla/ct.png" alt="Направление трансформатора" loading="lazy"><figcaption>Направление трансформатора</figcaption></figure>
+<figure><img src="../../../assets/img/tesla/rs485.jpg" alt="Гнёзда RS485 в станции" loading="lazy"><figcaption>Гнёзда RS485 в станции</figcaption></figure>
+</div>
 <div class="src">Подготовлено по документации производителя. При расхождениях руководствуйтесь инструкцией, приложенной к вашей станции.<br>Документы производителя: <a href="https://digitalassets.tesla.com/tesla-contents/image/upload/gen-3-wall-connector-manual-en.pdf">Инструкция по монтажу PDF (EN)</a> · <a href="https://energylibrary.tesla.com/docs/Public/Charging/WallConnector/Gen3/Install/3PT2/APAC/AUSNZ/g3_wc_install_ausnz.pdf">Инструкция трёхфазной модели PDF (EN)</a></div>
 <div class="next"><a class="btn" href="klaidos.html">Следующее руководство: Индикаторы и ошибки</a><a class="btn btn-l" href="index.html">Все руководства для станции</a></div>
 </article></div></div>

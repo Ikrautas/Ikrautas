@@ -40,10 +40,34 @@
 <li>Atnaujink programinę įrangą ir užregistruok stotelę.</li>
 <li>Nustatyk, kas gali įkrauti: visi, tik Tesla ar tik pasirinkti automobiliai.</li>
 </ol>
+<div class="shots"><figure><img src="../../assets/img/tesla/one-meniu.png" alt="More → Tesla Device Setup" loading="lazy"><figcaption>More → Tesla Device Setup</figcaption></figure>
+<figure><img src="../../assets/img/tesla/one-qr.png" alt="QR kodo nuskaitymas" loading="lazy"><figcaption>QR kodo nuskaitymas</figcaption></figure>
+<figure><img src="../../assets/img/tesla/one-join.jpg" alt="Mygtukas Join" loading="lazy"><figcaption>Mygtukas Join</figcaption></figure>
+<figure><img src="../../assets/img/tesla/one-laukia.png" alt="Laukia konfigūravimo: Installation Settings" loading="lazy"><figcaption>Laukia konfigūravimo: Installation Settings</figcaption></figure>
+<figure><img src="../../assets/img/tesla/one-wifi.png" alt="Wi-Fi" loading="lazy"><figcaption>Wi-Fi</figcaption></figure>
+<figure><img src="../../assets/img/tesla/one-prieiga.png" alt="Kas gali įkrauti" loading="lazy"><figcaption>Kas gali įkrauti</figcaption></figure>
+</div>
+<p>Ekranai yra iš JAV versijos, todėl srovės juose kitokios. Tu pasirink savo šalį ir savo automato nominalą.</p>
+<div class="note">TT ir IT tinkluose stotelė gali klaidingai rodyti įžeminimo klaidą. Tada nustatymuose galima išjungti įžeminimo stebėjimą (earth assurance), bet tik patikrinus, kad PE tvarkingas. TN tinkle jis visada įjungtas.</div>
 <h2 id="d2">Kelios stotelės</h2>
 <p>Iki 6 stotelių gali dalytis viena linija (group power management). Jos bendrauja belaidžiu ryšiu, viena nustatoma kaip pagrindinė.</p>
+<div class="shots"><figure><img src="../../assets/img/tesla/one-grupe.png" alt="Power Sharing: pagrindinė ir kitos stotelės" loading="lazy"><figcaption>Power Sharing: pagrindinė ir kitos stotelės</figcaption></figure>
+</div>
 <h2 id="d3">Dinaminis valdymas pagal namo apkrovą</h2>
 <p>Reikia Tesla palaikomo skaitiklio su srovės transformatoriais. Prie stotelės jis jungiamas RS485 kabeliu, ne ilgesniu kaip 120 m.</p>
+<p>Naudojamas rinkinys „Tesla Remote Meter“: skaitiklis, 200 A transformatoriai, įtampos laidai ir RS485 kabelis. Stotelės programinė įranga turi būti ne senesnė kaip 25.42.1.</p>
+<ol>
+<li>Išjunk maitinimą ir sumontuok skaitiklį skydelyje.</li>
+<li>Įtampos laidus prijunk prie L1, L2, L3 ir N.</li>
+<li>Transformatorius uždėk ant įvado: L1 – į 1 arba 4 prievadą, L2 – į 2, L3 – į 3. Užrašas <b>SOURCE THIS SIDE</b> turi būti nukreiptas į tinklo pusę.</li>
+<li>RS485 raudoną laidą junk prie raudono stotelės lizdo, juodą – prie balto. Naudok ekranuotą vytą porą, 1,5 mm².</li>
+<li>Įjunk maitinimą ir „Tesla One“ atidaryk <b>Meter</b>. Kol derini, išjunk saulės elektrinės inverterį.</li>
+</ol>
+<div class="shots"><figure><img src="../../assets/img/tesla/matuoklis.png" alt="Rinkinio dalys" loading="lazy"><figcaption>Rinkinio dalys</figcaption></figure>
+<figure><img src="../../assets/img/tesla/skydas.png" alt="Trifazis prijungimas skydelyje" loading="lazy"><figcaption>Trifazis prijungimas skydelyje</figcaption></figure>
+<figure><img src="../../assets/img/tesla/ct.png" alt="Transformatoriaus kryptis" loading="lazy"><figcaption>Transformatoriaus kryptis</figcaption></figure>
+<figure><img src="../../assets/img/tesla/rs485.jpg" alt="RS485 lizdai stotelėje" loading="lazy"><figcaption>RS485 lizdai stotelėje</figcaption></figure>
+</div>
 <div class="src">Parengta pagal gamintojo dokumentaciją. Jei gidas ir gamintojo instrukcija skiriasi, vadovaukis instrukcija, pridėta prie tavo stotelės.<br>Gamintojo dokumentai: <a href="https://digitalassets.tesla.com/tesla-contents/image/upload/gen-3-wall-connector-manual-en.pdf">Montavimo instrukcija PDF (EN)</a> · <a href="https://energylibrary.tesla.com/docs/Public/Charging/WallConnector/Gen3/Install/3PT2/APAC/AUSNZ/g3_wc_install_ausnz.pdf">Trifazio modelio instrukcija PDF (EN)</a></div>
 <div class="next"><a class="btn" href="klaidos.html">Kitas gidas: Šviesos ir klaidos</a><a class="btn btn-l" href="index.html">Visi šios stotelės gidai</a></div>
 </article></div></div>

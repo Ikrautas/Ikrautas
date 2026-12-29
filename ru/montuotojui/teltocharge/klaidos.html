@@ -27,19 +27,44 @@
 <div class="head"><div class="crumbs"><a href="../../index.html">Руководства</a> / <a href="../index.html">Монтажнику</a> / <a href="index.html">TeltoCharge</a></div>
 <h1>Значения ошибок</h1><p class="lead">Группы комбинаций красных светодиодов A–G и что проверять.</p></div>
 <div class="guide">
-<aside class="toc"><b>Содержание</b><ol><li><a href="#d1">Группы ошибок</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Печать</button></aside>
+<aside class="toc"><b>Содержание</b><ol><li><a href="#d1">Группы ошибок</a></li><li><a href="#d2">Другой свет</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Печать</button></aside>
 <article class="body">
 <h2 id="d1">Группы ошибок</h2>
 <div class="tbl"><table><thead><tr><th scope="col">Группа</th><th scope="col">Значение</th><th scope="col">Что проверять</th></tr></thead><tbody>
-<tr><td>A</td><td>Входное напряжение</td><td>Напряжение всех фаз, N</td></tr>
-<tr><td>B</td><td>Выход</td><td>Автомобиль, кабель</td></tr>
-<tr><td>C</td><td>Утечка</td><td>Изоляцию, влагу, PE</td></tr>
-<tr><td>D</td><td>Связь или кабель</td><td>Разъёмы кабеля</td></tr>
-<tr><td>E</td><td>Температура</td><td>Окружение, клеммы</td></tr>
-<tr><td>F</td><td>Внутренняя ошибка</td><td>Перезагрузите. Если повторяется – сервис</td></tr>
-<tr><td>G</td><td>Связь с автомобилем</td><td>Вилку, сигнал CP</td></tr>
+<tr><td>A</td><td>Входное напряжение или неправильное подключение</td><td>Напряжение всех фаз, N и PE</td></tr>
+<tr><td>B</td><td>Выходное напряжение или ток</td><td>Автомобиль, кабель</td></tr>
+<tr><td>C</td><td>Утечка</td><td>Отключите автомобиль. Кабель, чистоту розетки, нет ли на платах пыли и влаги</td></tr>
+<tr><td>D</td><td>Замок кабеля или диод автомобиля</td><td>Слышен ли щелчок замка. Подключите заново</td></tr>
+<tr><td>E</td><td>Температура достигла предела</td><td>Вентиляцию, клеммы. Температура видна в <b>Device info</b></td></tr>
+<tr><td>F</td><td>Внутреннее питание</td><td>Перезагрузите. Если повторяется – сервис</td></tr>
+<tr><td>G</td><td>Сигнал CP</td><td>Вилку, подключите заново</td></tr>
 </tbody></table></div>
-<p>Какая комбинация светодиодов соответствует какой группе, показано в <a href="https://wiki.teltonika-energy.com/images/a/ae/TeltoCharge_InstallationManual.pdf">инструкции по монтажу</a>, раздел «LED indicators (errors)».</p>
+<p>Группу показывают и красные светодиоды:</p>
+<div class="shots"><figure><img src="../../../assets/img/teltocharge/t-eA.jpg" alt="A – входное напряжение" loading="lazy"><figcaption>A – входное напряжение</figcaption></figure>
+<figure><img src="../../../assets/img/teltocharge/t-eB.jpg" alt="B – выход" loading="lazy"><figcaption>B – выход</figcaption></figure>
+<figure><img src="../../../assets/img/teltocharge/t-eC.jpg" alt="C – утечка" loading="lazy"><figcaption>C – утечка</figcaption></figure>
+<figure><img src="../../../assets/img/teltocharge/t-eD.jpg" alt="D – кабель" loading="lazy"><figcaption>D – кабель</figcaption></figure>
+<figure><img src="../../../assets/img/teltocharge/t-eE.jpg" alt="E – температура" loading="lazy"><figcaption>E – температура</figcaption></figure>
+<figure><img src="../../../assets/img/teltocharge/t-eF.jpg" alt="F – внутренняя ошибка" loading="lazy"><figcaption>F – внутренняя ошибка</figcaption></figure>
+<figure><img src="../../../assets/img/teltocharge/t-eG.jpg" alt="G – сигнал CP" loading="lazy"><figcaption>G – сигнал CP</figcaption></figure>
+</div>
+<h2 id="d2">Другой свет</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Свет</th><th scope="col">Значение</th></tr></thead><tbody>
+<tr><td><span class="led white blink"></span> Белый бежит вверх</td><td>Станция включается</td></tr>
+<tr><td><span class="led green blink"></span> Все зелёные пульсируют</td><td>Готовится к зарядке</td></tr>
+<tr><td><span class="led white blink"></span> Белый пульсирует</td><td>Ждёт автомобиль</td></tr>
+<tr><td><span class="led yellow blink"></span> Жёлтый пульсирует</td><td>Ждёт автомобиль, настройки ещё заводские</td></tr>
+<tr><td><span class="led yellow"></span> Все жёлтые горят</td><td>Автомобилю нужна упрощённая последовательность зарядки</td></tr>
+<tr><td><span class="led purple"></span> Все фиолетовые горят</td><td>Автомобиль требует вентиляции</td></tr>
+<tr><td><span class="led red"></span> Четыре средних красных</td><td>Система не подтвердила зарядку</td></tr>
+<tr><td><span class="led green"></span> Четыре средних зелёных</td><td>Система подтвердила зарядку</td></tr>
+</tbody></table></div>
+<p>Если горит жёлтый, в меню монтажника включите <b>Allow simplified charging sequence</b>. При фиолетовом – <b>Charging location is ventilated</b>, если место действительно вентилируется.</p>
+<div class="shots"><figure><img src="../../../assets/img/teltocharge/t-led1.jpg" alt="Красный посередине, белый и жёлтый пульсируют" loading="lazy"><figcaption>Красный посередине, белый и жёлтый пульсируют</figcaption></figure>
+<figure><img src="../../../assets/img/teltocharge/t-led2.jpg" alt="Добавление карты, ожидание, упрощённая последовательность" loading="lazy"><figcaption>Добавление карты, ожидание, упрощённая последовательность</figcaption></figure>
+<figure><img src="../../../assets/img/teltocharge/t-led3.jpg" alt="Подготовка, ожидание подтверждения, закончено" loading="lazy"><figcaption>Подготовка, ожидание подтверждения, закончено</figcaption></figure>
+<figure><img src="../../../assets/img/teltocharge/t-led4.jpg" alt="Вентиляция, запуск, подтверждено" loading="lazy"><figcaption>Вентиляция, запуск, подтверждено</figcaption></figure>
+</div>
 <div class="src">Подготовлено по документации производителя. При расхождениях руководствуйтесь инструкцией, приложенной к вашей станции.<br>Документы производителя: <a href="https://wiki.teltonika-energy.com/images/a/ae/TeltoCharge_InstallationManual.pdf">Инструкция по монтажу PDF (EN)</a> · <a href="https://wiki.teltonika-energy.com/view/Installation_process">Teltonika Energy Wiki (EN)</a> · <a href="https://wiki.teltonika-energy.com/view/Functionalities">Все функции (EN)</a> · <a href="https://wiki.teltonika-energy.com/view/OCPP_1.6_JSON_guide">Руководство OCPP (EN)</a></div>
 <div class="next"><a class="btn btn-l" href="index.html">Все руководства для станции</a></div>
 </article></div></div>

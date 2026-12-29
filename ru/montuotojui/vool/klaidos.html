@@ -27,7 +27,7 @@
 <div class="head"><div class="crumbs"><a href="../../index.html">Руководства</a> / <a href="../index.html">Монтажнику</a> / <a href="index.html">VOOL</a></div>
 <h1>Коды ошибок и индикаторы</h1><p class="lead">Ошибки 01–08, цвета логотипа и что проверять.</p></div>
 <div class="guide">
-<aside class="toc"><b>Содержание</b><ol><li><a href="#d1">Коды ошибок</a></li><li><a href="#d2">Особые сигналы</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Печать</button></aside>
+<aside class="toc"><b>Содержание</b><ol><li><a href="#d1">Коды ошибок</a></li><li><a href="#d2">Особые сигналы</a></li><li><a href="#d3">Индикаторы контроллера (без крышки)</a></li><li><a href="#d4">Что проверить на объекте</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Печать</button></aside>
 <article class="body">
 <h2 id="d1">Коды ошибок</h2>
 <div class="tbl"><table><thead><tr><th scope="col">Код</th><th scope="col">Значение</th><th scope="col">Что делать</th></tr></thead><tbody>
@@ -45,7 +45,30 @@
 <tr><td><span class="led white"></span> Белая нижняя полоса</td><td>Станция отключена в настройках</td></tr>
 <tr><td><span class="led yellow blink"></span> Бегущий жёлтый</td><td>Обновляется прошивка</td></tr>
 </tbody></table></div>
-<div class="src">Подготовлено по документации производителя. При расхождениях руководствуйтесь инструкцией, приложенной к вашей станции.<br>Документы производителя: <a href="https://support.vool.com/en/articles/8259989-installation-guide-vool-charger">Монтаж станции VOOL (EN)</a> · <a href="https://vairema.lt/wp-content/uploads/vool-charger_installation_manual-web-eng-apr24.pdf">Инструкция по монтажу PDF (EN)</a> · <a href="https://support.vool.com/en/articles/8304769-vool-lmc-installation-guide">Монтаж LMC (EN)</a> · <a href="https://ikrautas.lt/produktas/vool-lmc-basic-dinaminis-valdiklis/">Контроллер LMC в магазине</a> · <a href="https://support.vool.com/en/articles/11374455-vool-user-roles-and-permissions">Роли и права (EN)</a></div>
+<h2 id="d3">Индикаторы контроллера (без крышки)</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Свет</th><th scope="col">Значение</th></tr></thead><tbody>
+<tr><td><span class="led green blink"></span> Зелёный медленно мигает</td><td>Готово</td></tr>
+<tr><td><span class="led blue blink"></span> Синий пульсирует</td><td>Автомобиль подключён</td></tr>
+<tr><td><span class="led green blink"></span> Зелёный быстро мигает</td><td>Зарядка начинается</td></tr>
+<tr><td><span class="led green blink"></span> Зелёный пульсирует</td><td>Заряжает</td></tr>
+<tr><td><span class="led blue blink"></span> Синий медленно мигает</td><td>Приостановил автомобиль</td></tr>
+<tr><td><span class="led red"></span> Красный горит</td><td>Приостановила станция или нет связи с передней панелью</td></tr>
+<tr><td><span class="led white blink"></span> Белый</td><td>Предупреждение</td></tr>
+<tr><td><span class="led red blink"></span> Красный медленно мигает</td><td>Неисправность</td></tr>
+<tr><td><span class="led red blink"></span> Красный быстро мигает</td><td>Критическая неисправность</td></tr>
+<tr><td><span class="led yellow blink"></span> Жёлтый быстро мигает</td><td>Обновляется</td></tr>
+</tbody></table></div>
+<p>Один сигнал – станция включена, два – зарядка началась.</p>
+<h2 id="d4">Что проверить на объекте</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Признак</th><th scope="col">Что проверить</th></tr></thead><tbody>
+<tr><td>Контроллер совсем не светится</td><td>Питание и провода. В однофазной сети – подключена ли L1</td></tr>
+<tr><td>При подключении автомобиля ничего не происходит</td><td>Провод CP под крышкой контроллера</td></tr>
+<tr><td>Состояние «Paused EVSE»</td><td>Настройки LMC и остаётся ли не менее 6 А</td></tr>
+<tr><td>Слишком низкое или высокое напряжение</td><td>Сечение проводов и соединения</td></tr>
+<tr><td>Пропадает связь</td><td>Сигнал – он должен быть сильнее 30 %</td></tr>
+<tr><td>Не находит по Bluetooth</td><td>Перезагрузите телефон, разрешите Bluetooth. На некоторых «Android» нужно включить и GPS</td></tr>
+</tbody></table></div>
+<div class="src">Подготовлено по документации производителя. При расхождениях руководствуйтесь инструкцией, приложенной к вашей станции.<br>Документы производителя: <a href="https://support.vool.com/en/articles/8259989-installation-guide-vool-charger">Монтаж станции VOOL (EN)</a> · <a href="https://vairema.lt/wp-content/uploads/vool-charger_installation_manual-web-eng-apr24.pdf">Инструкция по монтажу PDF (EN)</a> · <a href="https://support.vool.com/en/articles/10256983-lithuanian-manuals-installation-guide">Инструкции VOOL на литовском</a> · <a href="https://support.vool.com/en/articles/8304769-vool-lmc-installation-guide">Монтаж LMC (EN)</a> · <a href="https://ikrautas.lt/produktas/vool-lmc-basic-dinaminis-valdiklis/">Контроллер LMC в магазине</a> · <a href="https://support.vool.com/en/articles/11374455-vool-user-roles-and-permissions">Роли и права (EN)</a></div>
 <div class="next"><a class="btn btn-l" href="index.html">Все руководства для станции</a></div>
 </article></div></div>
 </main>

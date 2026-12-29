@@ -38,8 +38,12 @@
 <tr><td>22 kW</td><td>F204 A-40/0,03</td><td>S203-C32</td><td>6 mm²</td></tr>
 </tbody></table></div>
 <p>Tinka ir A tipo nuotėkio automatas. 6 mA nuolatinės srovės nuotėkį stotelė aptinka pati.</p>
+<p>Lentelėje – ABB pavyzdys su C32. Naujesnėje instrukcijoje 32 A stotelei nurodytas C40, 16 A stotelei – C20. Nominalą parenka elektrikas pagal kabelio skerspjūvį ir ilgį: automatas turi apsaugoti kabelį.</p>
 <h2 id="d2">Tvirtinimas</h2>
-<p>Stotelės apačia turi būti 0,45–1,2 m aukštyje viduje ir 0,6–1,2 m lauke. Vaizdai originalioje ABB instrukcijoje: <a href="https://library.e.abb.com/public/fa9fb3e42f284679a03ea4727c88c2e6/DE_Terra%20AC_CEPTB_Installationsanleitung_REV_C.pdf#page=36">skylės, 36 psl.</a>, <a href="https://library.e.abb.com/public/fa9fb3e42f284679a03ea4727c88c2e6/DE_Terra%20AC_CEPTB_Installationsanleitung_REV_C.pdf#page=37">tvirtinimas, 37 psl.</a></p>
+<p>Stotelės apačia turi būti 0,45–1,2 m aukštyje viduje ir 0,6–1,2 m lauke. Matmenys: 195×320×110 mm, su lizdu gylis dar 33 mm. Svoris – 3 kg su lizdu, 7 kg su kabeliu.</p>
+<div class="shots"><figure><img src="../../assets/img/abb/i-atstumai.png" alt="Z1 – daugiau kaip 200 mm, Z2 – aukštis iki apačios" loading="lazy"><figcaption>Z1 – daugiau kaip 200 mm, Z2 – aukštis iki apačios</figcaption></figure>
+<figure><img src="../../assets/img/abb/i-matmenys.png" alt="Matmenys" loading="lazy"><figcaption>Matmenys</figcaption></figure>
+</div>
 <ol>
 <li>Pridėk šabloną prie sienos ir išlygiuok. Siena – ne plonesnė kaip 89 mm.</li>
 <li>Aplink palik daugiau kaip 200 mm.</li>
@@ -55,7 +59,11 @@
 <figure><img src="../../assets/img/abb/g-m5.png" alt="Aptarnavimo dangtis" loading="lazy"><figcaption>Aptarnavimo dangtis</figcaption></figure>
 </div>
 <h2 id="d3">Maitinimo prijungimas</h2>
-<p>Gnybtų vaizdai originalioje ABB instrukcijoje: <a href="https://library.e.abb.com/public/fa9fb3e42f284679a03ea4727c88c2e6/DE_Terra%20AC_CEPTB_Installationsanleitung_REV_C.pdf#page=39">viena fazė, 39 psl.</a>, <a href="https://library.e.abb.com/public/fa9fb3e42f284679a03ea4727c88c2e6/DE_Terra%20AC_CEPTB_Installationsanleitung_REV_C.pdf#page=40">trys fazės, 40 psl.</a></p>
+<p>Trifazės stotelės gnybtų eilė iš kairės: <b>L1, PE, N, L2, L3</b>. Vienfazės – L1, PE, N.</p>
+<div class="shots"><figure><img src="../../assets/img/abb/i-gn1.png" alt="Viena fazė: E – L1, C – PE, D – N" loading="lazy"><figcaption>Viena fazė: E – L1, C – PE, D – N</figcaption></figure>
+<figure><img src="../../assets/img/abb/i-gn3.png" alt="Trys fazės: E – L1, C – PE, D – N, F – L2, G – L3" loading="lazy"><figcaption>Trys fazės: E – L1, C – PE, D – N, F – L2, G – L3</figcaption></figure>
+<figure><img src="../../assets/img/abb/i-tvarka.png" alt="Gnybtų eilė TN ir TT tinkle" loading="lazy"><figcaption>Gnybtų eilė TN ir TT tinkle</figcaption></figure>
+</div>
 <ol>
 <li>Sandariklyje išpjauk skylę pagal kabelį ir jį įvesk.</li>
 <li>Nuimk 10 mm izoliacijos, daugiagysles gyslas užspausk antgaliais.</li>
@@ -67,14 +75,24 @@
 <figure><img src="../../assets/img/abb/g-m7.png" alt="Maitinimo gnybtai" loading="lazy"><figcaption>Maitinimo gnybtai</figcaption></figure>
 <figure><img src="../../assets/img/abb/g-m8.png" alt="Kabelio laikiklis" loading="lazy"><figcaption>Kabelio laikiklis</figcaption></figure>
 <figure><img src="../../assets/img/abb/g-foto.jpg" alt="Atidaryta Terra AC: maitinimo gnybtai, Ethernet ir skaitiklio jungtis" loading="lazy"><figcaption>Atidaryta Terra AC: maitinimo gnybtai, Ethernet ir skaitiklio jungtis</figcaption></figure>
+<figure><img src="../../assets/img/abb/i-vidus.jpg" alt="Stotelės vidus" loading="lazy"><figcaption>Stotelės vidus</figcaption></figure>
 </div>
+<div class="tbl"><table><thead><tr><th scope="col">Raidė</th><th scope="col">Dalis</th></tr></thead><tbody>
+<tr><td>A</td><td>Aptarnavimo dangtis</td></tr>
+<tr><td>B</td><td>Ethernet</td></tr>
+<tr><td>C</td><td>SIM kortelės lizdas</td></tr>
+<tr><td>D</td><td>Skaitiklio jungtis (Modbus RTU, RS485)</td></tr>
+<tr><td>E</td><td>Bepotencialiai kontaktai</td></tr>
+<tr><td>F</td><td>Maitinimo gnybtai</td></tr>
+<tr><td>G</td><td>Įkrovimo kabelio arba lizdo gnybtai</td></tr>
+</tbody></table></div>
 <div class="note warn">Ankstesnėje šio gido versijoje buvo nurodytas 5–8 Nm momentas. Jis neteisingas ir gali sugadinti gnybtus. Teisingas – <b>1,2 Nm</b>.</div>
 <h2 id="d4">Ryšys</h2>
 <ul>
 <li>Ethernet: Cat 5 arba geresnis, su RJ45.</li>
 <li>4G: įdėk nano SIM.</li>
 <li>Skaitiklis: žiūrėk <a href="dlm.html">galios valdymo gidą</a>. Ryšio gnybtų momentas – 0,5 Nm.</li>
-<li>Stotelė turi ir valdymo įėjimą be potencialo: juo išorinis įrenginys gali uždrausti įkrovimą.</li>
+<li>Bepotencialių kontaktų naujesnėje ABB instrukcijoje naudoti nenumatyta, todėl prieš jungdamas prie jų pasitark su ABB.</li>
 </ul>
 <div class="shots"><figure><img src="../../assets/img/abb/g-m9.png" alt="Ethernet jungtys" loading="lazy"><figcaption>Ethernet jungtys</figcaption></figure>
 <figure><img src="../../assets/img/abb/g-m10.png" alt="Skaitiklio kabelio įvedimas" loading="lazy"><figcaption>Skaitiklio kabelio įvedimas</figcaption></figure>
@@ -88,7 +106,7 @@
 <li>Jei šviečia „Error“, išjunk maitinimą ir patikrink prijungimą. Žiūrėk <a href="klaidos.html">klaidas</a>.</li>
 <li>Jei viskas gerai, <a href="konfiguravimas.html">konfigūruok su TerraConfig</a>.</li>
 </ol>
-<div class="src">Parengta pagal gamintojo dokumentaciją. Jei gidas ir gamintojo instrukcija skiriasi, vadovaukis instrukcija, pridėta prie tavo stotelės.<br>Gamintojo dokumentai: <a href="https://library.e.abb.com/public/fa9fb3e42f284679a03ea4727c88c2e6/DE_Terra%20AC_CEPTB_Installationsanleitung_REV_C.pdf">Montavimo instrukcija PDF (DE)</a> · <a href="https://ikrautas.lt/wp-content/uploads/2024/09/ChargerSync_gidas_LT.pdf">ChargerSync vartotojo gidas PDF (LT)</a> · <a href="https://ikrautas.lt/produktas/abb-smart-meter-4-mod/">ABB skaitiklis parduotuvėje</a></div>
+<div class="src">Parengta pagal gamintojo dokumentaciją. Jei gidas ir gamintojo instrukcija skiriasi, vadovaukis instrukcija, pridėta prie tavo stotelės.<br>Gamintojo dokumentai: <a href="https://library.e.abb.com/public/fa9fb3e42f284679a03ea4727c88c2e6/DE_Terra%20AC_CEPTB_Installationsanleitung_REV_C.pdf">Montavimo instrukcija PDF (DE)</a> · <a href="https://search.abb.com/library/Download.aspx?DocumentID=9AKK108468A6910">Montavimo instrukcija PDF (EN)</a> · <a href="https://ikrautas.lt/wp-content/uploads/2024/09/ChargerSync_gidas_LT.pdf">ChargerSync vartotojo gidas PDF (LT)</a> · <a href="https://ikrautas.lt/produktas/abb-smart-meter-4-mod/">ABB skaitiklis parduotuvėje</a></div>
 <div class="next"><a class="btn" href="konfiguravimas.html">Kitas gidas: Konfigūravimas su TerraConfig</a><a class="btn btn-l" href="index.html">Visi šios stotelės gidai</a></div>
 </article></div></div>
 </main>

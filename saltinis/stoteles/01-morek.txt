@@ -37,6 +37,8 @@ Tai gamintojo rekomenduojami skerspjūviai. Ilgesnei linijai pasitikrink [įtamp
 4. Pritvirtink stotelę ir patikrink, ar ji nejuda.
 ## Maitinimo prijungimas
 ![Dešinėje – maitinimo (input), kairėje – Type 2 kabelio (output) gnybtai](morek/m4.png wide)
+![Tikras vaizdas: gnybtai atidarytoje stotelėje](morek/w-gnybtai.jpg)
+![Kabelio įvadas ir laikiklio varžtai](morek/w-ivadas.jpg)
 1. Įvesk maitinimo kabelį per įvadą ir nuimk išorinę izoliaciją.
 2. Ant gyslų užspausk izoliuotus antgalius.
 3. Įkišk laidus į įvado (**input**) gnybtus: L1, L2, L3, N, PE. Vienfaziame tinkle – L1, N, PE.
@@ -47,7 +49,7 @@ Tai gamintojo rekomenduojami skerspjūviai. Ilgesnei linijai pasitikrink [įtamp
 Vienfaziam tinklui reikia vieno transformatoriaus ant fazės laido, trifaziam – trijų, po vieną ant L1, L2 ir L3. Jie montuojami ant pastato įvado. Kryptis ir patikra – [galios valdymo pagrinduose](../bendri/dlm-pagrindai.html#d3).
 ![Galios valdymo schemos: trys fazės, viena fazė, kelios stotelės](morek/m3.png wide)
 Transformatoriaus laidai: baltas – S1 (+), juodas – S2 (−). Prijungęs patikrink srovę programėlėje Morek EV Tool: kai pastatas ima iš tinklo, ji turi būti teigiama.
-![Transformatorių L1, L2, L3 ir skaitiklio RS485 jungtys](morek/q2.png)
+![Transformatorių L1, L2, L3 ir skaitiklio RS485 jungtys](morek/q2.jpg)
 ## Patikra
 - Ekranas arba indikatorius įsijungia, klaidos kodo nėra.
 - Rodant 3 klaidą, pirmiausia tikrink PE, rodant 4 – įtampą ir N.
@@ -65,6 +67,7 @@ Transformatoriaus laidai: baltas – S1 (+), juodas – S2 (−). Prijungęs pat
 | CP | Balta (0,5 mm²) | CP |
 PP laidas atskirai nejungiamas.
 ![Type 2 kabelio gnybtų grupė (output)](morek/m9.png wide)
+![Išvesties gnybtai be kabelio](morek/w-isvestas.jpg)
 ## Eiga
 1. Atidaryk korpusą ir įvesk kabelį per įkrovimo kabelio įvadą.
 2. Ant visų gyslų užspausk izoliuotus antgalius.
@@ -88,7 +91,7 @@ Programėlės viršuje įjunk tą ryšį, kurį naudosi: WiFi, 4G arba LAN. Tada
 | LAN DHCP | Įjungta. Išjunk tik jei reikia pastovaus IP |
 | IP Address, Subnet Mask, Default Gateway, DNS | Pildyk tik išjungęs DHCP |
 ## Įkrovimas
-Programėlės ekranų vaizdai yra [Morek žinių bazėje (EN)](https://wiki.morek.eu/en/support/solutions/204000006630). Pavyzdys: 22 kW stotelė, 25 A įvadas, srovės transformatoriai – **Output Current** 32, **Home Power Current** 25, **Sampling Method** CT.
+Pavyzdys: 22 kW stotelė, 25 A įvadas, srovės transformatoriai – **Output Current** 32, **Home Power Current** 25, **Sampling Method** CT.
 | Parametras | Ką nustatyti |
 | Output Current | Didžiausia srovė vienai fazei: 16 A = 11 kW, 32 A = 22 kW. Ne daugiau už automatinį jungiklį |
 | Charge Mode: **Plug&Charge** | Įkrauna iškart prijungus, patvirtinti nereikia |
@@ -111,15 +114,28 @@ Programėlės ekranų vaizdai yra [Morek žinių bazėje (EN)](https://wiki.more
 | Solar Current From Grid | Kiek amperų kiekvienoje fazėje leidžiama imti iš tinklo. 0 – įkrauna tik pertekliumi |
 | Solar Stable Time | Kiek sekundžių laukti prieš tęsiant įkrovimą, kai saulė nepastovi |
 ![Galios valdymo ir saulės laukai, matuojamos srovės ir įtampos](morek/ek2.png)
+Kad saulės režimas veiktų, nustatyk taip:
+1. **Power Distribution Enable** – įjungta, **Sampling Method** – CT.
+2. **Home Power Current** – įvadinio automato nominalas.
+3. **Solar Mode** – ECO.
+4. **Solar Current From Grid** – 0 (tik saulės perteklius) arba 6–32 A.
+5. **Solar Stable Time** – 10–3600 s.
+6. Patikra: kai saulės elektrinė gamina daugiau, nei suvartojama, transformatorių srovės programėlėje turi būti neigiamos.
+![Transformatorių vieta, kai yra saulės elektrinė](morek/w-saule1.png wide)
+![Saulės režimo laukai](morek/w-saule2.png)
 ## Išsaugojimas
 1. Spausk **Set** ir palauk užrašo „Set successfully“.
 2. Uždaryk programėlę. Priklausomai nuo pakeitimų, stotelė persikraus.
 3. Vienas pyptelėjimas reiškia, kad stotelė vėl paruošta.
+![Mygtukas Set programėlės apačioje](morek/w-set.png)
 ## Programinės įrangos atnaujinimas
 1. Prijunk stotelę prie interneto.
 2. Nuslink į apačią ir spausk **Update Firmware**.
 3. Palauk apie 5 minutes ir neuždaryk programėlės.
 4. Atnaujinęs dar kartą patikrink galios valdymo nustatymus.
+![Atnaujinimo mygtukas](morek/w-atn1.png)
+![Atnaujinimo eiga](morek/w-atn2.png)
+Jei interneto objekte nėra, atnaujink [SD kortele](dip-sd.html).
 ## Perdavimas savininkui
 Savininkas pats prideda stotelę programėlėje **Morek EV** pagal serijinį numerį ir PIN. Kad ji veiktų: Server URL – **MOREK WSS**, CP Name – serijinis numeris, Charge Mode – **APP**. Palik savininkui instrukciją su PIN.
 
@@ -165,17 +181,26 @@ Hub reikalingas, kai vienoje linijoje veikia kelios stotelės (iki 100) ir jos t
 | 4, 5, 6 | Skaitiklio RS485: B, A, PG |
 | 7, 8, 9 | Maitinimas: PE, N, L |
 | 10–18 | Srovės transformatoriai (PV, L3, L2, L1) |
-![Hub ir stotelių jungimas nuosekliai; paskutinėje stotelėje – 120 Ω](morek/m6.png wide)
+![Hub ir stotelių jungimas nuosekliai; paskutinėje stotelėje – 120 Ω](morek/m6.jpg wide)
+![Hub ir jo jungtys](morek/w-hub.jpg)
+![Hub gnybtai](morek/w-hubgn.png)
 ## Montavimas
 1. Išjunk maitinimą ir uždėk Hub ant DIN bėgio.
 2. Transformatorius uždėk ant pastato įvado L1, L2, L3.
 3. RS485 kabelį vesk nuo Hub iki pirmos stotelės, nuo jos iki antros ir taip toliau. Žvaigžde nejunk.
 4. Paskutinėje stotelėje tarp A ir B įjunk 120 Ω rezistorių.
 5. Prijunk Hub maitinimą ir įjunk.
+![RS485 A ir B gnybtai stotelėje](morek/w-rs.jpg)
+![120 Ω rezistorius paskutinėje stotelėje](morek/w-r120.jpg)
 ## Hub nustatymai
 1. Pasirink fazių skaičių.
 2. Nustatyk didžiausią tinklo srovę (max grid current).
 3. Pasirink matavimo būdą: CT ir santykį arba METER ir skaitiklio spartą.
+Reikšmes keisi Hub mygtukais: vienas perjungia puslapį, kiti keičia reikšmę ir ją patvirtina. CT santykį rinkis 0–3000 ribose, o su skaitikliu nurodyk jo spartą.
+![Set current – didžiausia tinklo srovė](morek/w-hsrove.png)
+![Set phase – fazių skaičius](morek/w-hfaze.png)
+![Set method – transformatoriai (CT)](morek/w-hct.png)
+![Set method – skaitiklis (METER)](morek/w-hmet.png)
 ## Stotelių nustatymai
 1. Kiekvienoje stotelėje įjunk **DLB Mode**.
 2. Nustatyk **Phase Rotation** pagal tai, kaip fazės prijungtos iš tikrųjų.
@@ -184,11 +209,14 @@ Hub reikalingas, kai vienoje linijoje veikia kelios stotelės (iki 100) ir jos t
 | Vienos fazės L1 | RST arba RTS |
 | Vienos fazės L2 | SRT arba STR |
 | Vienos fazės L3 | TRS arba TSR |
+![Fazių sukeitimas tarp kelių stotelių](morek/w-fazes.png wide)
 ## Indikatoriai
 | Lemputė | Reikšmė |
 | ((green)) Žalia | Yra maitinimas |
 | ((blue)) Mėlyna | Vyksta ryšys |
 | ((red)) Raudona | Gedimas |
+Suskaičiuok raudonos lemputės blyksnius: 1 – L1, 2 – L2, 3 – L3 fazės problema, 4 – ryšio klaida. Įvykus klaidai, stotelės apribojamos iki 6 A.
+![Hub indikatoriai](morek/w-hled.png)
 Dingus ryšiui su Hub, stotelė po 1 minutės rodo 13 klaidą ir tris kartus pypteli.
 
 @guide m 4g-modulis = 4G modulio montavimas :: Kaip į stotelę įdėti 4G modulį, SIM kortelę ir anteną.
@@ -201,9 +229,68 @@ Dingus ryšiui su Hub, stotelė po 1 minutės rodo 13 klaidą ir tris kartus pyp
 5. Įspausk modulį į jungtį, kol užsifiksuos.
 6. Prijunk anteną prie U.FL jungties. Spausk tiesiai, be jėgos.
 7. Surink viską atvirkštine tvarka ir įjunk maitinimą.
+![4 ekrano plokštės varžtai](morek/w-ekranas.jpg)
+![Pakelta ekrano plokštė ir laidai](morek/w-laidai.jpg)
+![Modulio vieta plokštėje](morek/w-4gvieta.jpg)
+![1 – modulis, 2 – SIM, 3 – antena](morek/w-4g.jpg)
+![Modulio kojelės](morek/w-4gkojos.jpg)
+![SIM kortelės padėtis](morek/w-4gsim.jpg)
+![Įstatytas modulis](morek/w-4gideta.jpg)
 ## Nustatymas
 Programėlėje „Morek EV Tool“ įrašyk operatoriaus **4G APN**, spausk **Set** ir perkrauk stotelę.
 ?? SIM kortelėje išjunk PIN kodo užklausą dar prieš dėdamas į modulį.
+
+@guide m dip-sd = DIP jungikliai, SD kortelė ir RFID sąrašas :: Jungiklių padėtys, atnaujinimas be interneto ir daug kortelių vienu kartu.
+!! **Dėmesio.** Prieš atidarydamas korpusą išjunk maitinimą ir palauk ne trumpiau kaip 5 minutes.
+## DIP jungikliai
+Jungikliai yra pagrindinėje plokštėje: po ekranu, virš LAN jungties. „Plug&Go“ modeliuose – virš maitinimo gnybtų. Padėtis viršuje reiškia ON.
+| Jungiklis | OFF | ON |
+| DIP1 | Stotelė su lizdu | Stotelė su kabeliu |
+| DIP2 | 16 A (11 kW) | 32 A (22 kW) |
+| DIP3 (Smart) | Be MID skaitiklio | Su MID skaitikliu, jo rodmenys siunčiami per OCPP |
+| DIP3 (Plug&Go) | Plug&Charge | RFID |
+![Jungiklių vieta plokštėje](morek/w-dip.jpg)
+![Jungiklių padėtys](morek/w-dipjung.png)
+!! DIP1 ir DIP2 turi atitikti stotelės tipą ir liniją. Keisk tik išjungęs maitinimą.
+## Atnaujinimas SD kortele
+1. Paimk „Micro SD“ kortelę: 8 GB, Class 10. Suformatuok ją **FAT32**.
+2. Išpakuok gautą programinės įrangos paketą tiesiai į kortelę, ne į aplanką.
+3. Išjunk maitinimą. Lizdas yra po LAN jungtimi. Įdėk kortelę kontaktais žemyn.
+4. Įjunk maitinimą. Atnaujinant ekranas mirksi, o baigusi stotelė pypteli.
+5. Išjunk maitinimą ir **išimk kortelę**. Kitaip stotelė atsinaujins kaskart įjungus.
+![FAT32 formatavimas](morek/w-fat32.png)
+![Failai kortelėje](morek/w-sdfailai.png)
+![Lizdas po LAN jungtimi](morek/w-sdpries.jpg)
+![Įdėta kortelė](morek/w-sdideta.jpg)
+## Daug RFID kortelių vienu kartu
+1. Paruošk CSV failą: vienoje eilutėje vienas kortelės UID, be antraštės. Tinka 4 arba 7 baitų UID, iki 50 vienu kartu.
+2. „Morek EV Tool“ atidaryk **Enter RFID Whitelist**.
+3. Spausk **Add From File**, pasirink failą ir patvirtink **Add**.
+![Enter RFID Whitelist](morek/w-rfid1.png)
+![Add From File](morek/w-rfid2.png)
+
+@guide m keitimas = Plokštės ir užrakto keitimas :: Kaip pakeisti pagrindinę plokštę ir lizdo užraktą.
+!! **Dėmesio.** Išjunk maitinimą, palauk ne trumpiau kaip 5 minutes ir patikrink, kad įtampos nėra. Darbą atlieka kvalifikuotas elektrikas, suderinęs jį su mumis arba Morek, kad nenutrūktų garantija.
+## Pagrindinė plokštė
+1. Nufotografuok esamas jungtis ir DIP jungiklių padėtį.
+2. Nuimk dangtį ir ekrano plokštę.
+3. Atjunk 7 jungtis. Stotelėje su lizdu jų yra 8.
+4. Atsuk 3 varžtus ir atramą, tada išimk plokštę.
+5. Įdėk naują plokštę ir prijunk viską kaip nuotraukoje.
+6. DIP jungiklius nustatyk **taip pat**, kaip senoje plokštėje.
+7. Įjunk maitinimą ir iš naujo [sukonfigūruok stotelę](konfiguravimas.html).
+![Plokštės jungtys](morek/w-pl1.jpg)
+![3 tvirtinimo varžtai](morek/w-pl2.jpg)
+![Plokštės atrama](morek/w-pl3.jpg)
+## Lizdo užraktas
+1. Atidaryk stotelę ir atjunk užrakto jungtį nuo plokštės.
+2. Atsuk ir išimk seną užraktą.
+3. Įdėk naują, patikrink, ar strypelis juda laisvai, ir prijunk jungtį.
+4. Įjunk maitinimą ir išbandyk: prijungus kabelį jis turi užsirakinti.
+![Užrakto jungtis plokštėje](morek/w-uzr1.jpg)
+![Užraktas stotelės viduje](morek/w-uzr2.jpg)
+![Užrakto tvirtinimas](morek/w-uzr3.jpg)
+![Užrakto mechanizmas](morek/w-uzr4.jpg)
 
 @guide m klaidos = Klaidų kodai ir sprendimai :: Visų stotelės klaidų reikšmės ir ką tikrinti objekte.
 ## Klaidos
@@ -237,10 +324,13 @@ Programėlėje „Morek EV Tool“ įrašyk operatoriaus **4G APN**, spausk **Se
 2. Atrakink automobilį ir ištrauk kabelį.
 ?? Jei stotelė su lizdu ir kabelis neišsitraukia, programėlėje gali atrakinti lizdą.
 ## Ką rodo ekranas
-![Kairėje – laisva, dešinėje – įkrauna](morek/q3.png wide)
-![Kairėje – ruošiasi, dešinėje – automobilis pristabdė](morek/q4.png wide)
-![Kairėje – baigta, dešinėje – klaida ir jos numeris](morek/q5.png wide)
+![Kairėje – laisva, dešinėje – įkrauna](morek/q3.jpg wide)
+![Kairėje – ruošiasi, dešinėje – automobilis pristabdė](morek/q4.jpg wide)
+![Kairėje – baigta, dešinėje – klaida ir jos numeris](morek/q5.jpg wide)
 ![Rezervuota, rodomas laikas](morek/q6.png)
+## Aprasojo ekranas
+Drėgmė po ekrano langeliu yra normalu, tai ne gedimas. Ji išnyksta po įkrovimo arba per kelias valandas.
+![Aprasojęs ekranas](morek/w-lcd.jpg)
 
 @guide n programele = Programėlė „Morek EV“ :: Paskyra, stotelės pridėjimas, tvarkaraštis, kortelės ir įkrovimų istorija.
 ## Pirmas prisijungimas
@@ -256,6 +346,19 @@ Programėlėje „Morek EV Tool“ įrašyk operatoriaus **4G APN**, spausk **Se
 - Pasidalyti stotele su šeimos nariais.
 - Įvesti elektros kainą ir matyti įkrovimo išlaidas.
 - Eksportuoti įkrovimų istoriją.
+![Stotelės pridėjimas](morek/w-prideti.png)
+![Pagrindinis langas](morek/w-pagr.png)
+![Tvarkaraštis](morek/w-graf.png)
+![Įkrovimas saulės energija](morek/w-solar.png)
+![Įkrovimo nustatymai](morek/w-nust.png)
+![Paskyros meniu](morek/w-as.jpg)
+![Dalijimasis su kitais](morek/w-dalintis.png)
+![RFID kortelės pridėjimas](morek/w-kortele.png)
+Istoriją programėlė atsiunčia el. paštu kaip CSV failą. Duomenys ekrane atsinaujina kas 60 sekundžių.
+## Neprisijungia prie Wi-Fi
+- Naudok 2,4 GHz tinklą su WPA2. Senesnės stotelės 5 GHz ir WPA3 nepalaiko.
+- Palauk iki 5 minučių: tiek gali trukti prisijungimas.
+- Patikrink, ar tinklo pavadinimas ir slaptažodis įvesti tiksliai.
 
 @guide n klaidos = Ką reiškia klaidos :: Klaidų numeriai, ką gali padaryti pats ir kada skambinti.
 ## Gali spręsti pats

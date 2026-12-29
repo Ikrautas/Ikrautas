@@ -27,7 +27,7 @@
 <div class="head"><div class="crumbs"><a href="../../index.html">Руководства</a> / <a href="../index.html">Монтажнику</a> / <a href="index.html">ABB Terra AC</a></div>
 <h1>Коды ошибок и индикаторы</h1><p class="lead">Индикаторы, коды от 0x0002 до 0x4000 и что проверять.</p></div>
 <div class="guide">
-<aside class="toc"><b>Содержание</b><ol><li><a href="#d1">Коды ошибок</a></li><li><a href="#d2">Индикаторы</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Печать</button></aside>
+<aside class="toc"><b>Содержание</b><ol><li><a href="#d1">Коды ошибок</a></li><li><a href="#d2">Индикаторы</a></li><li><a href="#d3">Замена зарядного кабеля</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Печать</button></aside>
 <article class="body">
 <h2 id="d1">Коды ошибок</h2>
 <div class="tbl"><table><thead><tr><th scope="col">Код</th><th scope="col">Значение</th><th scope="col">Что проверять</th></tr></thead><tbody>
@@ -51,7 +51,19 @@
 <tr><td>Network</td><td>Есть интернет</td><td>Подключается</td><td>Нет связи</td></tr>
 <tr><td>Power</td><td>Включена</td><td>Настраивается</td><td>Нет питания</td></tr>
 </tbody></table></div>
-<div class="src">Подготовлено по документации производителя. При расхождениях руководствуйтесь инструкцией, приложенной к вашей станции.<br>Документы производителя: <a href="https://library.e.abb.com/public/fa9fb3e42f284679a03ea4727c88c2e6/DE_Terra%20AC_CEPTB_Installationsanleitung_REV_C.pdf">Инструкция по монтажу PDF (DE)</a> · <a href="https://ikrautas.lt/wp-content/uploads/2024/09/ChargerSync_gidas_LT.pdf">Руководство ChargerSync PDF (LT)</a> · <a href="https://ikrautas.lt/produktas/abb-smart-meter-4-mod/">Счётчик ABB в магазине</a></div>
+<div class="shots"><figure><img src="../../../assets/img/abb/i-led.png" alt="A – Error, B – Charging, C – Cable / EV, D – Network, E – Power" loading="lazy"><figcaption>A – Error, B – Charging, C – Cable / EV, D – Network, E – Power</figcaption></figure>
+</div>
+<h2 id="d3">Замена зарядного кабеля</h2>
+<ol>
+<li>Выключите автомат и подождите не менее 1 минуты.</li>
+<li>Снимите переднюю и внутреннюю крышки, отсоедините 2-контактный разъём CP/PP (A).</li>
+<li>Ослабьте клеммы (B) и выньте старый кабель.</li>
+<li>Подключите новый в том же порядке и затяните <b>1,2 Нм</b>. Порядок трёхфазного кабеля слева: N, L2, PE, L3, L1.</li>
+<li>Подключите разъём CP/PP и установите крышки.</li>
+</ol>
+<div class="shots"><figure><img src="../../../assets/img/abb/i-kab.png" alt="Трёхфазный кабель: D – N, E – L2, F – PE, G – L3, H – L1" loading="lazy"><figcaption>Трёхфазный кабель: D – N, E – L2, F – PE, G – L3, H – L1</figcaption></figure>
+</div>
+<div class="src">Подготовлено по документации производителя. При расхождениях руководствуйтесь инструкцией, приложенной к вашей станции.<br>Документы производителя: <a href="https://library.e.abb.com/public/fa9fb3e42f284679a03ea4727c88c2e6/DE_Terra%20AC_CEPTB_Installationsanleitung_REV_C.pdf">Инструкция по монтажу PDF (DE)</a> · <a href="https://search.abb.com/library/Download.aspx?DocumentID=9AKK108468A6910">Инструкция по монтажу PDF (EN)</a> · <a href="https://ikrautas.lt/wp-content/uploads/2024/09/ChargerSync_gidas_LT.pdf">Руководство ChargerSync PDF (LT)</a> · <a href="https://ikrautas.lt/produktas/abb-smart-meter-4-mod/">Счётчик ABB в магазине</a></div>
 <div class="next"><a class="btn btn-l" href="index.html">Все руководства для станции</a></div>
 </article></div></div>
 </main>

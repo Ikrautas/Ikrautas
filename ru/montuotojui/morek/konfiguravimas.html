@@ -46,7 +46,7 @@
 <tr><td>IP Address, Subnet Mask, Default Gateway, DNS</td><td>Заполняйте только при отключённом DHCP</td></tr>
 </tbody></table></div>
 <h2 id="d3">Зарядка</h2>
-<p>Изображения экранов приложения есть в <a href="https://wiki.morek.eu/en/support/solutions/204000006630">базе знаний Morek (EN)</a>. Пример: станция 22 кВт, ввод 25 А, трансформаторы тока – <b>Output Current</b> 32, <b>Home Power Current</b> 25, <b>Sampling Method</b> CT.</p>
+<p>Пример: станция 22 кВт, ввод 25 А, трансформаторы тока – <b>Output Current</b> 32, <b>Home Power Current</b> 25, <b>Sampling Method</b> CT.</p>
 <div class="tbl"><table><thead><tr><th scope="col">Параметр</th><th scope="col">Что установить</th></tr></thead><tbody>
 <tr><td>Output Current</td><td>Максимальный ток на фазу: 16 А = 11 кВт, 32 А = 22 кВт. Не больше номинала автомата</td></tr>
 <tr><td>Charge Mode: <b>Plug&amp;Charge</b></td><td>Заряжает сразу после подключения, без подтверждения</td></tr>
@@ -74,12 +74,26 @@
 </tbody></table></div>
 <div class="shots"><figure><img src="../../../assets/img/morek/ek2.png" alt="Поля управления мощностью и солнца, измеряемые токи и напряжения" loading="lazy"><figcaption>Поля управления мощностью и солнца, измеряемые токи и напряжения</figcaption></figure>
 </div>
+<p>Чтобы солнечный режим работал, настройте так:</p>
+<ol>
+<li><b>Power Distribution Enable</b> – включено, <b>Sampling Method</b> – CT.</li>
+<li><b>Home Power Current</b> – номинал вводного автомата.</li>
+<li><b>Solar Mode</b> – ECO.</li>
+<li><b>Solar Current From Grid</b> – 0 (только излишек солнца) или 6–32 А.</li>
+<li><b>Solar Stable Time</b> – 10–3600 с.</li>
+<li>Проверка: когда солнечная станция даёт больше, чем потребляется, токи трансформаторов в приложении должны быть отрицательными.</li>
+</ol>
+<div class="shots"><figure class="wide"><img src="../../../assets/img/morek/w-saule1.png" alt="Место трансформаторов при наличии солнечной станции" loading="lazy"><figcaption>Место трансформаторов при наличии солнечной станции</figcaption></figure>
+<figure><img src="../../../assets/img/morek/w-saule2.png" alt="Поля солнечного режима" loading="lazy"><figcaption>Поля солнечного режима</figcaption></figure>
+</div>
 <h2 id="d6">Сохранение</h2>
 <ol>
 <li>Нажмите <b>Set</b> и дождитесь надписи «Set successfully».</li>
 <li>Закройте приложение. В зависимости от изменений станция перезагрузится.</li>
 <li>Один звуковой сигнал означает, что станция снова готова.</li>
 </ol>
+<div class="shots"><figure><img src="../../../assets/img/morek/w-set.png" alt="Кнопка Set внизу приложения" loading="lazy"><figcaption>Кнопка Set внизу приложения</figcaption></figure>
+</div>
 <h2 id="d7">Обновление прошивки</h2>
 <ol>
 <li>Подключите станцию к интернету.</li>
@@ -87,6 +101,10 @@
 <li>Подождите около 5 минут и не закрывайте приложение.</li>
 <li>После обновления ещё раз проверьте настройки управления мощностью.</li>
 </ol>
+<div class="shots"><figure><img src="../../../assets/img/morek/w-atn1.png" alt="Кнопка обновления" loading="lazy"><figcaption>Кнопка обновления</figcaption></figure>
+<figure><img src="../../../assets/img/morek/w-atn2.png" alt="Ход обновления" loading="lazy"><figcaption>Ход обновления</figcaption></figure>
+</div>
+<p>Если на объекте нет интернета, обновите <a href="dip-sd.html">с SD-карты</a>.</p>
 <h2 id="d8">Передача владельцу</h2>
 <p>Владелец сам добавляет станцию в приложении <b>Morek EV</b> по серийному номеру и PIN. Чтобы она работала: Server URL – <b>MOREK WSS</b>, CP Name – серийный номер, Charge Mode – <b>APP</b>. Оставьте владельцу инструкцию с PIN.</p>
 <div class="src">Подготовлено по документации производителя. При расхождениях руководствуйтесь инструкцией, приложенной к вашей станции.<br>Документы производителя: <a href="https://wiki.morek.eu/en/support/solutions/204000006630">База знаний Morek (EN)</a> · <a href="https://wiki.morek.eu/lt/support/solutions/articles/204000001213">Инструкция по монтажу (LT)</a> · <a href="https://wiki.morek.eu/lt/support/solutions/articles/204000001210">Список ошибок (LT)</a></div>

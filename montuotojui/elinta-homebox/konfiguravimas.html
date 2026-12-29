@@ -34,6 +34,7 @@
 <div class="tbl"><table><thead><tr><th scope="col">Paskirtis</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th></tr></thead><tbody>
 <tr><td>Wi-Fi nustatymas</td><td>ON</td><td>ON</td><td>OFF</td><td>ON</td></tr>
 <tr><td>Įprastas darbas nustačius Wi-Fi</td><td>OFF</td><td>OFF</td><td>OFF</td><td>ON</td></tr>
+<tr><td>Darbas per LAN (HomeBox Lite)</td><td>OFF</td><td>OFF</td><td>ON</td><td>ON</td></tr>
 <tr><td>Vietinė prieiga per maršrutizatorių (DHCP)</td><td>OFF</td><td>OFF</td><td>OFF</td><td>OFF</td></tr>
 <tr><td>Vietinė prieiga tiesiai kompiuteriu</td><td>ON</td><td>ON</td><td>OFF</td><td>OFF</td></tr>
 </tbody></table></div>
@@ -47,10 +48,11 @@
 <li>Išjunk stotelę, nustatyk DIP: OFF, OFF, OFF, ON, ir įjunk.</li>
 </ol>
 <p>Sėkmingai prisijungus, tinklas „CC Config“ dingsta.</p>
-<div class="shots"><figure><img src="../../assets/img/elinta/g-d4.png" alt="DIP padėtis Wi-Fi nustatymui" loading="lazy"><figcaption>DIP padėtis Wi-Fi nustatymui</figcaption></figure>
+<p>Stotelė mato tik 2,4 GHz tinklus.</p>
+<div class="shots"><figure><img src="../../assets/img/elinta/g-d4.jpg" alt="DIP padėtis Wi-Fi nustatymui" loading="lazy"><figcaption>DIP padėtis Wi-Fi nustatymui</figcaption></figure>
 <figure><img src="../../assets/img/elinta/g-d5.png" alt="Tinklas CC Config" loading="lazy"><figcaption>Tinklas CC Config</figcaption></figure>
 <figure><img src="../../assets/img/elinta/g-d6.png" alt="Manage router" loading="lazy"><figcaption>Manage router</figcaption></figure>
-<figure><img src="../../assets/img/elinta/g-d7.png" alt="Prisijungimas prie ELIOS" loading="lazy"><figcaption>Prisijungimas prie ELIOS</figcaption></figure>
+<figure><img src="../../assets/img/elinta/g-d7.jpg" alt="Prisijungimas prie ELIOS" loading="lazy"><figcaption>Prisijungimas prie ELIOS</figcaption></figure>
 <figure><img src="../../assets/img/elinta/g-k1.png" alt="Wi-Fi duomenų įvedimas" loading="lazy"><figcaption>Wi-Fi duomenų įvedimas</figcaption></figure>
 <figure><img src="../../assets/img/elinta/g-k2.png" alt="Sėkmingai išsaugota" loading="lazy"><figcaption>Sėkmingai išsaugota</figcaption></figure>
 <figure><img src="../../assets/img/elinta/g-k3.png" alt="DIP įprastam darbui" loading="lazy"><figcaption>DIP įprastam darbui</figcaption></figure>
@@ -71,13 +73,54 @@
 <li>Prisijunk: naudotojas <code>admin</code>, slaptažodis <code>admin123</code>.</li>
 <li>Baigęs grąžink DIP į ankstesnę padėtį, kitaip stotelė neveiks.</li>
 </ol>
+<div class="shots"><figure class="wide"><img src="../../assets/img/elinta/v-dip.jpg" alt="DIP jungiklių vieta plokštėse: CC, HB ir Lite Logic" loading="lazy"><figcaption>DIP jungiklių vieta plokštėse: CC, HB ir Lite Logic</figcaption></figure>
+<figure><img src="../../assets/img/elinta/v-login.png" alt="Prisijungimo langas" loading="lazy"><figcaption>Prisijungimo langas</figcaption></figure>
+<figure><img src="../../assets/img/elinta/v-meniu.jpg" alt="Pagrindinis meniu" loading="lazy"><figcaption>Pagrindinis meniu</figcaption></figure>
+</div>
+<p>Pakeitimai įsigalioja tik perkrovus stotelę.</p>
+<h3>Srovė ir DLM (Standalone → Power &amp; DLM)</h3>
+<div class="shots"><figure><img src="../../assets/img/elinta/v-galia.png" alt="Power configuration" loading="lazy"><figcaption>Power configuration</figcaption></figure>
+</div>
 <div class="tbl"><table><thead><tr><th scope="col">Nustatymas</th><th scope="col">Reikšmė</th></tr></thead><tbody>
 <tr><td>Charger current total</td><td>Didžiausia visos stotelės srovė</td></tr>
 <tr><td>Socket current min</td><td>Ne mažiau kaip 6 A</td></tr>
 <tr><td>Socket current max</td><td>Didžiausia vieno lizdo srovė</td></tr>
-<tr><td>Session activation mode</td><td>Be RFID arba su RFID</td></tr>
-<tr><td>Session start / stop mode</td><td>Kada užrakinamas kabelis ir baigiama sesija</td></tr>
+<tr><td>DLM max input</td><td>Įvadinio automato nominalas</td></tr>
+<tr><td>DLM max reserve</td><td>Rezervas pastatui, apie 10 % įvado</td></tr>
+<tr><td>DLM max capacity</td><td>Didžiausia visų stotelių srovė kartu</td></tr>
+<tr><td>Local balancing</td><td>Srovės dalijimas tarp dviejų lizdų. Įjungus DLM turi būti išjungta</td></tr>
+<tr><td>DLM balancing</td><td>Įjunk, kai yra skaitiklis arba kelios stotelės</td></tr>
+<tr><td>DLM master</td><td>Įjunk tik stotelėje, prie kurios prijungtas skaitiklis</td></tr>
 </tbody></table></div>
+<h3>Įkrovimo pradžia ir pabaiga (Standalone → Activation)</h3>
+<div class="tbl"><table><thead><tr><th scope="col">Nustatymas</th><th scope="col">Pasirinkimai</th></tr></thead><tbody>
+<tr><td>Session activation mode</td><td>„Without RFID“ – be patvirtinimo. „With any RFID“ – tik su Elinta Charge tiekiamomis kortelėmis darbui be ryšio</td></tr>
+<tr><td>Session start mode</td><td>„When cable plugged in“ – įkišus kabelį į stotelę (tik su lizdu). „When car connected“ – prijungus automobilį</td></tr>
+<tr><td>Session stop mode</td><td>Kada baigiama: ištraukus kabelį iš stotelės arba automobilio, pasibaigus laikui, po bet kokio trikdžio (Always) arba niekada (Never)</td></tr>
+</tbody></table></div>
+<div class="shots"><figure><img src="../../assets/img/elinta/v-akt.png" alt="Activation configuration" loading="lazy"><figcaption>Activation configuration</figcaption></figure>
+</div>
+<h3>Ryšys (Network → Adapters)</h3>
+<div class="tbl"><table><thead><tr><th scope="col">Laukas</th><th scope="col">Reikšmė</th></tr></thead><tbody>
+<tr><td>Adapter</td><td>Kaip jungiamasi: Ethernet, WiFi arba Offline</td></tr>
+<tr><td>Mode</td><td>„Cloud“ – per Elios Cloud, „Standalone“ – be debesies</td></tr>
+</tbody></table></div>
+<div class="note warn">Lauko <b>Ethernet</b> neišjunk: šis meniu taptų nebepasiekiamas.</div>
+<div class="shots"><figure><img src="../../assets/img/elinta/v-rysys.png" alt="Adapter settings" loading="lazy"><figcaption>Adapter settings</figcaption></figure>
+</div>
+<h3>Kita OCPP sistema (Standalone → OCPP)</h3>
+<ol>
+<li><b>Version</b> pasirink savo modelį, pvz., 1.6J (HomeBox Slim).</li>
+<li><b>WebSocket host</b> – serverio adresas be <code>ws://</code>.</li>
+<li><b>WebSocket path</b> – turi prasidėti <code>/</code> ir baigtis stotelės ID.</li>
+<li><b>SSL</b> ir prisijungimo duomenis pildyk tik jei to prašo sistemos valdytojas.</li>
+</ol>
+<div class="shots"><figure><img src="../../assets/img/elinta/v-ocpp.png" alt="OCPP configuration" loading="lazy"><figcaption>OCPP configuration</figcaption></figure>
+</div>
+<h3>Perkrovimas</h3>
+<p>Baigęs spausk <b>Reboot → Standard</b>. <b>Factory Reset</b> ištrina nustatymus, todėl jo nenaudok be reikalo.</p>
+<div class="shots"><figure><img src="../../assets/img/elinta/v-restart.png" alt="Reboot" loading="lazy"><figcaption>Reboot</figcaption></figure>
+</div>
 <div class="src">Parengta pagal gamintojo dokumentaciją. Jei gidas ir gamintojo instrukcija skiriasi, vadovaukis instrukcija, pridėta prie tavo stotelės.<br>Gamintojo dokumentai: <a href="https://drive.google.com/file/d/12AR37yW3Z166ezQzPzUktRnwYNrFgtf4/view">HomeBox Slim instrukcija (EN)</a> · <a href="https://ikrautas.lt/wp-content/uploads/2024/07/Elinta-HomeBox-Lite_DATASHEET.pdf">HomeBox Lite duomenų lapas</a> · <a href="https://elintacharge.com/content-library">Elinta Charge dokumentai</a></div>
 <div class="next"><a class="btn" href="dlm.html">Kitas gidas: Dinaminis galios valdymas (DLM)</a><a class="btn btn-l" href="index.html">Visi šios stotelės gidai</a></div>
 </article></div></div>
