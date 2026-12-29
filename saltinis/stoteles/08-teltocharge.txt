@@ -27,17 +27,26 @@ doc: OCPP gidas (EN) = https://wiki.teltonika-energy.com/view/OCPP_1.6_JSON_guid
 | 1 | B tipo nuotėkio automatas (RCBO), 30 mA, 32 A |
 | 2 | B tipo nuotėkio relė, 30 mA + atskiras 32 A automatinis jungiklis |
 ## Tvirtinimas
+![Stotelės dalys: su lizdu ir su kabeliu](teltocharge/g-12.png wide)
 1. Pažymėk 3 skyles pagal šabloną ir patikrink gulsčiuku.
 2. Išgręžk 6 mm skyles, įdėk 6×35 mm kaiščius.
 3. Nuimk priekinį ir vidurinį skydelius. Ant vidurinio yra lipdukas su **montuotojo kodu** – nufotografuok.
 4. Pritvirtink korpusą. Kištuko laikiklį montuok 0,5–1,5 m aukštyje.
+![Žymėjimas pagal šabloną](teltocharge/g-1.png)
+![Korpuso tvirtinimas](teltocharge/g-3.png)
+![Gręžimas ir kaiščiai](teltocharge/g-2.png wide)
+![Kištuko laikiklio montavimas](teltocharge/g-9.png wide)
 ## Prijungimas
 Vaizdai originalioje Teltonika instrukcijoje: [gręžimas ir tvirtinimas, 13 psl.](https://wiki.teltonika-energy.com/images/a/ae/TeltoCharge_InstallationManual.pdf#page=13), [gnybtai, 14 psl.](https://wiki.teltonika-energy.com/images/a/ae/TeltoCharge_InstallationManual.pdf#page=14), [skydelių uždėjimas, 15 psl.](https://wiki.teltonika-energy.com/images/a/ae/TeltoCharge_InstallationManual.pdf#page=15) Vienfaziame tinkle jungiami L1, N ir PE.
+![Gnybtai: A – 1 fazė, B – 3 fazės](teltocharge/g-4.png wide)
+![Tinklo kabelio RJ45 lizdas](teltocharge/g-5.png)
 1. Įvesk maitinimo kabelį per sandariklį.
 2. Prijunk L1 (L2, L3), N ir PE. Laidų skerspjūvis – 6–7,5 mm².
 3. Jei bus galios valdymas, prijunk skaitiklio RS485 kabelį.
 4. Jei naudosi mobilųjį ryšį, įdėk nano SIM.
 5. Uždėk skydelius ir įsuk M3×8 varžtus.
+![Vidurinio skydelio tvirtinimas](teltocharge/g-7.png wide)
+![Priekinio skydelio uždėjimas](teltocharge/g-8.png wide)
 ?? Gnybtų priveržimo momentas instrukcijoje nenurodytas. Teiraukis Teltonika Energy pagalbos.
 
 @guide m konfiguravimas = Konfigūravimas ir galios valdymas :: Stotelės pridėjimas, montuotojo meniu, leidžiama galia, DLB ir skaitiklio prijungimas.
@@ -52,6 +61,8 @@ Vaizdai originalioje Teltonika instrukcijoje: [gręžimas ir tvirtinimas, 13 psl
 2. Nustatyk **Max power from grid**. Be galios valdymo – ne daugiau kaip linijos automatas (16 A – 11 kW, 32 A – 7,4 ir 22 kW stotelei). Su galios valdymu – įvadinio automato nominalas.
 3. Trifaziame tinkle įjunk **Three phase charging**. Gamykloje jis **išjungtas**.
 4. Pagrindiniame meniu patikrink **Load balancing**: 6–32 A. Gamyklinė reikšmė – 10 A.
+![Kelias iki Installer menu](teltocharge/g-11.png wide)
+![Montuotojo meniu nustatymai](teltocharge/g-10.png wide)
 !! Jei stotelė įkrauna lėtai, pirmiausia patikrink šias tris reikšmes: gamykloje nustatyta tik 10 A ir viena fazė.
 ## Visi montuotojo parametrai
 | Parametras | Gamyklinė reikšmė | Kada keisti |
@@ -72,6 +83,7 @@ Vaizdai originalioje Teltonika instrukcijoje: [gręžimas ir tvirtinimas, 13 psl
 Atkūrimas skiltyje **Device info** montuotojo nustatymų netrina.
 ## Dinaminis valdymas (DLB)
 Skaitiklio prijungimo vaizdas: [Teltonika instrukcija, 20 psl.](https://wiki.teltonika-energy.com/images/a/ae/TeltoCharge_InstallationManual.pdf#page=20)
+![Skaitiklio RS485 jungimo pavyzdys](teltocharge/g-6.png)
 1. Prijunk palaikomą skaitiklį per RS485. Gnybtus junk pagal pavadinimus, nes skaitikliuose jų vietos skiriasi. Modelių sąrašas yra Teltonika Energy Wiki.
 2. Programėlėje pasirink skaitiklio modelį ir tipą, įjunk **Dynamic load balancing**.
 3. Įjunk galingą prietaisą ir patikrink, ar įkrovimo srovė mažėja.

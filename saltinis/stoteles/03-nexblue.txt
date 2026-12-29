@@ -30,6 +30,7 @@ Edge 2 modeliui tinka iki 40 A automatinis jungiklis, Delta modeliui – iki 63 
 ?? **Nuotėkio relė.** V2.0 instrukcijoje nurodyta vidinė 6 mA DC ir 30 mA AC apsauga, tačiau ar reikia išorinės relės, sprendžia montuotojas pagal objektą. Delta modeliui gamintojas numato išorinę A tipo relę. Prieš montuodamas pasitikrink [NexBlue nuotėkio apsaugos gide](https://nexblue.com/pages/rcd-technical-guide).
 ## Dėžėje
 Varžtai 5×50 mm (T20) ir kaiščiai 8×40 mm – po 4 vnt., kabelio laikikliai, sandarinimo kamštis, apsauginiai varžtai, RFID kortelė.
+![Dėžės turinys](nexblue/9.png wide)
 ## Tvirtinimas
 ![NexBlue stotelė ant medinės sienos](foto/nexblue-siena.jpg)
 1. Pastumk priekinę dalį (NexCore) **į kairę** pagal mėlynus lipdukus ir nuimk nuo nugarėlės.
@@ -37,6 +38,10 @@ Varžtai 5×50 mm (T20) ir kaiščiai 8×40 mm – po 4 vnt., kabelio laikikliai
 3. Nupjauk sandarinimo kamštį pagal kabelio skersmenį.
 4. Pritvirtink nugarėlę 4 varžtais 120–170 cm aukštyje.
 5. Įvesk kabelį per kamštį ir užspausk laikikliu.
+![Kabelio įvadai: rekomenduojamas 1](nexblue/2.png)
+![Nugarėlės tvirtinimas](nexblue/3.png)
+![Kabelis per kamštį ir laikiklis](nexblue/4.png)
+![Priekinės dalies nuėmimas](nexblue/1.png wide)
 ## Maitinimo prijungimas
 Prijungimo vaizdai yra originalioje [NexBlue instrukcijoje V2.0](https://drive.google.com/file/d/14b_6vH6Hz8y19gpx9ypEIzjiepvJ1x-t/view), visa eiga parodyta [NexBlue vaizdo įraše](https://youtu.be/teCiGitxnjg).
 Nuimk ne daugiau kaip 12 mm izoliacijos. Lanksčiam laidui naudok antgalius. Priveržk **5 Nm**.
@@ -45,15 +50,19 @@ Nuimk ne daugiau kaip 12 mm izoliacijos. Lanksčiam laidui naudok antgalius. Pri
 | TN / TT, 1 fazė | PE, –, –, L1, N |
 | IT, 3 fazės | PE, –, L2, L1, L3 |
 | IT, 1 fazė | PE, –, –, L1, L3 |
+![Gnybtai: TN/TT 3 ir 1 fazė, IT 3 ir 1 fazė](nexblue/5.png wide)
 !! Jei stotelės kelios, visose nugarėlėse fazių seka turi sutapti su skydelio seka. Kitaip galios valdymas veiks klaidingai.
 ## Ryšio kabeliai (jei reikia)
 - LAN kabelį įvesk per atskirą apatinį kamštį ir įkišk į RJ45 lizdą.
 - Daugiafunkcis kištukas skirtas laidiniams transformatoriams, apkrovos atjungimui ir RS-485. Laidai 0,2–0,5 mm², su antgaliais. Kištukas į komplektą įeina ne visur.
+![Ryšio kabelio kelias ir jungtys](nexblue/6.png wide)
+![Daugiafunkcio kištuko kontaktai](nexblue/7.png wide)
 ## Uždarymas
 1. Dar kartą patikrink laidus.
 2. Uždėk priekinę dalį ir pastumk **į dešinę**, kol neliks tarpų.
 3. Apačioje įsuk du apsauginius varžtus.
 4. Nuimk mėlynus lipdukus ir įjunk maitinimą.
+![Uždėjimas ir apsauginiai varžtai](nexblue/8.png wide)
 Oranžinė pulsuojanti šviesa reiškia, kad stotelė dar nesukonfigūruota – [tęsk čia](konfiguravimas.html).
 
 @guide m konfiguravimas = Konfigūravimas su Partner App :: Objektas, grandinės riba, PIN, Wi-Fi arba 4G, fazių seka, nuotėkio testas ir perdavimas savininkui.
@@ -111,6 +120,27 @@ Ar skaitiklio prievadas aktyvus, pasitikrink pas skirstomojo tinklo operatorių.
 4. Palauk apie 90 sekundžių, kol įrenginys pasileis.
 5. Kai mirksi violetinė šviesa, programėlėje NexBlue Partner nuskaityk QR kodą.
 6. Nustatyk įvadinio automato nominalą.
+![Zen jungimas prie P1, HAN arba Kamstrup](nexblue/s1.png wide)
+![Vieta skydelyje, antena išorėje](nexblue/s2.png wide)
+![Papildomas maitinimas](nexblue/s3.png)
+Jei po 120 sekundžių šviesa neužsidega, skaitiklio maitinimo nepakanka: prijunk papildomą maitinimą.
+## Zen 2 ir Zen Pro su srovės jutikliais
+![Zen 2 / Zen Pro jungtys](nexblue/z8.png)
+![Srovės jutikliai (iki 300 A) arba Rogovskio žiedai (iki 1500 A)](nexblue/z9.png)
+1. Išjunk maitinimą. Zen montuok ant DIN bėgio, iškart po pastato pagrindinio jungiklio.
+2. Maitinimą junk per atskirą automatą, rekomenduojamas C10 1P. L junk prie **L1**, N – prie N.
+3. Jutiklius uždėk ant atitinkamų fazių. Rodyklė K→L turi rodyti nuo tinklo į namą.
+4. Jutiklių kištuką įkišk į **Grid** lizdą, ne į **Solar panel**.
+5. Jei yra saulės elektrinė, antrą jutiklių komplektą uždėk tarp inverterio ir namo skydelio ir junk į **Solar panel** lizdą.
+6. Patikrink laidus, įjunk maitinimą ir pridėk Zen programėlėje NexBlue Partner.
+![Tvirtinimas ir maitinimas](nexblue/z1.png)
+![Jutiklio kryptis](nexblue/z2.png)
+![Grid ir Solar panel lizdai](nexblue/z3.png)
+![LAN lizdai](nexblue/z7.png)
+![TN/TT, trys fazės](nexblue/z4.png wide)
+![Viena fazė](nexblue/z5.png wide)
+![Su saulės elektrine](nexblue/z6.png wide)
+!! Vienfaziame tinkle L2 ir L3 jutikliai nenaudojami.
 ## Zen šviesos
 | Šviesa | Reikšmė |
 | ((blue)) Mėlyna | Veikia |

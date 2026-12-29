@@ -27,7 +27,7 @@
 <div class="head"><div class="crumbs"><a href="../../index.html">Руководства</a> / <a href="../index.html">Монтажнику</a> / <a href="index.html">Alfen Eve Single</a></div>
 <h1>Запуск и настройка</h1><p class="lead">MyEve и ACE Service Installer, карточка с паролем, счётчик и RFID.</p></div>
 <div class="guide">
-<aside class="toc"><b>Содержание</b><ol><li><a href="#d1">Первый запуск</a></li><li><a href="#d2">Подключение</a></li><li><a href="#d3">RFID-карты с Master Key</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Печать</button></aside>
+<aside class="toc"><b>Содержание</b><ol><li><a href="#d1">Первый запуск</a></li><li><a href="#d2">Подключение</a></li><li><a href="#d3">Проводное подключение к телефону или компьютеру</a></li><li><a href="#d4">RFID-карты с Master Key</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Печать</button></aside>
 <article class="body">
 <h2 id="d1">Первый запуск</h2>
 <p>S-line после включения три раза мигает красным. Это самопроверка, а не ошибка.</p>
@@ -41,7 +41,22 @@
 <li>Выберите доступ: <b>Plug &amp; Charge</b> или <b>RFID</b>.</li>
 </ol>
 <div class="note warn">Карточку с паролем передайте владельцу. Без неё позже изменить настройки не получится.</div>
-<h2 id="d3">RFID-карты с Master Key</h2>
+<h2 id="d3">Проводное подключение к телефону или компьютеру</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Устройство</th><th scope="col">Что нужно</th></tr></thead><tbody>
+<tr><td>Windows 10 или 11</td><td>Сетевой кабель (RJ45). Дополнительная настройка обычно не нужна</td></tr>
+<tr><td>iPhone, iPad</td><td>Сетевой адаптер Lightning или USB-C</td></tr>
+<tr><td>Android</td><td>Сетевой USB-адаптер и включённый <b>Ethernet tethering</b></td></tr>
+</tbody></table></div>
+<p>На телефоне Android:</p>
+<ol>
+<li>Соедините телефон со станцией через адаптер и сетевой кабель.</li>
+<li>Откройте <b>Network &amp; internet → Hotspot &amp; tethering</b>.</li>
+<li>Включите <b>Ethernet tethering</b> и откройте приложение – станция должна появиться в списке.</li>
+</ol>
+<div class="shots"><figure><img src="../../../assets/img/alfen/1.png" alt="Network &amp; internet" loading="lazy"><figcaption>Network &amp; internet</figcaption></figure>
+<figure><img src="../../../assets/img/alfen/2.png" alt="Ethernet tethering" loading="lazy"><figcaption>Ethernet tethering</figcaption></figure>
+</div>
+<h2 id="d4">RFID-карты с Master Key</h2>
 <ol>
 <li>Держите новую RFID-карту у считывателя 10 секунд – она становится главной (Master).</li>
 <li>Чтобы добавить или удалить карту, отсканируйте Master, затем эту карту.</li>

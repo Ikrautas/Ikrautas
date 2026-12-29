@@ -53,6 +53,8 @@
 <li>Kelias stoteles junk nuosekliai.</li>
 <li>Paskutinėje stotelėje įjunk linijos pabaigos rezistorių.</li>
 </ol>
+<div class="shots"><figure class="wide"><img src="../../assets/img/vool/g-5.png" alt="Linijos pabaigos rezistorius stotelės lizde" loading="lazy"><figcaption>Linijos pabaigos rezistorius stotelės lizde</figcaption></figure>
+</div>
 <h2 id="d4">Kurį jungimo variantą rinktis</h2>
 <div class="tbl"><table><thead><tr><th scope="col">Variantas</th><th scope="col">Kada tinka</th></tr></thead><tbody>
 <tr><td>Stotelės su LMC per CAN, prie interneto tik LMC</td><td><b>Rekomenduojama.</b> Stotelėms atskiro interneto nereikia</td></tr>
@@ -62,6 +64,11 @@
 <tr><td>Per CAN, bet stotelės pačios prisijungusios per Wi-Fi ar 4G</td><td>Automatinis konfigūravimas neveikia, viską nustatai ranka</td></tr>
 </tbody></table></div>
 <p>Rekomenduojamame variante stotelės nustatymuose OCPP šaltinis yra „LMC“. Stotelė, praradusi ryšį su LMC, galios valdyme nebedalyvauja.</p>
+<div class="shots"><figure class="wide"><img src="../../assets/img/vool/g-3.png" alt="Per CAN, internetas tik LMC" loading="lazy"><figcaption>Per CAN, internetas tik LMC</figcaption></figure>
+<figure class="wide"><img src="../../assets/img/vool/g-4.png" alt="Per CAN, stotelės su savo Wi-Fi ar 4G" loading="lazy"><figcaption>Per CAN, stotelės su savo Wi-Fi ar 4G</figcaption></figure>
+<figure class="wide"><img src="../../assets/img/vool/g-1.png" alt="Viskas kabeliais per maršrutizatorių" loading="lazy"><figcaption>Viskas kabeliais per maršrutizatorių</figcaption></figure>
+<figure class="wide"><img src="../../assets/img/vool/g-2.png" alt="Viskas per Wi-Fi" loading="lazy"><figcaption>Viskas per Wi-Fi</figcaption></figure>
+</div>
 <h2 id="d5">Skaitiklis per Modbus</h2>
 <p>Vietoj transformatorių galima naudoti esamą skaitiklį su Modbus RTU arba Modbus TCP (tame pačiame tinkle). Suderinamumą pasitikrink su VOOL.</p>
 <div class="tbl"><table><thead><tr><th scope="col">Kontaktas</th><th scope="col">Paskirtis</th></tr></thead><tbody>
@@ -75,6 +82,8 @@
 <li><b>Pagaminti po 2025 m. rugpjūčio:</b> laikyk Bluetooth mygtuką bent 1 sekundę, kol ryšio lemputė taps mėlyna, ir junkis programėle.</li>
 <li><b>Senesni:</b> junkis prie Wi-Fi „LMC ID…“ su slaptažodžiu <code>Vool1234</code> ir atidaryk <code>http://172.20.0.10</code> (ne https).</li>
 </ul>
+<div class="shots"><figure><img src="../../assets/img/vool/g-6.png" alt="LMC Wi-Fi nustatymas" loading="lazy"><figcaption>LMC Wi-Fi nustatymas</figcaption></figure>
+</div>
 <p>Interneto pirmumas: Ethernet, tada Wi-Fi, tada LTE.</p>
 <h2 id="d7">Objekto nustatymai</h2>
 <ol>
@@ -85,6 +94,8 @@
 <li>Perkrauk LMC ir paleisk automatinį konfigūravimą (<b>autoconfiguration</b>).</li>
 <li>Įjunk galingą prietaisą ir patikrink, ar portale matai teisingas sroves visose fazėse.</li>
 </ol>
+<div class="shots"><figure><img src="../../assets/img/vool/g-15.png" alt="LMC nustatymai programėlėje" loading="lazy"><figcaption>LMC nustatymai programėlėje</figcaption></figure>
+</div>
 <p>Galios valdymas veikia ir be interneto.</p>
 <div class="src">Parengta pagal gamintojo dokumentaciją. Jei gidas ir gamintojo instrukcija skiriasi, vadovaukis instrukcija, pridėta prie tavo stotelės.<br>Gamintojo dokumentai: <a href="https://support.vool.com/en/articles/8259989-installation-guide-vool-charger">VOOL stotelės montavimas (EN)</a> · <a href="https://vairema.lt/wp-content/uploads/vool-charger_installation_manual-web-eng-apr24.pdf">Montavimo instrukcija PDF (EN)</a> · <a href="https://support.vool.com/en/articles/8304769-vool-lmc-installation-guide">LMC montavimas (EN)</a> · <a href="https://ikrautas.lt/produktas/vool-lmc-basic-dinaminis-valdiklis/">LMC valdiklis parduotuvėje</a> · <a href="https://support.vool.com/en/articles/11374455-vool-user-roles-and-permissions">Vaidmenys ir teisės (EN)</a></div>
 <div class="next"><a class="btn" href="klaidos.html">Kitas gidas: Klaidų kodai ir indikatoriai</a><a class="btn btn-l" href="index.html">Visi šios stotelės gidai</a></div>

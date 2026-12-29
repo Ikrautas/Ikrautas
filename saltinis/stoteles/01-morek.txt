@@ -30,6 +30,7 @@ Skydelyje reikia C charakteristikos automatinio jungiklio ir A tipo 30 mA nuotė
 Tai gamintojo rekomenduojami skerspjūviai. Ilgesnei linijai pasitikrink [įtampos kritimą](../bendri/pries-montuojant.html#d4).
 ## Tvirtinimas
 ![Montavimo šablonas ir tvirtinimo taškai](morek/m2.png wide)
+![Priekinis dangtis ir jo varžtai](morek/q1.png)
 1. Iš dėžės išimk montavimo šabloną ir pridėk prie sienos 1,2–1,6 m aukštyje.
 2. Išlygiuok gulsčiuku ir pažymėk tris tvirtinimo taškus.
 3. Išgręžk skyles, įdėk kaiščius.
@@ -45,6 +46,8 @@ Tai gamintojo rekomenduojami skerspjūviai. Ilgesnei linijai pasitikrink [įtamp
 ## Srovės transformatoriai (jei naudojami)
 Vienfaziam tinklui reikia vieno transformatoriaus ant fazės laido, trifaziam – trijų, po vieną ant L1, L2 ir L3. Jie montuojami ant pastato įvado. Kryptis ir patikra – [galios valdymo pagrinduose](../bendri/dlm-pagrindai.html#d3).
 ![Galios valdymo schemos: trys fazės, viena fazė, kelios stotelės](morek/m3.png wide)
+Transformatoriaus laidai: baltas – S1 (+), juodas – S2 (−). Prijungęs patikrink srovę programėlėje Morek EV Tool: kai pastatas ima iš tinklo, ji turi būti teigiama.
+![Transformatorių L1, L2, L3 ir skaitiklio RS485 jungtys](morek/q2.png)
 ## Patikra
 - Ekranas arba indikatorius įsijungia, klaidos kodo nėra.
 - Rodant 3 klaidą, pirmiausia tikrink PE, rodant 4 – įtampą ir N.
@@ -94,6 +97,7 @@ Programėlės ekranų vaizdai yra [Morek žinių bazėje (EN)](https://wiki.more
 | Phase Rotation | Pagal faktinę fazių seką. Aktyvu tik įjungus DLB Mode |
 | Power Supply Mode | Tinklo tipas, pvz., TN |
 | Diode Detection | Automobilio diodo patikra. Palik gamyklinę reikšmę |
+![Ryšio, serverio ir įkrovimo laukai](morek/ek1.png)
 ## Galios valdymas be DLM Hub
 | Parametras | Ką nustatyti |
 | Power Distribution Enable | Įjungti |
@@ -106,6 +110,7 @@ Programėlės ekranų vaizdai yra [Morek žinių bazėje (EN)](https://wiki.more
 | Solar Mode | Įjungti, jei yra saulės elektrinė ir matavimas įvade |
 | Solar Current From Grid | Kiek amperų kiekvienoje fazėje leidžiama imti iš tinklo. 0 – įkrauna tik pertekliumi |
 | Solar Stable Time | Kiek sekundžių laukti prieš tęsiant įkrovimą, kai saulė nepastovi |
+![Galios valdymo ir saulės laukai, matuojamos srovės ir įtampos](morek/ek2.png)
 ## Išsaugojimas
 1. Spausk **Set** ir palauk užrašo „Set successfully“.
 2. Uždaryk programėlę. Priklausomai nuo pakeitimų, stotelė persikraus.
@@ -231,6 +236,11 @@ Programėlėje „Morek EV Tool“ įrašyk operatoriaus **4G APN**, spausk **Se
 1. Sustabdyk tuo pačiu būdu, kuriuo pradėjai.
 2. Atrakink automobilį ir ištrauk kabelį.
 ?? Jei stotelė su lizdu ir kabelis neišsitraukia, programėlėje gali atrakinti lizdą.
+## Ką rodo ekranas
+![Kairėje – laisva, dešinėje – įkrauna](morek/q3.png wide)
+![Kairėje – ruošiasi, dešinėje – automobilis pristabdė](morek/q4.png wide)
+![Kairėje – baigta, dešinėje – klaida ir jos numeris](morek/q5.png wide)
+![Rezervuota, rodomas laikas](morek/q6.png)
 
 @guide n programele = Programėlė „Morek EV“ :: Paskyra, stotelės pridėjimas, tvarkaraštis, kortelės ir įkrovimų istorija.
 ## Pirmas prisijungimas

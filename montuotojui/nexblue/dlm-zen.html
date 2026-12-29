@@ -27,7 +27,7 @@
 <div class="head"><div class="crumbs"><a href="../../index.html">Gidai</a> / <a href="../index.html">Montuotojui</a> / <a href="index.html">NexBlue Edge 2 / Delta</a></div>
 <h1>Galios valdymas su Zen</h1><p class="lead">Zen matuoklio prijungimas prie skaitiklio, vieta, šviesos, susiejimas ir klaida „Fallback waiting“.</p></div>
 <div class="guide">
-<aside class="toc"><b>Šiame gide</b><ol><li><a href="#d1">Kokį matavimo būdą rinktis</a></li><li><a href="#d2">Kabelio ilgis</a></li><li><a href="#d3">Montavimas</a></li><li><a href="#d4">Zen šviesos</a></li><li><a href="#d5">Patikra</a></li><li><a href="#d6">Klaida „Fallback waiting“</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Spausdinti</button></aside>
+<aside class="toc"><b>Šiame gide</b><ol><li><a href="#d1">Kokį matavimo būdą rinktis</a></li><li><a href="#d2">Kabelio ilgis</a></li><li><a href="#d3">Montavimas</a></li><li><a href="#d4">Zen 2 ir Zen Pro su srovės jutikliais</a></li><li><a href="#d5">Zen šviesos</a></li><li><a href="#d6">Patikra</a></li><li><a href="#d7">Klaida „Fallback waiting“</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Spausdinti</button></aside>
 <article class="body">
 <h2 id="d1">Kokį matavimo būdą rinktis</h2>
 <p>Zen matuoklio vaizdai originalioje instrukcijoje: <a href="https://cdn.shopify.com/s/files/1/0686/5276/1363/files/Manual_NexBlue_Zen_Smart_meter.pdf#page=8">jungimas prie skaitiklio, 8 psl.</a>, <a href="https://cdn.shopify.com/s/files/1/0686/5276/1363/files/Manual_NexBlue_Zen_Smart_meter.pdf#page=9">vieta skydelyje, 9 psl.</a></p>
@@ -52,16 +52,42 @@
 <li>Kai mirksi violetinė šviesa, programėlėje NexBlue Partner nuskaityk QR kodą.</li>
 <li>Nustatyk įvadinio automato nominalą.</li>
 </ol>
-<h2 id="d4">Zen šviesos</h2>
+<div class="shots"><figure class="wide"><img src="../../assets/img/nexblue/s1.png" alt="Zen jungimas prie P1, HAN arba Kamstrup" loading="lazy"><figcaption>Zen jungimas prie P1, HAN arba Kamstrup</figcaption></figure>
+<figure class="wide"><img src="../../assets/img/nexblue/s2.png" alt="Vieta skydelyje, antena išorėje" loading="lazy"><figcaption>Vieta skydelyje, antena išorėje</figcaption></figure>
+<figure><img src="../../assets/img/nexblue/s3.png" alt="Papildomas maitinimas" loading="lazy"><figcaption>Papildomas maitinimas</figcaption></figure>
+</div>
+<p>Jei po 120 sekundžių šviesa neužsidega, skaitiklio maitinimo nepakanka: prijunk papildomą maitinimą.</p>
+<h2 id="d4">Zen 2 ir Zen Pro su srovės jutikliais</h2>
+<div class="shots"><figure><img src="../../assets/img/nexblue/z8.png" alt="Zen 2 / Zen Pro jungtys" loading="lazy"><figcaption>Zen 2 / Zen Pro jungtys</figcaption></figure>
+<figure><img src="../../assets/img/nexblue/z9.png" alt="Srovės jutikliai (iki 300 A) arba Rogovskio žiedai (iki 1500 A)" loading="lazy"><figcaption>Srovės jutikliai (iki 300 A) arba Rogovskio žiedai (iki 1500 A)</figcaption></figure>
+</div>
+<ol>
+<li>Išjunk maitinimą. Zen montuok ant DIN bėgio, iškart po pastato pagrindinio jungiklio.</li>
+<li>Maitinimą junk per atskirą automatą, rekomenduojamas C10 1P. L junk prie <b>L1</b>, N – prie N.</li>
+<li>Jutiklius uždėk ant atitinkamų fazių. Rodyklė K→L turi rodyti nuo tinklo į namą.</li>
+<li>Jutiklių kištuką įkišk į <b>Grid</b> lizdą, ne į <b>Solar panel</b>.</li>
+<li>Jei yra saulės elektrinė, antrą jutiklių komplektą uždėk tarp inverterio ir namo skydelio ir junk į <b>Solar panel</b> lizdą.</li>
+<li>Patikrink laidus, įjunk maitinimą ir pridėk Zen programėlėje NexBlue Partner.</li>
+</ol>
+<div class="shots"><figure><img src="../../assets/img/nexblue/z1.png" alt="Tvirtinimas ir maitinimas" loading="lazy"><figcaption>Tvirtinimas ir maitinimas</figcaption></figure>
+<figure><img src="../../assets/img/nexblue/z2.png" alt="Jutiklio kryptis" loading="lazy"><figcaption>Jutiklio kryptis</figcaption></figure>
+<figure><img src="../../assets/img/nexblue/z3.png" alt="Grid ir Solar panel lizdai" loading="lazy"><figcaption>Grid ir Solar panel lizdai</figcaption></figure>
+<figure><img src="../../assets/img/nexblue/z7.png" alt="LAN lizdai" loading="lazy"><figcaption>LAN lizdai</figcaption></figure>
+<figure class="wide"><img src="../../assets/img/nexblue/z4.png" alt="TN/TT, trys fazės" loading="lazy"><figcaption>TN/TT, trys fazės</figcaption></figure>
+<figure class="wide"><img src="../../assets/img/nexblue/z5.png" alt="Viena fazė" loading="lazy"><figcaption>Viena fazė</figcaption></figure>
+<figure class="wide"><img src="../../assets/img/nexblue/z6.png" alt="Su saulės elektrine" loading="lazy"><figcaption>Su saulės elektrine</figcaption></figure>
+</div>
+<div class="note warn">Vienfaziame tinkle L2 ir L3 jutikliai nenaudojami.</div>
+<h2 id="d5">Zen šviesos</h2>
 <div class="tbl"><table><thead><tr><th scope="col">Šviesa</th><th scope="col">Reikšmė</th></tr></thead><tbody>
 <tr><td><span class="led blue"></span> Mėlyna</td><td>Veikia</td></tr>
 <tr><td><span class="led purple blink"></span> Violetinė mirksi</td><td>Laukia konfigūravimo</td></tr>
 <tr><td><span class="led purple"></span> Violetinė šviečia</td><td>Nėra interneto</td></tr>
 <tr><td><span class="led red"></span> Raudona</td><td>Klaida</td></tr>
 </tbody></table></div>
-<h2 id="d5">Patikra</h2>
+<h2 id="d6">Patikra</h2>
 <p>Įjunk galingą prietaisą ir stebėk, ar programėlėje kyla namo srovė ir mažėja įkrovimo srovė. Vienoje vietoje galima valdyti iki 5 Edge 2 stotelių, Delta – be ribos.</p>
-<h2 id="d6">Klaida „Fallback waiting“</h2>
+<h2 id="d7">Klaida „Fallback waiting“</h2>
 <p>Stotelė negauna duomenų iš Zen, todėl saugumo sumetimais neįkrauna.</p>
 <ul>
 <li>Viena stotelė su vienu Zen gali veikti ir be interneto, jei įrenginiai netoli vienas kito (atviroje vietoje iki 50 m).</li>

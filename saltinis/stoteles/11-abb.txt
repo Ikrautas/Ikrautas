@@ -33,6 +33,11 @@ Stotelės apačia turi būti 0,45–1,2 m aukštyje viduje ir 0,6–1,2 m lauke.
 4. Įsuk viršutinius M6×60 varžtus taip, kad liktų 6 mm.
 5. Pakabink stotelę, įsuk apatinius M6×120 varžtus ir priveržk **4,4 Nm**.
 6. Nuimk priekinį ir aptarnavimo dangčius.
+![Kaiščiai: viršuje ir apačioje skirtingi](abb/g-m1.png)
+![Viršutiniai varžtai, palik 6 mm](abb/g-m2.png)
+![Pakabinimas ir apatiniai varžtai](abb/g-m4.png)
+![Priekinis dangtis](abb/g-m3.png)
+![Aptarnavimo dangtis](abb/g-m5.png)
 ## Maitinimo prijungimas
 Gnybtų vaizdai originalioje ABB instrukcijoje: [viena fazė, 39 psl.](https://library.e.abb.com/public/fa9fb3e42f284679a03ea4727c88c2e6/DE_Terra%20AC_CEPTB_Installationsanleitung_REV_C.pdf#page=39), [trys fazės, 40 psl.](https://library.e.abb.com/public/fa9fb3e42f284679a03ea4727c88c2e6/DE_Terra%20AC_CEPTB_Installationsanleitung_REV_C.pdf#page=40)
 1. Sandariklyje išpjauk skylę pagal kabelį ir jį įvesk.
@@ -40,12 +45,20 @@ Gnybtų vaizdai originalioje ABB instrukcijoje: [viena fazė, 39 psl.](https://l
 3. Prijunk PE, N, L1 (22 ir 11 kW – dar L2 ir L3).
 4. Priveržk **1,2 Nm** ir patrauk kiekvieną laidą.
 5. Pritvirtink kabelio laikiklį.
+![Kabelio įvedimas per sandariklį](abb/g-m6.png)
+![Maitinimo gnybtai](abb/g-m7.png)
+![Kabelio laikiklis](abb/g-m8.png)
+![Atidaryta Terra AC: maitinimo gnybtai, Ethernet ir skaitiklio jungtis](abb/g-foto.jpg)
 !! Ankstesnėje šio gido versijoje buvo nurodytas 5–8 Nm momentas. Jis neteisingas ir gali sugadinti gnybtus. Teisingas – **1,2 Nm**.
 ## Ryšys
 - Ethernet: Cat 5 arba geresnis, su RJ45.
 - 4G: įdėk nano SIM.
 - Skaitiklis: žiūrėk [galios valdymo gidą](dlm.html). Ryšio gnybtų momentas – 0,5 Nm.
 - Stotelė turi ir valdymo įėjimą be potencialo: juo išorinis įrenginys gali uždrausti įkrovimą.
+![Ethernet jungtys](abb/g-m9.png)
+![Skaitiklio kabelio įvedimas](abb/g-m10.png)
+![Skaitiklio ryšio gnybtai](abb/g-m11.png)
+![SIM kortelė](abb/g-m12.png)
 ## Pirmas įjungimas
 1. Uždėk abu dangčius.
 2. Įjunk maitinimą. Stotelė atlieka savitikrą.
@@ -133,6 +146,8 @@ Prijungus kitą OCPP serverį, ABB programėlė **ChargerSync** ir ABB portalas 
 ## Kaip veikia
 Skaitiklio gnybtų vaizdas: [ABB instrukcija, 43 psl.](https://library.e.abb.com/public/fa9fb3e42f284679a03ea4727c88c2e6/DE_Terra%20AC_CEPTB_Installationsanleitung_REV_C.pdf#page=43)
 ![ABB skaitiklis galios valdymui](foto/abb-skaitiklis.jpg)
+![B23 jungimas, 3 fazės](abb/g-d1.png wide)
+![B21 jungimas, 1 fazė](abb/g-d2.png wide)
 ## Palaikomi skaitikliai
 | Gamintojas | Modeliai |
 | ABB | B21, B23, B24, EV1, EV3, A41–A44 |
@@ -146,6 +161,9 @@ Skaitiklio gnybtų vaizdas: [ABB instrukcija, 43 psl.](https://library.e.abb.com
 | 485A | + / A / D0 |
 | 485B | − / B / D1 |
 4. Skaitiklyje nustatyk 9600 bps, lyginumas (parity) – none.
+![ABB skaitiklio 35, 36, 37 gnybtai ir stotelės jungtis](abb/g-d3.png wide)
+![Prijungtas skaitiklis ir stotelė](abb/g-d4.png wide)
+![120 Ω rezistoriai linijos galuose](abb/g-d9.png wide)
 ?? A ir B žymėjimas tarp gamintojų skiriasi. Jei ryšio nėra, pirmiausia sukeisk šiuos du laidus.
 ## Nustatymai TerraConfig
 1. Skiltyje **Energy Management** įjunk **Modbus**.
@@ -153,6 +171,10 @@ Skaitiklio gnybtų vaizdas: [ABB instrukcija, 43 psl.](https://library.e.abb.com
 3. Pasirink skaitiklio modelį ir įvesk **Grid Limit** – paprastai įvadinio automato nominalą.
 4. Spausk **SAVE** ir patvirtink konfigūraciją.
 ![Modbus ir Local Load Management](abb/k13.png)
+![Load Balancing ir Modbus įjungimas](abb/g-d5.png wide)
+![Modbus RTU ir galios ribos](abb/g-d6.png wide)
+![Pavyko](abb/g-d7.png)
+![Nepavyko: ką tikrinti](abb/g-d8.png)
 ## Kelios stotelės
 Ethernet kabeliu nuosekliai galima sujungti iki 10 stotelių.
 ## Patikra

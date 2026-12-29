@@ -34,6 +34,8 @@
 <figure><img src="../../../assets/img/foto/wallbox-skaitiklis-rankoje.jpg" alt="Размер счётчика в руке" loading="lazy"><figcaption>Размер счётчика в руке</figcaption></figure>
 </div>
 <p>Схема подключения каждого счётчика: <a href="https://support.wallbox.com/wp-content/uploads/ht_kb/2024/09/EN_EMS_Installation-Guide.pdf#page=38">инструкция Wallbox, стр. 38 (EN)</a></p>
+<div class="shots"><figure><img src="../../../assets/img/wallbox/g-d1.png" alt="Клеммы EM340 на корпусе" loading="lazy"><figcaption>Клеммы EM340 на корпусе</figcaption></figure>
+</div>
 <p>Счётчик ставится сразу после главного выключателя, перед остальными автоматами.</p>
 <div class="note warn">Подходят только счётчики, поставляемые Wallbox (например, EM340, EM112, EM330, SPM1-100-AC, N1CT, PRO2, PRO380).</div>
 <h2 id="d2">Кабель связи</h2>
@@ -44,6 +46,11 @@
 <tr><td>GND</td><td>GND</td></tr>
 </tbody></table></div>
 <p>Переключатель RS485 станции переведите в положение <b>T</b>.</p>
+<p>Пример для EM340: клеммы 7 (T) и 9 (A−) соедините между собой и ведите к D−, 8 (B+) – к D+, 10 – к GND.</p>
+<div class="shots"><figure class="wide"><img src="../../../assets/img/wallbox/g-d2.png" alt="Соединение EM340 и станции" loading="lazy"><figcaption>Соединение EM340 и станции</figcaption></figure>
+<figure><img src="../../../assets/img/wallbox/g-d4.png" alt="Переключатель и разъём RS485 в Pulsar Plus" loading="lazy"><figcaption>Переключатель и разъём RS485 в Pulsar Plus</figcaption></figure>
+<figure class="wide"><img src="../../../assets/img/wallbox/g-d3.png" alt="Правильно: один кабель. Неправильно: два" loading="lazy"><figcaption>Правильно: один кабель. Неправильно: два</figcaption></figure>
+</div>
 <h2 id="d3">Несколько станций (Power Sharing)</h2>
 <p>Вид соединения нескольких станций: <a href="https://support.wallbox.com/wp-content/uploads/ht_kb/2024/09/EN_EMS_Installation-Guide.pdf#page=40">инструкция Wallbox, стр. 40 (EN)</a></p>
 <ol>
@@ -54,6 +61,11 @@
 <ol>
 <li>В приложении откройте параметры монтажника и включите Power Boost.</li>
 <li>Введите максимальный разрешённый ток здания.</li>
+</ol>
+<div class="shots"><figure class="wide"><img src="../../../assets/img/wallbox/g-d6.png" alt="Настройки через шестерёнку" loading="lazy"><figcaption>Настройки через шестерёнку</figcaption></figure>
+<figure><img src="../../../assets/img/wallbox/g-d7.png" alt="Ток Power Boost" loading="lazy"><figcaption>Ток Power Boost</figcaption></figure>
+</div>
+<ol style="counter-reset:s 2">
 <li>Включите мощный прибор и проверьте, снижается ли ток зарядки.</li>
 </ol>
 <p><span class="led orange blink"></span> Мигающий оранжевый означает, что нет связи со счётчиком: проверьте D+, D− и положение переключателя.</p>

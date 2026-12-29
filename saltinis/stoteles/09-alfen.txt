@@ -63,6 +63,17 @@ S-line įjungus tris kartus blyksteli raudonai. Tai savitikra, ne klaida.
 5. Jei prijungtas skaitiklis, įjunk apkrovos balansavimą ir įvesk įvado srovę.
 6. Pasirink prieigą: **Plug & Charge** arba **RFID**.
 !! Slaptažodžio kortelę perduok savininkui. Be jos vėliau nustatymų pakeisti nepavyks.
+## Laidinis ryšys su telefonu ar kompiuteriu
+| Įrenginys | Ko reikia |
+| Windows 10 arba 11 | Tinklo kabelio (RJ45). Papildomai nustatyti paprastai nieko nereikia |
+| iPhone, iPad | Lightning arba USB-C tinklo adapterio |
+| Android | USB tinklo adapterio ir įjungto **Ethernet tethering** |
+„Android“ telefone:
+1. Adapteriu ir tinklo kabeliu sujunk telefoną su stotele.
+2. Atidaryk **Network & internet → Hotspot & tethering**.
+3. Įjunk **Ethernet tethering** ir atidaryk programėlę – stotelė turi atsirasti sąraše.
+![Network & internet](alfen/1.png)
+![Ethernet tethering](alfen/2.png)
 ## RFID kortelės su Master Key
 1. Laikyk naują RFID kortelę prie skaitytuvo 10 sekundžių – ji tampa pagrindine (Master).
 2. Norėdamas pridėti arba pašalinti kortelę, nuskaityk Master, tada tą kortelę.
@@ -71,6 +82,24 @@ Su Master kortele įkrauti negalima.
 @guide m klaidos = Klaidų kodai :: Pro-line ekrano kodai, S-line šviesos ir patikros.
 ## Pro-line kodai
 | Kodas | Reikšmė | Ką tikrinti |
+| 001 | Neatpažinta bendra klaida | Kreipkis į servisą |
+| 101 | Nuolatinės srovės nuotėkis (daugiau nei 6 mA) | Jei tik su vienu automobiliu – automobilį. Jei su visais – servisas |
+| 102 | Netinkama įtampa galios plokštės išėjime | Galios plokštę, servisas |
+| 104 | Per žema vidinio 12 V maitinimo įtampa | Galios plokštę, servisas |
+| 105 | Nėra ryšio su vidiniu skaitikliu | Skaitiklio prijungimą ir nustatymus |
+| 106 | Suveikė vidinė nuotėkio relė (A tipas, 30 mA) | Izoliaciją, tada įjunk relę iš naujo |
+| 108 | Nenustatytas Plug & Charge ID (ekrane nerodoma) | Įrašyk Plug & Charge ID |
+| 109 | Nėra ryšio su RFID skaitytuvu (ekrane nerodoma) | Skaitytuvo prijungimą |
+| 201 | Neprijungtas arba nestabilus PE | Įžeminimą, rekomenduojama iki 100 Ω |
+| 202 | Įtampa žemesnė nei 210 V | Tinklo įtampą ir jungtis |
+| 206 | Stotelę išjungė valdytojas arba ji atnaujinama | Palauk arba kreipkis į valdytoją |
+| 208 | Įtampa aukštesnė nei 275 V (ekrane nerodoma) | Tinklo įtampą |
+| 209, 213 | Dingo ryšys su skaitikliu (P1 arba TIC), srovė ribojama iki 6 A | Skaitiklio kabelį |
+| 210 | Dingo ryšys su Modbus TCP/IP skaitikliu, srovė ribojama iki 6 A | Tinklą ir skaitiklio adresą |
+| 211 | Per savitikrą nejuda kabelio užrakto variklis | Variklio prijungimą, ar niekas nestringa |
+| 212 | Trūksta fazės | Įtampą visose fazėse |
+| 214 | Nenustatyti tarifai (tik vokiškam Eichrecht) | Kreipkis į valdytoją |
+| 301 | Nežinoma ryšio su automobiliu klaida | Automobilį ir kabelį |
 | 302 | Automobilis ima daugiau srovės, nei leidžiama | Automobilį. Jei taip su visais – servisas |
 | 303 | Automobilis per dažnai pradeda ir stabdo įkrovimą | Automobilį ir kabelį |
 | 304 | Kabelis prijungtas ilgiau nei 2 min. nepradėjus įkrauti | Prijunk iš naujo ir pradėk per 2 min. |

@@ -53,6 +53,8 @@
 <li>Несколько станций соединяйте последовательно.</li>
 <li>В последней станции включите оконечный резистор линии.</li>
 </ol>
+<div class="shots"><figure class="wide"><img src="../../../assets/img/vool/g-5.png" alt="Концевой резистор в гнезде станции" loading="lazy"><figcaption>Концевой резистор в гнезде станции</figcaption></figure>
+</div>
 <h2 id="d4">Какой вариант подключения выбрать</h2>
 <div class="tbl"><table><thead><tr><th scope="col">Вариант</th><th scope="col">Когда подходит</th></tr></thead><tbody>
 <tr><td>Станции с LMC по CAN, к интернету подключён только LMC</td><td><b>Рекомендуется.</b> Станциям отдельный интернет не нужен</td></tr>
@@ -62,6 +64,11 @@
 <tr><td>По CAN, но станции сами подключены по Wi-Fi или 4G</td><td>Автонастройка не работает, всё задаётся вручную</td></tr>
 </tbody></table></div>
 <p>В рекомендуемом варианте в настройках станции источник OCPP – «LMC». Станция, потерявшая связь с LMC, в управлении мощностью больше не участвует.</p>
+<div class="shots"><figure class="wide"><img src="../../../assets/img/vool/g-3.png" alt="По CAN, интернет только у LMC" loading="lazy"><figcaption>По CAN, интернет только у LMC</figcaption></figure>
+<figure class="wide"><img src="../../../assets/img/vool/g-4.png" alt="По CAN, у станций свой Wi-Fi или 4G" loading="lazy"><figcaption>По CAN, у станций свой Wi-Fi или 4G</figcaption></figure>
+<figure class="wide"><img src="../../../assets/img/vool/g-1.png" alt="Всё кабелями через роутер" loading="lazy"><figcaption>Всё кабелями через роутер</figcaption></figure>
+<figure class="wide"><img src="../../../assets/img/vool/g-2.png" alt="Всё по Wi-Fi" loading="lazy"><figcaption>Всё по Wi-Fi</figcaption></figure>
+</div>
 <h2 id="d5">Счётчик по Modbus</h2>
 <p>Вместо трансформаторов можно использовать имеющийся счётчик с Modbus RTU или Modbus TCP (в той же сети). Совместимость уточните у VOOL.</p>
 <div class="tbl"><table><thead><tr><th scope="col">Контакт</th><th scope="col">Назначение</th></tr></thead><tbody>
@@ -75,6 +82,8 @@
 <li><b>Выпущенные после августа 2025 г.:</b> удерживайте кнопку Bluetooth не менее 1 секунды, пока индикатор связи не станет синим, и подключайтесь в приложении.</li>
 <li><b>Более старые:</b> подключитесь к Wi-Fi «LMC ID…» с паролем <code>Vool1234</code> и откройте <code>http://172.20.0.10</code> (не https).</li>
 </ul>
+<div class="shots"><figure><img src="../../../assets/img/vool/g-6.png" alt="Настройка Wi-Fi для LMC" loading="lazy"><figcaption>Настройка Wi-Fi для LMC</figcaption></figure>
+</div>
 <p>Приоритет интернета: Ethernet, затем Wi-Fi, затем LTE.</p>
 <h2 id="d7">Настройки объекта</h2>
 <ol>
@@ -85,6 +94,8 @@
 <li>Перезагрузите LMC и запустите автонастройку (<b>autoconfiguration</b>).</li>
 <li>Включите мощный прибор и проверьте, правильно ли портал показывает токи всех фаз.</li>
 </ol>
+<div class="shots"><figure><img src="../../../assets/img/vool/g-15.png" alt="Настройки LMC в приложении" loading="lazy"><figcaption>Настройки LMC в приложении</figcaption></figure>
+</div>
 <p>Управление мощностью работает и без интернета.</p>
 <div class="src">Подготовлено по документации производителя. При расхождениях руководствуйтесь инструкцией, приложенной к вашей станции.<br>Документы производителя: <a href="https://support.vool.com/en/articles/8259989-installation-guide-vool-charger">Монтаж станции VOOL (EN)</a> · <a href="https://vairema.lt/wp-content/uploads/vool-charger_installation_manual-web-eng-apr24.pdf">Инструкция по монтажу PDF (EN)</a> · <a href="https://support.vool.com/en/articles/8304769-vool-lmc-installation-guide">Монтаж LMC (EN)</a> · <a href="https://ikrautas.lt/produktas/vool-lmc-basic-dinaminis-valdiklis/">Контроллер LMC в магазине</a> · <a href="https://support.vool.com/en/articles/11374455-vool-user-roles-and-permissions">Роли и права (EN)</a></div>
 <div class="next"><a class="btn" href="klaidos.html">Следующее руководство: Коды ошибок и индикаторы</a><a class="btn btn-l" href="index.html">Все руководства для станции</a></div>

@@ -27,7 +27,7 @@
 <div class="head"><div class="crumbs"><a href="../../index.html">Руководства</a> / <a href="../index.html">Монтажнику</a> / <a href="index.html">NexBlue Edge 2 / Delta</a></div>
 <h1>Управление мощностью с Zen</h1><p class="lead">Подключение измерителя Zen к счётчику, место, индикаторы, сопряжение и ошибка «Fallback waiting».</p></div>
 <div class="guide">
-<aside class="toc"><b>Содержание</b><ol><li><a href="#d1">Какой способ измерения выбрать</a></li><li><a href="#d2">Длина кабеля</a></li><li><a href="#d3">Монтаж</a></li><li><a href="#d4">Индикаторы Zen</a></li><li><a href="#d5">Проверка</a></li><li><a href="#d6">Ошибка «Fallback waiting»</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Печать</button></aside>
+<aside class="toc"><b>Содержание</b><ol><li><a href="#d1">Какой способ измерения выбрать</a></li><li><a href="#d2">Длина кабеля</a></li><li><a href="#d3">Монтаж</a></li><li><a href="#d4">Zen 2 и Zen Pro с датчиками тока</a></li><li><a href="#d5">Индикаторы Zen</a></li><li><a href="#d6">Проверка</a></li><li><a href="#d7">Ошибка «Fallback waiting»</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Печать</button></aside>
 <article class="body">
 <h2 id="d1">Какой способ измерения выбрать</h2>
 <p>Изображения Zen в оригинальной инструкции: <a href="https://cdn.shopify.com/s/files/1/0686/5276/1363/files/Manual_NexBlue_Zen_Smart_meter.pdf#page=8">подключение к счётчику, стр. 8</a>, <a href="https://cdn.shopify.com/s/files/1/0686/5276/1363/files/Manual_NexBlue_Zen_Smart_meter.pdf#page=9">место в щите, стр. 9</a></p>
@@ -52,16 +52,42 @@
 <li>Когда мигает фиолетовый свет, отсканируйте QR-код в приложении NexBlue Partner.</li>
 <li>Установите номинал вводного автомата.</li>
 </ol>
-<h2 id="d4">Индикаторы Zen</h2>
+<div class="shots"><figure class="wide"><img src="../../../assets/img/nexblue/s1.png" alt="Подключение Zen к P1, HAN или Kamstrup" loading="lazy"><figcaption>Подключение Zen к P1, HAN или Kamstrup</figcaption></figure>
+<figure class="wide"><img src="../../../assets/img/nexblue/s2.png" alt="Место в щите, антенна снаружи" loading="lazy"><figcaption>Место в щите, антенна снаружи</figcaption></figure>
+<figure><img src="../../../assets/img/nexblue/s3.png" alt="Дополнительное питание" loading="lazy"><figcaption>Дополнительное питание</figcaption></figure>
+</div>
+<p>Если через 120 секунд индикатор не загорается, питания от счётчика недостаточно: подключите дополнительное питание.</p>
+<h2 id="d4">Zen 2 и Zen Pro с датчиками тока</h2>
+<div class="shots"><figure><img src="../../../assets/img/nexblue/z8.png" alt="Разъёмы Zen 2 / Zen Pro" loading="lazy"><figcaption>Разъёмы Zen 2 / Zen Pro</figcaption></figure>
+<figure><img src="../../../assets/img/nexblue/z9.png" alt="Датчики тока (до 300 А) или катушки Роговского (до 1500 А)" loading="lazy"><figcaption>Датчики тока (до 300 А) или катушки Роговского (до 1500 А)</figcaption></figure>
+</div>
+<ol>
+<li>Отключите питание. Установите Zen на DIN-рейку сразу после главного выключателя здания.</li>
+<li>Питание подключите через отдельный автомат, рекомендуется C10 1P. L подключите к <b>L1</b>, N – к N.</li>
+<li>Наденьте датчики на соответствующие фазы. Стрелка K→L должна указывать от сети к дому.</li>
+<li>Вставьте разъём датчиков в гнездо <b>Grid</b>, а не в <b>Solar panel</b>.</li>
+<li>Если есть солнечная электростанция, второй комплект датчиков установите между инвертором и щитом дома и подключите к гнезду <b>Solar panel</b>.</li>
+<li>Проверьте провода, включите питание и добавьте Zen в приложении NexBlue Partner.</li>
+</ol>
+<div class="shots"><figure><img src="../../../assets/img/nexblue/z1.png" alt="Крепление и питание" loading="lazy"><figcaption>Крепление и питание</figcaption></figure>
+<figure><img src="../../../assets/img/nexblue/z2.png" alt="Направление датчика" loading="lazy"><figcaption>Направление датчика</figcaption></figure>
+<figure><img src="../../../assets/img/nexblue/z3.png" alt="Гнёзда Grid и Solar panel" loading="lazy"><figcaption>Гнёзда Grid и Solar panel</figcaption></figure>
+<figure><img src="../../../assets/img/nexblue/z7.png" alt="Гнёзда LAN" loading="lazy"><figcaption>Гнёзда LAN</figcaption></figure>
+<figure class="wide"><img src="../../../assets/img/nexblue/z4.png" alt="TN/TT, три фазы" loading="lazy"><figcaption>TN/TT, три фазы</figcaption></figure>
+<figure class="wide"><img src="../../../assets/img/nexblue/z5.png" alt="Одна фаза" loading="lazy"><figcaption>Одна фаза</figcaption></figure>
+<figure class="wide"><img src="../../../assets/img/nexblue/z6.png" alt="С солнечной электростанцией" loading="lazy"><figcaption>С солнечной электростанцией</figcaption></figure>
+</div>
+<div class="note warn">В однофазной сети датчики L2 и L3 не используются.</div>
+<h2 id="d5">Индикаторы Zen</h2>
 <div class="tbl"><table><thead><tr><th scope="col">Свет</th><th scope="col">Значение</th></tr></thead><tbody>
 <tr><td><span class="led blue"></span> Синий</td><td>Работает</td></tr>
 <tr><td><span class="led purple blink"></span> Фиолетовый мигает</td><td>Ждёт настройки</td></tr>
 <tr><td><span class="led purple"></span> Фиолетовый горит</td><td>Нет интернета</td></tr>
 <tr><td><span class="led red"></span> Красный</td><td>Ошибка</td></tr>
 </tbody></table></div>
-<h2 id="d5">Проверка</h2>
+<h2 id="d6">Проверка</h2>
 <p>Включите мощный прибор и посмотрите, растёт ли в приложении ток дома и снижается ли ток зарядки. На одном объекте можно управлять до 5 станциями Edge 2, Delta – без ограничения.</p>
-<h2 id="d6">Ошибка «Fallback waiting»</h2>
+<h2 id="d7">Ошибка «Fallback waiting»</h2>
 <p>Станция не получает данные от Zen, поэтому из соображений безопасности не заряжает.</p>
 <ul>
 <li>Одна станция с одним Zen может работать и без интернета, если устройства близко друг к другу (на открытом месте до 50 м).</li>

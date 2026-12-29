@@ -39,6 +39,7 @@ Automatinį jungiklį ir kabelį rinkis pagal sukamojo jungiklio srovę ir linij
 Sandariklis turi glaudžiai apimti kabelį.
 ## Prijungimas
 Atidarytos stotelės, gnybtų ir sukamojo jungiklio vaizdai yra [originaliame Wallbox gide (EN)](https://support.wallbox.com/en/knowledge-base/pulsar-pro-tethered-socket-online-installation-guide/).
+![Atidaryta Pulsar Max, raudonai – RS485 jungtis](wallbox/g-d5.png wide)
 1. Prijunk L1 (L2, L3), N ir PE pagal žymėjimą prie gnybtų.
 2. Išmatuok įtampą: tarp L ir N ji turi būti mažesnė nei 264 V.
 3. Vėl išjunk maitinimą ir sukamuoju jungikliu nustatyk srovę.
@@ -48,6 +49,26 @@ Atidarytos stotelės, gnybtų ir sukamojo jungiklio vaizdai yra [originaliame Wa
 4. Jei naudosi galios valdymą, dabar prijunk [skaitiklio RS485 kabelį](power-boost.html).
 5. Prijunk plokščią kabelį, uždėk dangtį ir įsuk varžtus.
 ?? Gnybtų momentas ir nuotėkio relės tipas gamintojo internetiniame gide nenurodyti. Naudokis popierine instrukcija iš dėžės ir vietinėmis taisyklėmis.
+## Pulsar Plus: vaizdai iš instrukcijos
+Pulsar Plus tvirtinimas skiriasi nuo Pulsar Max, todėl žiūrėk šiuos vaizdus.
+![Šablonas ir aukštis](wallbox/g-1.png)
+![Kabelis iš galo](wallbox/g-2.png)
+![Kabelis iš apačios](wallbox/g-4.png)
+![Korpuso tvirtinimas](wallbox/g-3.png)
+![Gnybtai, trys fazės](wallbox/g-5.png)
+![Srovės jungiklis](wallbox/g-6.png)
+![Plokščias kabelis](wallbox/g-7.png)
+![Uždaryta stotelė](wallbox/g-8.png)
+![Kabelio laikiklis](wallbox/g-9.png)
+![Šablono matmenys: 79,5 ir 110 mm](wallbox/g-10.png wide)
+![Gnybtai, viena fazė](wallbox/g-5a.png)
+| Pulsar Plus duomenys | Reikšmė |
+| Montavimo aukštis | 1,3–1,7 m |
+| Laisva erdvė aplink | po 350 mm |
+| Tvirtinimas | 3 skylės, 8 mm |
+| Išorinė nuotėkio relė | A arba B tipo, pagal vietines taisykles |
+| Kabelis | iki 5×10 mm² |
+| Dangčio varžtas | 0,7 Nm |
 ## Pirmas įjungimas
 Žalia šviesa reiškia, kad stotelė pasileido, tada ji pereina į budėjimą (turkio spalva). Toliau – [konfigūravimas](konfiguravimas.html).
 
@@ -64,6 +85,7 @@ Atidarytos stotelės, gnybtų ir sukamojo jungiklio vaizdai yra [originaliame Wa
 6. Atnaujink programinę įrangą. Kol šviesa balta, maitinimo neišjunk.
 7. Atlik bandomąjį įkrovimą.
 !! Geriausia stotelę iš karto pridėti prie **savininko** paskyros. Prieš pašalindamas stotelę iš savo paskyros, įsitikink, kad lipdukas su kodais likęs: be jo savininkas stotelės nepridės.
+![Stotelės pašalinimas iš paskyros](wallbox/g-10.png wide)
 ## Montuotojo nustatymai
 | Nustatymas | Kur rasti | Kam |
 | Power Boost | Nustatymai, montuotojo parinktys | [Galios valdymas pagal pastatą](power-boost.html) |
@@ -104,6 +126,7 @@ Per OCPP sistemą nuo tol tvarkomi naudotojai ir srovės ribos. Programėlėje W
 ![Wallbox skaitiklis](foto/wallbox-skaitiklis.jpg)
 ![Skaitiklio dydis rankoje](foto/wallbox-skaitiklis-rankoje.jpg)
 Kiekvieno skaitiklio jungimo vaizdas: [Wallbox instrukcija, 38 psl. (EN)](https://support.wallbox.com/wp-content/uploads/ht_kb/2024/09/EN_EMS_Installation-Guide.pdf#page=38)
+![EM340 gnybtai ant korpuso](wallbox/g-d1.png)
 Skaitiklis montuojamas iškart po pagrindinio jungiklio, prieš kitus automatus.
 !! Tinka tik „Wallbox“ tiekiami skaitikliai (pvz., EM340, EM112, EM330, SPM1-100-AC, N1CT, PRO2, PRO380).
 ## Ryšio kabelis
@@ -113,6 +136,10 @@ Naudok ekranuotą Cat 5e (STP), ne ilgesnį kaip 500 m. Iš kiekvienos poros nau
 | D+ | B+ |
 | GND | GND |
 Stotelės RS485 jungiklį perjunk į **T** padėtį.
+EM340 pavyzdys: 7 (T) ir 9 (A−) gnybtus sujunk tarpusavyje ir vesk į D−, 8 (B+) – į D+, 10 – į GND.
+![EM340 ir stotelės sujungimas](wallbox/g-d2.png wide)
+![Pulsar Plus RS485 jungiklis ir jungtis](wallbox/g-d4.png)
+![Teisingai: vienas kabelis. Neteisingai: du](wallbox/g-d3.png wide)
 ## Kelios stotelės (Power Sharing)
 Kelių stotelių jungimo vaizdas: [Wallbox instrukcija, 40 psl. (EN)](https://support.wallbox.com/wp-content/uploads/ht_kb/2024/09/EN_EMS_Installation-Guide.pdf#page=40)
 1. Stoteles tarpusavyje junk CAN kabeliu: UTP Cat 5e, iki 250 m.
@@ -120,6 +147,8 @@ Kelių stotelių jungimo vaizdas: [Wallbox instrukcija, 40 psl. (EN)](https://su
 ## Nustatymas
 1. Programėlėje atidaryk montuotojo parinktis ir įjunk Power Boost.
 2. Įvesk didžiausią pastatui leidžiamą srovę.
+![Nustatymai per krumpliaratį](wallbox/g-d6.png wide)
+![Power Boost srovė](wallbox/g-d7.png)
 3. Įjunk galingą prietaisą ir patikrink, ar įkrovimo srovė mažėja.
 ((orange blink)) Mirksinti oranžinė reiškia, kad nėra ryšio su skaitikliu: patikrink D+, D− ir jungiklio padėtį.
 
