@@ -108,7 +108,7 @@ Patogu, jei įkrauni dažnai: programėlės nebereikės. Pridėdamas būk prie �
 ## Sąskaita įmonei
 | Situacija | Ką daryti |
 | Jau įkrovei | Atsakyk į el. laišką su kvitu. Išrašysime sąskaitą faktūrą įmonei |
-| Moka įmonė | Parašyk [support@ikrautas.lt](mailto:support@ikrautas.lt). Pasirašius sutartį, kas mėnesį siųsime vieną bendrą sąskaitą. Tai nemokama, darbuotojų skaičius neribojamas |
+| Moka įmonė | Parašyk [info@ikrautas.lt](mailto:info@ikrautas.lt). Pasirašius sutartį, kas mėnesį siųsime vieną bendrą sąskaitą. Tai nemokama, darbuotojų skaičius neribojamas |
 | Moki pats, bet reikia sąskaitos | Programėlėje įvesk įmonės duomenis, kaip parašyta toliau |
 1. Šoniniame meniu paspausk mokėjimo būdo eilutę.
 2. Dalyje **Invoice Details** spausk **Edit**.
