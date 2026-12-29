@@ -20,19 +20,22 @@ doc: ABB skaitiklis parduotuvėje = https://ikrautas.lt/produktas/abb-smart-mete
 @guide m montavimas = Montavimas ir prijungimas :: Apsaugos, tvirtinimas, maitinimo gnybtai (1,2 Nm), ryšio kabeliai ir pirmas įjungimas.
 !! **Dėmesio.** Išjunk maitinimą, palauk bent 1 minutę ir patikrink, kad nėra įtampos. Jungti gali tik kvalifikuotas elektrikas.
 ## Apsaugos ir kabelis
->> Automatinis jungiklis = 22 kW: C 32 A | Nuotėkio relė = A tipas, 40 A, 30 mA | Kabelis (22 kW) = 5×6 mm² | Stotelė = Terra AC
+{{panel 3 | A tipas, 40 A, 30 mA | C 32 A | 5×6 mm² | Terra AC, 22 kW}} Maitinimo linija 22 kW stotelei
+![Terra AC požeminiame garaže](foto/abb-garaze.jpg)
 | Galia | Nuotėkio relė (ABB pavyzdys) | Automatinis jungiklis (ABB pavyzdys) | Mažiausias laidas |
 | 11 kW | F204 A-25/0,03 | S203-C20 | 2,5 mm² |
 | 22 kW | F204 A-40/0,03 | S203-C32 | 6 mm² |
 Tinka ir A tipo nuotėkio automatas. 6 mA nuolatinės srovės nuotėkį stotelė aptinka pati.
 ## Tvirtinimas
-1. Pridėk šabloną prie sienos ir išlygiuok. Siena – ne plonesnė kaip 89 mm. Aukštis iki stotelės apačios: 450–1200 mm viduje, 600–1200 mm lauke.
+{{height 0,45–1,2 m viduje, 0,6–1,2 m lauke | > 200 mm | b}} Aukštis matuojamas iki stotelės apačios
+1. Pridėk šabloną prie sienos ir išlygiuok. Siena – ne plonesnė kaip 89 mm.
 2. Aplink palik daugiau kaip 200 mm.
 3. Išgręžk skyles ir įdėk kaiščius (viršuje 8×60, apačioje 10×60).
 4. Įsuk viršutinius M6×60 varžtus taip, kad liktų 6 mm.
 5. Pakabink stotelę, įsuk apatinius M6×120 varžtus ir priveržk **4,4 Nm**.
 6. Nuimk priekinį ir aptarnavimo dangčius.
 ## Maitinimo prijungimas
+{{term PE N L1 L2 L3 | 10 mm | Priveržti 1,2 Nm}} Laidus junk pagal žymėjimą prie gnybtų. 7,4 kW stotelei – PE, N, L1
 1. Sandariklyje išpjauk skylę pagal kabelį ir jį įvesk.
 2. Nuimk 10 mm izoliacijos, daugiagysles gyslas užspausk antgaliais.
 3. Prijunk PE, N, L1 (22 ir 11 kW – dar L2 ir L3).
@@ -43,6 +46,7 @@ Tinka ir A tipo nuotėkio automatas. 6 mA nuolatinės srovės nuotėkį stotelė
 - Ethernet: Cat 5 arba geresnis, su RJ45.
 - 4G: įdėk nano SIM.
 - Skaitiklis: žiūrėk [galios valdymo gidą](dlm.html). Ryšio gnybtų momentas – 0,5 Nm.
+- Stotelė turi ir valdymo įėjimą be potencialo: juo išorinis įrenginys gali uždrausti įkrovimą.
 ## Pirmas įjungimas
 1. Uždėk abu dangčius.
 2. Įjunk maitinimą. Stotelė atlieka savitikrą.
@@ -94,10 +98,40 @@ Tinka ir A tipo nuotėkio automatas. 6 mA nuolatinės srovės nuotėkį stotelė
 ![Confirm configuration](abb/k17.png)
 ![Konfigūracija baigta](abb/k19.png)
 
+@guide m ocpp = OCPP, internetas ir kortelės :: Valdymo sistemos adresas, stotelės ID, paruošimas, RFID kortelių tipai ir sinchronizavimas su ABB.
+## Montuotojo paskyra
+TerraConfig paskyrą suteikia ABB. Aktyvavęs ją, portale gali sukurti paskyras kitiems įmonės montuotojams ir iš anksto paruošti OCPP serverio nustatymus, kad objekte jų nereikėtų rašyti ranka.
+## Pirmiausia – internetas
+1. Prisijunk prie stotelės per Bluetooth ir atnaujink programinę įrangą.
+2. **Connections** skiltyje nustatyk Wi-Fi (tik 2,4 GHz), Ethernet arba 4G. 4G įrašyk operatoriaus APN.
+3. Patvirtink konfigūraciją ir palauk, kol tinklo lemputė ims šviesti nemirksėdama.
+?? Pirmą kartą palik išjungtą išorinį serverį: taip patikrinsi, ar stotelė pasiekia patį ABB serverį. Jei pasiekia, internetas tvarkingas ir gali keisti OCPP adresą.
+## OCPP serveris
+{{phone OCPP Server | (on) Enable External Server | Server Name = Pavadinimas | Server URL = wss://… | Charge Point ID = Serijinis nr. | [Confirm Configuration]}} OCPP nustatymai. Schema, ne tikras ekranas
+![OCPP Server skiltis programėlėje TerraConfig](abb/k11.png)
+1. Atidaryk **OCPP Server** ir įjunk **Enable External Server**.
+2. Jei sistema yra sąraše **Available Servers**, ją atsisiųsk. Jei ne – pasirink **Custom server**.
+3. Įrašyk pavadinimą ir gautą adresą (`ws://` arba `wss://`).
+4. **Charge Point ID** yra stotelės serijinis numeris. Didžiosios ir mažosios raidės svarbios.
+5. Spausk **Confirm Configuration**, išsaugok ir perkrauk stotelę.
+6. **Free vending** nustatyk pagal valdymo sistemą: jei įkrovimą turi patvirtinti ji, išjunk.
+Ranka įvestas serveris saugomas tik tavo telefone, kitas montuotojas jo sąraše nematys.
+Jungiant prie „Įkrautas“ paskyros, eik per [DAEI prijungimo gidą](../../daei/abb-terra-ac.html).
+## Kas keičiasi
+Prijungus kitą OCPP serverį, ABB programėlė **ChargerSync** ir ABB portalas stotelės nuotoliu nebevaldo. Tai normalu.
+## RFID kortelės
+- Tinka ISO 14443 A ir B, MIFARE Classic kortelės.
+- **External cards** įjunk, jei bus naudojamos ne ABB kortelės.
+- Prijungus prie OCPP, korteles tvarko valdymo sistema.
+## Baigus darbą
+1. Spausk **Device Sync**, jei jis rodomas: stotelės duomenys susitvarkys su ABB sistema.
+2. **Device Info** skiltyje pasižymėk serijinį numerį ir versiją. Ten pat rasi klaidų žurnalą.
+3. Perkrauk stotelę ir po kelių minučių patikrink tinklo lemputę.
+
 @guide m dlm = Dinaminis galios valdymas :: Skaitiklio prijungimas per RS485, palaikomi modeliai ir nustatymai TerraConfig.
 ## Kaip veikia
->> Įvadas = Pastato įvadas | Skaitiklis = ABB, Siemens arba Schneider | RS485 = Ekranuota vyta pora | Stotelė = Terra AC
-Skaitiklis matuoja pastato srovę, o stotelė prireikus sumažina įkrovimą.
+{{dlm meter | ABB, Siemens arba Schneider | Terra AC | | RS485, ekranuota vyta pora}} Skaitiklis matuoja pastatą, stotelė prireikus sumažina įkrovimą
+![ABB skaitiklis galios valdymui](foto/abb-skaitiklis.jpg)
 ## Palaikomi skaitikliai
 | Gamintojas | Modeliai |
 | ABB | B21, B23, B24, EV1, EV3, A41–A44 |

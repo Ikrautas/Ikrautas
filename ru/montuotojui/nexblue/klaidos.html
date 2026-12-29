@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NexBlue Edge 2 / Delta: Состояния и неисправности | Įkrautas</title>
+<meta name="description" content="Значения индикатора станции и первые шаги проверки.">
+<link rel="canonical" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/nexblue/klaidos.html">
+<link rel="alternate" hreflang="lt" href="https://ikrautas.github.io/Ikrautas/montuotojui/nexblue/klaidos.html">
+<link rel="alternate" hreflang="ru" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/nexblue/klaidos.html">
+<meta property="og:title" content="NexBlue Edge 2 / Delta: Состояния и неисправности">
+<meta property="og:description" content="Значения индикатора станции и первые шаги проверки.">
+<meta property="og:image" content="https://ikrautas.github.io/Ikrautas/assets/img/social.png">
+<meta name="theme-color" content="#001f49">
+<link rel="icon" href="../../../assets/img/icon.png">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#turinys">Перейти к содержанию</a>
+<header class="top"><div class="top-in">
+<a class="logo" href="../../../ru/index.html"><img src="../../../assets/img/logo.png" alt="Įkrautas" width="300" height="45"></a>
+<nav><a href="../../../ru/montuotojui/index.html" aria-current="page">Монтажнику</a><a href="../../../ru/naudotojui/index.html">Пользователю</a><a href="../../../ru/daei/index.html">DAEI</a><a href="#pagalba">Контакты</a></nav>
+<div class="lang"><a href="../../../montuotojui/nexblue/klaidos.html" hreflang="lt">LT</a><a href="../../../ru/montuotojui/nexblue/klaidos.html" hreflang="ru" aria-current="true">RU</a></div>
+</div></header>
+<main id="turinys">
+<div class="wrap">
+<div class="head"><div class="crumbs"><a href="../../index.html">Руководства</a> / <a href="../index.html">Монтажнику</a> / <a href="index.html">NexBlue Edge 2 / Delta</a></div>
+<h1>Состояния и неисправности</h1><p class="lead">Значения индикатора станции и первые шаги проверки.</p></div>
+<div class="guide">
+<aside class="toc"><b>Содержание</b><ol><li><a href="#d1">Индикатор станции</a></li><li><a href="#d2">Что проверять</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Печать</button></aside>
+<article class="body">
+<h2 id="d1">Индикатор станции</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Свет</th><th scope="col">Значение</th><th scope="col">Что делать</th></tr></thead><tbody>
+<tr><td><span class="led orange blink"></span> Оранжевый пульсирует</td><td>Не настроена</td><td>Завершите настройку в приложении NexBlue Partner</td></tr>
+<tr><td><span class="led orange"></span> Оранжевый горит</td><td>Отключена в настройках</td><td>Включите в приложении</td></tr>
+<tr><td><span class="led white blink"></span> Белый пульсирует</td><td>Ожидание, нет интернета</td><td>Проверьте Wi-Fi, LAN</td></tr>
+<tr><td><span class="led white"></span> Белый горит</td><td>Ожидание, интернет есть</td><td>–</td></tr>
+<tr><td><span class="led lblue"></span> Голубой горит</td><td>Готова к зарядке</td><td>–</td></tr>
+<tr><td><span class="led lblue blink"></span> Голубой пульсирует</td><td>Заряжает</td><td>–</td></tr>
+<tr><td><span class="led green blink"></span> Зелёный пульсирует</td><td>Обновляется</td><td>Не отключайте питание</td></tr>
+<tr><td><span class="led red"></span> Красный горит</td><td>Общая ошибка</td><td>Посмотрите описание в приложении</td></tr>
+<tr><td><span class="led red blink"></span> Красный мигает</td><td>Критическая ошибка</td><td>Отключите питание, проверьте подключение</td></tr>
+</tbody></table></div>
+<h2 id="d2">Что проверять</h2>
+<ul>
+<li>Подключён ли PE – станция проверяет заземление.</li>
+<li>Затянуты ли клеммы 5 Нм.</li>
+<li>Сдвинута ли передняя часть до конца, без зазоров.</li>
+<li>Совпадает ли порядок фаз со щитом.</li>
+</ul>
+<p>Защиту от утечки станция проверяет сама перед каждой зарядкой или не реже чем раз в 24 часа. Для ручной проверки есть кнопка внизу справа, она используется вместе с приложением.</p>
+<div class="src">Подготовлено по документации производителя. Схемы упрощены. При расхождениях руководствуйтесь инструкцией, приложенной к вашей станции.<br>Документы производителя: <a href="https://drive.google.com/file/d/14b_6vH6Hz8y19gpx9ypEIzjiepvJ1x-t/view">Инструкция по монтажу и использованию V2.0</a> · <a href="https://nexblue.com/pages/document-and-manuals">Все документы NexBlue</a> · <a href="https://nexblue.com/pages/rcd-technical-guide">Руководство по защите от утечки (EN)</a> · <a href="https://cdn.shopify.com/s/files/1/0686/5276/1363/files/Manual_NexBlue_Zen_Smart_meter.pdf">Инструкция измерителя Zen (EN)</a> · <a href="https://youtu.be/teCiGitxnjg">Видео для монтажника</a> · <a href="https://nexblue.com/apps/hc">Центр помощи NexBlue (EN)</a></div>
+<div class="next"><a class="btn btn-l" href="index.html">Все руководства для станции</a></div>
+</article></div></div>
+</main>
+<div class="help wrap" id="pagalba"><div class="help-in">
+<div><h2>Нужна помощь?</h2><p>Звоните <a href="tel:+37061248105">+370 612 48105</a> или пишите <a href="mailto:support@ikrautas.lt">support@ikrautas.lt</a>.</p></div>
+<div class="acts"><a class="btn" href="https://wkf.ms/3YCggw3">Сообщить о неисправности</a><a class="btn btn-w" href="tel:+37061248105">Позвонить</a></div>
+</div></div>
+<footer><div class="wrap"><span>© Įkrautas</span><a href="https://ikrautas.lt/">ikrautas.lt</a><a href="https://ikrautas.lt/parduotuve/">Магазин</a><a href="https://ikrautas.lt/duk/">Вопросы (LT)</a><a href="https://ikrautas.lt/kontaktai/">Контакты</a><a href="https://ikrautas.lt/privatumo-politika/">Политика конфиденциальности (LT)</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABB Terra AC: Настройка в TerraConfig | Įkrautas</title>
+<meta name="description" content="Шаги с изображениями экрана: PIN, прошивка, интернет, доступ и ток.">
+<link rel="canonical" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/abb-terra-ac/konfiguravimas.html">
+<link rel="alternate" hreflang="lt" href="https://ikrautas.github.io/Ikrautas/montuotojui/abb-terra-ac/konfiguravimas.html">
+<link rel="alternate" hreflang="ru" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/abb-terra-ac/konfiguravimas.html">
+<meta property="og:title" content="ABB Terra AC: Настройка в TerraConfig">
+<meta property="og:description" content="Шаги с изображениями экрана: PIN, прошивка, интернет, доступ и ток.">
+<meta property="og:image" content="https://ikrautas.github.io/Ikrautas/assets/img/social.png">
+<meta name="theme-color" content="#001f49">
+<link rel="icon" href="../../../assets/img/icon.png">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#turinys">Перейти к содержанию</a>
+<header class="top"><div class="top-in">
+<a class="logo" href="../../../ru/index.html"><img src="../../../assets/img/logo.png" alt="Įkrautas" width="300" height="45"></a>
+<nav><a href="../../../ru/montuotojui/index.html" aria-current="page">Монтажнику</a><a href="../../../ru/naudotojui/index.html">Пользователю</a><a href="../../../ru/daei/index.html">DAEI</a><a href="#pagalba">Контакты</a></nav>
+<div class="lang"><a href="../../../montuotojui/abb-terra-ac/konfiguravimas.html" hreflang="lt">LT</a><a href="../../../ru/montuotojui/abb-terra-ac/konfiguravimas.html" hreflang="ru" aria-current="true">RU</a></div>
+</div></header>
+<main id="turinys">
+<div class="wrap">
+<div class="head"><div class="crumbs"><a href="../../index.html">Руководства</a> / <a href="../index.html">Монтажнику</a> / <a href="index.html">ABB Terra AC</a></div>
+<h1>Настройка в TerraConfig</h1><p class="lead">Шаги с изображениями экрана: PIN, прошивка, интернет, доступ и ток.</p></div>
+<div class="guide">
+<aside class="toc"><b>Содержание</b><ol><li><a href="#d1">Что понадобится</a></li><li><a href="#d2">Подключение</a></li><li><a href="#d3">Сначала – прошивка</a></li><li><a href="#d4">Интернет и доступ</a></li><li><a href="#d5">Ток (Energy Management)</a></li><li><a href="#d6">Другие разделы</a></li><li><a href="#d7">Сохранение</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Печать</button></aside>
+<article class="body">
+<h2 id="d1">Что понадобится</h2>
+<ul>
+<li>Телефон с приложением <b>TerraConfig</b>. Учётная запись монтажника должна быть активирована ABB.</li>
+<li>PIN-код станции. Он на наклейке или карточке в коробке.</li>
+<li>Немного времени: включённая станция запускается примерно за минуту.</li>
+</ul>
+<h2 id="d2">Подключение</h2>
+<ol>
+<li>Откройте TerraConfig, разрешите Bluetooth и войдите.</li>
+<li>Нажмите <b>Configure A Charger</b>.</li>
+<li>Выберите станцию в списке. Сравните серийный номер с указанным на правом боку станции.</li>
+<li>Введите PIN и нажмите <b>OK</b>.</li>
+<li>Нажмите <b>Edit current configuration</b>. После подключения станция дважды подаст сигнал.</li>
+</ol>
+<div class="shots"><figure><img src="../../../assets/img/abb/k04.png" alt="Configure A Charger" loading="lazy"><figcaption>Configure A Charger</figcaption></figure>
+<figure><img src="../../../assets/img/abb/k06.png" alt="Ввод PIN-кода" loading="lazy"><figcaption>Ввод PIN-кода</figcaption></figure>
+<figure><img src="../../../assets/img/abb/k07.png" alt="Edit current configuration" loading="lazy"><figcaption>Edit current configuration</figcaption></figure>
+</div>
+<h2 id="d3">Сначала – прошивка</h2>
+<ol>
+<li>В разделе <b>Firmware</b> нажмите <b>Download</b>, затем <b>Install on charger</b>.</li>
+<li>Подождите около 5 минут. Держите телефон рядом со станцией и не закрывайте приложение.</li>
+<li>Повторяйте, пока не останется новых версий.</li>
+</ol>
+<div class="shots"><figure><img src="../../../assets/img/abb/k08.png" alt="Firmware: есть более новая версия" loading="lazy"><figcaption>Firmware: есть более новая версия</figcaption></figure>
+</div>
+<h2 id="d4">Интернет и доступ</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Раздел</th><th scope="col">Что настроить</th></tr></thead><tbody>
+<tr><td>Connections</td><td>Wi-Fi, Ethernet или 4G. Имя Wi-Fi вводите точно</td></tr>
+<tr><td>Free vending</td><td><b>Включено</b> – заряжает сразу после подключения (частный гараж). <b>Отключено</b> – нужны RFID или приложение (общая парковка)</td></tr>
+<tr><td>OCPP Server</td><td>Не меняйте, если станция не подключается к другой системе управления</td></tr>
+</tbody></table></div>
+<div class="shots"><figure><img src="../../../assets/img/abb/k09.png" alt="Connections: Wi-Fi" loading="lazy"><figcaption>Connections: Wi-Fi</figcaption></figure>
+<figure><img src="../../../assets/img/abb/k10.png" alt="Free vending" loading="lazy"><figcaption>Free vending</figcaption></figure>
+<figure><img src="../../../assets/img/abb/k11.png" alt="OCPP Server" loading="lazy"><figcaption>OCPP Server</figcaption></figure>
+</div>
+<h2 id="d5">Ток (Energy Management)</h2>
+<ol>
+<li>На верхней шкале задайте номинал автомата линии.</li>
+<li>На нижней – максимальный ток станции. Он не может превышать автомат.</li>
+<li>Выберите тип сети: <b>TT, TN</b> или <b>IT</b>.</li>
+<li>Если есть счётчик, включите <b>Modbus</b> и продолжайте по <a href="dlm.html">руководству по управлению мощностью</a>.</li>
+</ol>
+<div class="shots"><figure><img src="../../../assets/img/abb/k12.png" alt="Energy Management" loading="lazy"><figcaption>Energy Management</figcaption></figure>
+</div>
+<h2 id="d6">Другие разделы</h2>
+<ul>
+<li><b>Input/Output:</b> обычно не меняется.</li>
+<li><b>External cards:</b> включите, если владелец будет использовать свои RFID-карты. Тогда и карты из комплекта нужно добавить заново.</li>
+<li><b>Schedule:</b> настраивайте только по просьбе владельца. Введите время, дни, ток, нажмите <b>ADD</b>, затем <b>Save</b>.</li>
+</ul>
+<h2 id="d7">Сохранение</h2>
+<ol>
+<li>Нажмите <b>CONFIRM CONFIGURATION</b> и подождите около минуты.</li>
+<li>Если появится ошибка, нажмите <b>RETRY</b>. Если ошибка повторяется на Energy Management, проверьте подключение счётчика.</li>
+<li>Нажмите <b>DONE</b>.</li>
+<li>Автоматом отключите станцию на 10 секунд и снова включите.</li>
+</ol>
+<div class="shots"><figure><img src="../../../assets/img/abb/k17.png" alt="Confirm configuration" loading="lazy"><figcaption>Confirm configuration</figcaption></figure>
+<figure><img src="../../../assets/img/abb/k19.png" alt="Настройка завершена" loading="lazy"><figcaption>Настройка завершена</figcaption></figure>
+</div>
+<div class="src">Подготовлено по документации производителя. Схемы упрощены. При расхождениях руководствуйтесь инструкцией, приложенной к вашей станции.<br>Документы производителя: <a href="https://library.e.abb.com/public/fa9fb3e42f284679a03ea4727c88c2e6/DE_Terra%20AC_CEPTB_Installationsanleitung_REV_C.pdf">Инструкция по монтажу PDF (DE)</a> · <a href="https://ikrautas.lt/wp-content/uploads/2024/09/ChargerSync_gidas_LT.pdf">Руководство ChargerSync PDF (LT)</a> · <a href="https://ikrautas.lt/produktas/abb-smart-meter-4-mod/">Счётчик ABB в магазине</a></div>
+<div class="next"><a class="btn" href="ocpp.html">Следующее руководство: OCPP, интернет и карты</a><a class="btn btn-l" href="index.html">Все руководства для станции</a></div>
+</article></div></div>
+</main>
+<div class="help wrap" id="pagalba"><div class="help-in">
+<div><h2>Нужна помощь?</h2><p>Звоните <a href="tel:+37061248105">+370 612 48105</a> или пишите <a href="mailto:support@ikrautas.lt">support@ikrautas.lt</a>.</p></div>
+<div class="acts"><a class="btn" href="https://wkf.ms/3YCggw3">Сообщить о неисправности</a><a class="btn btn-w" href="tel:+37061248105">Позвонить</a></div>
+</div></div>
+<footer><div class="wrap"><span>© Įkrautas</span><a href="https://ikrautas.lt/">ikrautas.lt</a><a href="https://ikrautas.lt/parduotuve/">Магазин</a><a href="https://ikrautas.lt/duk/">Вопросы (LT)</a><a href="https://ikrautas.lt/kontaktai/">Контакты</a><a href="https://ikrautas.lt/privatumo-politika/">Политика конфиденциальности (LT)</a></div></footer>
+</body>
+</html>

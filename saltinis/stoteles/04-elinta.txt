@@ -21,7 +21,8 @@ doc: Elinta Charge dokumentai = https://elintacharge.com/content-library
 @guide m montavimas = Montavimas ir prijungimas :: Tvirtinimas, 1 ir 3 fazių prijungimas, nuotėkio apsauga ir pirmas įjungimas.
 !! **Dėmesio.** Išjunk maitinimą ir patikrink, kad kabelyje nėra įtampos. Jungti gali tik kvalifikuotas elektrikas.
 ## Apsaugos ir kabelis
->> Automatinis jungiklis = Pagal srovę: 16 arba 32 A | Nuotėkio relė = 3 fazės: A tipas, 30 mA | Kabelis (22 kW) = 5×6 mm² | Stotelė = HomeBox
+{{panel 3 | A tipas, 30 mA | 32 A (22 kW) arba 16 A (11 kW) | 5×6 mm² (22 kW) | HomeBox, 3 fazės}} Trifazė stotelė: nuotėkio relė skydelyje būtina
+{{panel 1 | - | 32 A | 3×6 mm² | HomeBox, 1 fazė}} Vienfazė stotelė: nuotėkio relė yra stotelės viduje
 | Galia | Srovė | Varis | Aliuminis |
 | 7,4 kW | 32 A, 1 fazė | 3×6 mm² | 3×10 mm² |
 | 11 kW | 16 A, 3 fazės | 5×4 mm² | 5×6 mm² |
@@ -33,12 +34,14 @@ doc: Elinta Charge dokumentai = https://elintacharge.com/content-library
 ## Įrankiai
 Dinamometrinis atsuktuvas, plokščias 5 mm ir PH2 (bent 100 mm ilgio) antgaliai, 6 mm grąžtas, multimetras.
 ## Tvirtinimas
+{{height apie 1,15 m iki lizdo | | c}} Lizdo aukštis nuo žemės
 1. Pagal šabloną pažymėk 4 skyles (6 mm). Lizdas turėtų būti apie 115 cm nuo žemės.
 2. Išgręžk ir įdėk kaiščius.
 3. PH2 atsuktuvu atsuk 6 dangčio varžtus.
 4. Pritvirtink stotelę prie sienos.
 5. Įvesk maitinimo kabelį ir, jei reikia, atskirus LAN bei DLM kabelius.
 ## Prijungimas
+{{term PE N L1 L2 L3 | | Priveržti 1,5 Nm}} Spalvos: geltonai žalias – PE, mėlynas – N, pilki – L1, L2, L3. Vietą tikrink stotelėje
 1. Lankstaus laido galus užspausk antgaliais.
 2. PE junk prie geltonai žalio gnybto, N – prie mėlyno, L1 (L2, L3) – prie pilkų.
 3. Priveržk plokščiu dinamometriniu atsuktuvu **1,5 Nm**.
@@ -59,6 +62,8 @@ Dinamometrinis atsuktuvas, plokščias 5 mm ir PH2 (bent 100 mm ilgio) antgaliai
 | Įprastas darbas nustačius Wi-Fi | OFF | OFF | OFF | ON |
 | Vietinė prieiga per maršrutizatorių (DHCP) | OFF | OFF | OFF | OFF |
 | Vietinė prieiga tiesiai kompiuteriu | ON | ON | OFF | OFF |
+{{dip ON ON OFF ON | Wi-Fi nustatymas}} Tik kol jungi stotelę prie Wi-Fi
+{{dip OFF OFF OFF ON | Įprastas darbas}} Grąžink baigęs nustatyti Wi-Fi
 ## Wi-Fi
 1. Išjunk stotelę ir nustatyk DIP: ON, ON, OFF, ON.
 2. Įjunk stotelę ir telefone surask tinklą **CC Config XXXX**.
@@ -87,7 +92,7 @@ Skirta stotelėms be debesies: srovės ribai, DLM ar tinklo parametrams keisti. 
 
 @guide m dlm = Dinaminis galios valdymas (DLM) :: Skaitiklio prijungimas, duomenų laidai, pagrindinė stotelė ir Elios Cloud nustatymai.
 ## Schema
->> Įvadas = Pastato įvadas | Skaitiklis = Skydelyje, gnybtai 22/23 | Vyta pora = Cat 5 / Cat 6, iki 100 m | Pagrindinė stotelė = Raudonas ir juodas gnybtai
+{{dlm meter | Skaitiklis, gnybtai 22 ir 23 | Pagrindinė stotelė | | Vyta pora Cat 5 / 6, iki 100 m}} Stotelėje – raudonas ir juodas gnybtai
 | Variantas | Kaip matuoja |
 | DLM H | Srovė teka tiesiai per skaitiklį (L1, L2, L3 įėjimas ir išėjimas) |
 | DLM B | Per srovės transformatorius |

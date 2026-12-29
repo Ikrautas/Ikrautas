@@ -1,0 +1,214 @@
+intro: Pasirink stotelę ir prijunk ją prie „Įkrautas“ paskyros. Tada matysime įkrautą energiją ir galėsime skaičiuoti tavo DAEI naudą.
+kitos: Turi Elinta, Alfen, Tesla ar kitą stotelę? Prijungimo būdas priklauso nuo modelio, todėl prieš keisdamas nustatymus parašyk savo vadybininkui.
+bendraH: Naudinga žinoti
+ampra: abb-terra-ac morek teltocharge wallbox-pulsar-max
+kviesti: vool nexblue easee-charge-up
+
+@guide g kaip-tai-veikia = Kaip veikia DAEI prijungimas :: Kas yra DAEI, du prijungimo būdai, ko reikės ir ko nedaryti po prijungimo.
+## Kas yra DAEI
+DAEI – tai apskaitos vienetai už iš atsinaujinančių šaltinių pagamintą energiją, kuria įkraunami elektromobiliai. Pasirašęs sutartį su „Įkrautas“, gauni naudą už savo stotelėje įkrautas kilovatvalandes. Sąlygos ir dydis nurodyti tavo sutartyje, plačiau – [ikrautas.lt/daei](https://ikrautas.lt/daei/).
+Kad galėtume skaičiuoti energiją, stotelė turi siųsti duomenis į mūsų sistemą.
+>> 1 = Pasirašai sutartį | 2 = Prijungi stotelę | 3 = Patvirtiname ryšį | 4 = Įkrauni kaip visada
+## Du prijungimo būdai
+| Stotelė | Būdas | Kas atlieka |
+| [ABB](abb-terra-ac.html), [Morek](morek.html), [TeltoCharge](teltocharge.html), [Wallbox](wallbox-pulsar-max.html) | Stotelė per OCPP jungiama prie sistemos **Ampra** | Savininkas arba montuotojas. ABB – montuotojas |
+| [VOOL](vool.html), [NexBlue](nexblue.html), [Easee](easee-charge-up.html) | Pakvieti mus į savo objektą kaip **instaliuotoją** | Savininkas |
+## Ko reikės
+- Pasirašytos sutarties ir savo vadybininko kontakto.
+- Stotelės, prijungtos prie interneto (Wi-Fi, LAN arba 4G).
+- Stotelės serijinio numerio. Jis yra lipduke.
+- **Ampra būdui:** serverio adreso ir stotelės ID. Juos atsiųs vadybininkas.
+- **Kvietimo būdui:** el. pašto, kurį kviesti. Jį pasakys vadybininkas.
+!! Neieškok serverio adreso ar el. pašto internete ir nenaudok kaimyno duomenų. Tinka tik tie, kuriuos gavai iš savo vadybininko.
+## Kas pasikeis
+- Įkrausi taip pat, kaip iki šiol. Dinaminis galios valdymas veikia toliau.
+- **Ampra** stotelėse įkrovimą, korteles ir srovės ribas gali tvarkyti sistema, o gamintojo programėlėje dalies funkcijų nebebus.
+- **VOOL, NexBlue, Easee** programėlės veikia kaip anksčiau. Savininku lieki tu.
+## Ko nedaryti po prijungimo
+- Neatjunk stotelės nuo interneto. Pakeitęs maršrutizatorių ar Wi-Fi slaptažodį, iš karto prijunk ją iš naujo.
+- Nekeisk OCPP adreso ir nešalink mūsų iš objekto, kol galioja sutartis.
+- Neregistruok tos pačios stotelės kitoje DAEI programoje, taip pat ir gamintojo programėlėje. Ta pati energija gali būti deklaruojama tik vieną kartą.
+- Jei keiti stotelę, parduodi namą ar keičiasi ESO objektas, pranešk vadybininkui.
+
+@guide g neprisijungia = Jei prijungti nepavyksta :: Dažniausios klaidos vedant adresą, stotelės ID arba kviečiant instaliuotoją.
+## Stotelė neprisijungia prie Ampra
+1. Patikrink, ar stotelė turi internetą: gamintojo programėlėje ji turi būti prisijungusi (online).
+2. Palygink serverio adresą su gautu iš vadybininko raidė po raidės. Tikrink pradžią (`ws` arba `wss`) ir pasvirąjį brūkšnį gale.
+3. Patikrink, ar nėra tarpo adreso pradžioje arba gale.
+4. Palygink stotelės ID. Didžiosios ir mažosios raidės skiriasi.
+5. Išjunk stotelės automatinį jungiklį minutei, įjunk ir palauk 10 minučių.
+?? Adresą geriausia nukopijuoti iš žinutės. Rašant ranka, telefonas dažnai pats pataiso `wss` arba pirmą raidę padaro didžiąja.
+## Kvietimas neatėjo
+1. Patikrink, ar el. paštas įrašytas be klaidų.
+2. Patikrink, ar pasirinkai **montuotojo** (installer, partner) vaidmenį, o ne paprasto naudotojo.
+3. Išsiųsk kvietimą dar kartą ir parašyk vadybininkui, kad patikrintų.
+4. Jei programėlė leidžia, vietoj laiško nusiųsk vadybininkui kvietimo nuorodą arba kodą.
+## Ką parašyti vadybininkui
+- Vardą arba įmonę, kuriai pasirašyta sutartis.
+- Stotelės modelį ir serijinį numerį.
+- Nustatymų ekrano nuotrauką. Slaptažodžių nesiųsk.
+- Kada bandei prijungti ir ką rodo būsena.
+
+@guide d abb-terra-ac = ABB Terra AC: prijungimas prie Ampra :: Montuotojas programėlėje TerraConfig įrašo Ampra serverio adresą.
+!! ABB stotelės OCPP adresą keičia tik programėlė **TerraConfig**, skirta montuotojams. Jei esi savininkas, šį gidą perduok savo montuotojui arba parašyk vadybininkui – suderinsime.
+## Ko reikės
+- Ampra serverio adreso ir stotelės ID iš vadybininko.
+- TerraConfig su montuotojo paskyra.
+- Stotelės PIN kodo iš lipduko arba kortelės.
+- Buvimo prie stotelės: jungiamasi per Bluetooth.
+## Prijungimas
+{{phone OCPP Server | (on) Enable External Server | Server Name = Ampra | Server URL = Iš vadybininko | Charge Point ID = Serijinis nr. | [Confirm Configuration]}} Ką suvesti. Schema, ne tikras ekranas
+![OCPP Server skiltis programėlėje TerraConfig](abb/k11.png)
+1. Atidaryk TerraConfig, spausk **Configure A Charger**, pasirink stotelę ir įvesk PIN.
+2. Skiltyje **Firmware** įdiek naujausią versiją.
+3. Skiltyje **Connections** patikrink, ar yra internetas.
+4. Atidaryk **OCPP Server** ir įjunk **Enable External Server**.
+5. Pasirink **Custom server**. Pavadinimas – `Ampra`, adresas – iš vadybininko.
+6. Patikrink **Charge Point ID**: tai stotelės serijinis numeris. Jei vadybininkas nurodė kitą, parašyk jam.
+7. **Free vending** palik taip, kaip nurodė vadybininkas.
+8. Spausk **Confirm Configuration**, tada **DONE**.
+9. Automatiniu jungikliu išjunk stotelę 10 sekundžių ir vėl įjunk.
+## Patikra
+1. Palauk iki 10 minučių. Tinklo (**Network**) lemputė turi šviesti nemirksėdama.
+2. Atsiųsk vadybininkui serijinį numerį ir paprašyk patvirtinti ryšį.
+3. Atlik trumpą bandomąjį įkrovimą.
+?? Po prijungimo programėlė ChargerSync stotelės nuotoliu nebevaldys. Tai normalu.
+
+@guide d morek = Morek EV: prijungimas prie Ampra :: Programėlėje Morek EV Tool arba Morek EV pakeičiamas serverio adresas.
+## Ko reikės
+- Ampra serverio adreso ir stotelės ID iš vadybininko.
+- Programėlės **Morek EV Tool** arba **Morek EV**.
+- Stotelės Bluetooth slaptažodžio. Gamyklinis – `12345678`, jei montuotojas nepakeitė.
+- Buvimo prie stotelės.
+## Prijungimas
+{{phone Morek EV Tool | Server URL = Iš vadybininko | CP Name = Serijinis nr. | Authorization Key = (tuščias) | Charge Mode = APP | [Set]}} Ką suvesti. Schema, ne tikras ekranas
+1. Telefone įjunk Bluetooth, atidaryk **Morek EV Tool** ir pasirink stotelę pagal serijinį numerį.
+2. Įvesk slaptažodį ir spausk **OK**.
+3. Nufotografuok esamus nustatymus. Jei suklysi, bus lengva grąžinti.
+4. Patikrink, ar įjungtas internetas: WiFi, LAN arba 4G.
+5. Lauke **Server URL** ištrink seną adresą ir įrašyk gautą iš vadybininko.
+6. **CP Name** palik serijinį numerį, jei vadybininkas nenurodė kito.
+7. **Authorization Key** palik tuščią arba įrašyk gautą slaptažodį.
+8. **Charge Mode** pasirink **APP**, jei vadybininkas nenurodė kitaip.
+9. Spausk **Set** ir palauk užrašo „Set successfully“.
+Srovės ir galios valdymo laukų nekeisk.
+## Patikra
+1. Uždaryk programėlę. Stotelė persikraus ir vieną kartą pyptelės.
+2. Palauk iki 10 minučių ir parašyk vadybininkui, kad patvirtintų ryšį.
+3. Atlik trumpą bandomąjį įkrovimą.
+?? Pakeitus serverį, programėlė **Morek EV** stotelės nebevaldys: ji dirba su pačios Morek serveriu. Morek EV Tool veiks ir toliau.
+
+@guide d teltocharge = TeltoCharge: prijungimas prie Ampra :: Programėlėje Teltonika Energy įjungiamas OCPP ir įrašomas serverio adresas.
+## Ko reikės
+- Ampra serverio adreso ir stotelės ID iš vadybininko.
+- Programėlės **Teltonika Energy**, kurioje stotelė jau pridėta.
+- Buvimo prie stotelės: jungiamasi per Bluetooth.
+## Prijungimas
+{{phone OCPP | (on) OCPP | URL = Iš vadybininko, gale / | Charge point identity = Serijinis nr. | [Save]}} Ką suvesti. Schema, ne tikras ekranas
+1. Atidaryk programėlę ir pasirink stotelę.
+2. Jei siūlo, atnaujink programinę įrangą. Reikia bent 1.4.3 versijos.
+3. Atidaryk **Connectivity** ir patikrink, ar prijungtas Wi-Fi, Ethernet arba mobilusis ryšys.
+4. Toje pačioje skiltyje atidaryk **OCPP**.
+5. Įrašyk serverio adresą. Jis turi baigtis pasviruoju brūkšniu `/`.
+6. **Charge point identity** – stotelės serijinis numeris arba ID iš vadybininko.
+7. Įjunk OCPP jungiklį ir apačioje spausk **Save**.
+## Patikra
+1. Tame pačiame lange būsena turi pasikeisti į „connected“. Tai trunka iki kelių minučių.
+2. Parašyk vadybininkui, kad patvirtintų ryšį.
+3. Atlik trumpą bandomąjį įkrovimą.
+?? Įjungus OCPP, autorizacijos ir laiko nustatymai programėlėje dingsta: juos tvarko sistema.
+
+@guide d wallbox-pulsar-max = Wallbox: prijungimas prie Ampra :: Programėlėje Wallbox arba portale my.wallbox.com įjungiamas OCPP.
+## Ko reikės
+- Ampra serverio adreso, stotelės ID ir, jei yra, slaptažodžio iš vadybininko.
+- Wallbox paskyros, prie kurios pridėta stotelė.
+- Stotelės, prijungtos prie interneto. Vien Bluetooth neužtenka.
+## Per programėlę
+{{phone OCPP | (on) Enable | URL = Iš vadybininko | Charge Point ID = Iš vadybininko | Password = Jei gavai | [Save]}} Ką suvesti. Schema, ne tikras ekranas
+1. Atidaryk programėlę **Wallbox** ir pasirink stotelę.
+2. Spausk krumpliaratį ir nuslink iki **External Management**.
+3. Pasirink **OCPP** ir įjunk.
+4. Jei sąraše Ampra nėra, adresą įrašyk ranka.
+5. Įrašyk **Charge Point ID** ir, jei gavai, slaptažodį.
+6. Išsaugok. Stotelė persikraus pati.
+## Per portalą
+1. Naršyklėje atidaryk [my.wallbox.com](https://my.wallbox.com/) ir prisijunk ta pačia paskyra.
+2. Pasirink stotelę ir atidaryk **OCPP** nustatymus.
+3. Įjunk OCPP, įrašyk tuos pačius duomenis ir spausk **SAVE**.
+## Patikra
+| Būsena | Ką daryti |
+| Connected | Viskas gerai. Parašyk vadybininkui |
+| Connecting | Palauk 10 minučių, tada tikrink adresą ir internetą |
+| Connection Rejected | Neteisingas stotelės ID arba ji dar neužregistruota. Parašyk vadybininkui |
+Atlik trumpą bandomąjį įkrovimą.
+?? Jei OCPP skilties nerandi, parašyk mums: gali būti senesnė stotelė arba programinė įranga. Power Boost ir atnaujinimai programėlėje veikia ir toliau.
+
+@guide d vool = VOOL: pakviesk mus kaip instaliuotoją :: Portale arba programėlėje VOOL išsiunčiamas kvietimas su vaidmeniu Installer.
+## Ko reikės
+- El. pašto, kurį kviesti. Jį pasakys tavo vadybininkas.
+- VOOL paskyros, kurioje esi savininkas (Owner) arba administratorius (Admin).
+!! VOOL siūlo ir savo DAEI paslaugą. Jei pasirašei sutartį su mumis, joje neregistruokis: stotelė gali dalyvauti tik vienoje DAEI programoje.
+## Per portalą
+{{phone Invite people | Email = Iš vadybininko | Role = Installer | [Invite]}} Ką suvesti. Schema, ne tikras ekranas
+1. Kompiuteryje arba telefone atidaryk [app.vool.com](https://app.vool.com) ir prisijunk.
+2. Jei turi kelias darbo erdves, pasirink tą, kurioje yra stotelė.
+3. Atidaryk **Access management → Members**.
+4. Spausk **Invite people**.
+5. Įrašyk iš vadybininko gautą el. paštą.
+6. Vaidmenį pasirink **Installer** ir išsiųsk kvietimą.
+## Per programėlę
+1. Atidaryk programėlę **VOOL** ir paskyros nustatymus.
+2. Pasirink **Invite installer**.
+3. Įrašyk el. paštą arba pasidalyk nuoroda su vadybininku.
+Jei tokio punkto nematai, atnaujink programėlę arba kviesk per portalą.
+## Patikra
+1. Narių sąraše turi atsirasti pakviestas el. paštas su vaidmeniu **Installer**.
+2. Parašyk vadybininkui, kad kvietimas išsiųstas.
+3. Kai priimsime, portale matysime stotelę ir patvirtinsime.
+## Ką matysime
+Installer vaidmuo leidžia matyti ir keisti objektus, įrenginius, naudotojus ir RFID korteles. Tavo sąskaitų ir įmonės duomenų jis nerodo. Savininku lieki tu ir kvietimą gali atšaukti tame pačiame sąraše.
+
+@guide d nexblue = NexBlue: pakviesk mus kaip instaliuotoją :: Objektu pasidalijama su „Įkrautas“ el. paštu arba kvietimo kodu.
+## Ko reikės
+- El. pašto, kurį kviesti. Jį pasakys tavo vadybininkas.
+- Prieigos prie objekto. Tinka savininko arba montuotojo paskyra.
+?? Jei stotelę montavo „Įkrautas“, prieigą dažniausiai jau turime. Pirma paklausk vadybininko.
+## Jei esi savininkas
+Programėlėje **myNexBlue** paprastas pasidalijimas (**Share charger**) leidžia tik pradėti ir sustabdyti įkrovimą. DAEI apskaitai to neužtenka: reikia montuotojo prieigos prie viso objekto (**Location**).
+1. Parašyk montuotojui, kuris įrengė stotelę, ir paprašyk pasidalyti objektu pagal žingsnius toliau.
+2. Jei montuotojo nepasieki, parašyk savo vadybininkui stotelės serijinį numerį – padėsime.
+!! Nenaudok funkcijos **Transfer ownership**. Ji perduoda visą stotelę kitam žmogui, ir tu netektum prieigos.
+## Dalijimasis per montuotojo portalą
+{{phone Invite partner | Share with = Individual | Email = Iš vadybininko | [Invite]}} Ką suvesti. Schema, ne tikras ekranas
+1. Atidaryk [partner.nexblue.com](https://partner.nexblue.com) ir prisijunk.
+2. Skiltyje **Locations** pasirink objektą, kuriame yra stotelė.
+3. Atidaryk **Permissions**. Čia matyti, kas jau turi prieigą.
+4. Spausk **Invite partner**.
+5. Pasirink **Individual** ir įrašyk iš vadybininko gautą el. paštą. Jei gavai organizacijos kodą (Organisation Key), rinkis organizaciją.
+6. Išsiųsk kvietimą.
+## Dalijimasis kodu
+1. Lange **Invite partner** pasirink **Share via invitation code**.
+2. Nukopijuok kodą ir nusiųsk vadybininkui.
+Kodas galioja **7 dienas**. Vėliau sukurk naują.
+## Patikra
+Parašyk vadybininkui, kad pasidalijai objektu. Priėmę kvietimą, savo portale matysime stotelę ir įkrovimus. Savininkas lieka tas pats.
+
+@guide d easee-charge-up = Easee: pakviesk mus kaip instaliuotoją :: Portale Easee Control nurodoma montuotojo įmonė arba išsiunčiamas kvietimas.
+## Ko reikės
+- Iš vadybininko: el. pašto arba tikslaus įmonės pavadinimo Easee sistemoje.
+- Easee paskyros, kurioje esi objekto savininkas (**Site Owner**).
+Jei programėlėje matai tik stotelę, bet ne objektą, objekto nuosavybė tau dar neperduota. Parašyk montuotojui arba vadybininkui.
+## Kvietimas per Easee Control
+{{phone Installer | Installer = Iš sąrašo | [Set installer] | Email = Iš vadybininko | [Invite installer]}} Du variantai: pasirinkti iš sąrašo arba pakviesti. Schema, ne tikras ekranas
+1. Naršyklėje atidaryk [control.easee.com](https://control.easee.com) ir prisijunk ta pačia paskyra kaip programėlėje.
+2. Pasirink savo objektą (**Site**).
+3. Kairiajame meniu atidaryk **Tools → Installer**.
+4. Spausk **Set installer**.
+5. Sąraše surask vadybininko nurodytą įmonę ir ją pasirink.
+6. Jei jos nėra, spausk **Invite installer** ir įrašyk iš vadybininko gautą el. paštą.
+## Patikra
+1. Skiltyje **Installer** turi būti rodoma pasirinkta įmonė.
+2. Parašyk vadybininkui savo objekto adresą ir stotelės serijinį numerį.
+3. Kai pamatysime stotelę, patvirtinsime.
+## Ką galėsime
+Montuotojo įmonė gali tvarkyti objekto nustatymus ir padėti nuotoliu. Savininku lieki tu, o įmonę toje pačioje vietoje gali pakeisti arba pašalinti.

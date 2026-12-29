@@ -4,10 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Konfigūravimas su Morek EV Tool | Įkrautas</title>
-<meta name="description" content="Prisijungimas per Bluetooth, internetas, srovės riba, įkrovimo režimas ir programinės įrangos atnaujinimas.">
+<meta name="description" content="Visi programėlės parametrai: ryšys, srovė, įkrovimo režimas, galios valdymas, saulės energija ir atnaujinimas.">
 <link rel="canonical" href="https://ikrautas.github.io/Ikrautas/montuotojui/morek/konfiguravimas.html">
+<link rel="alternate" hreflang="lt" href="https://ikrautas.github.io/Ikrautas/montuotojui/morek/konfiguravimas.html">
+<link rel="alternate" hreflang="ru" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/morek/konfiguravimas.html">
 <meta property="og:title" content="Konfigūravimas su Morek EV Tool">
-<meta property="og:description" content="Prisijungimas per Bluetooth, internetas, srovės riba, įkrovimo režimas ir programinės įrangos atnaujinimas.">
+<meta property="og:description" content="Visi programėlės parametrai: ryšys, srovė, įkrovimo režimas, galios valdymas, saulės energija ir atnaujinimas.">
 <meta property="og:image" content="https://ikrautas.github.io/Ikrautas/assets/img/social.png">
 <meta name="theme-color" content="#001f49">
 <link rel="icon" href="../../assets/img/icon.png">
@@ -17,53 +19,75 @@
 <a class="skip" href="#turinys">Pereiti prie turinio</a>
 <header class="top"><div class="top-in">
 <a class="logo" href="../../index.html"><img src="../../assets/img/logo.png" alt="Įkrautas" width="300" height="45"></a>
-<nav><a href="../../montuotojui/index.html" aria-current="page">Montuotojui</a><a href="../../naudotojui/index.html">Naudotojui</a><a href="#pagalba">Kontaktai</a></nav>
-<div class="lang"><a href="../../index.html" hreflang="lt" aria-current="true">LT</a><a href="../../ru/index.html" hreflang="ru">RU</a></div>
+<nav><a href="../../montuotojui/index.html" aria-current="page">Montuotojui</a><a href="../../naudotojui/index.html">Naudotojui</a><a href="../../daei/index.html">DAEI</a><a href="#pagalba">Kontaktai</a></nav>
+<div class="lang"><a href="../../montuotojui/morek/konfiguravimas.html" hreflang="lt" aria-current="true">LT</a><a href="../../ru/montuotojui/morek/konfiguravimas.html" hreflang="ru">RU</a></div>
 </div></header>
 <main id="turinys">
 <div class="wrap">
 <div class="head"><div class="crumbs"><a href="../../index.html">Gidai</a> / <a href="../index.html">Montuotojui</a> / <a href="index.html">Morek EV</a></div>
-<h1>Konfigūravimas su Morek EV Tool</h1><p class="lead">Prisijungimas per Bluetooth, internetas, srovės riba, įkrovimo režimas ir programinės įrangos atnaujinimas.</p></div>
+<h1>Konfigūravimas su Morek EV Tool</h1><p class="lead">Visi programėlės parametrai: ryšys, srovė, įkrovimo režimas, galios valdymas, saulės energija ir atnaujinimas.</p></div>
 <div class="guide">
-<aside class="toc"><b>Šiame gide</b><ol><li><a href="#d1">Prisijungimas</a></li><li><a href="#d2">Pagrindiniai parametrai</a></li><li><a href="#d3">Galios valdymas be DLM Hub</a></li><li><a href="#d4">Programinės įrangos atnaujinimas</a></li><li><a href="#d5">Perdavimas savininkui</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Spausdinti</button></aside>
+<aside class="toc"><b>Šiame gide</b><ol><li><a href="#d1">Prisijungimas</a></li><li><a href="#d2">Internetas</a></li><li><a href="#d3">Įkrovimas</a></li><li><a href="#d4">Galios valdymas be DLM Hub</a></li><li><a href="#d5">Saulės energija</a></li><li><a href="#d6">Išsaugojimas</a></li><li><a href="#d7">Programinės įrangos atnaujinimas</a></li><li><a href="#d8">Perdavimas savininkui</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Spausdinti</button></aside>
 <article class="body">
 <h2 id="d1">Prisijungimas</h2>
 <ol>
-<li>Įsidiek programėlę „Morek EV Tool“ ir įjunk Bluetooth.</li>
+<li>Įjunk stotelės maitinimą. Įsidiek programėlę <b>Morek EV Tool</b> ir įjunk Bluetooth.</li>
+<li>„Android“ telefone leisk naudoti ir vietos nustatymą: be jo Bluetooth paieška neveikia.</li>
 <li>Sąraše pasirink stotelę – jos pavadinimas sutampa su serijiniu numeriu.</li>
-<li>Įvesk slaptažodį. Gamyklinis yra <code>12345678</code>.</li>
+<li>Įvesk slaptažodį ir spausk <b>OK</b>. Gamyklinis yra <code>12345678</code>.</li>
 </ol>
 <div class="note warn">Gamyklinį slaptažodį pakeisk iš karto. Kitaip prie stotelės galės prisijungti bet kas, esantis šalia.</div>
-<h2 id="d2">Pagrindiniai parametrai</h2>
+<h2 id="d2">Internetas</h2>
+<p>Programėlės viršuje įjunk tą ryšį, kurį naudosi: WiFi, 4G arba LAN. Tada užpildyk jo laukus.</p>
 <div class="tbl"><table><thead><tr><th scope="col">Parametras</th><th scope="col">Ką nustatyti</th></tr></thead><tbody>
-<tr><td>WiFi SSID / Password</td><td>Objekto 2,4 GHz tinklas</td></tr>
-<tr><td>4G APN</td><td>Operatoriaus APN, jei naudojamas 4G modulis</td></tr>
-<tr><td>LAN DHCP</td><td>Įjungta</td></tr>
-<tr><td>Output Current</td><td>16 A = 11 kW, 32 A = 22 kW. Ne daugiau už automatinį jungiklį</td></tr>
-<tr><td>Charge Mode</td><td>APP, RFID arba Plug&amp;Charge</td></tr>
-<tr><td>Server URL, CP Name, Authorization Key</td><td>Tik jei jungiama prie valdymo sistemos</td></tr>
-<tr><td>Phase Rotation</td><td>Pagal faktinę fazių seką</td></tr>
+<tr><td>WiFi SSID, WiFi Password</td><td>Objekto 2,4 GHz tinklas ir jo slaptažodis</td></tr>
+<tr><td>4G APN, 4G Account, 4G Password</td><td>Operatoriaus duomenys, jei naudojamas 4G modulis</td></tr>
+<tr><td>LAN DHCP</td><td>Įjungta. Išjunk tik jei reikia pastovaus IP</td></tr>
+<tr><td>IP Address, Subnet Mask, Default Gateway, DNS</td><td>Pildyk tik išjungęs DHCP</td></tr>
 </tbody></table></div>
-<p>Suvedęs spausk <b>Set</b> ir palauk užrašo „Set successfully“, tada perkrauk stotelę.</p>
-<h2 id="d3">Galios valdymas be DLM Hub</h2>
+<h2 id="d3">Įkrovimas</h2>
+<div class="shots"><figure class="sch"><svg viewBox="0 0 380 424" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pavyzdys namui: 22 kW stotelė, 25 A įvadas, srovės transformatoriai. Schema, ne tikras ekranas"><rect x="64" y="8" width="252" height="408" rx="26" class="dev"/><rect x="166" y="17" width="48" height="5" rx="2" fill="#cfd9e3"/><text x="190" y="48" text-anchor="middle" class="t b">Morek EV Tool</text><text x="84" y="86" text-anchor="start" class="t s c">Output Current</text><rect x="80" y="92" width="220" height="32" rx="6" class="fld"/><text x="90" y="113" text-anchor="start" class="t s">32</text><text x="84" y="146" text-anchor="start" class="t s c">Charge Mode</text><rect x="80" y="152" width="220" height="32" rx="6" class="fld"/><text x="90" y="173" text-anchor="start" class="t s">Plug&amp;Charge</text><text x="84" y="214" text-anchor="start" class="t">Power Distribution Enable</text><rect x="254" y="198" width="42" height="22" rx="11" fill="#1fae54"/><circle cx="285" cy="209" r="9" fill="#fff"/><text x="84" y="246" text-anchor="start" class="t s c">Sampling Method</text><rect x="80" y="252" width="220" height="32" rx="6" class="fld"/><text x="90" y="273" text-anchor="start" class="t s">CT</text><text x="84" y="306" text-anchor="start" class="t s c">Home Power Current</text><rect x="80" y="312" width="220" height="32" rx="6" class="fld"/><text x="90" y="333" text-anchor="start" class="t s">25</text><rect x="96" y="354" width="188" height="36" rx="18" fill="#34d4d9"/><text x="190" y="378" text-anchor="middle" class="t b">Set</text></svg><figcaption>Pavyzdys namui: 22 kW stotelė, 25 A įvadas, srovės transformatoriai. Schema, ne tikras ekranas</figcaption></figure>
+</div>
+<div class="tbl"><table><thead><tr><th scope="col">Parametras</th><th scope="col">Ką nustatyti</th></tr></thead><tbody>
+<tr><td>Output Current</td><td>Didžiausia srovė vienai fazei: 16 A = 11 kW, 32 A = 22 kW. Ne daugiau už automatinį jungiklį</td></tr>
+<tr><td>Charge Mode: <b>Plug&amp;Charge</b></td><td>Įkrauna iškart prijungus, patvirtinti nereikia</td></tr>
+<tr><td>Charge Mode: <b>RFID</b></td><td>Patvirtinama kortele iš stotelės vidinio sąrašo</td></tr>
+<tr><td>Charge Mode: <b>APP</b></td><td>Valdo programėlė Morek EV arba OCPP sistema</td></tr>
+<tr><td>Phase Rotation</td><td>Pagal faktinę fazių seką. Aktyvu tik įjungus DLB Mode</td></tr>
+<tr><td>Power Supply Mode</td><td>Tinklo tipas, pvz., TN</td></tr>
+<tr><td>Diode Detection</td><td>Automobilio diodo patikra. Palik gamyklinę reikšmę</td></tr>
+</tbody></table></div>
+<h2 id="d4">Galios valdymas be DLM Hub</h2>
 <div class="tbl"><table><thead><tr><th scope="col">Parametras</th><th scope="col">Ką nustatyti</th></tr></thead><tbody>
 <tr><td>Power Distribution Enable</td><td>Įjungti</td></tr>
 <tr><td>Sampling Method</td><td>CT – srovės transformatoriai, Meter – skaitiklis</td></tr>
-<tr><td>Home Power Current</td><td>Didžiausia pastatui leidžiama srovė</td></tr>
-<tr><td>Solar Mode</td><td>Tik jei yra saulės elektrinė</td></tr>
+<tr><td>Home Power Current</td><td>Didžiausia pastatui leidžiama srovė vienai fazei</td></tr>
+<tr><td>Power Meter Address</td><td>Skaitiklio Modbus adresas. Su CT nenaudojamas</td></tr>
+<tr><td>DLB Mode</td><td>Tik kai naudojamas <a href="dlm-hub.html">DLM Hub</a></td></tr>
 </tbody></table></div>
-<div class="note"><b>Pavyzdys namui:</b> Charge Mode – Plug&amp;Charge, galios valdymas įjungtas su CT, Home Power Current – 30 A.</div>
-<h2 id="d4">Programinės įrangos atnaujinimas</h2>
+<h2 id="d5">Saulės energija</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Parametras</th><th scope="col">Ką nustatyti</th></tr></thead><tbody>
+<tr><td>Solar Mode</td><td>Įjungti, jei yra saulės elektrinė ir matavimas įvade</td></tr>
+<tr><td>Solar Current From Grid</td><td>Kiek amperų kiekvienoje fazėje leidžiama imti iš tinklo. 0 – įkrauna tik pertekliumi</td></tr>
+<tr><td>Solar Stable Time</td><td>Kiek sekundžių laukti prieš tęsiant įkrovimą, kai saulė nepastovi</td></tr>
+</tbody></table></div>
+<h2 id="d6">Išsaugojimas</h2>
+<ol>
+<li>Spausk <b>Set</b> ir palauk užrašo „Set successfully“.</li>
+<li>Uždaryk programėlę. Priklausomai nuo pakeitimų, stotelė persikraus.</li>
+<li>Vienas pyptelėjimas reiškia, kad stotelė vėl paruošta.</li>
+</ol>
+<h2 id="d7">Programinės įrangos atnaujinimas</h2>
 <ol>
 <li>Prijunk stotelę prie interneto.</li>
 <li>Nuslink į apačią ir spausk <b>Update Firmware</b>.</li>
 <li>Palauk apie 5 minutes ir neuždaryk programėlės.</li>
 <li>Atnaujinęs dar kartą patikrink galios valdymo nustatymus.</li>
 </ol>
-<h2 id="d5">Perdavimas savininkui</h2>
-<p>Savininkas pats prideda stotelę programėlėje „Morek EV“ pagal serijinį numerį ir PIN. Palik jam instrukciją su PIN.</p>
-<div class="src">Parengta pagal gamintojo dokumentaciją. Jei gidas ir gamintojo instrukcija skiriasi, vadovaukis instrukcija, pridėta prie tavo stotelės.<br>Gamintojo dokumentai: <a href="https://wiki.morek.eu/lt/support/solutions/204000006630">Morek žinių bazė (LT)</a> · <a href="https://wiki.morek.eu/lt/support/solutions/articles/204000001213">Montavimo instrukcija</a> · <a href="https://wiki.morek.eu/lt/support/solutions/articles/204000001210">Klaidų sąrašas</a></div>
-<div class="next"><a class="btn" href="dlm-hub.html">Kitas gidas: DLM Hub montavimas ir nustatymas</a><a class="btn btn-l" href="index.html">Visi šios stotelės gidai</a></div>
+<h2 id="d8">Perdavimas savininkui</h2>
+<p>Savininkas pats prideda stotelę programėlėje <b>Morek EV</b> pagal serijinį numerį ir PIN. Kad ji veiktų: Server URL – <b>MOREK WSS</b>, CP Name – serijinis numeris, Charge Mode – <b>APP</b>. Palik savininkui instrukciją su PIN.</p>
+<div class="src">Parengta pagal gamintojo dokumentaciją. Schemos supaprastintos. Jei gidas ir gamintojo instrukcija skiriasi, vadovaukis instrukcija, pridėta prie tavo stotelės.<br>Gamintojo dokumentai: <a href="https://wiki.morek.eu/lt/support/solutions/204000006630">Morek žinių bazė (LT)</a> · <a href="https://wiki.morek.eu/lt/support/solutions/articles/204000001213">Montavimo instrukcija</a> · <a href="https://wiki.morek.eu/lt/support/solutions/articles/204000001210">Klaidų sąrašas</a> · <a href="https://wiki.morek.eu/en/support/solutions/204000006630">Konfigūravimo parametrai (EN)</a></div>
+<div class="next"><a class="btn" href="ocpp.html">Kitas gidas: OCPP ir nuotoliniai parametrai</a><a class="btn btn-l" href="index.html">Visi šios stotelės gidai</a></div>
 </article></div></div>
 </main>
 <div class="help wrap" id="pagalba"><div class="help-in">

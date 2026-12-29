@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wallbox Pulsar Max: Wallbox: prijungimas prie Ampra | Įkrautas</title>
+<meta name="description" content="Programėlėje Wallbox arba portale my.wallbox.com įjungiamas OCPP.">
+<link rel="canonical" href="https://ikrautas.github.io/Ikrautas/daei/wallbox-pulsar-max.html">
+<link rel="alternate" hreflang="lt" href="https://ikrautas.github.io/Ikrautas/daei/wallbox-pulsar-max.html">
+<link rel="alternate" hreflang="ru" href="https://ikrautas.github.io/Ikrautas/ru/daei/wallbox-pulsar-max.html">
+<meta property="og:title" content="Wallbox Pulsar Max: Wallbox: prijungimas prie Ampra">
+<meta property="og:description" content="Programėlėje Wallbox arba portale my.wallbox.com įjungiamas OCPP.">
+<meta property="og:image" content="https://ikrautas.github.io/Ikrautas/assets/img/social.png">
+<meta name="theme-color" content="#001f49">
+<link rel="icon" href="../assets/img/icon.png">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#turinys">Pereiti prie turinio</a>
+<header class="top"><div class="top-in">
+<a class="logo" href="../index.html"><img src="../assets/img/logo.png" alt="Įkrautas" width="300" height="45"></a>
+<nav><a href="../montuotojui/index.html">Montuotojui</a><a href="../naudotojui/index.html">Naudotojui</a><a href="../daei/index.html" aria-current="page">DAEI</a><a href="#pagalba">Kontaktai</a></nav>
+<div class="lang"><a href="../daei/wallbox-pulsar-max.html" hreflang="lt" aria-current="true">LT</a><a href="../ru/daei/wallbox-pulsar-max.html" hreflang="ru">RU</a></div>
+</div></header>
+<main id="turinys">
+<div class="wrap">
+<div class="head"><div class="crumbs"><a href="../index.html">Gidai</a> / <a href="index.html">DAEI prijungimas</a> / Wallbox Pulsar Max</div>
+<h1>Wallbox: prijungimas prie Ampra</h1><p class="lead">Programėlėje Wallbox arba portale my.wallbox.com įjungiamas OCPP.</p></div>
+<div class="guide">
+<aside class="toc"><b>Šiame gide</b><ol><li><a href="#d1">Ko reikės</a></li><li><a href="#d2">Per programėlę</a></li><li><a href="#d3">Per portalą</a></li><li><a href="#d4">Patikra</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Spausdinti</button></aside>
+<article class="body">
+<h2 id="d1">Ko reikės</h2>
+<ul>
+<li>Ampra serverio adreso, stotelės ID ir, jei yra, slaptažodžio iš vadybininko.</li>
+<li>Wallbox paskyros, prie kurios pridėta stotelė.</li>
+<li>Stotelės, prijungtos prie interneto. Vien Bluetooth neužtenka.</li>
+</ul>
+<h2 id="d2">Per programėlę</h2>
+<div class="shots"><figure class="sch"><svg viewBox="0 0 380 364" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ką suvesti. Schema, ne tikras ekranas"><rect x="64" y="8" width="252" height="348" rx="26" class="dev"/><rect x="166" y="17" width="48" height="5" rx="2" fill="#cfd9e3"/><text x="190" y="48" text-anchor="middle" class="t b">OCPP</text><text x="84" y="94" text-anchor="start" class="t">Enable</text><rect x="254" y="78" width="42" height="22" rx="11" fill="#1fae54"/><circle cx="285" cy="89" r="9" fill="#fff"/><text x="84" y="126" text-anchor="start" class="t s c">URL</text><rect x="80" y="132" width="220" height="32" rx="6" class="fld"/><text x="90" y="153" text-anchor="start" class="t s">Iš vadybininko</text><text x="84" y="186" text-anchor="start" class="t s c">Charge Point ID</text><rect x="80" y="192" width="220" height="32" rx="6" class="fld"/><text x="90" y="213" text-anchor="start" class="t s">Iš vadybininko</text><text x="84" y="246" text-anchor="start" class="t s c">Password</text><rect x="80" y="252" width="220" height="32" rx="6" class="fld"/><text x="90" y="273" text-anchor="start" class="t s">Jei gavai</text><rect x="96" y="294" width="188" height="36" rx="18" fill="#34d4d9"/><text x="190" y="318" text-anchor="middle" class="t b">Save</text></svg><figcaption>Ką suvesti. Schema, ne tikras ekranas</figcaption></figure>
+</div>
+<ol>
+<li>Atidaryk programėlę <b>Wallbox</b> ir pasirink stotelę.</li>
+<li>Spausk krumpliaratį ir nuslink iki <b>External Management</b>.</li>
+<li>Pasirink <b>OCPP</b> ir įjunk.</li>
+<li>Jei sąraše Ampra nėra, adresą įrašyk ranka.</li>
+<li>Įrašyk <b>Charge Point ID</b> ir, jei gavai, slaptažodį.</li>
+<li>Išsaugok. Stotelė persikraus pati.</li>
+</ol>
+<h2 id="d3">Per portalą</h2>
+<ol>
+<li>Naršyklėje atidaryk <a href="https://my.wallbox.com/">my.wallbox.com</a> ir prisijunk ta pačia paskyra.</li>
+<li>Pasirink stotelę ir atidaryk <b>OCPP</b> nustatymus.</li>
+<li>Įjunk OCPP, įrašyk tuos pačius duomenis ir spausk <b>SAVE</b>.</li>
+</ol>
+<h2 id="d4">Patikra</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Būsena</th><th scope="col">Ką daryti</th></tr></thead><tbody>
+<tr><td>Connected</td><td>Viskas gerai. Parašyk vadybininkui</td></tr>
+<tr><td>Connecting</td><td>Palauk 10 minučių, tada tikrink adresą ir internetą</td></tr>
+<tr><td>Connection Rejected</td><td>Neteisingas stotelės ID arba ji dar neužregistruota. Parašyk vadybininkui</td></tr>
+</tbody></table></div>
+<p>Atlik trumpą bandomąjį įkrovimą.</p>
+<div class="note">Jei OCPP skilties nerandi, parašyk mums: gali būti senesnė stotelė arba programinė įranga. Power Boost ir atnaujinimai programėlėje veikia ir toliau.</div>
+<div class="src">Parengta pagal gamintojo dokumentaciją. Schemos supaprastintos. Jei gidas ir gamintojo instrukcija skiriasi, vadovaukis instrukcija, pridėta prie tavo stotelės.<br>Gamintojo dokumentai: <a href="https://support.wallbox.com/en/knowledge-base/pulsar-pro-tethered-socket-online-installation-guide/">Montavimo gidas (EN)</a> · <a href="https://support.wallbox.com/wp-content/uploads/ht_kb/2024/09/EN_EMS_Installation-Guide.pdf">Power Boost montavimas PDF (EN)</a> · <a href="https://ikrautas.lt/produktas/wallbox-smart-meter-3-mod/">Wallbox skaitiklis parduotuvėje</a> · <a href="https://support.wallbox.com/en/knowledge-base/ocpp-activation-and-setup-guide/">OCPP įjungimas (EN)</a></div>
+<div class="next"><a class="btn btn-l" href="index.html">Visi DAEI prijungimo gidai</a></div>
+</article></div></div>
+</main>
+<div class="help wrap" id="pagalba"><div class="help-in">
+<div><h2>Reikia pagalbos?</h2><p>Skambink <a href="tel:+37061248105">+370 612 48105</a> arba rašyk <a href="mailto:support@ikrautas.lt">support@ikrautas.lt</a>.</p></div>
+<div class="acts"><a class="btn" href="https://wkf.ms/3YCggw3">Pranešti apie gedimą</a><a class="btn btn-w" href="tel:+37061248105">Skambinti</a></div>
+</div></div>
+<footer><div class="wrap"><span>© Įkrautas</span><a href="https://ikrautas.lt/">ikrautas.lt</a><a href="https://ikrautas.lt/parduotuve/">Parduotuvė</a><a href="https://ikrautas.lt/duk/">DUK</a><a href="https://ikrautas.lt/kontaktai/">Kontaktai</a><a href="https://ikrautas.lt/privatumo-politika/">Privatumo politika</a></div></footer>
+</body>
+</html>

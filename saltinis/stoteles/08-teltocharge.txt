@@ -15,18 +15,24 @@ spec: Laidai = 6–7,5 mm²
 spec: Tvirtinimas = 3 taškai, 6 mm skylės, kaiščiai 6×35 mm
 doc: Montavimo instrukcija PDF (EN) = https://wiki.teltonika-energy.com/images/a/ae/TeltoCharge_InstallationManual.pdf
 doc: Teltonika Energy Wiki (EN) = https://wiki.teltonika-energy.com/view/Installation_process
+doc: Visos funkcijos (EN) = https://wiki.teltonika-energy.com/view/Functionalities
+doc: OCPP gidas (EN) = https://wiki.teltonika-energy.com/view/OCPP_1.6_JSON_guide
 
 @guide m montavimas = Montavimas ir prijungimas :: Apsaugos, tvirtinimas, maitinimas, SIM kortelė ir surinkimas.
 !! **Dėmesio.** Išjunk maitinimą ir patikrink, kad nėra įtampos. Jungti gali tik kvalifikuotas elektrikas.
 ## Apsaugos ir kabelis
->> Automatinis jungiklis = 32 A | Nuotėkio relė = B tipas, 30 mA | Viršįtampių apsauga = SPD | Stotelė = TeltoCharge
+{{panel 3 | B tipas, 30 mA | 32 A | 5 gyslos, 6–7,5 mm² | TeltoCharge}} Maitinimo linija. Papildomai skydelyje – viršįtampių apsauga (SPD)
 !! **B tipo relė.** Stotelė pati aptinka 6 mA DC nuotėkį, bet instrukcijoje gamintojas vis tiek reikalauja B tipo relės (arba B tipo nuotėkio automato) ir viršįtampių apsaugos.
+| Variantas | Ko reikia skydelyje |
+| 1 | B tipo nuotėkio automatas (RCBO), 30 mA, 32 A |
+| 2 | B tipo nuotėkio relė, 30 mA + atskiras 32 A automatinis jungiklis |
 ## Tvirtinimas
 1. Pažymėk 3 skyles pagal šabloną ir patikrink gulsčiuku.
 2. Išgręžk 6 mm skyles, įdėk 6×35 mm kaiščius.
-3. Nuimk priekinį ir vidurinį skydelius. Ant vidurinio yra lipdukas su **saugos kodu** – nufotografuok.
+3. Nuimk priekinį ir vidurinį skydelius. Ant vidurinio yra lipdukas su **montuotojo kodu** – nufotografuok.
 4. Pritvirtink korpusą. Kištuko laikiklį montuok 0,5–1,5 m aukštyje.
 ## Prijungimas
+{{term L1 L2 L3 N PE | | Laidas 6–7,5 mm²}} Laidus junk pagal žymėjimą prie gnybtų. Vienfaziame tinkle – L1, N, PE
 1. Įvesk maitinimo kabelį per sandariklį.
 2. Prijunk L1 (L2, L3), N ir PE. Laidų skerspjūvis – 6–7,5 mm².
 3. Jei bus galios valdymas, prijunk skaitiklio RS485 kabelį.
@@ -34,23 +40,71 @@ doc: Teltonika Energy Wiki (EN) = https://wiki.teltonika-energy.com/view/Install
 5. Uždėk skydelius ir įsuk M3×8 varžtus.
 ?? Gnybtų priveržimo momentas instrukcijoje nenurodytas. Teiraukis Teltonika Energy pagalbos.
 
-@guide m konfiguravimas = Konfigūravimas ir galios valdymas :: Montuotojo meniu, leidžiama galia iš tinklo, DLB ir skaitiklio prijungimas.
+@guide m konfiguravimas = Konfigūravimas ir galios valdymas :: Stotelės pridėjimas, montuotojo meniu, leidžiama galia, DLB ir skaitiklio prijungimas.
 ## Stotelės pridėjimas
 1. Įsidiek programėlę **Teltonika Energy** ir įjunk Bluetooth.
 2. Spausk **Add new device** ir pasirink stotelę.
-3. Įvesk paskutinius 6 saugos kodo skaitmenis.
+3. Įvesk paskutinius 6 kodo skaitmenis.
 4. Įvesk pavadinimą, valiutą ir elektros kainą.
 5. Pasirink, ar reikės autorizacijos.
 ## Montuotojo meniu
-1. Atidaryk montuotojo meniu ir įvesk saugos kodą.
-2. Nustatyk **Max power from grid** – didžiausią galią iš tinklo.
-3. Nustatyk apkrovos balansavimo srovę: 6–32 A. Gamyklinė reikšmė – 10 A.
-!! Jei stotelė įkrauna lėtai, pirmiausia patikrink šią reikšmę: gamykloje nustatyta tik 10 A.
+{{phone Installer menu | Max power from grid = 32 A | (on) Three phase charging | Phase priority = L1 | (off) Dynamic load balancing | [Save]}} Svarbiausi montuotojo nustatymai. Schema, ne tikras ekranas
+1. Stotelės nustatymuose atidaryk **Installer menu** ir įvesk visą montuotojo kodą nuo lipduko po priekiniu skydeliu.
+2. Nustatyk **Max power from grid**. Be galios valdymo – ne daugiau kaip linijos automatas (16 A – 11 kW, 32 A – 7,4 ir 22 kW stotelei). Su galios valdymu – įvadinio automato nominalas.
+3. Trifaziame tinkle įjunk **Three phase charging**. Gamykloje jis **išjungtas**.
+4. Pagrindiniame meniu patikrink **Load balancing**: 6–32 A. Gamyklinė reikšmė – 10 A.
+!! Jei stotelė įkrauna lėtai, pirmiausia patikrink šias tris reikšmes: gamykloje nustatyta tik 10 A ir viena fazė.
+## Visi montuotojo parametrai
+| Parametras | Gamyklinė reikšmė | Kada keisti |
+| Max power from grid | 10 A | Visada |
+| Three phase charging | Išjungta | Įjungti trifaziame tinkle |
+| Phase priority | L1 | Kai įkraunama viena faze, o stotelių kelios – paskirstyk po skirtingas fazes |
+| Dynamic load balancing | Išjungta | Kai yra skaitiklis |
+| Energy meter type | – | 1 arba 3 fazių skaitiklis |
+| Use data from energy meter | – | Energijai skaičiuoti iš išorinio skaitiklio. Tada galios valdymas neveikia |
+| Use preferred phase | Išjungta | Tik kartu su galios valdymu |
+| Supply voltage | 230 V | Paprastai nekeičiama |
+| Upper / Lower voltage tolerance | 10 % | Tik jei tinklo įtampa svyruoja ir tai pagrįsta matavimais |
+| Use neutral as phase | Išjungta | Tinklui be neutralės: L1 jungiama prie N gnybto |
+| Allow simplified charging sequence | Išjungta | Jei senesnis automobilis nepradeda įkrauti |
+| Charging location is ventilated | Ne | Lauke – taip |
+| Temperature warning | 60 °C | Pasiekus ribą mažinama galia. Prie 80 °C stotelė sustoja |
+| Factory default settings | – | Atkuria ir montuotojo nustatymus |
+Atkūrimas skiltyje **Device info** montuotojo nustatymų netrina.
 ## Dinaminis valdymas (DLB)
-1. Prijunk palaikomą skaitiklį per RS485. Modelių sąrašas yra Teltonika Energy Wiki.
-2. Programėlėje pasirink skaitiklio modelį ir įjunk DLB.
+{{dlm meter | Teltonika palaikomas skaitiklis | TeltoCharge | | RS485, vyta pora}} Skaitiklis matuoja visą pastatą
+1. Prijunk palaikomą skaitiklį per RS485. Gnybtus junk pagal pavadinimus, nes skaitikliuose jų vietos skiriasi. Modelių sąrašas yra Teltonika Energy Wiki.
+2. Programėlėje pasirink skaitiklio modelį ir tipą, įjunk **Dynamic load balancing**.
 3. Įjunk galingą prietaisą ir patikrink, ar įkrovimo srovė mažėja.
 Su skaitikliu veikia ir saulės energijos režimai: Solar only, ECO, ECO+.
+
+@guide m rysys-ocpp = Ryšys ir OCPP :: Wi-Fi, Ethernet, SIM kortelė, OCPP adresas, būsenos ir kas po to išsijungia.
+## Internetas
+| Ryšys | Gamykloje | Kaip įjungti |
+| Ethernet | Įjungtas | Įkišk RJ45 kabelį. Pastoviam IP pirma išjunk DHCP |
+| Wi-Fi | Išjungtas | **Connectivity → Wi-Fi**, 2,4 GHz tinklas ir slaptažodis |
+| Mobile | Išjungtas | Įdėk nano SIM, **Connectivity → Mobile**, jei reikia – APN, naudotojas, PIN |
+| Bluetooth | Įjungtas | – |
+Mobilusis ryšys yra ne visuose modeliuose.
+## OCPP
+{{phone OCPP | (on) OCPP | URL = wss://…/ | Charge point identity = Serijinis nr. | [Save]}} OCPP nustatymai. Schema, ne tikras ekranas
+1. Atidaryk **Connectivity → OCPP**.
+2. Įrašyk serverio adresą. Jis **turi baigtis** pasviruoju brūkšniu `/`.
+3. Įrašyk **Charge point identity** – dažniausiai serijinį numerį.
+4. Įjunk OCPP ir apačioje spausk **Save**.
+5. Palauk, kol būsena pasikeis į „connected“.
+Jungiant prie „Įkrautas“ paskyros, eik per [DAEI prijungimo gidą](../../daei/teltocharge.html).
+!! Įjungus OCPP, įkrovimą tvarko valdymo sistema: programėlėje dalis nustatymų (autorizacija, laikas) dingsta, atsitiktinis įkrovimo vėlinimas nebeveikia.
+## Ką palaiko stotelė
+- OCPP 1.6 JSON: pagrindinės funkcijos, vidinis kortelių sąrašas (iki 50 kortelių), išmanusis įkrovimas, rezervavimas, nuotolinis atnaujinimas ir diagnostika.
+- Matavimai: energija, galia, srovė, įtampa, temperatūra. Trumpiausias intervalas – 5 sekundės.
+- WSS be atskiro sertifikato veikia nuo 1.4.3 programinės įrangos. Prieš jungdamas atnaujink stotelę.
+## Jei nesijungia
+1. Patikrink, ar stotelė prijungta prie interneto.
+2. Patikrink adreso pradžią (`ws` arba `wss`) ir brūkšnį gale.
+3. Palygink stotelės ID su įrašytu valdymo sistemoje.
+4. Išjunk OCPP, išsaugok, įjunk iš naujo.
+5. Gamintojo pagalbai diagnostikos failą atsisiųsi skiltyje **Diagnostics**.
 
 @guide m klaidos = Klaidų reikšmės :: Raudonų LED kombinacijų grupės A–G ir ką tikrinti.
 ## Klaidų grupės

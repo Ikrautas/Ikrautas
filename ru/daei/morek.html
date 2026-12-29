@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morek EV: подключение к Ampra | Įkrautas</title>
+<meta name="description" content="Адрес сервера меняется в приложении Morek EV Tool или Morek EV.">
+<link rel="canonical" href="https://ikrautas.github.io/Ikrautas/ru/daei/morek.html">
+<link rel="alternate" hreflang="lt" href="https://ikrautas.github.io/Ikrautas/daei/morek.html">
+<link rel="alternate" hreflang="ru" href="https://ikrautas.github.io/Ikrautas/ru/daei/morek.html">
+<meta property="og:title" content="Morek EV: подключение к Ampra">
+<meta property="og:description" content="Адрес сервера меняется в приложении Morek EV Tool или Morek EV.">
+<meta property="og:image" content="https://ikrautas.github.io/Ikrautas/assets/img/social.png">
+<meta name="theme-color" content="#001f49">
+<link rel="icon" href="../../assets/img/icon.png">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#turinys">Перейти к содержанию</a>
+<header class="top"><div class="top-in">
+<a class="logo" href="../../ru/index.html"><img src="../../assets/img/logo.png" alt="Įkrautas" width="300" height="45"></a>
+<nav><a href="../../ru/montuotojui/index.html">Монтажнику</a><a href="../../ru/naudotojui/index.html">Пользователю</a><a href="../../ru/daei/index.html" aria-current="page">DAEI</a><a href="#pagalba">Контакты</a></nav>
+<div class="lang"><a href="../../daei/morek.html" hreflang="lt">LT</a><a href="../../ru/daei/morek.html" hreflang="ru" aria-current="true">RU</a></div>
+</div></header>
+<main id="turinys">
+<div class="wrap">
+<div class="head"><div class="crumbs"><a href="../index.html">Руководства</a> / <a href="index.html">Подключение DAEI</a> / Morek EV</div>
+<h1>Morek EV: подключение к Ampra</h1><p class="lead">Адрес сервера меняется в приложении Morek EV Tool или Morek EV.</p></div>
+<div class="guide">
+<aside class="toc"><b>Содержание</b><ol><li><a href="#d1">Что понадобится</a></li><li><a href="#d2">Подключение</a></li><li><a href="#d3">Проверка</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Печать</button></aside>
+<article class="body">
+<h2 id="d1">Что понадобится</h2>
+<ul>
+<li>Адрес сервера Ampra и ID станции от менеджера.</li>
+<li>Приложение <b>Morek EV Tool</b> или <b>Morek EV</b>.</li>
+<li>Пароль Bluetooth станции. Заводской – <code>12345678</code>, если монтажник его не менял.</li>
+<li>Находиться рядом со станцией.</li>
+</ul>
+<h2 id="d2">Подключение</h2>
+<div class="shots"><figure class="sch"><svg viewBox="0 0 380 384" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Что ввести. Схема, а не реальный экран"><rect x="64" y="8" width="252" height="368" rx="26" class="dev"/><rect x="166" y="17" width="48" height="5" rx="2" fill="#cfd9e3"/><text x="190" y="48" text-anchor="middle" class="t b">Morek EV Tool</text><text x="84" y="86" text-anchor="start" class="t s c">Server URL</text><rect x="80" y="92" width="220" height="32" rx="6" class="fld"/><text x="90" y="113" text-anchor="start" class="t s">От менеджера</text><text x="84" y="146" text-anchor="start" class="t s c">CP Name</text><rect x="80" y="152" width="220" height="32" rx="6" class="fld"/><text x="90" y="173" text-anchor="start" class="t s">Серийный номер</text><text x="84" y="206" text-anchor="start" class="t s c">Authorization Key</text><rect x="80" y="212" width="220" height="32" rx="6" class="fld"/><text x="90" y="233" text-anchor="start" class="t s">(пусто)</text><text x="84" y="266" text-anchor="start" class="t s c">Charge Mode</text><rect x="80" y="272" width="220" height="32" rx="6" class="fld"/><text x="90" y="293" text-anchor="start" class="t s">APP</text><rect x="96" y="314" width="188" height="36" rx="18" fill="#34d4d9"/><text x="190" y="338" text-anchor="middle" class="t b">Set</text></svg><figcaption>Что ввести. Схема, а не реальный экран</figcaption></figure>
+</div>
+<ol>
+<li>Включите Bluetooth на телефоне, откройте <b>Morek EV Tool</b> и выберите станцию по серийному номеру.</li>
+<li>Введите пароль и нажмите <b>OK</b>.</li>
+<li>Сфотографируйте текущие настройки. Если ошибётесь, их будет легко вернуть.</li>
+<li>Проверьте, включён ли интернет: WiFi, LAN или 4G.</li>
+<li>В поле <b>Server URL</b> удалите старый адрес и введите полученный от менеджера.</li>
+<li><b>CP Name</b> оставьте серийным номером, если менеджер не указал другой.</li>
+<li><b>Authorization Key</b> оставьте пустым или введите полученный пароль.</li>
+<li>В <b>Charge Mode</b> выберите <b>APP</b>, если менеджер не указал иначе.</li>
+<li>Нажмите <b>Set</b> и дождитесь надписи «Set successfully».</li>
+</ol>
+<p>Поля тока и управления мощностью не меняйте.</p>
+<h2 id="d3">Проверка</h2>
+<ol>
+<li>Закройте приложение. Станция перезагрузится и один раз подаст сигнал.</li>
+<li>Подождите до 10 минут и напишите менеджеру, чтобы он подтвердил связь.</li>
+<li>Выполните короткую пробную зарядку.</li>
+</ol>
+<div class="note">После смены сервера приложение <b>Morek EV</b> не будет управлять станцией: оно работает с сервером самой Morek. Morek EV Tool продолжит работать.</div>
+<div class="src">Подготовлено по документации производителя. Схемы упрощены. При расхождениях руководствуйтесь инструкцией, приложенной к вашей станции.<br>Документы производителя: <a href="https://wiki.morek.eu/en/support/solutions/204000006630">База знаний Morek (EN)</a> · <a href="https://wiki.morek.eu/lt/support/solutions/articles/204000001213">Инструкция по монтажу (LT)</a> · <a href="https://wiki.morek.eu/lt/support/solutions/articles/204000001210">Список ошибок (LT)</a></div>
+<div class="next"><a class="btn btn-l" href="index.html">Все руководства по подключению DAEI</a></div>
+</article></div></div>
+</main>
+<div class="help wrap" id="pagalba"><div class="help-in">
+<div><h2>Нужна помощь?</h2><p>Звоните <a href="tel:+37061248105">+370 612 48105</a> или пишите <a href="mailto:support@ikrautas.lt">support@ikrautas.lt</a>.</p></div>
+<div class="acts"><a class="btn" href="https://wkf.ms/3YCggw3">Сообщить о неисправности</a><a class="btn btn-w" href="tel:+37061248105">Позвонить</a></div>
+</div></div>
+<footer><div class="wrap"><span>© Įkrautas</span><a href="https://ikrautas.lt/">ikrautas.lt</a><a href="https://ikrautas.lt/parduotuve/">Магазин</a><a href="https://ikrautas.lt/duk/">Вопросы (LT)</a><a href="https://ikrautas.lt/kontaktai/">Контакты</a><a href="https://ikrautas.lt/privatumo-politika/">Политика конфиденциальности (LT)</a></div></footer>
+</body>
+</html>

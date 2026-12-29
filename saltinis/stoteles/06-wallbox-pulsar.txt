@@ -15,47 +15,93 @@ spec: Programėlė = Wallbox
 doc: Montavimo gidas (EN) = https://support.wallbox.com/en/knowledge-base/pulsar-pro-tethered-socket-online-installation-guide/
 doc: Power Boost montavimas PDF (EN) = https://support.wallbox.com/wp-content/uploads/ht_kb/2024/09/EN_EMS_Installation-Guide.pdf
 doc: Wallbox skaitiklis parduotuvėje = https://ikrautas.lt/produktas/wallbox-smart-meter-3-mod/
+doc: OCPP įjungimas (EN) = https://support.wallbox.com/en/knowledge-base/ocpp-activation-and-setup-guide/
 
-@guide m montavimas = Montavimas ir prijungimas :: Nugarėlė, kabelio įvadas, srovės jungiklis ir pirmas įjungimas.
-!! **Dėmesio.** Išjunk maitinimą ir patikrink, kad nėra įtampos. Jungti gali tik kvalifikuotas elektrikas.
+@guide m montavimas = Montavimas ir prijungimas :: Nugarėlė, kabelio įvadas, maitinimo gnybtai, srovės jungiklis ir pirmas įjungimas.
+!! **Dėmesio.** Išjunk maitinimą ir patikrink, kad nėra įtampos. Jungti gali tik kvalifikuotas elektrikas. Jei stotelė jau buvo įjungta, prieš atidarydamas palauk 10 minučių.
 ## Įrankiai
-T20 su skyle (security), 6 mm šešiakampis, 8 mm grąžtas, pakopinis grąžtas iki 32 mm, gulsčiukas, multimetras.
+T20 su skyle (security), T15, kryžminis ir plokščias atsuktuvai, 8 mm grąžtas, pakopinis grąžtas iki 32 mm, peilis, gulsčiukas, multimetras.
+![Įrengimo pabaiga: stotelė konfigūruojama planšete](foto/wallbox-montavimas.jpg)
+{{panel 3 | Pagal instrukciją iš dėžės | Pagal srovės jungiklio padėtį | Pagal srovę ir ilgį | Pulsar Max}} Maitinimo linija nuo skydelio iki stotelės
 ## Tvirtinimas
 1. Iš abiejų šonų palik bent 500 mm laisvos erdvės.
-2. Pridėk nugarėlę (257,5×188 mm), išlygiuok ir pažymėk skyles.
-3. Išgręžk, įdėk kaiščius ir pritvirtink nugarėlę.
-4. Pasirink kabelio įvadą: iš apačios arba iš galo. Įstatyk sandariklį.
+2. Atklijuok juostą ir atskirk nugarėlę nuo stotelės. Pridėk prie sienos, išlygiuok ir pažymėk skyles.
+3. Išgręžk, į mūrą ar betoną įdėk kaiščius ir pritvirtink nugarėlę. Varžtų neperveržk.
+4. Jei kabelis eina iš sienos, prakišk jį per nugarėlės angą dar prieš tvirtindamas.
+## Atidarymas
+1. Atsuk du kampinius varžtus ir atsargiai kilstelėk dangtį.
+2. Dangtį su plokšte jungia plokščias kabelis. Paspausk šoninius fiksatorius ir jį atjunk.
+3. Dangtį padėk į šalį.
+## Kabelio įvadas
+| Įvadas | Eiga |
+| Iš apačios | Pirma pakabink stotelę ant nugarėlės ir prisuk, tada įpjauk apatinį sandariklį ir įkišk kabelį |
+| Iš galo | Pirma įpjauk galinį sandariklį ir įkišk kabelį, tada pakabink stotelę ir prisuk |
+Sandariklis turi glaudžiai apimti kabelį.
 ## Prijungimas
-1. Atidaryk korpusą atsargiai: priekinę dalį su plokšte jungia plokščias kabelis.
-2. Prijunk L1 (L2, L3), N ir PE pagal žymėjimą prie gnybtų.
-3. Išmatuok įtampą: tarp L ir N ji turi būti mažesnė nei 264 V.
-4. Sukamuoju jungikliu nustatyk srovę.
+{{term L1 L2 L3 N PE | | Priveržti pagal instrukciją iš dėžės}} Laidus junk pagal žymėjimą prie gnybtų. Vienfaziame tinkle – L1, N, PE
+{{dial 1}} Srovės jungiklis plokštėje. 0, 8 ir 9 padėčių nenaudok
+1. Prijunk L1 (L2, L3), N ir PE pagal žymėjimą prie gnybtų.
+2. Išmatuok įtampą: tarp L ir N ji turi būti mažesnė nei 264 V.
+3. Vėl išjunk maitinimą ir sukamuoju jungikliu nustatyk srovę.
 | Padėtis | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 | Srovė | 6 A | 10 A | 13 A | 16 A | 20 A | 25 A | 32 A |
-!! Nepalik jungiklio 0, 8 arba 9 padėtyje: jos skirtos kelių stotelių valdymui. Srovė turi neviršyti automatinio jungiklio nominalo.
-5. Uždaryk korpusą. Varžtų neperveržk.
+!! Nepalik jungiklio 0, 8 arba 9 padėtyje. Srovė turi neviršyti automatinio jungiklio nominalo.
+4. Jei naudosi galios valdymą, dabar prijunk [skaitiklio RS485 kabelį](power-boost.html).
+5. Prijunk plokščią kabelį, uždėk dangtį ir įsuk varžtus.
 ?? Gnybtų momentas ir nuotėkio relės tipas gamintojo internetiniame gide nenurodyti. Naudokis popierine instrukcija iš dėžės ir vietinėmis taisyklėmis.
 ## Pirmas įjungimas
 Žalia šviesa reiškia, kad stotelė pasileido, tada ji pereina į budėjimą (turkio spalva). Toliau – [konfigūravimas](konfiguravimas.html).
 
-@guide m konfiguravimas = Konfigūravimas programėlėje :: Stotelės registravimas, internetas, srovė ir atkūrimas.
+@guide m konfiguravimas = Konfigūravimas programėlėje :: Stotelės registravimas, internetas, srovė, užraktas, atnaujinimas ir perdavimas.
 ## Eiga
+{{phone Wallbox | SN = Nuo lipduko | UID = Kodas nuo lipduko | Network = Wi-Fi 2,4 GHz | Max current = 32 A | [Add charger]}} Ką suvesti pridedant stotelę. Schema, ne tikras ekranas
 1. Programėlėje **Wallbox** prisijunk arba sukurk paskyrą.
-2. Spausk pridėti stotelę ir įvesk serijinį numerį (SN) bei UID kodą nuo lipduko.
+2. Spausk **Add charger** ir nuskenuok QR kodą arba įvesk serijinį numerį (SN) ir UID kodą nuo lipduko.
 3. Prisijunk per Bluetooth.
 4. Nustatyk Wi-Fi.
 5. Nustatyk didžiausią srovę. Ji negali viršyti sukamojo jungiklio reikšmės.
 6. Atnaujink programinę įrangą. Kol šviesa balta, maitinimo neišjunk.
 7. Atlik bandomąjį įkrovimą.
+!! Geriausia stotelę iš karto pridėti prie **savininko** paskyros. Prieš pašalindamas stotelę iš savo paskyros, įsitikink, kad lipdukas su kodais likęs: be jo savininkas stotelės nepridės.
+## Montuotojo nustatymai
+| Nustatymas | Kur rasti | Kam |
+| Power Boost | Nustatymai, montuotojo parinktys | [Galios valdymas pagal pastatą](power-boost.html) |
+| Power Sharing | Nustatymai, montuotojo parinktys | Kelios stotelės vienoje linijoje |
+| Eco-Smart | Nustatymai | Saulės energija. Reikia skaitiklio |
+| OCPP | Settings → External Management → OCPP | [Valdymo sistema](ocpp.html) |
+| Auto Lock | Settings → Advanced Options | Užraktas nuo pašalinių |
 ## Automatinis užraktas
 **Settings → Advanced Options → Auto Lock**. Įjunk, jei stotelė pasiekiama pašaliniams.
 ## Gamyklinių parametrų atkūrimas
-**Settings → Installation options → Restore**. Paprastai trunka apie 5, kartais iki 15 minučių.
+**Settings → Installation options → Restore**. Paprastai trunka apie 5, kartais iki 15 minučių. Po to iš naujo nustatyk srovę, Power Boost ir OCPP.
+
+@guide m ocpp = OCPP prijungimas :: Valdymo sistemos adresas, stotelės ID, būsenos reikšmės ir kas po to valdoma kitur.
+## Prieš pradedant
+- Stotelė turi būti pridėta programėlėje ir prijungta prie interneto.
+- Iš sistemos valdytojo gauk adresą (**URL**), stotelės ID (**Charge Point ID**) ir, jei reikia, slaptažodį.
+- Naujos Wallbox stotelės palaiko OCPP 1.6J. Jei meniu punkto nėra, kreipkis į Wallbox.
+## Prijungimas
+{{phone OCPP | (on) Enable | URL = wss://… | Charge Point ID = Iš valdytojo | Password = Jei reikia | [Save]}} OCPP nustatymai. Schema, ne tikras ekranas
+1. Programėlėje atidaryk stotelę ir spausk krumpliaratį.
+2. Nuslink iki **External Management** ir pasirink **OCPP**.
+3. Pasirink teikėją iš sąrašo arba adresą įrašyk ranka.
+4. Įrašyk stotelės ID ir, jei davė, slaptažodį. Išsaugok.
+5. Stotelė persikraus pati. Jos lange atsiras OCPP ženklas.
+Tą patį galima padaryti portale [my.wallbox.com](https://my.wallbox.com/), stotelės nustatymuose.
+Jungiant prie „Įkrautas“ paskyros, eik per [DAEI prijungimo gidą](../../daei/wallbox-pulsar-max.html).
+## Būsenos
+| Būsena | Reikšmė | Ką daryti |
+| Connected | Veikia | – |
+| Connecting | Bando jungtis | Jei nesikeičia, tikrink internetą ir adresą |
+| Connection Rejected | Sistema stotelės nepriima | Tikrink stotelės ID, kreipkis į valdytoją |
+| Certificate Validation Failed | Netinka sertifikatas | Kreipkis į valdytoją |
+## Kas keičiasi
+Per OCPP sistemą nuo tol tvarkomi naudotojai ir srovės ribos. Programėlėje Wallbox lieka atnaujinimas, tinklas, perkrovimas, Power Boost ir saulės režimas. Jei veikia abu ribojimai, galioja mažesnė srovė.
 
 @guide m power-boost = Power Boost galios valdymas :: Skaitiklio vieta, RS485 laidai, jungiklių padėtys ir kelių stotelių jungimas.
 ## Vieta skydelyje
->> Įvadas = Pagrindinis jungiklis | Skaitiklis = Iškart po jo | Skirstymas = Kiti automatai | Stotelė = Per RS485
-Skaitiklis matuoja visą pastatą, todėl montuojamas po pagrindinio jungiklio, prieš kitus automatus.
+{{dlm meter | Wallbox skaitiklis | Pulsar Max | | RS485, Cat 5e STP}} Skaitiklis matuoja visą pastatą
+Skaitiklis montuojamas iškart po pagrindinio jungiklio, prieš kitus automatus.
 !! Tinka tik „Wallbox“ tiekiami skaitikliai (pvz., EM340, EM112, EM330, SPM1-100-AC, N1CT, PRO2, PRO380).
 ## Ryšio kabelis
 Naudok ekranuotą Cat 5e (STP), ne ilgesnį kaip 500 m. Iš kiekvienos poros naudok po vieną laidą.
@@ -65,6 +111,7 @@ Naudok ekranuotą Cat 5e (STP), ne ilgesnį kaip 500 m. Iš kiekvienos poros nau
 | GND | GND |
 Stotelės RS485 jungiklį perjunk į **T** padėtį.
 ## Kelios stotelės (Power Sharing)
+{{bus Skaitiklis | T;NT;T | CAN, UTP Cat 5e, iki 250 m | T padėtis}} Pirmoje ir paskutinėje – T, tarpinėse – NT
 1. Stoteles tarpusavyje junk CAN kabeliu: UTP Cat 5e, iki 250 m.
 2. Pirmoje ir paskutinėje stotelėje jungiklis **T**, tarpinėse – **NT**.
 ## Nustatymas

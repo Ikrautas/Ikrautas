@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Настройка в Morek EV Tool | Įkrautas</title>
+<meta name="description" content="Все параметры приложения: связь, ток, режим зарядки, управление мощностью, солнечная энергия и обновление.">
+<link rel="canonical" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/morek/konfiguravimas.html">
+<link rel="alternate" hreflang="lt" href="https://ikrautas.github.io/Ikrautas/montuotojui/morek/konfiguravimas.html">
+<link rel="alternate" hreflang="ru" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/morek/konfiguravimas.html">
+<meta property="og:title" content="Настройка в Morek EV Tool">
+<meta property="og:description" content="Все параметры приложения: связь, ток, режим зарядки, управление мощностью, солнечная энергия и обновление.">
+<meta property="og:image" content="https://ikrautas.github.io/Ikrautas/assets/img/social.png">
+<meta name="theme-color" content="#001f49">
+<link rel="icon" href="../../../assets/img/icon.png">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#turinys">Перейти к содержанию</a>
+<header class="top"><div class="top-in">
+<a class="logo" href="../../../ru/index.html"><img src="../../../assets/img/logo.png" alt="Įkrautas" width="300" height="45"></a>
+<nav><a href="../../../ru/montuotojui/index.html" aria-current="page">Монтажнику</a><a href="../../../ru/naudotojui/index.html">Пользователю</a><a href="../../../ru/daei/index.html">DAEI</a><a href="#pagalba">Контакты</a></nav>
+<div class="lang"><a href="../../../montuotojui/morek/konfiguravimas.html" hreflang="lt">LT</a><a href="../../../ru/montuotojui/morek/konfiguravimas.html" hreflang="ru" aria-current="true">RU</a></div>
+</div></header>
+<main id="turinys">
+<div class="wrap">
+<div class="head"><div class="crumbs"><a href="../../index.html">Руководства</a> / <a href="../index.html">Монтажнику</a> / <a href="index.html">Morek EV</a></div>
+<h1>Настройка в Morek EV Tool</h1><p class="lead">Все параметры приложения: связь, ток, режим зарядки, управление мощностью, солнечная энергия и обновление.</p></div>
+<div class="guide">
+<aside class="toc"><b>Содержание</b><ol><li><a href="#d1">Подключение</a></li><li><a href="#d2">Интернет</a></li><li><a href="#d3">Зарядка</a></li><li><a href="#d4">Управление мощностью без DLM Hub</a></li><li><a href="#d5">Солнечная энергия</a></li><li><a href="#d6">Сохранение</a></li><li><a href="#d7">Обновление прошивки</a></li><li><a href="#d8">Передача владельцу</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Печать</button></aside>
+<article class="body">
+<h2 id="d1">Подключение</h2>
+<ol>
+<li>Включите питание станции. Установите приложение <b>Morek EV Tool</b> и включите Bluetooth.</li>
+<li>На телефоне Android разрешите доступ к геолокации: без него поиск Bluetooth не работает.</li>
+<li>Выберите станцию в списке – её имя совпадает с серийным номером.</li>
+<li>Введите пароль и нажмите <b>OK</b>. Заводской – <code>12345678</code>.</li>
+</ol>
+<div class="note warn">Сразу смените заводской пароль. Иначе к станции сможет подключиться любой, кто окажется рядом.</div>
+<h2 id="d2">Интернет</h2>
+<p>Вверху приложения включите ту связь, которую будете использовать: WiFi, 4G или LAN. Затем заполните её поля.</p>
+<div class="tbl"><table><thead><tr><th scope="col">Параметр</th><th scope="col">Что установить</th></tr></thead><tbody>
+<tr><td>WiFi SSID, WiFi Password</td><td>Сеть объекта 2,4 ГГц и её пароль</td></tr>
+<tr><td>4G APN, 4G Account, 4G Password</td><td>Данные оператора, если используется модуль 4G</td></tr>
+<tr><td>LAN DHCP</td><td>Включено. Отключайте, только если нужен постоянный IP</td></tr>
+<tr><td>IP Address, Subnet Mask, Default Gateway, DNS</td><td>Заполняйте только при отключённом DHCP</td></tr>
+</tbody></table></div>
+<h2 id="d3">Зарядка</h2>
+<div class="shots"><figure class="sch"><svg viewBox="0 0 380 424" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Пример для дома: станция 22 кВт, ввод 25 А, трансформаторы тока. Схема, а не реальный экран"><rect x="64" y="8" width="252" height="408" rx="26" class="dev"/><rect x="166" y="17" width="48" height="5" rx="2" fill="#cfd9e3"/><text x="190" y="48" text-anchor="middle" class="t b">Morek EV Tool</text><text x="84" y="86" text-anchor="start" class="t s c">Output Current</text><rect x="80" y="92" width="220" height="32" rx="6" class="fld"/><text x="90" y="113" text-anchor="start" class="t s">32</text><text x="84" y="146" text-anchor="start" class="t s c">Charge Mode</text><rect x="80" y="152" width="220" height="32" rx="6" class="fld"/><text x="90" y="173" text-anchor="start" class="t s">Plug&amp;Charge</text><text x="84" y="214" text-anchor="start" class="t">Power Distribution Enable</text><rect x="254" y="198" width="42" height="22" rx="11" fill="#1fae54"/><circle cx="285" cy="209" r="9" fill="#fff"/><text x="84" y="246" text-anchor="start" class="t s c">Sampling Method</text><rect x="80" y="252" width="220" height="32" rx="6" class="fld"/><text x="90" y="273" text-anchor="start" class="t s">CT</text><text x="84" y="306" text-anchor="start" class="t s c">Home Power Current</text><rect x="80" y="312" width="220" height="32" rx="6" class="fld"/><text x="90" y="333" text-anchor="start" class="t s">25</text><rect x="96" y="354" width="188" height="36" rx="18" fill="#34d4d9"/><text x="190" y="378" text-anchor="middle" class="t b">Set</text></svg><figcaption>Пример для дома: станция 22 кВт, ввод 25 А, трансформаторы тока. Схема, а не реальный экран</figcaption></figure>
+</div>
+<div class="tbl"><table><thead><tr><th scope="col">Параметр</th><th scope="col">Что установить</th></tr></thead><tbody>
+<tr><td>Output Current</td><td>Максимальный ток на фазу: 16 А = 11 кВт, 32 А = 22 кВт. Не больше номинала автомата</td></tr>
+<tr><td>Charge Mode: <b>Plug&amp;Charge</b></td><td>Заряжает сразу после подключения, без подтверждения</td></tr>
+<tr><td>Charge Mode: <b>RFID</b></td><td>Подтверждение картой из внутреннего списка станции</td></tr>
+<tr><td>Charge Mode: <b>APP</b></td><td>Управляет приложение Morek EV или система OCPP</td></tr>
+<tr><td>Phase Rotation</td><td>По фактическому порядку фаз. Активно только при включённом DLB Mode</td></tr>
+<tr><td>Power Supply Mode</td><td>Тип сети, например TN</td></tr>
+<tr><td>Diode Detection</td><td>Проверка диода автомобиля. Оставьте заводское значение</td></tr>
+</tbody></table></div>
+<h2 id="d4">Управление мощностью без DLM Hub</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Параметр</th><th scope="col">Что установить</th></tr></thead><tbody>
+<tr><td>Power Distribution Enable</td><td>Включить</td></tr>
+<tr><td>Sampling Method</td><td>CT – трансформаторы тока, Meter – счётчик</td></tr>
+<tr><td>Home Power Current</td><td>Максимальный разрешённый ток здания на фазу</td></tr>
+<tr><td>Power Meter Address</td><td>Адрес Modbus счётчика. С CT не используется</td></tr>
+<tr><td>DLB Mode</td><td>Только при использовании <a href="dlm-hub.html">DLM Hub</a></td></tr>
+</tbody></table></div>
+<h2 id="d5">Солнечная энергия</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Параметр</th><th scope="col">Что установить</th></tr></thead><tbody>
+<tr><td>Solar Mode</td><td>Включить, если есть солнечная электростанция и измерение на вводе</td></tr>
+<tr><td>Solar Current From Grid</td><td>Сколько ампер на фазу разрешено брать из сети. 0 – зарядка только излишком</td></tr>
+<tr><td>Solar Stable Time</td><td>Сколько секунд ждать перед продолжением зарядки при переменной облачности</td></tr>
+</tbody></table></div>
+<h2 id="d6">Сохранение</h2>
+<ol>
+<li>Нажмите <b>Set</b> и дождитесь надписи «Set successfully».</li>
+<li>Закройте приложение. В зависимости от изменений станция перезагрузится.</li>
+<li>Один звуковой сигнал означает, что станция снова готова.</li>
+</ol>
+<h2 id="d7">Обновление прошивки</h2>
+<ol>
+<li>Подключите станцию к интернету.</li>
+<li>Прокрутите вниз и нажмите <b>Update Firmware</b>.</li>
+<li>Подождите около 5 минут и не закрывайте приложение.</li>
+<li>После обновления ещё раз проверьте настройки управления мощностью.</li>
+</ol>
+<h2 id="d8">Передача владельцу</h2>
+<p>Владелец сам добавляет станцию в приложении <b>Morek EV</b> по серийному номеру и PIN. Чтобы она работала: Server URL – <b>MOREK WSS</b>, CP Name – серийный номер, Charge Mode – <b>APP</b>. Оставьте владельцу инструкцию с PIN.</p>
+<div class="src">Подготовлено по документации производителя. Схемы упрощены. При расхождениях руководствуйтесь инструкцией, приложенной к вашей станции.<br>Документы производителя: <a href="https://wiki.morek.eu/en/support/solutions/204000006630">База знаний Morek (EN)</a> · <a href="https://wiki.morek.eu/lt/support/solutions/articles/204000001213">Инструкция по монтажу (LT)</a> · <a href="https://wiki.morek.eu/lt/support/solutions/articles/204000001210">Список ошибок (LT)</a></div>
+<div class="next"><a class="btn" href="ocpp.html">Следующее руководство: OCPP и удалённые параметры</a><a class="btn btn-l" href="index.html">Все руководства для станции</a></div>
+</article></div></div>
+</main>
+<div class="help wrap" id="pagalba"><div class="help-in">
+<div><h2>Нужна помощь?</h2><p>Звоните <a href="tel:+37061248105">+370 612 48105</a> или пишите <a href="mailto:support@ikrautas.lt">support@ikrautas.lt</a>.</p></div>
+<div class="acts"><a class="btn" href="https://wkf.ms/3YCggw3">Сообщить о неисправности</a><a class="btn btn-w" href="tel:+37061248105">Позвонить</a></div>
+</div></div>
+<footer><div class="wrap"><span>© Įkrautas</span><a href="https://ikrautas.lt/">ikrautas.lt</a><a href="https://ikrautas.lt/parduotuve/">Магазин</a><a href="https://ikrautas.lt/duk/">Вопросы (LT)</a><a href="https://ikrautas.lt/kontaktai/">Контакты</a><a href="https://ikrautas.lt/privatumo-politika/">Политика конфиденциальности (LT)</a></div></footer>
+</body>
+</html>

@@ -20,3 +20,17 @@ vool/index.html > montuotojui/vool/index.html
 vool/stoteles-montavimas.html > montuotojui/vool/montavimas.html
 vool/stoteles-konfiguravimas.html > montuotojui/vool/konfiguravimas.html
 vool/lmc-konfiguravimas.html > montuotojui/vool/lmc.html
+ru/abb/index.html > ru/montuotojui/abb-terra-ac/index.html
+ru/abb/terra-ac-ustanovka.html > ru/montuotojui/abb-terra-ac/montavimas.html
+ru/abb/terra-ac-konfiguraciya.html > ru/montuotojui/abb-terra-ac/konfiguravimas.html
+ru/abb/terra-ac-dlm.html > ru/montuotojui/abb-terra-ac/dlm.html
+ru/morek/index.html > ru/montuotojui/morek/index.html
+ru/morek/ac-ustanovka.html > ru/montuotojui/morek/montavimas.html
+ru/morek/type2-podklyuchenie.html > ru/montuotojui/morek/type2-kabelis.html
+ru/morek/stanciya-konfiguraciya.html > ru/montuotojui/morek/konfiguravimas.html
+ru/morek/dlm-hub-ustanovka.html > ru/montuotojui/morek/dlm-hub.html
+ru/morek/4g-modul-ustanovka.html > ru/montuotojui/morek/4g-modulis.html
+ru/vool/index.html > ru/montuotojui/vool/index.html
+ru/vool/stanciya-ustanovka.html > ru/montuotojui/vool/montavimas.html
+ru/vool/stanciya-konfiguraciya.html > ru/montuotojui/vool/konfiguravimas.html
+ru/vool/lmc-konfiguraciya.html > ru/montuotojui/vool/lmc.html

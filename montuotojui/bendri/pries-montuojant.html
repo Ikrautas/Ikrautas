@@ -4,10 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prieš montuojant stotelę | Įkrautas</title>
-<meta name="description" content="Ką patikrinti objekte: tinklas, galia, apsaugos, kabelis ir vieta.">
+<meta name="description" content="Ką patikrinti objekte: tinklas, galia, apsaugos, kabelio skerspjūvis, vieta ir įrankiai.">
 <link rel="canonical" href="https://ikrautas.github.io/Ikrautas/montuotojui/bendri/pries-montuojant.html">
+<link rel="alternate" hreflang="lt" href="https://ikrautas.github.io/Ikrautas/montuotojui/bendri/pries-montuojant.html">
+<link rel="alternate" hreflang="ru" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/bendri/pries-montuojant.html">
 <meta property="og:title" content="Prieš montuojant stotelę">
-<meta property="og:description" content="Ką patikrinti objekte: tinklas, galia, apsaugos, kabelis ir vieta.">
+<meta property="og:description" content="Ką patikrinti objekte: tinklas, galia, apsaugos, kabelio skerspjūvis, vieta ir įrankiai.">
 <meta property="og:image" content="https://ikrautas.github.io/Ikrautas/assets/img/social.png">
 <meta name="theme-color" content="#001f49">
 <link rel="icon" href="../../assets/img/icon.png">
@@ -17,54 +19,99 @@
 <a class="skip" href="#turinys">Pereiti prie turinio</a>
 <header class="top"><div class="top-in">
 <a class="logo" href="../../index.html"><img src="../../assets/img/logo.png" alt="Įkrautas" width="300" height="45"></a>
-<nav><a href="../../montuotojui/index.html" aria-current="page">Montuotojui</a><a href="../../naudotojui/index.html">Naudotojui</a><a href="#pagalba">Kontaktai</a></nav>
-<div class="lang"><a href="../../index.html" hreflang="lt" aria-current="true">LT</a><a href="../../ru/index.html" hreflang="ru">RU</a></div>
+<nav><a href="../../montuotojui/index.html" aria-current="page">Montuotojui</a><a href="../../naudotojui/index.html">Naudotojui</a><a href="../../daei/index.html">DAEI</a><a href="#pagalba">Kontaktai</a></nav>
+<div class="lang"><a href="../../montuotojui/bendri/pries-montuojant.html" hreflang="lt" aria-current="true">LT</a><a href="../../ru/montuotojui/bendri/pries-montuojant.html" hreflang="ru">RU</a></div>
 </div></header>
 <main id="turinys">
 <div class="wrap">
 <div class="head"><div class="crumbs"><a href="../../index.html">Gidai</a> / <a href="../index.html">Montuotojui</a> / Visoms stotelėms</div>
-<h1>Prieš montuojant stotelę</h1><p class="lead">Ką patikrinti objekte: tinklas, galia, apsaugos, kabelis ir vieta.</p></div>
+<h1>Prieš montuojant stotelę</h1><p class="lead">Ką patikrinti objekte: tinklas, galia, apsaugos, kabelio skerspjūvis, vieta ir įrankiai.</p></div>
 <div class="guide">
-<aside class="toc"><b>Šiame gide</b><ol><li><a href="#d1">Tinklas ir galia</a></li><li><a href="#d2">Atskira linija ir apsaugos</a></li><li><a href="#d3">Vieta</a></li><li><a href="#d4">Kabeliai, kuriuos verta nutiesti iš karto</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Spausdinti</button></aside>
+<aside class="toc"><b>Šiame gide</b><ol><li><a href="#d1">Darbo eiga trumpai</a></li><li><a href="#d2">Tinklas ir galia</a></li><li><a href="#d3">Atskira linija ir apsaugos</a></li><li><a href="#d4">Kabelio skerspjūvis ir įtampos kritimas</a></li><li><a href="#d5">Vieta</a></li><li><a href="#d6">Kabeliai, kuriuos verta nutiesti iš karto</a></li><li><a href="#d7">Įrankiai ir medžiagos</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Spausdinti</button></aside>
 <article class="body">
 <div class="note warn"><b>Dėmesio.</b> Įkrovimo stotelę montuoti ir prijungti gali tik kvalifikuotas elektrikas. Prieš darbus išjunk maitinimą, užblokuok jungiklį ir patikrink, ar nėra įtampos.</div>
-<h2 id="d1">Tinklas ir galia</h2>
+<h2 id="d1">Darbo eiga trumpai</h2>
+<ol>
+<li>Įvertink tinklą, laisvą galią ir vietą.</li>
+<li>Parink automatinį jungiklį, nuotėkio relę ir kabelį pagal stotelės gidą.</li>
+<li>Nutiesk maitinimo ir ryšio kabelius.</li>
+<li>Pritvirtink ir prijunk stotelę.</li>
+<li>Atlik matavimus, įjunk ir sukonfigūruok programėle.</li>
+<li>Išbandyk įkrovimą ir perduok stotelę savininkui.</li>
+</ol>
+<div class="shots"><figure class="sch"><svg viewBox="0 0 380 410" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pavyzdys: trifazė 22 kW stotelė. Tikslius duomenis žiūrėk stotelės gide."><path d="M34 30V320" class="w" stroke="#8a5a2b" stroke-width="6"/><text x="34" y="20" text-anchor="middle" class="t s b">L1</text><path d="M64 30V320" class="w" stroke="#1d1d1f" stroke-width="6"/><text x="64" y="20" text-anchor="middle" class="t s b">L2</text><path d="M94 30V320" class="w" stroke="#8b95a0" stroke-width="6"/><text x="94" y="20" text-anchor="middle" class="t s b">L3</text><path d="M124 30V320" class="w" stroke="#1f6fe5" stroke-width="6"/><text x="124" y="20" text-anchor="middle" class="t s b">N</text><path d="M154 30V320" class="w" stroke="#1fae54" stroke-width="6"/><path d="M154 30V320" class="w" stroke="#f5d90f" stroke-width="6" stroke-dasharray="8 8"/><text x="154" y="20" text-anchor="middle" class="t s b">PE</text><rect x="18" y="60" width="122" height="66" rx="6" class="mod"/><rect x="30" y="82" width="22" height="22" rx="3" fill="#34d4d9"/><text x="64" y="100" text-anchor="start" class="t s">RCD</text><text x="186" y="80" text-anchor="start" class="t c">Nuotėkio relė</text><text x="186" y="100" text-anchor="start" class="t b">A tipas, 40 A, 30 mA</text><rect x="18" y="160" width="92" height="66" rx="6" class="mod"/><rect x="30" y="180" width="66" height="16" rx="3" fill="#001f49"/><text x="186" y="180" text-anchor="start" class="t c">Automatinis jungiklis</text><text x="186" y="200" text-anchor="start" class="t b">C 32 A, 3P</text><rect x="14" y="252" width="160" height="36" rx="10" fill="#24242f"/><text x="186" y="266" text-anchor="start" class="t c">Kabelis</text><text x="186" y="286" text-anchor="start" class="t b">5×6 mm²</text><rect x="14" y="320" width="160" height="76" rx="12" class="dev"/><circle cx="94" cy="362" r="17" class="soc"/><text x="186" y="346" text-anchor="start" class="t c">Stotelė</text><text x="186" y="366" text-anchor="start" class="t b">22 kW stotelė</text></svg><figcaption>Pavyzdys: trifazė 22 kW stotelė. Tikslius duomenis žiūrėk stotelės gide.</figcaption></figure>
+<figure class="sch"><svg viewBox="0 0 380 410" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pavyzdys: vienfazė 7,4 kW stotelė"><path d="M34 30V320" class="w" stroke="#8a5a2b" stroke-width="6"/><text x="34" y="20" text-anchor="middle" class="t s b">L1</text><path d="M64 30V320" class="w" stroke="#1f6fe5" stroke-width="6"/><text x="64" y="20" text-anchor="middle" class="t s b">N</text><path d="M94 30V320" class="w" stroke="#1fae54" stroke-width="6"/><path d="M94 30V320" class="w" stroke="#f5d90f" stroke-width="6" stroke-dasharray="8 8"/><text x="94" y="20" text-anchor="middle" class="t s b">PE</text><rect x="18" y="60" width="62" height="66" rx="6" class="mod"/><rect x="30" y="82" width="22" height="22" rx="3" fill="#34d4d9"/><text x="186" y="80" text-anchor="start" class="t c">Nuotėkio relė</text><text x="186" y="100" text-anchor="start" class="t b">A tipas, 40 A, 30 mA</text><rect x="18" y="160" width="32" height="66" rx="6" class="mod"/><rect x="30" y="180" width="22" height="16" rx="3" fill="#001f49"/><text x="186" y="180" text-anchor="start" class="t c">Automatinis jungiklis</text><text x="186" y="200" text-anchor="start" class="t b">C 32 A, 1P</text><rect x="14" y="252" width="100" height="36" rx="10" fill="#24242f"/><text x="186" y="266" text-anchor="start" class="t c">Kabelis</text><text x="186" y="286" text-anchor="start" class="t b">3×6 mm²</text><rect x="14" y="320" width="100" height="76" rx="12" class="dev"/><circle cx="64" cy="362" r="17" class="soc"/><text x="186" y="346" text-anchor="start" class="t c">Stotelė</text><text x="186" y="366" text-anchor="start" class="t b">7,4 kW stotelė</text></svg><figcaption>Pavyzdys: vienfazė 7,4 kW stotelė</figcaption></figure>
+</div>
+<h2 id="d2">Tinklas ir galia</h2>
 <ul>
 <li>Išsiaiškink įžeminimo sistemą (TN-S, TN-C-S, TT). Kai kurios stotelės kai kurių sistemų nepalaiko – tikrink stotelės gide.</li>
 <li>Pasižiūrėk įvadinio automatinio jungiklio nominalą ir leistinąją naudoti galią.</li>
-<li>Nustatyk, kiek srovės lieka stotelei, kai veikia didžiausi namo įrenginiai. Jei per mažai, reikės mažesnės įkrovimo srovės arba dinaminio galios valdymo (DLM).</li>
+<li>Nustatyk, kiek srovės lieka stotelei, kai veikia didžiausi namo įrenginiai. Jei per mažai, reikės mažesnės įkrovimo srovės arba <a href="dlm-pagrindai.html">dinaminio galios valdymo</a>.</li>
 </ul>
 <div class="tbl"><table><thead><tr><th scope="col">Srovė</th><th scope="col">Viena fazė (230 V)</th><th scope="col">Trys fazės (400 V)</th></tr></thead><tbody>
 <tr><td>6 A</td><td>1,4 kW</td><td>4,1 kW</td></tr>
 <tr><td>10 A</td><td>2,3 kW</td><td>6,9 kW</td></tr>
+<tr><td>13 A</td><td>3 kW</td><td>9 kW</td></tr>
 <tr><td>16 A</td><td>3,7 kW</td><td>11 kW</td></tr>
+<tr><td>20 A</td><td>4,6 kW</td><td>13,8 kW</td></tr>
+<tr><td>25 A</td><td>5,8 kW</td><td>17,3 kW</td></tr>
 <tr><td>32 A</td><td>7,4 kW</td><td>22 kW</td></tr>
 </tbody></table></div>
-<h2 id="d2">Atskira linija ir apsaugos</h2>
-<ul class="chain"><li><b>Įvadas</b>Įvadinis automatas</li><li><b>Automatinis jungiklis</b>Pagal stotelės srovę</li><li><b>Nuotėkio relė (RCD)</b>Pagal gamintoją</li><li><b>Stotelė</b>Atskira linija</li></ul>
+<h2 id="d3">Atskira linija ir apsaugos</h2>
 <ul>
 <li>Kiekvienai stotelei skirk atskirą liniją iš skydelio.</li>
 <li>Automatinio jungiklio nominalas turi atitikti stotelės srovę ir kabelio skerspjūvį.</li>
 <li>Nuotėkio relės tipas priklauso nuo stotelės. Jei stotelė pati aptinka 6 mA nuolatinės srovės nuotėkį, dažniausiai pakanka A tipo 30 mA. Jei gamintojas reikalauja B tipo, rinkis B.</li>
 <li>Viršįtampių apsaugos poreikį vertink pagal objektą ir gamintojo instrukciją.</li>
 </ul>
-<div class="note"><b>Pastaba.</b> Gidų lentelėse surašytos gamintojų rekomendacijos. Galutinį kabelio skerspjūvį ir apsaugas parink pagal projektą, linijos ilgį, klojimo būdą ir galiojančias elektros įrenginių įrengimo taisykles.</div>
-<h2 id="d3">Vieta</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Stotelė</th><th scope="col">Išorinė nuotėkio relė pagal gamintoją</th></tr></thead><tbody>
+<tr><td>ABB Terra AC, Morek, VOOL</td><td>A tipas, 30 mA</td></tr>
+<tr><td>Elinta HomeBox, 3 fazės</td><td>A tipas, 30 mA</td></tr>
+<tr><td>Alfen Eve Single</td><td>A arba B tipas, 30 mA</td></tr>
+<tr><td>TeltoCharge</td><td><b>B tipas</b>, 30 mA</td></tr>
+<tr><td>Easee, NexBlue Edge 2, Tesla, Elinta (1 fazė)</td><td>Apsauga yra viduje. Išorinės poreikį sprendi pagal objektą</td></tr>
+<tr><td>Wallbox Pulsar Max</td><td>Žiūrėk popierinėje instrukcijoje iš dėžės</td></tr>
+</tbody></table></div>
+<h2 id="d4">Kabelio skerspjūvis ir įtampos kritimas</h2>
+<p>Lentelėje – apskaičiuotas įtampos kritimas variniam kabeliui, įkaitusiam iki 70 °C. Kuo ilgesnė linija, tuo storesnio kabelio reikia.</p>
+<div class="tbl"><table><thead><tr><th scope="col">Kabelis ir srovė</th><th scope="col">20 m</th><th scope="col">30 m</th><th scope="col">50 m</th></tr></thead><tbody>
+<tr><td>3×4 mm², 16 A, 1 fazė</td><td>1,6 %</td><td>2,3 %</td><td>3,9 %</td></tr>
+<tr><td>3×6 mm², 32 A, 1 fazė</td><td>2,1 %</td><td>3,1 %</td><td>5,2 %</td></tr>
+<tr><td>3×10 mm², 32 A, 1 fazė</td><td>1,3 %</td><td>1,9 %</td><td>3,1 %</td></tr>
+<tr><td>5×2,5 mm², 16 A, 3 fazės</td><td>1,2 %</td><td>1,9 %</td><td>3,1 %</td></tr>
+<tr><td>5×4 mm², 16 A, 3 fazės</td><td>0,8 %</td><td>1,2 %</td><td>1,9 %</td></tr>
+<tr><td>5×6 mm², 32 A, 3 fazės</td><td>1,0 %</td><td>1,6 %</td><td>2,6 %</td></tr>
+<tr><td>5×10 mm², 32 A, 3 fazės</td><td>0,6 %</td><td>0,9 %</td><td>1,6 %</td></tr>
+</tbody></table></div>
+<div class="note"><b>Pastaba.</b> Tai orientaciniai skaičiai. Galutinį skerspjūvį ir apsaugas parink pagal projektą, klojimo būdą, trumpojo jungimo sroves ir galiojančias elektros įrenginių įrengimo taisykles.</div>
+<h2 id="d5">Vieta</h2>
 <ul>
 <li>Automobilio lizdas turi būti pasiekiamas neįtempus kabelio ir nenutiesus jo per taką.</li>
 <li>Palik laisvą erdvę aplink korpusą, kad stotelė vėsintųsi ir ją būtų galima atidaryti.</li>
+<li>Venk tiesioginės saulės: perkaitusi stotelė pati mažina galią.</li>
 <li>Patikrink Wi-Fi arba mobiliojo ryšio signalą <b>toje vietoje, kur kabės stotelė</b>, o ne šalia maršrutizatoriaus.</li>
 <li>Dauguma stotelių jungiasi tik prie 2,4 GHz Wi-Fi tinklo.</li>
 </ul>
-<h2 id="d4">Kabeliai, kuriuos verta nutiesti iš karto</h2>
+<div class="shots"><figure><img src="../../assets/img/foto/abb-garaze.jpg" alt="Stotelė ant kolonos požeminiame garaže: apsauga nuo smūgių ir aiškiai matomas kabelis" loading="lazy"><figcaption>Stotelė ant kolonos požeminiame garaže: apsauga nuo smūgių ir aiškiai matomas kabelis</figcaption></figure>
+<figure><img src="../../assets/img/foto/abb-stovai.jpg" alt="Stotelės ant stovų lauko aikštelėje" loading="lazy"><figcaption>Stotelės ant stovų lauko aikštelėje</figcaption></figure>
+</div>
+<h2 id="d6">Kabeliai, kuriuos verta nutiesti iš karto</h2>
 <ul>
 <li>Maitinimo kabelis: 3 gyslos vienai fazei, 5 gyslos trims fazėms.</li>
-<li>Ekranuotas vytos poros kabelis (Cat 5e ar geresnis) nuo skydelio iki stotelės. Jo reikia skaitikliui arba valdikliui, net jei DLM bus montuojamas vėliau.</li>
+<li>Ekranuotas vytos poros kabelis (Cat 5e ar geresnis) nuo skydelio iki stotelės. Jo reikia skaitikliui arba valdikliui, net jei galios valdymas bus montuojamas vėliau.</li>
 <li>Atskiras tinklo kabelis, jei Wi-Fi signalas silpnas.</li>
 <li>Silpnų srovių kabelį klok atskirame vamzdyje nuo maitinimo kabelio.</li>
 </ul>
-<div class="src">Parengta pagal gamintojo dokumentaciją. Jei gidas ir gamintojo instrukcija skiriasi, vadovaukis instrukcija, pridėta prie tavo stotelės.</div>
-<div class="next"><a class="btn" href="patikra-ir-perdavimas.html">Kitas gidas: Patikra ir perdavimas klientui</a><a class="btn btn-l" href="index.html">Visi šios stotelės gidai</a></div>
+<h2 id="d7">Įrankiai ir medžiagos</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Darbui</th><th scope="col">Ko reikės</th></tr></thead><tbody>
+<tr><td>Tvirtinimui</td><td>Gręžtuvas, 6, 8 ir 10 mm grąžtai, gulsčiukas, ruletė</td></tr>
+<tr><td>Prijungimui</td><td><b>Dinamometrinis atsuktuvas</b>, izoliacijos nuėmiklis, antgaliai ir jų replės, T20 ir T25 antgaliai</td></tr>
+<tr><td>Matavimams</td><td>Įtampos indikatorius, multimetras, izoliacijos ir nuotėkio relės testeris</td></tr>
+<tr><td>Konfigūravimui</td><td>Telefonas su Bluetooth ir internetu, gamintojo programėlė, montuotojo paskyra</td></tr>
+<tr><td>Patikrai</td><td>Elektromobilis arba įkrovimo stotelių testeris</td></tr>
+</tbody></table></div>
+<div class="src">Parengta pagal gamintojo dokumentaciją. Schemos supaprastintos. Jei gidas ir gamintojo instrukcija skiriasi, vadovaukis instrukcija, pridėta prie tavo stotelės.</div>
+<div class="next"><a class="btn" href="dlm-pagrindai.html">Kitas gidas: Dinaminis galios valdymas: kaip veikia ir kaip prijungti</a><a class="btn btn-l" href="index.html">Visi šios skilties gidai</a></div>
 </article></div></div>
 </main>
 <div class="help wrap" id="pagalba"><div class="help-in">

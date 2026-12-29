@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Internetas ir OCPP | Įkrautas</title>
+<meta name="description" content="Ryšio pasirinkimas, ką atidaryti įmonės ugniasienėje, kas yra OCPP ir kokių duomenų reikia.">
+<link rel="canonical" href="https://ikrautas.github.io/Ikrautas/montuotojui/bendri/internetas-ir-ocpp.html">
+<link rel="alternate" hreflang="lt" href="https://ikrautas.github.io/Ikrautas/montuotojui/bendri/internetas-ir-ocpp.html">
+<link rel="alternate" hreflang="ru" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/bendri/internetas-ir-ocpp.html">
+<meta property="og:title" content="Internetas ir OCPP">
+<meta property="og:description" content="Ryšio pasirinkimas, ką atidaryti įmonės ugniasienėje, kas yra OCPP ir kokių duomenų reikia.">
+<meta property="og:image" content="https://ikrautas.github.io/Ikrautas/assets/img/social.png">
+<meta name="theme-color" content="#001f49">
+<link rel="icon" href="../../assets/img/icon.png">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#turinys">Pereiti prie turinio</a>
+<header class="top"><div class="top-in">
+<a class="logo" href="../../index.html"><img src="../../assets/img/logo.png" alt="Įkrautas" width="300" height="45"></a>
+<nav><a href="../../montuotojui/index.html" aria-current="page">Montuotojui</a><a href="../../naudotojui/index.html">Naudotojui</a><a href="../../daei/index.html">DAEI</a><a href="#pagalba">Kontaktai</a></nav>
+<div class="lang"><a href="../../montuotojui/bendri/internetas-ir-ocpp.html" hreflang="lt" aria-current="true">LT</a><a href="../../ru/montuotojui/bendri/internetas-ir-ocpp.html" hreflang="ru">RU</a></div>
+</div></header>
+<main id="turinys">
+<div class="wrap">
+<div class="head"><div class="crumbs"><a href="../../index.html">Gidai</a> / <a href="../index.html">Montuotojui</a> / Visoms stotelėms</div>
+<h1>Internetas ir OCPP</h1><p class="lead">Ryšio pasirinkimas, ką atidaryti įmonės ugniasienėje, kas yra OCPP ir kokių duomenų reikia.</p></div>
+<div class="guide">
+<aside class="toc"><b>Šiame gide</b><ol><li><a href="#d1">Kurį ryšį rinktis</a></li><li><a href="#d2">Įmonės tinklas</a></li><li><a href="#d3">Kas yra OCPP</a></li><li><a href="#d4">Kokių duomenų reikia</a></li><li><a href="#d5">Dažniausios klaidos</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Spausdinti</button></aside>
+<article class="body">
+<h2 id="d1">Kurį ryšį rinktis</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Ryšys</th><th scope="col">Kada tinka</th><th scope="col">Į ką atkreipti dėmesį</th></tr></thead><tbody>
+<tr><td>Tinklo kabelis (LAN)</td><td>Patikimiausias. Rinkis, jei galima nutiesti</td><td>Atskiras kabelis nuo maršrutizatoriaus, DHCP įjungtas</td></tr>
+<tr><td>Wi-Fi</td><td>Namams, kai signalas prie stotelės geras</td><td>2,4 GHz, pavadinimas ir slaptažodis be klaidų</td></tr>
+<tr><td>4G</td><td>Garažams ir aikštelėms be interneto</td><td>SIM be PIN kodo, teisingas APN, antena už metalinio skydo</td></tr>
+</tbody></table></div>
+<p>Jei namų maršrutizatorius 2,4 ir 5 GHz tinklus rodo vienu vardu ir stotelė nesijungia, nustatymų laikui išjunk 5 GHz arba sukurk atskirą 2,4 GHz tinklą.</p>
+<h2 id="d2">Įmonės tinklas</h2>
+<p>Stotelė pati jungiasi į išorę, todėl įeinančių prievadų atidaryti nereikia. IT skyriui perduok:</p>
+<ul>
+<li>leisti išeinantį ryšį: TCP 443 (HTTPS, WSS), UDP 53 (DNS), UDP 123 (laikas);</li>
+<li>jei OCPP serverio adrese nurodytas kitas prievadas – ir jį;</li>
+<li>netikrinti ir nekeisti TLS sertifikatų (SSL inspection);</li>
+<li>nenaudoti tinklo su prisijungimo puslapiu (captive portal): stotelė jo neužpildys.</li>
+</ul>
+<p>NexBlue stotelėms gamintojas papildomai nurodo TCP 8883 ir ICMP (ping).</p>
+<h2 id="d3">Kas yra OCPP</h2>
+<p>OCPP – bendra kalba, kuria stotelė kalbasi su valdymo sistema. Per ją perduodama įkrauta energija, būsena ir komandos. Šių gidų stotelės naudoja OCPP 1.6 JSON.</p>
+<div class="note warn">Stotelė vienu metu jungiasi prie <b>vieno</b> OCPP serverio. Pakeitus adresą, ankstesnė sistema stotelės nebematys, o gamintojo programėlėje gali nebeveikti dalis funkcijų.</div>
+<h2 id="d4">Kokių duomenų reikia</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Laukas</th><th scope="col">Dar vadinamas</th><th scope="col">Kas tai</th></tr></thead><tbody>
+<tr><td>Serverio adresas</td><td>Server URL, OCPP URL, CSMS URL</td><td>Prasideda <code>ws://</code> arba <code>wss://</code> (šifruotas)</td></tr>
+<tr><td>Stotelės ID</td><td>Charge Point ID, CP Name, Charge Point Identity</td><td>Dažniausiai stotelės serijinis numeris</td></tr>
+<tr><td>Slaptažodis</td><td>Authorization Key, Password</td><td>Tik jei jį davė sistemos valdytojas</td></tr>
+</tbody></table></div>
+<h2 id="d5">Dažniausios klaidos</h2>
+<ul>
+<li>Tarpas adreso pradžioje arba pabaigoje.</li>
+<li>Telefonas pats pakeičia <code>wss</code> į kitą žodį arba pirmą raidę padaro didžiąja.</li>
+<li>Trūksta arba per daug pasvirojo brūkšnio <code>/</code> adreso gale. Vieniems serveriams jo reikia, kitiems ne: įrašyk tiksliai taip, kaip gavai.</li>
+<li>Stotelės ID skiriasi nuo įvesto valdymo sistemoje. Didžiosios ir mažosios raidės svarbios.</li>
+<li>Stotelė neperkrauta po pakeitimo.</li>
+</ul>
+<p>Prijungiant stotelę prie mūsų paskyros, naudokis <a href="../../daei/index.html">DAEI prijungimo gidais</a>.</p>
+<div class="src">Parengta pagal gamintojo dokumentaciją. Schemos supaprastintos. Jei gidas ir gamintojo instrukcija skiriasi, vadovaukis instrukcija, pridėta prie tavo stotelės.</div>
+<div class="next"><a class="btn" href="gedimu-paieska.html">Kitas gidas: Gedimų paieška objekte</a><a class="btn btn-l" href="index.html">Visi šios skilties gidai</a></div>
+</article></div></div>
+</main>
+<div class="help wrap" id="pagalba"><div class="help-in">
+<div><h2>Reikia pagalbos?</h2><p>Skambink <a href="tel:+37061248105">+370 612 48105</a> arba rašyk <a href="mailto:support@ikrautas.lt">support@ikrautas.lt</a>.</p></div>
+<div class="acts"><a class="btn" href="https://wkf.ms/3YCggw3">Pranešti apie gedimą</a><a class="btn btn-w" href="tel:+37061248105">Skambinti</a></div>
+</div></div>
+<footer><div class="wrap"><span>© Įkrautas</span><a href="https://ikrautas.lt/">ikrautas.lt</a><a href="https://ikrautas.lt/parduotuve/">Parduotuvė</a><a href="https://ikrautas.lt/duk/">DUK</a><a href="https://ikrautas.lt/kontaktai/">Kontaktai</a><a href="https://ikrautas.lt/privatumo-politika/">Privatumo politika</a></div></footer>
+</body>
+</html>

@@ -1,5 +1,6 @@
-﻿# Įkrautas gidų generatorius: iš saltinis\*.txt sukuria HTML puslapius.
+﻿# Įkrautas gidų generatorius: iš saltinis\*.txt sukuria HTML puslapius lietuvių ir rusų kalbomis.
 # Paleidimas:  powershell -ExecutionPolicy Bypass -File saltinis\build.ps1
+# Lietuviški šaltiniai: stoteles\*.txt, bendri.txt, daei.txt. Rusiški – tie patys failai aplanke ru\.
 $ErrorActionPreference = 'Stop'
 $src = $PSScriptRoot
 $out = Split-Path $src -Parent
@@ -11,16 +12,16 @@ $base = 'https://ikrautas.github.io/Ikrautas/'
 function Esc([string]$s) { $s.Replace('&', '&amp;').Replace('<', '&lt;').Replace('>', '&gt;').Replace('"', '&quot;') }
 function Inline([string]$s) {
   $s = Esc $s
-  $s = [regex]::Replace($s, '(\d) (kW|kWh|A|V|mA|mm²|mm|cm|m|Nm|val\.|min\.|кВт|А|В|мА|мм²|мм|м|Нм)(?![\w])', ('$1' + [char]0xA0 + '$2'))
+  $s = [regex]::Replace($s, '(\d) (kW|kWh|A|V|mA|mm²|mm|cm|m|Nm|val\.|min\.|кВт·ч|кВт|А|В|мА|мм²|мм|см|м|Нм|ч|мин)(?![\w])', ('$1' + [char]0xA0 + '$2'))
   $s = [regex]::Replace($s, '\(\((\w+)( blink)?\)\)', '<span class="led $1$2"></span>')
   $s = [regex]::Replace($s, '`([^`]+)`', '<code>$1</code>')
   $s = [regex]::Replace($s, '\*\*(.+?)\*\*', '<b>$1</b>')
   [regex]::Replace($s, '\[([^\]]+)\]\(([^)\s]+)\)', '<a href="$2">$1</a>')
 }
-function Slug([int]$i) { "d$i" }
+. (Join-Path $src 'schemos.ps1')
 
 # Paprasto žymėjimo vertimas į HTML
-function Convert-Body([string[]]$lines, [string]$root) {
+function Convert-Body([string[]]$lines, [string]$root, [string]$lang = 'lt') {
   $sb = New-Object Text.StringBuilder
   $toc = New-Object Collections.Generic.List[object]
   $mode = ''; $h = 0; $row = 0
@@ -30,7 +31,7 @@ function Convert-Body([string[]]$lines, [string]$root) {
   foreach ($raw in $lines) {
     $l = $raw.Trim()
     $new = ''
-    if ($l -match '^- ') { $new = 'ul' } elseif ($l -match '^\d+\. ') { $new = 'ol' } elseif ($l -match '^\|') { $new = 'tbl' } elseif ($l -match '^!\[') { $new = 'shots' }
+    if ($l -match '^- ') { $new = 'ul' } elseif ($l -match '^\d+\. ') { $new = 'ol' } elseif ($l -match '^\|') { $new = 'tbl' } elseif ($l -match '^(!\[|\{\{)') { $new = 'shots' }
     if ($new -ne $mode) {
       . $close
       $mode = $new; $row = 0
@@ -47,6 +48,13 @@ function Convert-Body([string[]]$lines, [string]$root) {
         $row++; break
       }
       'shots' {
+        if ($l.StartsWith('{{')) {
+          if ($l -notmatch '^\{\{(.+)\}\}\s*(.*)$') { throw "Netaisyklinga schema: $l" }
+          $cap = $Matches[2]; $pr = @($Matches[1].Split('|') | ForEach-Object { $_.Trim() })
+          $ty, $p1 = $pr[0].Split(" ", 2); $arg = @("$p1") + @($pr | Select-Object -Skip 1)
+          $svg = (Convert-Schema $ty $arg $lang).Replace('@@ALT@@', (Esc $cap))
+          [void]$sb.Append("<figure class=`"sch`">$svg<figcaption>$(Inline $cap)</figcaption></figure>`n"); break
+        }
         $m = [regex]::Match($l, '^!\[([^\]]*)\]\(([^)\s]+)( wide)?\)')
         $cls = if ($m.Groups[3].Success) { ' class="wide"' } else { '' }
         $alt = Esc $m.Groups[1].Value
@@ -88,24 +96,47 @@ function Read-Source([string]$file) {
 
 # Sąsajos tekstai
 $UI = @{
-  lt = @{ html = 'lt'; m = 'Montuotojui'; n = 'Naudotojui'; contact = 'Kontaktai'; home = 'Gidai'; toc = 'Šiame gide'; print = 'Spausdinti'; docs = 'Gamintojo dokumentai'; specs = 'Pagrindiniai duomenys';
-    helpH = 'Reikia pagalbos?'; helpP = 'Skambink <a href="tel:+37061248105">+370 612 48105</a> arba rašyk <a href="mailto:support@ikrautas.lt">support@ikrautas.lt</a>.'; form = 'Pranešti apie gedimą'; call = 'Skambinti'; src = 'Parengta pagal gamintojo dokumentaciją. Jei gidas ir gamintojo instrukcija skiriasi, vadovaukis instrukcija, pridėta prie tavo stotelės.'; next = 'Kitas gidas'; all = 'Visi šios stotelės gidai'; shop = 'Stotelė parduotuvėje'; skip = 'Pereiti prie turinio' }
-  ru = @{ html = 'ru'; m = 'Руководства'; n = ''; contact = 'Контакты'; home = 'Руководства'; toc = 'Содержание'; print = 'Печать'; docs = 'Документы производителя'; specs = 'Основные данные';
-    helpH = 'Нужна помощь?'; helpP = 'Звоните <a href="tel:+37061248105">+370 612 48105</a> или пишите <a href="mailto:support@ikrautas.lt">support@ikrautas.lt</a>.'; form = 'Сообщить о неисправности'; call = 'Позвонить'; src = 'Подготовлено по документации производителя. При расхождениях руководствуйтесь инструкцией, приложенной к вашей станции.'; next = 'Следующее руководство'; all = 'Все руководства для станции'; shop = 'Станция в магазине'; skip = 'Перейти к содержанию' }
+  lt = @{ m = 'Montuotojui'; n = 'Naudotojui'; contact = 'Kontaktai'; home = 'Gidai'; toc = 'Šiame gide'; print = 'Spausdinti'; docs = 'Gamintojo dokumentai'; specs = 'Pagrindiniai duomenys'; docsH = 'Dokumentai ir nuorodos'
+    helpH = 'Reikia pagalbos?'; helpP = 'Skambink <a href="tel:+37061248105">+370 612 48105</a> arba rašyk <a href="mailto:support@ikrautas.lt">support@ikrautas.lt</a>.'; form = 'Pranešti apie gedimą'; call = 'Skambinti'
+    src = 'Parengta pagal gamintojo dokumentaciją. Schemos supaprastintos. Jei gidas ir gamintojo instrukcija skiriasi, vadovaukis instrukcija, pridėta prie tavo stotelės.'; next = 'Kitas gidas'; all = 'Visi šios stotelės gidai'; allg = 'Visi šios skilties gidai'; shop = 'Stotelė ikrautas.lt parduotuvėje'; skip = 'Pereiti prie turinio'
+    fshop = 'Parduotuvė'; fduk = 'DUK'; fpriv = 'Privatumo politika'
+    mH = 'Montuotojo gidai'; mL = 'Pasirink stotelę, kurią montuoji: rasi montavimo, prijungimo, konfigūravimo, galios valdymo ir klaidų gidus.'
+    nH = 'Naudotojo gidai'; nL = 'Pasirink savo stotelę: kaip pradėti ir baigti įkrovimą, ką rodo lemputės ir ką daryti, jei neįkrauna.'
+    q = 'Ieškoti pagal gamintoją ar modelį'; qp = 'Pvz., Easee'; none = 'Tokios stotelės sąraše nėra. Pavadinimas užrašytas lipduke ant stotelės šono arba apačios. Jei modelio neradai, susisiek – padėsime.'
+    gen = 'Tinka visoms stotelėms'; genC = 'Visoms stotelėms'; genT = 'Bendri gidai'; genD = 'Gidai, tinkantys visoms įkrovimo stotelėms.'; gd = 'gidai'
+    dH = 'Pasirašėte DAEI sutartį su mumis?'; dP = 'Pasirink stotelę ir sužinok, kaip ją prijungti prie „Įkrautas“ paskyros, kad būtų skaičiuojama tavo įkrauta energija.'; dC = 'DAEI prijungimas'; dA = 'Jungiama prie Ampra'; dI = 'Pakviesk mus kaip instaliuotoją'; dDev = 'Kaip prijungti stotelę prie mūsų paskyros'; dAll = 'Visi DAEI prijungimo gidai'
+    hH = 'Įkrovimo stotelių gidai'; hP = 'Pasirink, kas esi, tada savo stotelę – ir matysi tik tau skirtas instrukcijas.'; iam = 'Esu montuotojas'; ian = 'Esu naudotojas'
+    imP = 'Montavimas, prijungimas prie tinklo, konfigūravimas, dinaminis galios valdymas, klaidų kodai.'; inP = 'Kaip įkrauti, naudotis programėle ir RFID, ką reiškia lemputės ir ką daryti, jei neveikia.'; pick = 'Rinktis stotelę'; every = 'Visos stotelės'
+    hT = 'Įkrovimo stotelių gidai montuotojams ir naudotojams'; hD = 'Elektromobilių įkrovimo stotelių montavimo, konfigūravimo ir naudojimo gidai lietuvių kalba.' }
+  ru = @{ m = 'Монтажнику'; n = 'Пользователю'; contact = 'Контакты'; home = 'Руководства'; toc = 'Содержание'; print = 'Печать'; docs = 'Документы производителя'; specs = 'Основные данные'; docsH = 'Документы и ссылки'
+    helpH = 'Нужна помощь?'; helpP = 'Звоните <a href="tel:+37061248105">+370 612 48105</a> или пишите <a href="mailto:support@ikrautas.lt">support@ikrautas.lt</a>.'; form = 'Сообщить о неисправности'; call = 'Позвонить'
+    src = 'Подготовлено по документации производителя. Схемы упрощены. При расхождениях руководствуйтесь инструкцией, приложенной к вашей станции.'; next = 'Следующее руководство'; all = 'Все руководства для станции'; allg = 'Все руководства раздела'; shop = 'Станция в магазине ikrautas.lt'; skip = 'Перейти к содержанию'
+    fshop = 'Магазин'; fduk = 'Вопросы (LT)'; fpriv = 'Политика конфиденциальности (LT)'
+    mH = 'Руководства для монтажника'; mL = 'Выберите станцию, которую монтируете: монтаж, подключение, настройка, управление мощностью и коды ошибок.'
+    nH = 'Руководства для пользователя'; nL = 'Выберите свою станцию: как начать и закончить зарядку, что означают индикаторы и что делать, если зарядка не идёт.'
+    q = 'Поиск по производителю или модели'; qp = 'Например, Easee'; none = 'Такой станции в списке нет. Название указано на наклейке сбоку или снизу станции. Если модель не нашлась, свяжитесь с нами – поможем.'
+    gen = 'Подходит для всех станций'; genC = 'Для всех станций'; genT = 'Общие руководства'; genD = 'Руководства, подходящие для всех зарядных станций.'; gd = 'руководства'
+    dH = 'Подписали с нами договор DAEI?'; dP = 'Выберите станцию и узнайте, как подключить её к учётной записи «Įkrautas», чтобы учитывалась заряженная энергия.'; dC = 'Подключение DAEI'; dA = 'Подключается к Ampra'; dI = 'Пригласите нас как установщика'; dDev = 'Как подключить станцию к нашей учётной записи'; dAll = 'Все руководства по подключению DAEI'
+    hH = 'Руководства по зарядным станциям'; hP = 'Выберите, кто вы, затем свою станцию – и увидите только нужные вам инструкции.'; iam = 'Я монтажник'; ian = 'Я пользователь'
+    imP = 'Монтаж, подключение к сети, настройка, динамическое управление мощностью, коды ошибок.'; inP = 'Как заряжать, пользоваться приложением и RFID, что означают индикаторы и что делать при сбое.'; pick = 'Выбрать станцию'; every = 'Все станции'
+    hT = 'Руководства по зарядным станциям для монтажников и пользователей'; hD = 'Монтаж, настройка и использование зарядных станций для электромобилей на русском языке.' }
 }
 
-function Write-Page([string]$path, [string]$title, [string]$desc, [string]$body, [string]$lang = 'lt', [string]$nav = '') {
-  $t = $UI[$lang]
-  $depth = ($path.Split('/').Count - 1)
-  $r = '../' * $depth
-  if ($path -eq '404.html') { $r = '/Ikrautas/' }
+# $path – kelias be kalbos priešdėlio
+function Write-Page([string]$path, [string]$title, [string]$desc, [string]$body, [string]$lang, [string]$nav = '') {
+  $t = $UI[$lang]; $pre = if ($lang -eq 'ru') { 'ru/' } else { '' }
+  $full = "$pre$path"
+  $r = '../' * ($full.Split('/').Count - 1)
+  $is404 = $path -eq '404.html'
+  if ($is404) { $r = '/Ikrautas/' }
+  $clean = { param($x) $x -replace '(^|/)index\.html$', '$1' }
   $cur = { param($x) if ($nav -eq $x) { ' aria-current="page"' } }
-  $links = if ($lang -eq 'lt') { "<a href=`"$($r)montuotojui/index.html`"$(& $cur 'm')>$($t.m)</a><a href=`"$($r)naudotojui/index.html`"$(& $cur 'n')>$($t.n)</a>" } else { "<a href=`"$($r)ru/index.html`" aria-current=`"page`">$($t.m)</a>" }
+  $alt = if ($is404) { 'index.html' } else { $path }
   $lt = if ($lang -eq 'lt') { ' aria-current="true"' }; $ru = if ($lang -eq 'ru') { ' aria-current="true"' }
-  $robots = if ($path -eq '404.html') { '<meta name="robots" content="noindex">' } else { "<link rel=`"canonical`" href=`"$base$($path -replace '(^|/)index\.html$', '$1')`">" }
+  $robots = if ($is404) { '<meta name="robots" content="noindex">' } else { "<link rel=`"canonical`" href=`"$base$(& $clean $full)`">`n<link rel=`"alternate`" hreflang=`"lt`" href=`"$base$(& $clean $path)`">`n<link rel=`"alternate`" hreflang=`"ru`" href=`"$($base)ru/$(& $clean $path)`">" }
   $html = @"
 <!DOCTYPE html>
-<html lang="$($t.html)">
+<html lang="$lang">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -122,9 +153,9 @@ $robots
 <body>
 <a class="skip" href="#turinys">$($t.skip)</a>
 <header class="top"><div class="top-in">
-<a class="logo" href="$($r)$(if ($lang -eq 'ru') { 'ru/' })index.html"><img src="$($r)assets/img/logo.png" alt="Įkrautas" width="300" height="45"></a>
-<nav>$links<a href="#pagalba">$($t.contact)</a></nav>
-<div class="lang"><a href="$($r)index.html" hreflang="lt"$lt>LT</a><a href="$($r)ru/index.html" hreflang="ru"$ru>RU</a></div>
+<a class="logo" href="$r$($pre)index.html"><img src="$($r)assets/img/logo.png" alt="Įkrautas" width="300" height="45"></a>
+<nav><a href="$r$($pre)montuotojui/index.html"$(& $cur 'm')>$($t.m)</a><a href="$r$($pre)naudotojui/index.html"$(& $cur 'n')>$($t.n)</a><a href="$r$($pre)daei/index.html"$(& $cur 'd')>DAEI</a><a href="#pagalba">$($t.contact)</a></nav>
+<div class="lang"><a href="$r$alt" hreflang="lt"$lt>LT</a><a href="$($r)ru/$alt" hreflang="ru"$ru>RU</a></div>
 </div></header>
 <main id="turinys">
 $body
@@ -133,24 +164,24 @@ $body
 <div><h2>$($t.helpH)</h2><p>$($t.helpP)</p></div>
 <div class="acts"><a class="btn" href="https://wkf.ms/3YCggw3">$($t.form)</a><a class="btn btn-w" href="tel:+37061248105">$($t.call)</a></div>
 </div></div>
-<footer><div class="wrap"><span>© Įkrautas</span><a href="https://ikrautas.lt/">ikrautas.lt</a><a href="https://ikrautas.lt/parduotuve/">Parduotuvė</a><a href="https://ikrautas.lt/duk/">DUK</a><a href="https://ikrautas.lt/kontaktai/">$($t.contact)</a><a href="https://ikrautas.lt/privatumo-politika/">Privatumo politika</a></div></footer>
+<footer><div class="wrap"><span>© Įkrautas</span><a href="https://ikrautas.lt/">ikrautas.lt</a><a href="https://ikrautas.lt/parduotuve/">$($t.fshop)</a><a href="https://ikrautas.lt/duk/">$($t.fduk)</a><a href="https://ikrautas.lt/kontaktai/">$($t.contact)</a><a href="https://ikrautas.lt/privatumo-politika/">$($t.fpriv)</a></div></footer>
 </body>
 </html>
 "@
-  $f = Join-Path $out $path
+  $f = Join-Path $out $full
   $dir = Split-Path $f -Parent
   if (-not (Test-Path $dir)) { [void](New-Item -ItemType Directory -Force $dir) }
   [IO.File]::WriteAllText($f, $html.Replace("`r`n", "`n"), $utf8)
   $script:n++
-  if ($path -ne '404.html') { $urls.Add($base + ($path -replace '(^|/)index\.html$', '$1')) }
+  if (-not $is404) { $urls.Add($base + (& $clean $full)) }
 }
 
-function Write-Guide($d, $g, [string]$dir, [string]$lang, $list, [string]$crumbs) {
+function Write-Guide($d, $g, [string]$dir, [string]$lang, $list, [string]$crumbs, [string]$all) {
   $t = $UI[$lang]
-  $root = '../' * $dir.Split('/').Count
-  $b = Convert-Body $g.lines.ToArray() $root
+  $root = '../' * ($dir.Split('/').Count + $(if ($lang -eq 'ru') { 1 } else { 0 }))
+  $b = Convert-Body $g.lines.ToArray() $root $lang
   $toc = ($b.toc | ForEach-Object { "<li><a href=`"#$($_[0])`">$(Esc $_[1])</a></li>" }) -join ''
-  $i = $list.IndexOf($g)
+  $list = @($list); $i = [Array]::IndexOf($list, $g)
   $nx = if ($i -ge 0 -and $i + 1 -lt $list.Count) { "<a class=`"btn`" href=`"$($list[$i+1].file).html`">$($t.next): $(Esc $list[$i+1].title)</a>" }
   $docs = ($d.docs | ForEach-Object { "<a href=`"$(Esc $_[1])`">$(Esc $_[0])</a>" }) -join ' · '
   $body = @"
@@ -161,107 +192,137 @@ function Write-Guide($d, $g, [string]$dir, [string]$lang, $list, [string]$crumbs
 <aside class="toc"><b>$($t.toc)</b><ol>$toc</ol><button class="btn btn-l" type="button" onclick="print()">$($t.print)</button></aside>
 <article class="body">
 $($b.html)<div class="src">$($t.src)$(if ($docs) { "<br>$($t.docs): $docs" })</div>
-<div class="next">$nx<a class="btn btn-l" href="index.html">$($t.all)</a></div>
+<div class="next">$nx<a class="btn btn-l" href="index.html">$all</a></div>
 </article></div></div>
 "@
-  $ttl = if ($g.title -like "*$($d.name)*" -or -not $d.brand) { $g.title } else { "$($d.name): $($g.title)" }
+  $ttl = if (-not $d.brand -or $g.title -like "*$($d.name)*") { $g.title } else { "$($d.name): $($g.title)" }
   Write-Page "$dir/$($g.file).html" $ttl $g.desc $body $lang $g.role
 }
 
 function Guide-List($gs, $prefix = '') { '<ul class="guides">' + (($gs | ForEach-Object { "<li><a href=`"$prefix$($_.file).html`"><h3>$(Esc $_.title)</h3><span>$(Inline $_.desc)</span></a></li>" }) -join "`n") + '</ul>' }
 
-$roles = @{
-  m = @{ dir = 'montuotojui'; h = 'Montuotojo gidai'; lead = 'Pasirink stotelę, kurią montuoji: rasi montavimo, prijungimo, konfigūravimo, galios valdymo ir klaidų gidus.' }
-  n = @{ dir = 'naudotojui'; h = 'Naudotojo gidai'; lead = 'Pasirink savo stotelę: kaip pradėti ir baigti įkrovimą, ką rodo lemputės ir ką daryti, jei neįkrauna.' }
-}
-$devices = Get-ChildItem (Join-Path $src 'stoteles') -Filter *.txt | Sort-Object Name | ForEach-Object { Read-Source $_.FullName }
-$general = Read-Source (Join-Path $src 'bendri.txt')
+$svgM = '<svg viewBox="0 0 24 24" fill="none" stroke="#34d4d9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 1 5-5l-2.4 2.9 2.5 2.5 2.9-2.4a4 4 0 0 1-5.4 5L7.6 19a2.6 2.6 0 0 1-3.7-3.7z" transform="translate(-1 1)"/></svg>'
+$svgN = '<svg viewBox="0 0 24 24" fill="none" stroke="#001f49" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v5M16 2v5M5 7h14v4a7 7 0 0 1-14 0zM12 18v4"/></svg>'
+$shape = @{}
 
-foreach ($r in 'm', 'n') {
-  $R0 = $roles[$r]
-  $other = if ($r -eq 'm') { 'n' } else { 'm' }
-  # stotelių sąrašas
-  $cards = ($devices | ForEach-Object { "<li data-q=`"$(Esc ("$($_.name) $($_.brand) $($_.models) $($_.find)").ToLower())`"><a href=`"$($_.slug)/index.html`"><img src=`"../assets/img/$($_.img)`" alt=`"`" loading=`"lazy`"><h3>$(Esc $_.name)</h3><p>$(Esc $_.models)</p></a></li>" }) -join "`n"
-  $gen = @($general.guides | Where-Object { $_.role -eq $r })
-  $body = @"
-<div class="wrap"><div class="head"><div class="crumbs"><a href="../index.html">Gidai</a> / $($UI.lt[$r])</div>
-<h1>$($R0.h)</h1><p class="lead">$($R0.lead)</p></div>
-<div class="search"><label for="q">Ieškoti pagal gamintoją ar modelį</label><input id="q" type="search" placeholder="Pvz., Easee" autocomplete="off"></div>
+foreach ($lang in 'lt', 'ru') {
+  $t = $UI[$lang]
+  $S0 = if ($lang -eq 'ru') { Join-Path $src 'ru' } else { $src }
+  $img = if ($lang -eq 'ru') { '../' } else { '' }
+  $devices = @(Get-ChildItem (Join-Path $S0 'stoteles') -Filter *.txt | Sort-Object Name | ForEach-Object { Read-Source $_.FullName })
+  $general = Read-Source (Join-Path $S0 'bendri.txt')
+  $daei = Read-Source (Join-Path $S0 'daei.txt')
+
+  # abiejose kalbose turi būti tie patys gidai ir tiek pat skyrių
+  $now = @{}
+  foreach ($x in $devices + $general + $daei) { foreach ($g in $x.guides) { $now["$($x.slug)/$($g.role)/$($g.file)"] = "{0}s{1}v" -f @($g.lines -match '^## ').Count, @($g.lines -match '^(!\[|\{\{)').Count } }
+  if ($lang -eq 'lt') { $shape = $now }
+  else { foreach ($k in @($shape.Keys) + @($now.Keys) | Sort-Object -Unique) { if ($shape[$k] -ne $now[$k]) { "SKIRIASI LT/RU: $k lt=$($shape[$k]) ru=$($now[$k])" } } }
+
+  # DAEI kortelės
+  $dCards = { param($pfx, $root)
+    $o = foreach ($d in $devices) {
+      $how = if ($daei.ampra.Split(' ') -contains $d.slug) { $t.dA } elseif ($daei.kviesti.Split(' ') -contains $d.slug) { $t.dI } else { continue }
+      "<li><a href=`"$pfx$($d.slug).html`"><img src=`"$($root)assets/img/$($d.img)`" alt=`"`" loading=`"lazy`"><h3>$(Esc $d.name)</h3><p>$(Esc $how)</p></a></li>"
+    }
+    "<ul class=`"cards mini`">$($o -join "`n")</ul>"
+  }
+
+  foreach ($r in 'm', 'n') {
+    $dirR = @{ m = 'montuotojui'; n = 'naudotojui' }[$r]
+    $h1 = $t["${r}H"]; $lead = $t["${r}L"]
+    $cards = ($devices | ForEach-Object { "<li data-q=`"$(Esc ("$($_.name) $($_.brand) $($_.models) $($_.find)").ToLower())`"><a href=`"$($_.slug)/index.html`"><img src=`"../$($img)assets/img/$($_.img)`" alt=`"`" loading=`"lazy`"><h3>$(Esc $_.name)</h3><p>$(Esc $_.models)</p></a></li>" }) -join "`n"
+    $gen = @($general.guides | Where-Object { $_.role -eq $r })
+    $body = @"
+<div class="wrap"><div class="head"><div class="crumbs"><a href="../index.html">$($t.home)</a> / $($t[$r])</div>
+<h1>$h1</h1><p class="lead">$lead</p></div>
+<div class="search"><label for="q">$($t.q)</label><input id="q" type="search" placeholder="$($t.qp)" autocomplete="off"></div>
 <ul class="cards" id="cards">
 $cards
 </ul>
-<p class="none" id="none">Tokios stotelės sąraše nėra. Pavadinimas užrašytas lipduke ant stotelės šono arba apačios. Jei modelio neradai, susisiek – padėsime.</p>
-<h2 class="sub">Tinka visoms stotelėms</h2>
+<p class="none" id="none">$($t.none)</p>
+<h2 class="sub">$($t.gen)</h2>
 $(Guide-List $gen 'bendri/')
+<section class="daei"><h2>$($t.dH)</h2><p>$($t.dP)</p>
+$(& $dCards '../daei/' "../$img")
+<a class="btn" href="../daei/index.html">$($t.dAll)</a></section>
 </div>
 <script>
 var q=document.getElementById('q'),li=[].slice.call(document.querySelectorAll('#cards li')),no=document.getElementById('none');
 q.addEventListener('input',function(){var w=q.value.toLowerCase().trim().split(/\s+/),k=0;li.forEach(function(e){var ok=w.every(function(x){return e.dataset.q.indexOf(x)>-1});e.hidden=!ok;if(ok)k++});no.style.display=k?'none':'block'});
 </script>
 "@
-  Write-Page "$($R0.dir)/index.html" $R0.h $R0.lead $body 'lt' $r
+    Write-Page "$dirR/index.html" $h1 $lead $body $lang $r
 
-  $crumb0 = "<a href=`"../../index.html`">Gidai</a> / <a href=`"../index.html`">$($UI.lt[$r])</a>"
-  foreach ($g in $gen) { Write-Guide $general $g "$($R0.dir)/bendri" 'lt' $gen "$crumb0 / Visoms stotelėms" }
-  $body = "<div class=`"wrap`"><div class=`"head`"><div class=`"crumbs`">$crumb0 / Visoms stotelėms</div><h1>Visoms stotelėms</h1></div><div style=`"padding-top:28px`">$(Guide-List $gen)</div></div>"
-  Write-Page "$($R0.dir)/bendri/index.html" "Bendri gidai – $($UI.lt[$r].ToLower())" 'Gidai, tinkantys visoms įkrovimo stotelėms.' $body 'lt' $r
+    $crumb0 = "<a href=`"../../index.html`">$($t.home)</a> / <a href=`"../index.html`">$($t[$r])</a>"
+    foreach ($g in $gen) { Write-Guide $general $g "$dirR/bendri" $lang $gen "$crumb0 / $($t.genC)" $t.allg }
+    $body = "<div class=`"wrap`"><div class=`"head`"><div class=`"crumbs`">$crumb0 / $($t.genC)</div><h1>$($t.genC)</h1></div><div style=`"padding-top:28px`">$(Guide-List $gen)</div></div>"
+    Write-Page "$dirR/bendri/index.html" "$($t.genT) – $($t[$r].ToLower())" $t.genD $body $lang $r
 
-  foreach ($d in $devices) {
-    $gs = @($d.guides | Where-Object { $_.role -eq $r })
-    $dir = "$($R0.dir)/$($d.slug)"
-    foreach ($g in $gs) { Write-Guide $d $g $dir 'lt' $gs "$crumb0 / <a href=`"index.html`">$(Esc $d.name)</a>" }
-    $specs = if ($r -eq 'm') { "<h2 class=`"sub`">Pagrindiniai duomenys</h2><div class=`"tbl`"><table><tbody>" + (($d.specs | ForEach-Object { "<tr><td>$(Inline $_[0])</td><td>$(Inline $_[1])</td></tr>" }) -join '') + '</tbody></table></div>' }
-    $docs = ($d.docs | ForEach-Object { "<li><a href=`"$(Esc $_[1])`">$(Esc $_[0])</a></li>" }) -join ''
-    $shop = if ($d.shop) { "<li><a href=`"https://ikrautas.lt/produktas/$($d.shop)/`">Stotelė ikrautas.lt parduotuvėje</a></li>" }
-    $body = @"
+    foreach ($d in $devices) {
+      $gs = @($d.guides | Where-Object { $_.role -eq $r })
+      $dir = "$dirR/$($d.slug)"
+      foreach ($g in $gs) { Write-Guide $d $g $dir $lang $gs "$crumb0 / <a href=`"index.html`">$(Esc $d.name)</a>" $t.all }
+      $specs = if ($r -eq 'm') { "<h2 class=`"sub`">$($t.specs)</h2><div class=`"tbl`"><table><tbody>" + (($d.specs | ForEach-Object { "<tr><td>$(Inline $_[0])</td><td>$(Inline $_[1])</td></tr>" }) -join '') + '</tbody></table></div>' }
+      $docs = ($d.docs | ForEach-Object { "<li><a href=`"$(Esc $_[1])`">$(Esc $_[0])</a></li>" }) -join ''
+      $shop = if ($d.shop) { "<li><a href=`"https://ikrautas.lt/produktas/$($d.shop)/`">$($t.shop)</a></li>" }
+      $dg = if (@($daei.guides | Where-Object { $_.file -eq $d.slug }).Count) { "<h2 class=`"sub`">$($t.dH)</h2><ul class=`"guides`"><li><a class=`"hl`" href=`"../../daei/$($d.slug).html`"><h3>$($t.dDev)</h3><span>$(Inline (@($daei.guides | Where-Object { $_.file -eq $d.slug })[0].desc))</span></a></li></ul>" }
+      $body = @"
 <div class="wrap"><div class="head"><div class="crumbs">$crumb0 / $(Esc $d.name)</div></div>
-<div class="device"><div class="device-img"><img src="../../assets/img/$($d.img)" alt="$(Esc $d.name)"></div>
+<div class="device"><div class="device-img"><img src="../../$($img)assets/img/$($d.img)" alt="$(Esc $d.name)"></div>
 <div><h1>$(Esc $d.name)</h1><p class="lead">$(Inline $d.intro)</p>
-<div class="tabs"><a href="../../montuotojui/$($d.slug)/index.html"$(if ($r -eq 'm') { ' aria-current="page"' })>Montuotojui</a><a href="../../naudotojui/$($d.slug)/index.html"$(if ($r -eq 'n') { ' aria-current="page"' })>Naudotojui</a></div>
+<div class="tabs"><a href="../../montuotojui/$($d.slug)/index.html"$(if ($r -eq 'm') { ' aria-current="page"' })>$($t.m)</a><a href="../../naudotojui/$($d.slug)/index.html"$(if ($r -eq 'n') { ' aria-current="page"' })>$($t.n)</a></div>
 $(Guide-List $gs)
+$dg
 $specs
-<h2 class="sub">Dokumentai ir nuorodos</h2><ul class="links">$docs$shop</ul>
+<h2 class="sub">$($t.docsH)</h2><ul class="links">$docs$shop</ul>
 </div></div></div>
 "@
-    Write-Page "$dir/index.html" "$($d.name) – gidai $($UI.lt[$r].ToLower())" "$($d.name): $(($gs | ForEach-Object { $_.title.ToLower() }) -join ', ')." $body 'lt' $r
+      Write-Page "$dir/index.html" "$($d.name) – $($t.gd) $($t[$r].ToLower())" "$($d.name): $(($gs | ForEach-Object { $_.title.ToLower() }) -join ', ')." $body $lang $r
+    }
   }
-}
 
-# Pradinis puslapis
-$quick = ($devices | ForEach-Object { "<li><img src=`"assets/img/$($_.img)`" alt=`"`" loading=`"lazy`"><b>$(Esc $_.name)</b><a href=`"montuotojui/$($_.slug)/index.html`">Montuotojui</a><a href=`"naudotojui/$($_.slug)/index.html`">Naudotojui</a></li>" }) -join "`n"
-$body = @"
-<div class="hero"><div class="wrap"><h1>Įkrovimo stotelių gidai</h1><p>Pasirink, kas esi, tada savo stotelę – ir matysi tik tau skirtas instrukcijas.</p></div></div>
+  # DAEI skiltis
+  $crumb0 = "<a href=`"../index.html`">$($t.home)</a> / "
+  $gg = @($daei.guides | Where-Object { $_.role -eq 'g' }); $dd = @($daei.guides | Where-Object { $_.role -eq 'd' })
+  foreach ($g in $gg) { Write-Guide $daei $g 'daei' $lang $gg "$crumb0<a href=`"index.html`">$($t.dC)</a>" $t.dAll }
+  foreach ($g in $dd) {
+    $d = @($devices | Where-Object { $_.slug -eq $g.file })[0]
+    if (-not $d) { throw "DAEI gidas be stotelės: $($g.file)" }
+    Write-Guide @{ name = $d.name; brand = $d.brand; docs = $d.docs } $g 'daei' $lang @($g) "$crumb0<a href=`"index.html`">$($t.dC)</a> / $(Esc $d.name)" $t.dAll
+  }
+  $body = "<div class=`"wrap`"><div class=`"head`"><div class=`"crumbs`">$crumb0$($t.dC)</div><h1>$($t.dH)</h1><p class=`"lead`">$(Inline $daei.intro)</p></div><div style=`"padding-top:32px`">$(& $dCards '' "../$img")</div><p class=`"note`" style=`"margin-top:24px`">$(Inline $daei.kitos)</p><h2 class=`"sub`">$($daei.bendraH)</h2>$(Guide-List $gg)</div>"
+  Write-Page 'daei/index.html' $t.dH $daei.intro $body $lang 'd'
+
+  # Pradinis puslapis
+  $quick = ($devices | ForEach-Object { "<li><img src=`"$($img)assets/img/$($_.img)`" alt=`"`" loading=`"lazy`"><b>$(Esc $_.name)</b><a href=`"montuotojui/$($_.slug)/index.html`">$($t.m)</a><a href=`"naudotojui/$($_.slug)/index.html`">$($t.n)</a></li>" }) -join "`n"
+  $body = @"
+<div class="hero"><div class="wrap"><h1>$($t.hH)</h1><p>$($t.hP)</p></div></div>
 <div class="wrap"><div class="roles">
-<a class="role role-m" href="montuotojui/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="#34d4d9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 1 5-5l-2.4 2.9 2.5 2.5 2.9-2.4a4 4 0 0 1-5.4 5L7.6 19a2.6 2.6 0 0 1-3.7-3.7z" transform="translate(-1 1)"/></svg><h2>Esu montuotojas</h2><p>Montavimas, prijungimas prie tinklo, konfigūravimas, dinaminis galios valdymas, klaidų kodai.</p><span class="btn">Rinktis stotelę</span></a>
-<a class="role role-n" href="naudotojui/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="#001f49" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v5M16 2v5M5 7h14v4a7 7 0 0 1-14 0zM12 18v4"/></svg><h2>Esu naudotojas</h2><p>Kaip įkrauti, naudotis programėle ir RFID, ką reiškia lemputės ir ką daryti, jei neveikia.</p><span class="btn btn-w">Rinktis stotelę</span></a>
-</div></div>
-<section class="block"><div class="wrap"><h2>Visos stotelės</h2><ul class="quick">
+<a class="role role-m" href="montuotojui/index.html">$svgM<h2>$($t.iam)</h2><p>$($t.imP)</p><span class="btn">$($t.pick)</span></a>
+<a class="role role-n" href="naudotojui/index.html">$svgN<h2>$($t.ian)</h2><p>$($t.inP)</p><span class="btn btn-w">$($t.pick)</span></a>
+</div>
+<section class="daei"><h2>$($t.dH)</h2><p>$($t.dP)</p>
+$(& $dCards 'daei/' $img)
+<a class="btn" href="daei/index.html">$($t.dAll)</a></section>
+</div>
+<section class="block"><div class="wrap"><h2>$($t.every)</h2><ul class="quick">
 $quick
 </ul></div></section>
 "@
-Write-Page 'index.html' 'Įkrovimo stotelių gidai montuotojams ir naudotojams' 'Elektromobilių įkrovimo stotelių montavimo, konfigūravimo ir naudojimo gidai lietuvių kalba.' $body
-
-Write-Page '404.html' 'Puslapis nerastas' 'Puslapis nerastas.' '<div class="wrap"><div class="head"><h1>Tokio puslapio nėra</h1><p class="lead">Gidas galėjo būti perkeltas. Pasirink savo stotelę iš naujo.</p><p style="margin-top:28px"><a class="btn" href="/Ikrautas/montuotojui/index.html">Esu montuotojas</a> <a class="btn btn-l" href="/Ikrautas/naudotojui/index.html">Esu naudotojas</a></p></div></div>'
-
-# Rusų kalba
-$ru = Get-ChildItem (Join-Path $src 'ru') -Filter *.txt | Sort-Object Name | ForEach-Object { Read-Source $_.FullName }
-$cards = ($ru | ForEach-Object { "<li><a href=`"$($_.slug)/index.html`"><img src=`"../assets/img/$($_.img)`" alt=`"`"><h3>$(Esc $_.name)</h3><p>$(Esc $_.models)</p></a></li>" }) -join "`n"
-Write-Page 'ru/index.html' 'Руководства по монтажу зарядных станций' 'Монтаж и настройка зарядных станций ABB, Morek и VOOL.' "<div class=`"wrap`"><div class=`"head`"><h1>Руководства для монтажников</h1><p class=`"lead`">Выберите станцию. Руководства для остальных станций и для пользователей пока доступны на литовском языке: <a href=`"../index.html`">перейти</a>.</p></div><ul class=`"cards`" style=`"margin-top:32px`">$cards</ul></div>" 'ru'
-foreach ($d in $ru) {
-  $gs = $d.guides.ToArray()
-  foreach ($g in $gs) { Write-Guide $d $g "ru/$($d.slug)" 'ru' $gs "<a href=`"../index.html`">Руководства</a> / <a href=`"index.html`">$(Esc $d.name)</a>" }
-  $docs = ($d.docs | ForEach-Object { "<li><a href=`"$(Esc $_[1])`">$(Esc $_[0])</a></li>" }) -join ''
-  $body = "<div class=`"wrap`"><div class=`"head`"><div class=`"crumbs`"><a href=`"../index.html`">Руководства</a> / $(Esc $d.name)</div></div><div class=`"device`"><div class=`"device-img`"><img src=`"../../assets/img/$($d.img)`" alt=`"$(Esc $d.name)`"></div><div><h1>$(Esc $d.name)</h1><p class=`"lead`" style=`"margin-bottom:28px`">$(Inline $d.intro)</p>$(Guide-List $gs)<h2 class=`"sub`">Документы производителя</h2><ul class=`"links`">$docs</ul></div></div></div>"
-  Write-Page "ru/$($d.slug)/index.html" "$($d.name) – руководства" "$($d.name): монтаж и настройка." $body 'ru'
+  Write-Page 'index.html' $t.hT $t.hD $body $lang
 }
+
+Write-Page '404.html' 'Puslapis nerastas' 'Puslapis nerastas.' '<div class="wrap"><div class="head"><h1>Tokio puslapio nėra</h1><p class="lead">Gidas galėjo būti perkeltas. Pasirink savo stotelę iš naujo.</p><p style="margin-top:28px"><a class="btn" href="/Ikrautas/montuotojui/index.html">Esu montuotojas</a> <a class="btn btn-l" href="/Ikrautas/naudotojui/index.html">Esu naudotojas</a></p><p class="lead" lang="ru">Такой страницы нет. <a href="/Ikrautas/ru/index.html">Открыть руководства на русском</a></p></div></div>' 'lt'
 
 # Senų adresų nukreipimai
 foreach ($l in [IO.File]::ReadAllLines((Join-Path $src 'nukreipimai.txt'), $utf8)) {
   if ($l -notmatch '^(\S+) > (\S+)$') { continue }
-  $from = $Matches[1]; $to = ('../' * ($from.Split('/').Count - 1)) + $Matches[2]
+  $from = $Matches[1]; $dest = $Matches[2]; $to = ('../' * ($from.Split('/').Count - 1)) + $dest
+  $w = if ($from -like 'ru/*') { @('ru', 'Руководство перемещено', 'открыть') } else { @('lt', 'Gidas perkeltas', 'atidaryti') }
   $f = Join-Path $out $from
   [void](New-Item -ItemType Directory -Force (Split-Path $f -Parent))
-  [IO.File]::WriteAllText($f, "<!DOCTYPE html><html lang=`"lt`"><meta charset=`"utf-8`"><title>Gidas perkeltas</title><link rel=`"canonical`" href=`"$base$($Matches[2])`"><meta http-equiv=`"refresh`" content=`"0;url=$to`"><p>Gidas perkeltas: <a href=`"$to`">atidaryti</a></p></html>`n", $utf8)
+  [IO.File]::WriteAllText($f, "<!DOCTYPE html><html lang=`"$($w[0])`"><meta charset=`"utf-8`"><title>$($w[1])</title><link rel=`"canonical`" href=`"$base$dest`"><meta http-equiv=`"refresh`" content=`"0;url=$to`"><p>$($w[1]): <a href=`"$to`">$($w[2])</a></p></html>`n", $utf8)
 }
 
 $sm = '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + (($urls | ForEach-Object { "<url><loc>$_</loc></url>" }) -join "`n") + '</urlset>'

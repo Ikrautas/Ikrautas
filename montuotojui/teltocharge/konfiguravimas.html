@@ -4,10 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TeltoCharge: Konfigūravimas ir galios valdymas | Įkrautas</title>
-<meta name="description" content="Montuotojo meniu, leidžiama galia iš tinklo, DLB ir skaitiklio prijungimas.">
+<meta name="description" content="Stotelės pridėjimas, montuotojo meniu, leidžiama galia, DLB ir skaitiklio prijungimas.">
 <link rel="canonical" href="https://ikrautas.github.io/Ikrautas/montuotojui/teltocharge/konfiguravimas.html">
+<link rel="alternate" hreflang="lt" href="https://ikrautas.github.io/Ikrautas/montuotojui/teltocharge/konfiguravimas.html">
+<link rel="alternate" hreflang="ru" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/teltocharge/konfiguravimas.html">
 <meta property="og:title" content="TeltoCharge: Konfigūravimas ir galios valdymas">
-<meta property="og:description" content="Montuotojo meniu, leidžiama galia iš tinklo, DLB ir skaitiklio prijungimas.">
+<meta property="og:description" content="Stotelės pridėjimas, montuotojo meniu, leidžiama galia, DLB ir skaitiklio prijungimas.">
 <meta property="og:image" content="https://ikrautas.github.io/Ikrautas/assets/img/social.png">
 <meta name="theme-color" content="#001f49">
 <link rel="icon" href="../../assets/img/icon.png">
@@ -17,40 +19,63 @@
 <a class="skip" href="#turinys">Pereiti prie turinio</a>
 <header class="top"><div class="top-in">
 <a class="logo" href="../../index.html"><img src="../../assets/img/logo.png" alt="Įkrautas" width="300" height="45"></a>
-<nav><a href="../../montuotojui/index.html" aria-current="page">Montuotojui</a><a href="../../naudotojui/index.html">Naudotojui</a><a href="#pagalba">Kontaktai</a></nav>
-<div class="lang"><a href="../../index.html" hreflang="lt" aria-current="true">LT</a><a href="../../ru/index.html" hreflang="ru">RU</a></div>
+<nav><a href="../../montuotojui/index.html" aria-current="page">Montuotojui</a><a href="../../naudotojui/index.html">Naudotojui</a><a href="../../daei/index.html">DAEI</a><a href="#pagalba">Kontaktai</a></nav>
+<div class="lang"><a href="../../montuotojui/teltocharge/konfiguravimas.html" hreflang="lt" aria-current="true">LT</a><a href="../../ru/montuotojui/teltocharge/konfiguravimas.html" hreflang="ru">RU</a></div>
 </div></header>
 <main id="turinys">
 <div class="wrap">
 <div class="head"><div class="crumbs"><a href="../../index.html">Gidai</a> / <a href="../index.html">Montuotojui</a> / <a href="index.html">TeltoCharge</a></div>
-<h1>Konfigūravimas ir galios valdymas</h1><p class="lead">Montuotojo meniu, leidžiama galia iš tinklo, DLB ir skaitiklio prijungimas.</p></div>
+<h1>Konfigūravimas ir galios valdymas</h1><p class="lead">Stotelės pridėjimas, montuotojo meniu, leidžiama galia, DLB ir skaitiklio prijungimas.</p></div>
 <div class="guide">
-<aside class="toc"><b>Šiame gide</b><ol><li><a href="#d1">Stotelės pridėjimas</a></li><li><a href="#d2">Montuotojo meniu</a></li><li><a href="#d3">Dinaminis valdymas (DLB)</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Spausdinti</button></aside>
+<aside class="toc"><b>Šiame gide</b><ol><li><a href="#d1">Stotelės pridėjimas</a></li><li><a href="#d2">Montuotojo meniu</a></li><li><a href="#d3">Visi montuotojo parametrai</a></li><li><a href="#d4">Dinaminis valdymas (DLB)</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Spausdinti</button></aside>
 <article class="body">
 <h2 id="d1">Stotelės pridėjimas</h2>
 <ol>
 <li>Įsidiek programėlę <b>Teltonika Energy</b> ir įjunk Bluetooth.</li>
 <li>Spausk <b>Add new device</b> ir pasirink stotelę.</li>
-<li>Įvesk paskutinius 6 saugos kodo skaitmenis.</li>
+<li>Įvesk paskutinius 6 kodo skaitmenis.</li>
 <li>Įvesk pavadinimą, valiutą ir elektros kainą.</li>
 <li>Pasirink, ar reikės autorizacijos.</li>
 </ol>
 <h2 id="d2">Montuotojo meniu</h2>
+<div class="shots"><figure class="sch"><svg viewBox="0 0 380 344" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Svarbiausi montuotojo nustatymai. Schema, ne tikras ekranas"><rect x="64" y="8" width="252" height="328" rx="26" class="dev"/><rect x="166" y="17" width="48" height="5" rx="2" fill="#cfd9e3"/><text x="190" y="48" text-anchor="middle" class="t b">Installer menu</text><text x="84" y="86" text-anchor="start" class="t s c">Max power from grid</text><rect x="80" y="92" width="220" height="32" rx="6" class="fld"/><text x="90" y="113" text-anchor="start" class="t s">32 A</text><text x="84" y="154" text-anchor="start" class="t">Three phase charging</text><rect x="254" y="138" width="42" height="22" rx="11" fill="#1fae54"/><circle cx="285" cy="149" r="9" fill="#fff"/><text x="84" y="186" text-anchor="start" class="t s c">Phase priority</text><rect x="80" y="192" width="220" height="32" rx="6" class="fld"/><text x="90" y="213" text-anchor="start" class="t s">L1</text><text x="84" y="254" text-anchor="start" class="t">Dynamic load balancing</text><rect x="254" y="238" width="42" height="22" rx="11" fill="#9aa9b8"/><circle cx="265" cy="249" r="9" fill="#fff"/><rect x="96" y="274" width="188" height="36" rx="18" fill="#34d4d9"/><text x="190" y="298" text-anchor="middle" class="t b">Save</text></svg><figcaption>Svarbiausi montuotojo nustatymai. Schema, ne tikras ekranas</figcaption></figure>
+</div>
 <ol>
-<li>Atidaryk montuotojo meniu ir įvesk saugos kodą.</li>
-<li>Nustatyk <b>Max power from grid</b> – didžiausią galią iš tinklo.</li>
-<li>Nustatyk apkrovos balansavimo srovę: 6–32 A. Gamyklinė reikšmė – 10 A.</li>
+<li>Stotelės nustatymuose atidaryk <b>Installer menu</b> ir įvesk visą montuotojo kodą nuo lipduko po priekiniu skydeliu.</li>
+<li>Nustatyk <b>Max power from grid</b>. Be galios valdymo – ne daugiau kaip linijos automatas (16 A – 11 kW, 32 A – 7,4 ir 22 kW stotelei). Su galios valdymu – įvadinio automato nominalas.</li>
+<li>Trifaziame tinkle įjunk <b>Three phase charging</b>. Gamykloje jis <b>išjungtas</b>.</li>
+<li>Pagrindiniame meniu patikrink <b>Load balancing</b>: 6–32 A. Gamyklinė reikšmė – 10 A.</li>
 </ol>
-<div class="note warn">Jei stotelė įkrauna lėtai, pirmiausia patikrink šią reikšmę: gamykloje nustatyta tik 10 A.</div>
-<h2 id="d3">Dinaminis valdymas (DLB)</h2>
+<div class="note warn">Jei stotelė įkrauna lėtai, pirmiausia patikrink šias tris reikšmes: gamykloje nustatyta tik 10 A ir viena fazė.</div>
+<h2 id="d3">Visi montuotojo parametrai</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Parametras</th><th scope="col">Gamyklinė reikšmė</th><th scope="col">Kada keisti</th></tr></thead><tbody>
+<tr><td>Max power from grid</td><td>10 A</td><td>Visada</td></tr>
+<tr><td>Three phase charging</td><td>Išjungta</td><td>Įjungti trifaziame tinkle</td></tr>
+<tr><td>Phase priority</td><td>L1</td><td>Kai įkraunama viena faze, o stotelių kelios – paskirstyk po skirtingas fazes</td></tr>
+<tr><td>Dynamic load balancing</td><td>Išjungta</td><td>Kai yra skaitiklis</td></tr>
+<tr><td>Energy meter type</td><td>–</td><td>1 arba 3 fazių skaitiklis</td></tr>
+<tr><td>Use data from energy meter</td><td>–</td><td>Energijai skaičiuoti iš išorinio skaitiklio. Tada galios valdymas neveikia</td></tr>
+<tr><td>Use preferred phase</td><td>Išjungta</td><td>Tik kartu su galios valdymu</td></tr>
+<tr><td>Supply voltage</td><td>230 V</td><td>Paprastai nekeičiama</td></tr>
+<tr><td>Upper / Lower voltage tolerance</td><td>10 %</td><td>Tik jei tinklo įtampa svyruoja ir tai pagrįsta matavimais</td></tr>
+<tr><td>Use neutral as phase</td><td>Išjungta</td><td>Tinklui be neutralės: L1 jungiama prie N gnybto</td></tr>
+<tr><td>Allow simplified charging sequence</td><td>Išjungta</td><td>Jei senesnis automobilis nepradeda įkrauti</td></tr>
+<tr><td>Charging location is ventilated</td><td>Ne</td><td>Lauke – taip</td></tr>
+<tr><td>Temperature warning</td><td>60 °C</td><td>Pasiekus ribą mažinama galia. Prie 80 °C stotelė sustoja</td></tr>
+<tr><td>Factory default settings</td><td>–</td><td>Atkuria ir montuotojo nustatymus</td></tr>
+</tbody></table></div>
+<p>Atkūrimas skiltyje <b>Device info</b> montuotojo nustatymų netrina.</p>
+<h2 id="d4">Dinaminis valdymas (DLB)</h2>
+<div class="shots"><figure class="sch"><svg viewBox="0 0 380 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Skaitiklis matuoja visą pastatą"><text x="90" y="20" text-anchor="middle" class="t s">Iš tinklo</text><path d="M60 28V330" class="w" stroke="#8a5a2b" stroke-width="5"/><path d="M80 28V330" class="w" stroke="#1d1d1f" stroke-width="5"/><path d="M100 28V330" class="w" stroke="#8b95a0" stroke-width="5"/><path d="M120 28V330" class="w" stroke="#1f6fe5" stroke-width="5"/><rect x="44" y="50" width="70" height="46" rx="6" class="mod"/><rect x="54" y="64" width="50" height="14" rx="3" fill="#001f49"/><text x="190" y="66" text-anchor="start" class="t">Įvadinis automatas</text><path d="M130 140H190" class="sig"/><rect x="44" y="118" width="92" height="46" rx="6" class="mod"/><rect x="56" y="128" width="46" height="18" rx="2" fill="#bfe9c8"/><rect x="190" y="108" width="176" height="60" rx="8" class="dev"/><text x="278" y="134" text-anchor="middle" class="t b">Teltonika palaikomas</text><text x="278" y="152" text-anchor="middle" class="t b">skaitiklis</text><path d="M300 168V262" class="sig"/><text x="290" y="196" text-anchor="end" class="t s">RS485, vyta pora</text><path d="M126 245H262" class="w" stroke="#56708a" stroke-width="5"/><text x="152" y="236" text-anchor="start" class="t s"></text><path d="M60 330v14m-5 -6l5 6l5 -6" stroke="#56708a" stroke-width="2.5" fill="none"/><text x="90" y="366" text-anchor="middle" class="t s">Namo prietaisai</text><path d="M262 245V262" class="w" stroke="#56708a" stroke-width="5"/><rect x="242" y="262" width="78" height="88" rx="12" class="dev"/><circle cx="281" cy="314" r="15" class="soc"/><rect x="269" y="274" width="24" height="5" rx="2" fill="#34d4d9"/><text x="281" y="370" text-anchor="middle" class="t b">TeltoCharge</text></svg><figcaption>Skaitiklis matuoja visą pastatą</figcaption></figure>
+</div>
 <ol>
-<li>Prijunk palaikomą skaitiklį per RS485. Modelių sąrašas yra Teltonika Energy Wiki.</li>
-<li>Programėlėje pasirink skaitiklio modelį ir įjunk DLB.</li>
+<li>Prijunk palaikomą skaitiklį per RS485. Gnybtus junk pagal pavadinimus, nes skaitikliuose jų vietos skiriasi. Modelių sąrašas yra Teltonika Energy Wiki.</li>
+<li>Programėlėje pasirink skaitiklio modelį ir tipą, įjunk <b>Dynamic load balancing</b>.</li>
 <li>Įjunk galingą prietaisą ir patikrink, ar įkrovimo srovė mažėja.</li>
 </ol>
 <p>Su skaitikliu veikia ir saulės energijos režimai: Solar only, ECO, ECO+.</p>
-<div class="src">Parengta pagal gamintojo dokumentaciją. Jei gidas ir gamintojo instrukcija skiriasi, vadovaukis instrukcija, pridėta prie tavo stotelės.<br>Gamintojo dokumentai: <a href="https://wiki.teltonika-energy.com/images/a/ae/TeltoCharge_InstallationManual.pdf">Montavimo instrukcija PDF (EN)</a> · <a href="https://wiki.teltonika-energy.com/view/Installation_process">Teltonika Energy Wiki (EN)</a></div>
-<div class="next"><a class="btn" href="klaidos.html">Kitas gidas: Klaidų reikšmės</a><a class="btn btn-l" href="index.html">Visi šios stotelės gidai</a></div>
+<div class="src">Parengta pagal gamintojo dokumentaciją. Schemos supaprastintos. Jei gidas ir gamintojo instrukcija skiriasi, vadovaukis instrukcija, pridėta prie tavo stotelės.<br>Gamintojo dokumentai: <a href="https://wiki.teltonika-energy.com/images/a/ae/TeltoCharge_InstallationManual.pdf">Montavimo instrukcija PDF (EN)</a> · <a href="https://wiki.teltonika-energy.com/view/Installation_process">Teltonika Energy Wiki (EN)</a> · <a href="https://wiki.teltonika-energy.com/view/Functionalities">Visos funkcijos (EN)</a> · <a href="https://wiki.teltonika-energy.com/view/OCPP_1.6_JSON_guide">OCPP gidas (EN)</a></div>
+<div class="next"><a class="btn" href="rysys-ocpp.html">Kitas gidas: Ryšys ir OCPP</a><a class="btn btn-l" href="index.html">Visi šios stotelės gidai</a></div>
 </article></div></div>
 </main>
 <div class="help wrap" id="pagalba"><div class="help-in">

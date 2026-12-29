@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABB Terra AC: Коды ошибок и индикаторы | Įkrautas</title>
+<meta name="description" content="Индикаторы, коды от 0x0002 до 0x4000 и что проверять.">
+<link rel="canonical" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/abb-terra-ac/klaidos.html">
+<link rel="alternate" hreflang="lt" href="https://ikrautas.github.io/Ikrautas/montuotojui/abb-terra-ac/klaidos.html">
+<link rel="alternate" hreflang="ru" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/abb-terra-ac/klaidos.html">
+<meta property="og:title" content="ABB Terra AC: Коды ошибок и индикаторы">
+<meta property="og:description" content="Индикаторы, коды от 0x0002 до 0x4000 и что проверять.">
+<meta property="og:image" content="https://ikrautas.github.io/Ikrautas/assets/img/social.png">
+<meta name="theme-color" content="#001f49">
+<link rel="icon" href="../../../assets/img/icon.png">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#turinys">Перейти к содержанию</a>
+<header class="top"><div class="top-in">
+<a class="logo" href="../../../ru/index.html"><img src="../../../assets/img/logo.png" alt="Įkrautas" width="300" height="45"></a>
+<nav><a href="../../../ru/montuotojui/index.html" aria-current="page">Монтажнику</a><a href="../../../ru/naudotojui/index.html">Пользователю</a><a href="../../../ru/daei/index.html">DAEI</a><a href="#pagalba">Контакты</a></nav>
+<div class="lang"><a href="../../../montuotojui/abb-terra-ac/klaidos.html" hreflang="lt">LT</a><a href="../../../ru/montuotojui/abb-terra-ac/klaidos.html" hreflang="ru" aria-current="true">RU</a></div>
+</div></header>
+<main id="turinys">
+<div class="wrap">
+<div class="head"><div class="crumbs"><a href="../../index.html">Руководства</a> / <a href="../index.html">Монтажнику</a> / <a href="index.html">ABB Terra AC</a></div>
+<h1>Коды ошибок и индикаторы</h1><p class="lead">Индикаторы, коды от 0x0002 до 0x4000 и что проверять.</p></div>
+<div class="guide">
+<aside class="toc"><b>Содержание</b><ol><li><a href="#d1">Коды ошибок</a></li><li><a href="#d2">Индикаторы</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Печать</button></aside>
+<article class="body">
+<h2 id="d1">Коды ошибок</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Код</th><th scope="col">Значение</th><th scope="col">Что проверять</th></tr></thead><tbody>
+<tr><td>0x0002</td><td>Ток утечки</td><td>Отключите питание, проверьте изоляцию</td></tr>
+<tr><td>0x0004</td><td>Нет PE или перепутаны L и N</td><td>Подключение</td></tr>
+<tr><td>0x0008</td><td>Слишком высокое напряжение</td><td>Сеть, N</td></tr>
+<tr><td>0x0010</td><td>Слишком низкое напряжение</td><td>Сеть, сечение провода</td></tr>
+<tr><td>0x0020, 0x0040</td><td>Слишком большой ток</td><td>Зарядный кабель, автомобиль</td></tr>
+<tr><td>0x0080</td><td>Слишком высокая температура</td><td>Окружение, клеммы</td></tr>
+<tr><td>0x0400</td><td>Неисправность реле</td><td>Сервис</td></tr>
+<tr><td>0x0800</td><td>Внутренняя связь</td><td>Перезагрузите, обновите прошивку</td></tr>
+<tr><td>0x1000</td><td>Неисправность замка</td><td>Розетку и вилку</td></tr>
+<tr><td>0x2000</td><td>Нет фазы</td><td>L1, L2, L3</td></tr>
+<tr><td>0x4000</td><td>Нет связи Modbus</td><td>Провода RS485, 9600 бит/с, адрес</td></tr>
+</tbody></table></div>
+<h2 id="d2">Индикаторы</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Индикатор</th><th scope="col">Горит</th><th scope="col">Мигает</th><th scope="col">Не горит</th></tr></thead><tbody>
+<tr><td>Error</td><td>Ошибка</td><td>–</td><td>Ошибки нет</td></tr>
+<tr><td>Charging</td><td>Завершено</td><td>Заряжает</td><td>Не заряжает</td></tr>
+<tr><td>Cable / EV</td><td>Подключён и подтверждён</td><td>Ждёт подтверждения</td><td>Автомобиля нет</td></tr>
+<tr><td>Network</td><td>Есть интернет</td><td>Подключается</td><td>Нет связи</td></tr>
+<tr><td>Power</td><td>Включена</td><td>Настраивается</td><td>Нет питания</td></tr>
+</tbody></table></div>
+<div class="src">Подготовлено по документации производителя. Схемы упрощены. При расхождениях руководствуйтесь инструкцией, приложенной к вашей станции.<br>Документы производителя: <a href="https://library.e.abb.com/public/fa9fb3e42f284679a03ea4727c88c2e6/DE_Terra%20AC_CEPTB_Installationsanleitung_REV_C.pdf">Инструкция по монтажу PDF (DE)</a> · <a href="https://ikrautas.lt/wp-content/uploads/2024/09/ChargerSync_gidas_LT.pdf">Руководство ChargerSync PDF (LT)</a> · <a href="https://ikrautas.lt/produktas/abb-smart-meter-4-mod/">Счётчик ABB в магазине</a></div>
+<div class="next"><a class="btn btn-l" href="index.html">Все руководства для станции</a></div>
+</article></div></div>
+</main>
+<div class="help wrap" id="pagalba"><div class="help-in">
+<div><h2>Нужна помощь?</h2><p>Звоните <a href="tel:+37061248105">+370 612 48105</a> или пишите <a href="mailto:support@ikrautas.lt">support@ikrautas.lt</a>.</p></div>
+<div class="acts"><a class="btn" href="https://wkf.ms/3YCggw3">Сообщить о неисправности</a><a class="btn btn-w" href="tel:+37061248105">Позвонить</a></div>
+</div></div>
+<footer><div class="wrap"><span>© Įkrautas</span><a href="https://ikrautas.lt/">ikrautas.lt</a><a href="https://ikrautas.lt/parduotuve/">Магазин</a><a href="https://ikrautas.lt/duk/">Вопросы (LT)</a><a href="https://ikrautas.lt/kontaktai/">Контакты</a><a href="https://ikrautas.lt/privatumo-politika/">Политика конфиденциальности (LT)</a></div></footer>
+</body>
+</html>

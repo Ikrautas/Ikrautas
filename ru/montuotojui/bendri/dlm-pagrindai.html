@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Динамическое управление мощностью: как работает и как подключить | Įkrautas</title>
+<meta name="description" content="Счётчик или трансформаторы, место установки, направление стрелки, порядок фаз и линия RS485.">
+<link rel="canonical" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/bendri/dlm-pagrindai.html">
+<link rel="alternate" hreflang="lt" href="https://ikrautas.github.io/Ikrautas/montuotojui/bendri/dlm-pagrindai.html">
+<link rel="alternate" hreflang="ru" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/bendri/dlm-pagrindai.html">
+<meta property="og:title" content="Динамическое управление мощностью: как работает и как подключить">
+<meta property="og:description" content="Счётчик или трансформаторы, место установки, направление стрелки, порядок фаз и линия RS485.">
+<meta property="og:image" content="https://ikrautas.github.io/Ikrautas/assets/img/social.png">
+<meta name="theme-color" content="#001f49">
+<link rel="icon" href="../../../assets/img/icon.png">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#turinys">Перейти к содержанию</a>
+<header class="top"><div class="top-in">
+<a class="logo" href="../../../ru/index.html"><img src="../../../assets/img/logo.png" alt="Įkrautas" width="300" height="45"></a>
+<nav><a href="../../../ru/montuotojui/index.html" aria-current="page">Монтажнику</a><a href="../../../ru/naudotojui/index.html">Пользователю</a><a href="../../../ru/daei/index.html">DAEI</a><a href="#pagalba">Контакты</a></nav>
+<div class="lang"><a href="../../../montuotojui/bendri/dlm-pagrindai.html" hreflang="lt">LT</a><a href="../../../ru/montuotojui/bendri/dlm-pagrindai.html" hreflang="ru" aria-current="true">RU</a></div>
+</div></header>
+<main id="turinys">
+<div class="wrap">
+<div class="head"><div class="crumbs"><a href="../../index.html">Руководства</a> / <a href="../index.html">Монтажнику</a> / Для всех станций</div>
+<h1>Динамическое управление мощностью: как работает и как подключить</h1><p class="lead">Счётчик или трансформаторы, место установки, направление стрелки, порядок фаз и линия RS485.</p></div>
+<div class="guide">
+<aside class="toc"><b>Содержание</b><ol><li><a href="#d1">Зачем это нужно</a></li><li><a href="#d2">Где ставить измерение</a></li><li><a href="#d3">Направление трансформаторов и фазы</a></li><li><a href="#d4">Линия RS485</a></li><li><a href="#d5">Какой предел вводить</a></li><li><a href="#d6">Проверка</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Печать</button></aside>
+<article class="body">
+<h2 id="d1">Зачем это нужно</h2>
+<p>Динамическое управление мощностью (DLM) постоянно измеряет ток здания. Когда в доме включается плита или тепловой насос, станция снижает ток зарядки, чтобы не сработал вводной автомат. Когда приборы выключаются, ток снова растёт.</p>
+<div class="shots"><figure class="sch"><svg viewBox="0 0 380 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Измерение трансформаторами тока: кольца надеваются на провода ввода"><text x="90" y="20" text-anchor="middle" class="t s">Из сети</text><path d="M60 28V330" class="w" stroke="#8a5a2b" stroke-width="5"/><path d="M80 28V330" class="w" stroke="#1d1d1f" stroke-width="5"/><path d="M100 28V330" class="w" stroke="#8b95a0" stroke-width="5"/><path d="M120 28V330" class="w" stroke="#1f6fe5" stroke-width="5"/><rect x="44" y="50" width="70" height="46" rx="6" class="mod"/><rect x="54" y="64" width="50" height="14" rx="3" fill="#001f49"/><text x="190" y="66" text-anchor="start" class="t">Вводной автомат</text><ellipse cx="60" cy="140" rx="9" ry="14" fill="none" stroke="#f07b1a" stroke-width="5"/><path d="M60 160v14m-4 -6l4 6l4 -6" stroke="#f07b1a" stroke-width="2.5" fill="none"/><ellipse cx="80" cy="140" rx="9" ry="14" fill="none" stroke="#f07b1a" stroke-width="5"/><path d="M80 160v14m-4 -6l4 6l4 -6" stroke="#f07b1a" stroke-width="2.5" fill="none"/><ellipse cx="100" cy="140" rx="9" ry="14" fill="none" stroke="#f07b1a" stroke-width="5"/><path d="M100 160v14m-4 -6l4 6l4 -6" stroke="#f07b1a" stroke-width="2.5" fill="none"/><path d="M110 140H190" class="sig"/><rect x="190" y="108" width="176" height="60" rx="8" class="dev"/><text x="278" y="134" text-anchor="middle" class="t b">Контроллер</text><path d="M300 168V262" class="sig"/><text x="290" y="196" text-anchor="end" class="t s">Кабель связи</text><path d="M126 245H262" class="w" stroke="#56708a" stroke-width="5"/><text x="152" y="236" text-anchor="start" class="t s"></text><path d="M60 330v14m-5 -6l5 6l5 -6" stroke="#56708a" stroke-width="2.5" fill="none"/><text x="90" y="366" text-anchor="middle" class="t s">Нагрузки дома</text><path d="M262 245V262" class="w" stroke="#56708a" stroke-width="5"/><rect x="242" y="262" width="78" height="88" rx="12" class="dev"/><circle cx="281" cy="314" r="15" class="soc"/><rect x="269" y="274" width="24" height="5" rx="2" fill="#34d4d9"/><text x="281" y="370" text-anchor="middle" class="t b">Станция</text></svg><figcaption>Измерение трансформаторами тока: кольца надеваются на провода ввода</figcaption></figure>
+<figure class="sch"><svg viewBox="0 0 380 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Измерение счётчиком: весь ток здания проходит через него или через его трансформаторы"><text x="90" y="20" text-anchor="middle" class="t s">Из сети</text><path d="M60 28V330" class="w" stroke="#8a5a2b" stroke-width="5"/><path d="M80 28V330" class="w" stroke="#1d1d1f" stroke-width="5"/><path d="M100 28V330" class="w" stroke="#8b95a0" stroke-width="5"/><path d="M120 28V330" class="w" stroke="#1f6fe5" stroke-width="5"/><rect x="44" y="50" width="70" height="46" rx="6" class="mod"/><rect x="54" y="64" width="50" height="14" rx="3" fill="#001f49"/><text x="190" y="66" text-anchor="start" class="t">Вводной автомат</text><path d="M130 140H190" class="sig"/><rect x="44" y="118" width="92" height="46" rx="6" class="mod"/><rect x="56" y="128" width="46" height="18" rx="2" fill="#bfe9c8"/><rect x="190" y="108" width="176" height="60" rx="8" class="dev"/><text x="278" y="134" text-anchor="middle" class="t b">Счётчик</text><path d="M300 168V262" class="sig"/><text x="290" y="196" text-anchor="end" class="t s">RS485, витая пара</text><path d="M126 245H262" class="w" stroke="#56708a" stroke-width="5"/><text x="152" y="236" text-anchor="start" class="t s"></text><path d="M60 330v14m-5 -6l5 6l5 -6" stroke="#56708a" stroke-width="2.5" fill="none"/><text x="90" y="366" text-anchor="middle" class="t s">Нагрузки дома</text><path d="M262 245V262" class="w" stroke="#56708a" stroke-width="5"/><rect x="242" y="262" width="78" height="88" rx="12" class="dev"/><circle cx="281" cy="314" r="15" class="soc"/><rect x="269" y="274" width="24" height="5" rx="2" fill="#34d4d9"/><text x="281" y="370" text-anchor="middle" class="t b">Станция</text></svg><figcaption>Измерение счётчиком: весь ток здания проходит через него или через его трансформаторы</figcaption></figure>
+</div>
+<h2 id="d2">Где ставить измерение</h2>
+<ul>
+<li>Сразу после вводного автомата, <b>перед</b> всеми остальными автоматами. Измерять нужно всё здание вместе со станцией.</li>
+<li>Если измерять только часть дома, станция не будет знать об остальных приборах, и ввод может отключиться.</li>
+<li>Если есть солнечная электростанция, проверьте в руководстве станции, должен ли счётчик стоять до её подключения.</li>
+</ul>
+<h2 id="d3">Направление трансформаторов и фазы</h2>
+<div class="shots"><figure class="sch"><svg viewBox="0 0 380 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Стрелка на трансформаторе указывает от сети к зданию"><path d="M20 50H360" class="w" stroke="#8a5a2b" stroke-width="9"/><text x="8" y="40" text-anchor="start" class="t b">L1</text><rect x="160" y="35" width="60" height="30" rx="6" fill="#24242f"/><path d="M172 50H206m-8 -6l8 6l-8 6" stroke="#fff" stroke-width="3" fill="none"/><path d="M20 94H360" class="w" stroke="#1d1d1f" stroke-width="9"/><text x="8" y="84" text-anchor="start" class="t b">L2</text><rect x="160" y="79" width="60" height="30" rx="6" fill="#24242f"/><path d="M172 94H206m-8 -6l8 6l-8 6" stroke="#fff" stroke-width="3" fill="none"/><path d="M20 138H360" class="w" stroke="#8b95a0" stroke-width="9"/><text x="8" y="128" text-anchor="start" class="t b">L3</text><rect x="160" y="123" width="60" height="30" rx="6" fill="#24242f"/><path d="M172 138H206m-8 -6l8 6l-8 6" stroke="#fff" stroke-width="3" fill="none"/><text x="20" y="178" text-anchor="start" class="t">← Сеть</text><text x="360" y="178" text-anchor="end" class="t">Здание →</text></svg><figcaption>Стрелка на трансформаторе указывает от сети к зданию</figcaption></figure>
+</div>
+<ol>
+<li>Отключите питание.</li>
+<li><b>Сначала</b> вставьте разъём трансформатора в контроллер, и только потом надевайте кольцо на провод.</li>
+<li>Трансформатор L1 ставьте на L1, L2 – на L2, L3 – на L3.</li>
+<li>Стрелку направьте от сети к зданию (к нагрузке).</li>
+<li>Закройте кольцо до щелчка. Между половинами сердечника не должно быть зазора.</li>
+</ol>
+<div class="note warn">Не отсоединяйте трансформатор от контроллера, пока он надет на провод под током: на открытых клеммах может появиться опасное напряжение.</div>
+<h2 id="d4">Линия RS485</h2>
+<ul>
+<li>Используйте экранированную витую пару. A подключайте к A, B к B. GND – если такая клемма есть у обоих устройств.</li>
+<li>Производители обозначают A и B по-разному. Если связи нет, сначала поменяйте эти два провода местами.</li>
+<li>Соединяйте устройства последовательно, не звездой.</li>
+<li>На концах линии включите резистор 120 Ом, если этого требует производитель.</li>
+<li>Проверьте адрес и скорость счётчика. Чаще всего подходят адрес 1 и 9600 бит/с.</li>
+</ul>
+<h2 id="d5">Какой предел вводить</h2>
+<p>Максимальный ток здания – не больше номинала вводного автомата. Если разрешённая мощность меньше, введите меньшее значение. Например, для трёхфазного ввода 11 кВт это около 16 А.</p>
+<h2 id="d6">Проверка</h2>
+<ol>
+<li>Начните заряжать автомобиль и посмотрите ток в приложении.</li>
+<li>Включите мощный прибор: плиту, чайник, бойлер.</li>
+<li>Проверьте, меняется ли в приложении ток каждой фазы и снизила ли станция зарядку.</li>
+<li>Отсоедините кабель связи и посмотрите, что делает станция без связи. Безопасно, если она останавливается или снижает ток.</li>
+</ol>
+<div class="tbl"><table><thead><tr><th scope="col">Признак</th><th scope="col">Самая частая причина</th></tr></thead><tbody>
+<tr><td>Показывает 0 А</td><td>Не подключён трансформатор или выбрана не та модель счётчика</td></tr>
+<tr><td>Показывает отрицательный ток</td><td>Трансформатор надет наоборот</td></tr>
+<tr><td>Станция снижает ток при нагрузке другой фазы</td><td>Перепутан порядок фаз</td></tr>
+<tr><td>Станция совсем не заряжает</td><td>Приборы уже используют весь разрешённый ток или пропала связь со счётчиком</td></tr>
+</tbody></table></div>
+<div class="src">Подготовлено по документации производителя. Схемы упрощены. При расхождениях руководствуйтесь инструкцией, приложенной к вашей станции.</div>
+<div class="next"><a class="btn" href="internetas-ir-ocpp.html">Следующее руководство: Интернет и OCPP</a><a class="btn btn-l" href="index.html">Все руководства раздела</a></div>
+</article></div></div>
+</main>
+<div class="help wrap" id="pagalba"><div class="help-in">
+<div><h2>Нужна помощь?</h2><p>Звоните <a href="tel:+37061248105">+370 612 48105</a> или пишите <a href="mailto:support@ikrautas.lt">support@ikrautas.lt</a>.</p></div>
+<div class="acts"><a class="btn" href="https://wkf.ms/3YCggw3">Сообщить о неисправности</a><a class="btn btn-w" href="tel:+37061248105">Позвонить</a></div>
+</div></div>
+<footer><div class="wrap"><span>© Įkrautas</span><a href="https://ikrautas.lt/">ikrautas.lt</a><a href="https://ikrautas.lt/parduotuve/">Магазин</a><a href="https://ikrautas.lt/duk/">Вопросы (LT)</a><a href="https://ikrautas.lt/kontaktai/">Контакты</a><a href="https://ikrautas.lt/privatumo-politika/">Политика конфиденциальности (LT)</a></div></footer>
+</body>
+</html>

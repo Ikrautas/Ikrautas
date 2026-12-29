@@ -17,47 +17,91 @@ spec: Montavimo aukštis = 130–140 cm
 doc: Montavimo instrukcija (EN) = https://download.easee.com/m/1a77b7aa5bf8fc3c/original/EN_ChargeUp_InstallationGuide.pdf
 doc: Easee pagalba = https://support.easee.com
 doc: Equalizer parduotuvėje = https://ikrautas.lt/produktas/easee-equalizer-amp/
+doc: Įrengimo planavimas (EN) = https://support.easee.com/hc/en-gb/articles/9076837273745
 
 @guide m montavimas = Montavimas ir prijungimas :: Nugarėlė, gnybtai pagal tinklo tipą, izoliacijos matavimas ir elektronikos modulio įstatymas.
 !! **Dėmesio.** Išjunk maitinimą ir patikrink, kad nėra įtampos. Jungti gali tik kvalifikuotas elektrikas.
 ## Apsaugos ir kabelis
->> Automatinis jungiklis = Iki 40 A, pagal kabelį | Nuotėkio relė = Viduje: A tipas 30 mA + 6 mA DC | Kabelis = 2,5–16 mm² | Stotelė = 6–32 A
-Išorinė nuotėkio relė reikalinga, jei grandinėje yra I klasės dalių (pvz., metalinis stovas) arba kitų vartotojų. Vietinės taisyklės gali reikalauti ir daugiau.
+{{panel 3 | - | Iki 40 A, pagal kabelį | 2,5–16 mm² | Easee Charge Up}} Nuotėkio apsauga yra stotelės viduje: A tipas 30 mA ir 6 mA DC
+Išorinė nuotėkio relė reikalinga, jei grandinėje yra I klasės dalių (pvz., metalinis stovas) arba kitų vartotojų. Vietinės taisyklės gali reikalauti ir daugiau. Trumpojo jungimo srovė prijungimo vietoje – ne didesnė kaip 10 kA.
 ## Tvirtinimas
+{{height 1,3–1,4 m | | c}} Montavimo aukštis nuo žemės
 1. Specialiu įrankiu iš komplekto nuimk priekinį dangtį.
 2. Pastumk Type 2 lizdą aukštyn ir išimk elektronikos modulį (**Chargeberry**).
 3. Pažymėk 4 skyles: atstumai tarp centrų 160×125 mm, aukštis 130–140 cm. Žmonėms su negalia – 80–95 cm.
-4. Pritvirtink nugarėlę. Leistinas nuokrypis nuo vertikalės – 3°.
+4. Pritvirtink nugarėlę. Leistinas nuokrypis nuo vertikalės – 3°. Siena turi dengti visą nugarėlę.
 5. Įstatyk sandarinimo kamštį ir įvesk kabelį. Bent 5 mm išorinės izoliacijos turi likti už laikiklio.
+6. Nenaudojamus įvadus uždaryk aklinais kamščiais.
 ## Prijungimas
+{{term PE N L1 L2 L3 | 12 mm | Priveržti 5 Nm}} TN / TT trifazis tinklas. Tvarką tikrink pagal užrašus nugarėlėje
 Nuimk 12 mm izoliacijos ir priveržk **5 Nm**.
 | Tinklas | Laidai |
 | TN / TT, 1 fazė | PE, N, L1 |
 | TN / TT, 3 fazės | PE, N, L1, L2, L3 |
 | IT, 1 fazė | PE, L1, L2 |
-1. Prijunk laidus ir patrauk kiekvieną.
-2. **Dabar** išmatuok izoliacijos varžą.
+1. Prijunk laidus ir patrauk kiekvieną. Lanksčius laidus užspausk antgaliais.
+2. Laidai neturi eiti per gnybtų varžtus ir modulio lizdus, kitaip Chargeberry neįsistatys.
+3. **Dabar** išmatuok izoliacijos varžą.
 !! Izoliacijos varžą matuok tik tada, kai Chargeberry modulis išimtas. Matavimo įtampa gali jį sugadinti.
 ## Pabaiga
 1. Programėlėje Easee Installer sukurk objektą – žiūrėk [konfigūravimą](konfiguravimas.html).
 2. Įjunk maitinimą.
-3. Nusiklijuok ir išsaugok lipduką su PIN.
+3. Nusiklijuok ir išsaugok lipduką su PIN ir serijiniu numeriu, pvz., skydelyje.
 4. Įspausk Chargeberry, kol spragtels.
 5. Uždėk dangtį, įsuk fiksavimo varžtą (T25) ir uždėk guminį dangtelį.
 
-@guide m konfiguravimas = Konfigūravimas su Installer App :: Objekto sukūrimas, saugiklio riba, kelios stotelės ir perdavimas savininkui.
-## Eiga
-1. Atidaryk programėlę **Easee Installer** ir prisijunk montuotojo paskyra.
-2. Sukurk naują objektą arba pasirink esamą.
-3. Priglausk telefoną prie nugarėlės (NFC) arba junkis per Bluetooth.
-4. Nustatyk linijos automatinio jungiklio nominalą.
-5. Prijunk Wi-Fi. Jei jo nėra, stotelė naudos mobilųjį ryšį.
+@guide m konfiguravimas = Konfigūravimas su Installer App :: Objektas, grandinė, nugarėlės nuskaitymas, kelios stotelės, montuotojo įmonė ir perdavimas savininkui.
+## Ko reikės
+- Programėlės **Easee Installer** ir telefono su NFC arba Bluetooth.
+- Montuotojo paskyros. Ta pati tinka ir portalui [control.easee.com](https://control.easee.com), kuriame funkcijų daugiau.
+- PIN kodo nuo Chargeberry modulio priekio.
+## Naujas objektas
+{{phone Easee Installer | Site = Kliento adresas | Circuit fuse = 32 A | Wi-Fi = Kliento tinklas | Installer = Tavo įmonė | [Add backplate]}} Ką suvesti programėlėje. Schema, ne tikras ekranas
+1. Pasirink **Create new site** ir įvesk adresą. Jei objektas jau yra – **Update existing site**.
+2. Sukurk grandinę (**circuit**) ir įvesk linijos automatinio jungiklio nominalą.
+3. Spausk **Add another backplate** ir priglausk telefoną prie nugarėlės (NFC) arba junkis per Bluetooth.
+4. Įvesk Wi-Fi (2,4 GHz) duomenis. Jei jo nėra, stotelė naudos integruotą mobilųjį ryšį.
+5. Objekto nustatymuose nurodyk montuotojo įmonę. Kitaip perdavęs objektą neteksi prieigos.
 6. Atlik bandomąjį įkrovimą.
-7. Perduok objekto nuosavybę savininkui.
+?? Jei vėliau pakeisi grandinę, automatą ar Wi-Fi, nugarėles reikės nuskaityti iš naujo.
 ## Kelios stotelės
-Vienoje grandinėje be papildomos įrangos gali veikti iki 3 stotelių. Jos pačios pasidalija galią. Fazių seka visose stotelėse turi būti nustatyta teisingai.
-## Equalizer
-Equalizer skaito namo skaitiklį ir sumažina įkrovimo srovę, kai namui reikia daugiau. Montuojamas prie skaitiklio, susiejamas su tuo pačiu objektu programėlėje Easee Installer. Prieš montuodamas pasitikrink, ar skaitiklio modelis palaikomas ir ar aktyvuotas jo prievadas.
+| Modeliai | Stotelių vienoje grandinėje | Didžiausias automatas |
+| Charge Up, Charge Max, Easee One | iki 3 | 40 A |
+| Charge Core, Charge Pro | iki 101 | 80 A |
+- Šių dviejų grupių stotelių vienoje grandinėje maišyti negalima.
+- Pirma sukonfigūruota nugarėlė tampa pagrindine. Jei stotelių daugiau nei dvi, pagrindinę montuok viduryje.
+- Galią stotelės pasidalija pačios, belaidžiu ryšiu, net be interneto.
+- Visose nugarėlėse fazių seka turi būti vienoda.
+## Perdavimas savininkui
+1. Portale atidaryk objektą ir pasirink **Site users → Invite user**.
+2. Įvesk kliento el. paštą arba pasirink kvietimo nuorodą.
+3. Vaidmuo – **Owner**. Spausk **Invite**.
+4. Savininkas kvietimą patvirtina programėlėje Easee. Iki tol nuosavybė neperduota.
+Perdavęs nebebūsi objekto naudotojas, bet įmonė liks jo montuotoja, jei ją nurodei.
+
+@guide m equalizer = Equalizer Amp montavimas :: Galios valdymas su srovės transformatoriais: vieta skydelyje, kryptis, jungtys ir susiejimas programėlėje.
+!! **Dėmesio.** Išjunk maitinimą. Darbą skydelyje gali atlikti tik kvalifikuotas elektrikas.
+## Schema
+{{dlm ct | Equalizer Amp | Easee | | Belaidis ryšys per Wi-Fi}} Equalizer matuoja įvadą, pagrindinė stotelė mažina srovę
+{{ct Tinklas | Pastatas}} Jutiklių rodyklės – į apkrovą
+## Montavimas
+1. Equalizer Amp uždėk ant DIN bėgio. Jei vietos nėra, naudok komplekto laikiklį.
+2. Srovės jutiklius uždėk ant L1, L2 ir L3 prie įvadinio saugiklio, prieš jį arba už jo. Rodyklės – į apkrovą.
+3. L1 jutiklį įkišk į 1 lizdą, L2 – į 2, L3 – į 3.
+4. Prijunk maitinimą. Rekomenduojamas atskiras automatas, ne didesnis kaip 16 A.
+5. RJ12 kabelį iš Equalizer įkišk į **viršutinį** RJ12 lizdą. Apatinis skirtas keliems Equalizer Amp sujungti.
+6. Įjunk maitinimą. Apačioje dešinėje turi mirksėti širdelės formos lemputė.
+## Susiejimas
+1. **Išjunk** Equalizer maitinimą: nuskaitymui jis turi būti be įtampos.
+2. Programėlėje Easee Installer atidaryk objektą ir spausk **Add Equalizer**.
+3. Įvesk **tą patį** Wi-Fi, prie kurio prijungta pagrindinė stotelė.
+4. Spausk **Scan Equalizer** ir priglausk telefoną.
+5. Skaitiklio tipas – **Easee Amp**.
+6. Įjunk Equalizer ir, jei programėlė siūlo, atnaujink programinę įrangą.
+## Patikra
+- Įvadinio saugiklio nominalas objekto nustatymuose teisingas.
+- Įjungus galingą prietaisą, programėlėje kyla tos pačios fazės srovė, o įkrovimo srovė mažėja.
+- Fazių seka stotelėse ir Equalizer sutampa.
 
 @guide m klaidos = Šviesos ir gedimai :: Ką rodo šviesos juosta ir ką tikrinti objekte.
 ## Šviesos juosta

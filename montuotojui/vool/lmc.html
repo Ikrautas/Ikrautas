@@ -4,10 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VOOL: LMC valdiklio montavimas ir nustatymas | Įkrautas</title>
-<meta name="description" content="Dinaminis galios valdymas: transformatoriai, CAN ryšys su stotele, antenos ir objekto parametrai.">
+<meta name="description" content="Dinaminis galios valdymas: transformatoriai, CAN ryšys su stotele, jungimo variantai ir automatinis konfigūravimas.">
 <link rel="canonical" href="https://ikrautas.github.io/Ikrautas/montuotojui/vool/lmc.html">
+<link rel="alternate" hreflang="lt" href="https://ikrautas.github.io/Ikrautas/montuotojui/vool/lmc.html">
+<link rel="alternate" hreflang="ru" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/vool/lmc.html">
 <meta property="og:title" content="VOOL: LMC valdiklio montavimas ir nustatymas">
-<meta property="og:description" content="Dinaminis galios valdymas: transformatoriai, CAN ryšys su stotele, antenos ir objekto parametrai.">
+<meta property="og:description" content="Dinaminis galios valdymas: transformatoriai, CAN ryšys su stotele, jungimo variantai ir automatinis konfigūravimas.">
 <meta property="og:image" content="https://ikrautas.github.io/Ikrautas/assets/img/social.png">
 <meta name="theme-color" content="#001f49">
 <link rel="icon" href="../../assets/img/icon.png">
@@ -17,15 +19,15 @@
 <a class="skip" href="#turinys">Pereiti prie turinio</a>
 <header class="top"><div class="top-in">
 <a class="logo" href="../../index.html"><img src="../../assets/img/logo.png" alt="Įkrautas" width="300" height="45"></a>
-<nav><a href="../../montuotojui/index.html" aria-current="page">Montuotojui</a><a href="../../naudotojui/index.html">Naudotojui</a><a href="#pagalba">Kontaktai</a></nav>
-<div class="lang"><a href="../../index.html" hreflang="lt" aria-current="true">LT</a><a href="../../ru/index.html" hreflang="ru">RU</a></div>
+<nav><a href="../../montuotojui/index.html" aria-current="page">Montuotojui</a><a href="../../naudotojui/index.html">Naudotojui</a><a href="../../daei/index.html">DAEI</a><a href="#pagalba">Kontaktai</a></nav>
+<div class="lang"><a href="../../montuotojui/vool/lmc.html" hreflang="lt" aria-current="true">LT</a><a href="../../ru/montuotojui/vool/lmc.html" hreflang="ru">RU</a></div>
 </div></header>
 <main id="turinys">
 <div class="wrap">
 <div class="head"><div class="crumbs"><a href="../../index.html">Gidai</a> / <a href="../index.html">Montuotojui</a> / <a href="index.html">VOOL</a></div>
-<h1>LMC valdiklio montavimas ir nustatymas</h1><p class="lead">Dinaminis galios valdymas: transformatoriai, CAN ryšys su stotele, antenos ir objekto parametrai.</p></div>
+<h1>LMC valdiklio montavimas ir nustatymas</h1><p class="lead">Dinaminis galios valdymas: transformatoriai, CAN ryšys su stotele, jungimo variantai ir automatinis konfigūravimas.</p></div>
 <div class="guide">
-<aside class="toc"><b>Šiame gide</b><ol><li><a href="#d1">Ko reikės</a></li><li><a href="#d2">Montavimas</a></li><li><a href="#d3">Ryšys su stotele (CAN)</a></li><li><a href="#d4">Skaitiklis per Modbus RTU</a></li><li><a href="#d5">Prisijungimas prie LMC</a></li><li><a href="#d6">Objekto nustatymai</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Spausdinti</button></aside>
+<aside class="toc"><b>Šiame gide</b><ol><li><a href="#d1">Ko reikės</a></li><li><a href="#d2">Montavimas</a></li><li><a href="#d3">Ryšys su stotele (CAN)</a></li><li><a href="#d4">Kurį jungimo variantą rinktis</a></li><li><a href="#d5">Skaitiklis per Modbus</a></li><li><a href="#d6">Prisijungimas prie LMC</a></li><li><a href="#d7">Objekto nustatymai</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Spausdinti</button></aside>
 <article class="body">
 <h2 id="d1">Ko reikės</h2>
 <div class="tbl"><table><thead><tr><th scope="col">Dalis</th><th scope="col">Reikalavimas</th></tr></thead><tbody>
@@ -34,45 +36,61 @@
 <tr><td>Transformatoriai</td><td>50, 100, 250, 600 arba 1000 A (skersmuo 10, 16, 24, 35, 45 mm)</td></tr>
 <tr><td>Ryšio kabelis</td><td>CAT6 iki stotelės</td></tr>
 </tbody></table></div>
+<p>Transformatorių rinkis pagal įvado srovę ir kabelio storį <b>su izoliacija</b>.</p>
 <h2 id="d2">Montavimas</h2>
+<div class="shots"><figure class="sch"><svg viewBox="0 0 380 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LMC matuoja įvadą ir valdo stotelę"><text x="90" y="20" text-anchor="middle" class="t s">Iš tinklo</text><path d="M60 28V330" class="w" stroke="#8a5a2b" stroke-width="5"/><path d="M80 28V330" class="w" stroke="#1d1d1f" stroke-width="5"/><path d="M100 28V330" class="w" stroke="#8b95a0" stroke-width="5"/><path d="M120 28V330" class="w" stroke="#1f6fe5" stroke-width="5"/><rect x="44" y="50" width="70" height="46" rx="6" class="mod"/><rect x="54" y="64" width="50" height="14" rx="3" fill="#001f49"/><text x="190" y="66" text-anchor="start" class="t">Įvadinis automatas</text><ellipse cx="60" cy="140" rx="9" ry="14" fill="none" stroke="#f07b1a" stroke-width="5"/><path d="M60 160v14m-4 -6l4 6l4 -6" stroke="#f07b1a" stroke-width="2.5" fill="none"/><ellipse cx="80" cy="140" rx="9" ry="14" fill="none" stroke="#f07b1a" stroke-width="5"/><path d="M80 160v14m-4 -6l4 6l4 -6" stroke="#f07b1a" stroke-width="2.5" fill="none"/><ellipse cx="100" cy="140" rx="9" ry="14" fill="none" stroke="#f07b1a" stroke-width="5"/><path d="M100 160v14m-4 -6l4 6l4 -6" stroke="#f07b1a" stroke-width="2.5" fill="none"/><path d="M110 140H190" class="sig"/><rect x="190" y="108" width="176" height="60" rx="8" class="dev"/><text x="278" y="134" text-anchor="middle" class="t b">VOOL LMC</text><path d="M300 168V262" class="sig"/><text x="290" y="196" text-anchor="end" class="t s">CAN: CAT6 4 ir 5</text><text x="290" y="214" text-anchor="end" class="t s">laidai</text><path d="M126 245H262" class="w" stroke="#56708a" stroke-width="5"/><text x="152" y="236" text-anchor="start" class="t s"></text><path d="M60 330v14m-5 -6l5 6l5 -6" stroke="#56708a" stroke-width="2.5" fill="none"/><text x="90" y="366" text-anchor="middle" class="t s">Namo prietaisai</text><path d="M262 245V262" class="w" stroke="#56708a" stroke-width="5"/><rect x="242" y="262" width="78" height="88" rx="12" class="dev"/><circle cx="281" cy="314" r="15" class="soc"/><rect x="269" y="274" width="24" height="5" rx="2" fill="#34d4d9"/><text x="281" y="370" text-anchor="middle" class="t b">VOOL</text></svg><figcaption>LMC matuoja įvadą ir valdo stotelę</figcaption></figure>
+<figure class="sch"><svg viewBox="0 0 380 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Transformatorių kryptis"><path d="M20 50H360" class="w" stroke="#8a5a2b" stroke-width="9"/><text x="8" y="40" text-anchor="start" class="t b">L1</text><rect x="160" y="35" width="60" height="30" rx="6" fill="#24242f"/><path d="M172 50H206m-8 -6l8 6l-8 6" stroke="#fff" stroke-width="3" fill="none"/><path d="M20 94H360" class="w" stroke="#1d1d1f" stroke-width="9"/><text x="8" y="84" text-anchor="start" class="t b">L2</text><rect x="160" y="79" width="60" height="30" rx="6" fill="#24242f"/><path d="M172 94H206m-8 -6l8 6l-8 6" stroke="#fff" stroke-width="3" fill="none"/><path d="M20 138H360" class="w" stroke="#8b95a0" stroke-width="9"/><text x="8" y="128" text-anchor="start" class="t b">L3</text><rect x="160" y="123" width="60" height="30" rx="6" fill="#24242f"/><path d="M172 138H206m-8 -6l8 6l-8 6" stroke="#fff" stroke-width="3" fill="none"/><text x="20" y="178" text-anchor="start" class="t">← Tinklas</text><text x="360" y="178" text-anchor="end" class="t">Pastatas →</text></svg><figcaption>Transformatorių kryptis</figcaption></figure>
+</div>
 <ol>
 <li>Išjunk maitinimą ir uždėk LMC ant DIN bėgio.</li>
-<li>Prijunk L1, L2, L3, N per 6 A automatinį jungiklį.</li>
+<li>Prijunk L1, L2, L3, N ir PE per 6 A automatinį jungiklį.</li>
 <li><b>Pirma</b> įjunk transformatorių jungtį į LMC, <b>tik tada</b> dėk juos ant laidų.</li>
 <li>Transformatorius uždėk ant įvado L1, L2, L3. Rodyklė turi rodyti nuo tinklo į pastatą.</li>
 <li>Antenas iškelk už metalinio skydo, statyk vertikaliai, tarp jų palik bent 20 cm.</li>
 </ol>
 <div class="note warn">Niekada neatjunk transformatoriaus nuo LMC, kol jis uždėtas ant laido, kuriuo teka srovė.</div>
 <h2 id="d3">Ryšys su stotele (CAN)</h2>
+<div class="shots"><figure class="sch"><svg viewBox="0 0 380 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kelios stotelės jungiamos viena po kitos"><rect x="8" y="50" width="78" height="70" rx="8" class="mod"/><text x="47" y="82" text-anchor="middle" class="t b">LMC</text><path d="M86 100C96 160 132 160 132 128" class="sig"/><rect x="112" y="44" width="60" height="84" rx="12" class="dev"/><circle cx="142" cy="94" r="15" class="soc"/><rect x="130" y="56" width="24" height="5" rx="2" fill="#34d4d9"/><text x="142" y="34" text-anchor="middle" class="t b">1</text><path d="M152 100C162 160 220 160 220 128" class="sig"/><rect x="200" y="44" width="60" height="84" rx="12" class="dev"/><circle cx="230" cy="94" r="15" class="soc"/><rect x="218" y="56" width="24" height="5" rx="2" fill="#34d4d9"/><text x="230" y="34" text-anchor="middle" class="t b">2</text><path d="M240 100C250 160 308 160 308 128" class="sig"/><rect x="288" y="44" width="60" height="84" rx="12" class="dev"/><circle cx="318" cy="94" r="15" class="soc"/><rect x="306" y="56" width="24" height="5" rx="2" fill="#34d4d9"/><text x="318" y="34" text-anchor="middle" class="t b">3</text><path d="M336 128V176" class="sig"/><rect x="314" y="176" width="44" height="16" class="mod"/><text x="372" y="212" text-anchor="end" class="t b">Pabaigos rezistorius</text><text x="100" y="190" text-anchor="middle" class="t">CAN, CAT6 4 ir 5 laidai</text></svg><figcaption>Kelios stotelės jungiamos viena po kitos</figcaption></figure>
+</div>
 <ol>
 <li>Naudok CAT6 kabelio 4 ir 5 laidus.</li>
 <li>Kelias stoteles junk nuosekliai.</li>
 <li>Paskutinėje stotelėje įjunk linijos pabaigos rezistorių.</li>
 </ol>
-<div class="note">Rekomenduojama schema: stotelės su LMC jungiasi per CAN, o prie interneto – tik LMC. Tada stotelės nustatymuose OCPP šaltinis yra „LMC“.</div>
-<h2 id="d4">Skaitiklis per Modbus RTU</h2>
+<h2 id="d4">Kurį jungimo variantą rinktis</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Variantas</th><th scope="col">Kada tinka</th></tr></thead><tbody>
+<tr><td>Stotelės su LMC per CAN, prie interneto tik LMC</td><td><b>Rekomenduojama.</b> Stotelėms atskiro interneto nereikia</td></tr>
+<tr><td>LMC su LTE, stotelės per CAN</td><td>Garažai, naujos statybos, vietos be tinklo</td></tr>
+<tr><td>Stotelės ir LMC tame pačiame tinkle kabeliais</td><td>Kai CAN nutiesti negalima</td></tr>
+<tr><td>Stotelės ir LMC tame pačiame Wi-Fi</td><td>Tik jei signalas labai geras</td></tr>
+<tr><td>Per CAN, bet stotelės pačios prisijungusios per Wi-Fi ar 4G</td><td>Automatinis konfigūravimas neveikia, viską nustatai ranka</td></tr>
+</tbody></table></div>
+<p>Rekomenduojamame variante stotelės nustatymuose OCPP šaltinis yra „LMC“. Stotelė, praradusi ryšį su LMC, galios valdyme nebedalyvauja.</p>
+<h2 id="d5">Skaitiklis per Modbus</h2>
+<p>Vietoj transformatorių galima naudoti esamą skaitiklį su Modbus RTU arba Modbus TCP (tame pačiame tinkle). Suderinamumą pasitikrink su VOOL.</p>
 <div class="tbl"><table><thead><tr><th scope="col">Kontaktas</th><th scope="col">Paskirtis</th></tr></thead><tbody>
 <tr><td>1</td><td>B</td></tr>
 <tr><td>2</td><td>A</td></tr>
 <tr><td>3, 4</td><td>GND</td></tr>
 <tr><td>5</td><td>DI1</td></tr>
 </tbody></table></div>
-<h2 id="d5">Prisijungimas prie LMC</h2>
+<h2 id="d6">Prisijungimas prie LMC</h2>
 <ul>
-<li><b>Pagaminti nuo 2025 m. rugpjūčio:</b> laikyk Bluetooth mygtuką bent 1 sekundę ir junkis programėle.</li>
-<li><b>Senesni:</b> junkis prie Wi-Fi „LMC ID…“ su slaptažodžiu <code>Vool1234</code> ir atidaryk <code>http://172.20.0.10</code>.</li>
+<li><b>Pagaminti po 2025 m. rugpjūčio:</b> laikyk Bluetooth mygtuką bent 1 sekundę, kol ryšio lemputė taps mėlyna, ir junkis programėle.</li>
+<li><b>Senesni:</b> junkis prie Wi-Fi „LMC ID…“ su slaptažodžiu <code>Vool1234</code> ir atidaryk <code>http://172.20.0.10</code> (ne https).</li>
 </ul>
 <p>Interneto pirmumas: Ethernet, tada Wi-Fi, tada LTE.</p>
-<h2 id="d6">Objekto nustatymai</h2>
+<h2 id="d7">Objekto nustatymai</h2>
 <ol>
 <li>Portale pridėk LMC pagal serijinį numerį ir PIN.</li>
 <li>Įvesk įvadinio saugiklio nominalą (<b>main fuse</b>).</li>
 <li>Pasirink transformatorių komplektą.</li>
-<li>Perkrauk LMC.</li>
+<li>Kiekvienai stotelei priskirk LMC grupę.</li>
+<li>Perkrauk LMC ir paleisk automatinį konfigūravimą (<b>autoconfiguration</b>).</li>
 <li>Įjunk galingą prietaisą ir patikrink, ar portale matai teisingas sroves visose fazėse.</li>
 </ol>
 <p>Galios valdymas veikia ir be interneto.</p>
-<div class="src">Parengta pagal gamintojo dokumentaciją. Jei gidas ir gamintojo instrukcija skiriasi, vadovaukis instrukcija, pridėta prie tavo stotelės.<br>Gamintojo dokumentai: <a href="https://support.vool.com/en/articles/8259989-installation-guide-vool-charger">VOOL stotelės montavimas (EN)</a> · <a href="https://vairema.lt/wp-content/uploads/vool-charger_installation_manual-web-eng-apr24.pdf">Montavimo instrukcija PDF (EN)</a> · <a href="https://support.vool.com/en/articles/8304769-vool-lmc-installation-guide">LMC montavimas (EN)</a> · <a href="https://ikrautas.lt/produktas/vool-lmc-basic-dinaminis-valdiklis/">LMC valdiklis parduotuvėje</a></div>
+<div class="src">Parengta pagal gamintojo dokumentaciją. Schemos supaprastintos. Jei gidas ir gamintojo instrukcija skiriasi, vadovaukis instrukcija, pridėta prie tavo stotelės.<br>Gamintojo dokumentai: <a href="https://support.vool.com/en/articles/8259989-installation-guide-vool-charger">VOOL stotelės montavimas (EN)</a> · <a href="https://vairema.lt/wp-content/uploads/vool-charger_installation_manual-web-eng-apr24.pdf">Montavimo instrukcija PDF (EN)</a> · <a href="https://support.vool.com/en/articles/8304769-vool-lmc-installation-guide">LMC montavimas (EN)</a> · <a href="https://ikrautas.lt/produktas/vool-lmc-basic-dinaminis-valdiklis/">LMC valdiklis parduotuvėje</a> · <a href="https://support.vool.com/en/articles/11374455-vool-user-roles-and-permissions">Vaidmenys ir teisės (EN)</a></div>
 <div class="next"><a class="btn" href="klaidos.html">Kitas gidas: Klaidų kodai ir indikatoriai</a><a class="btn btn-l" href="index.html">Visi šios stotelės gidai</a></div>
 </article></div></div>
 </main>

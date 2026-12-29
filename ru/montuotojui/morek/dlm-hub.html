@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morek EV: Монтаж и настройка DLM Hub | Įkrautas</title>
+<meta name="description" content="Управление мощностью нескольких станций: клеммы, линия RS485, трансформаторы и параметры.">
+<link rel="canonical" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/morek/dlm-hub.html">
+<link rel="alternate" hreflang="lt" href="https://ikrautas.github.io/Ikrautas/montuotojui/morek/dlm-hub.html">
+<link rel="alternate" hreflang="ru" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/morek/dlm-hub.html">
+<meta property="og:title" content="Morek EV: Монтаж и настройка DLM Hub">
+<meta property="og:description" content="Управление мощностью нескольких станций: клеммы, линия RS485, трансформаторы и параметры.">
+<meta property="og:image" content="https://ikrautas.github.io/Ikrautas/assets/img/social.png">
+<meta name="theme-color" content="#001f49">
+<link rel="icon" href="../../../assets/img/icon.png">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#turinys">Перейти к содержанию</a>
+<header class="top"><div class="top-in">
+<a class="logo" href="../../../ru/index.html"><img src="../../../assets/img/logo.png" alt="Įkrautas" width="300" height="45"></a>
+<nav><a href="../../../ru/montuotojui/index.html" aria-current="page">Монтажнику</a><a href="../../../ru/naudotojui/index.html">Пользователю</a><a href="../../../ru/daei/index.html">DAEI</a><a href="#pagalba">Контакты</a></nav>
+<div class="lang"><a href="../../../montuotojui/morek/dlm-hub.html" hreflang="lt">LT</a><a href="../../../ru/montuotojui/morek/dlm-hub.html" hreflang="ru" aria-current="true">RU</a></div>
+</div></header>
+<main id="turinys">
+<div class="wrap">
+<div class="head"><div class="crumbs"><a href="../../index.html">Руководства</a> / <a href="../index.html">Монтажнику</a> / <a href="index.html">Morek EV</a></div>
+<h1>Монтаж и настройка DLM Hub</h1><p class="lead">Управление мощностью нескольких станций: клеммы, линия RS485, трансформаторы и параметры.</p></div>
+<div class="guide">
+<aside class="toc"><b>Содержание</b><ol><li><a href="#d1">Когда нужен</a></li><li><a href="#d2">Клеммы</a></li><li><a href="#d3">Монтаж</a></li><li><a href="#d4">Настройки Hub</a></li><li><a href="#d5">Настройки станций</a></li><li><a href="#d6">Индикаторы</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Печать</button></aside>
+<article class="body">
+<h2 id="d1">Когда нужен</h2>
+<p>Hub нужен, когда на одной линии работает несколько станций (до 100) и они должны делить мощность здания. Для одной станции достаточно трансформаторов тока или счётчика.</p>
+<div class="tbl"><table><thead><tr><th scope="col">Свойство</th><th scope="col">Значение</th></tr></thead><tbody>
+<tr><td>Питание</td><td>100–277 В</td></tr>
+<tr><td>Измеряемый ток</td><td>0–300 А</td></tr>
+<tr><td>Связь</td><td>RS485, витая пара, до 200 м</td></tr>
+<tr><td>Конец линии</td><td>Резистор 120 Ом у последней станции</td></tr>
+</tbody></table></div>
+<h2 id="d2">Клеммы</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Клемма</th><th scope="col">Назначение</th></tr></thead><tbody>
+<tr><td>1, 2, 3</td><td>RS485 станций: B, A, PG</td></tr>
+<tr><td>4, 5, 6</td><td>RS485 счётчика: B, A, PG</td></tr>
+<tr><td>7, 8, 9</td><td>Питание: PE, N, L</td></tr>
+<tr><td>10–18</td><td>Трансформаторы тока (PV, L3, L2, L1)</td></tr>
+</tbody></table></div>
+<div class="shots"><figure class="wide"><img src="../../../assets/img/morek/m6.png" alt="Последовательное соединение Hub и станций; у последней станции – 120 Ом" loading="lazy"><figcaption>Последовательное соединение Hub и станций; у последней станции – 120 Ом</figcaption></figure>
+</div>
+<h2 id="d3">Монтаж</h2>
+<ol>
+<li>Отключите питание и установите Hub на DIN-рейку.</li>
+<li>Трансформаторы наденьте на ввод здания L1, L2, L3.</li>
+<li>Кабель RS485 ведите от Hub к первой станции, от неё ко второй и так далее. Звездой не соединяйте.</li>
+<li>У последней станции между A и B включите резистор 120 Ом.</li>
+<li>Подключите питание Hub и включите.</li>
+</ol>
+<h2 id="d4">Настройки Hub</h2>
+<ol>
+<li>Выберите число фаз.</li>
+<li>Установите максимальный ток сети (max grid current).</li>
+<li>Выберите способ измерения: CT и коэффициент или METER и скорость счётчика.</li>
+</ol>
+<h2 id="d5">Настройки станций</h2>
+<ol>
+<li>В каждой станции включите <b>DLB Mode</b>.</li>
+<li>Установите <b>Phase Rotation</b> по тому, как фазы подключены на самом деле.</li>
+</ol>
+<div class="tbl"><table><thead><tr><th scope="col">Станция подключена к</th><th scope="col">Phase Rotation</th></tr></thead><tbody>
+<tr><td>Трём фазам</td><td>RST (или по фактическому порядку)</td></tr>
+<tr><td>Одной фазе L1</td><td>RST или RTS</td></tr>
+<tr><td>Одной фазе L2</td><td>SRT или STR</td></tr>
+<tr><td>Одной фазе L3</td><td>TRS или TSR</td></tr>
+</tbody></table></div>
+<h2 id="d6">Индикаторы</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Индикатор</th><th scope="col">Значение</th></tr></thead><tbody>
+<tr><td><span class="led green"></span> Зелёный</td><td>Есть питание</td></tr>
+<tr><td><span class="led blue"></span> Синий</td><td>Идёт обмен данными</td></tr>
+<tr><td><span class="led red"></span> Красный</td><td>Неисправность</td></tr>
+</tbody></table></div>
+<p>При потере связи с Hub станция через 1 минуту показывает ошибку 13 и подаёт три сигнала.</p>
+<div class="src">Подготовлено по документации производителя. Схемы упрощены. При расхождениях руководствуйтесь инструкцией, приложенной к вашей станции.<br>Документы производителя: <a href="https://wiki.morek.eu/en/support/solutions/204000006630">База знаний Morek (EN)</a> · <a href="https://wiki.morek.eu/lt/support/solutions/articles/204000001213">Инструкция по монтажу (LT)</a> · <a href="https://wiki.morek.eu/lt/support/solutions/articles/204000001210">Список ошибок (LT)</a></div>
+<div class="next"><a class="btn" href="4g-modulis.html">Следующее руководство: Установка модуля 4G</a><a class="btn btn-l" href="index.html">Все руководства для станции</a></div>
+</article></div></div>
+</main>
+<div class="help wrap" id="pagalba"><div class="help-in">
+<div><h2>Нужна помощь?</h2><p>Звоните <a href="tel:+37061248105">+370 612 48105</a> или пишите <a href="mailto:support@ikrautas.lt">support@ikrautas.lt</a>.</p></div>
+<div class="acts"><a class="btn" href="https://wkf.ms/3YCggw3">Сообщить о неисправности</a><a class="btn btn-w" href="tel:+37061248105">Позвонить</a></div>
+</div></div>
+<footer><div class="wrap"><span>© Įkrautas</span><a href="https://ikrautas.lt/">ikrautas.lt</a><a href="https://ikrautas.lt/parduotuve/">Магазин</a><a href="https://ikrautas.lt/duk/">Вопросы (LT)</a><a href="https://ikrautas.lt/kontaktai/">Контакты</a><a href="https://ikrautas.lt/privatumo-politika/">Политика конфиденциальности (LT)</a></div></footer>
+</body>
+</html>

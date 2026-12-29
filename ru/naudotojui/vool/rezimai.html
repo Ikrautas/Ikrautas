@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VOOL: Режимы зарядки в приложении | Įkrautas</title>
+<meta name="description" content="Зарядить сейчас, по расписанию, в самые дешёвые часы или солнечной энергией.">
+<link rel="canonical" href="https://ikrautas.github.io/Ikrautas/ru/naudotojui/vool/rezimai.html">
+<link rel="alternate" hreflang="lt" href="https://ikrautas.github.io/Ikrautas/naudotojui/vool/rezimai.html">
+<link rel="alternate" hreflang="ru" href="https://ikrautas.github.io/Ikrautas/ru/naudotojui/vool/rezimai.html">
+<meta property="og:title" content="VOOL: Режимы зарядки в приложении">
+<meta property="og:description" content="Зарядить сейчас, по расписанию, в самые дешёвые часы или солнечной энергией.">
+<meta property="og:image" content="https://ikrautas.github.io/Ikrautas/assets/img/social.png">
+<meta name="theme-color" content="#001f49">
+<link rel="icon" href="../../../assets/img/icon.png">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#turinys">Перейти к содержанию</a>
+<header class="top"><div class="top-in">
+<a class="logo" href="../../../ru/index.html"><img src="../../../assets/img/logo.png" alt="Įkrautas" width="300" height="45"></a>
+<nav><a href="../../../ru/montuotojui/index.html">Монтажнику</a><a href="../../../ru/naudotojui/index.html" aria-current="page">Пользователю</a><a href="../../../ru/daei/index.html">DAEI</a><a href="#pagalba">Контакты</a></nav>
+<div class="lang"><a href="../../../naudotojui/vool/rezimai.html" hreflang="lt">LT</a><a href="../../../ru/naudotojui/vool/rezimai.html" hreflang="ru" aria-current="true">RU</a></div>
+</div></header>
+<main id="turinys">
+<div class="wrap">
+<div class="head"><div class="crumbs"><a href="../../index.html">Руководства</a> / <a href="../index.html">Пользователю</a> / <a href="index.html">VOOL</a></div>
+<h1>Режимы зарядки в приложении</h1><p class="lead">Зарядить сейчас, по расписанию, в самые дешёвые часы или солнечной энергией.</p></div>
+<div class="guide">
+<aside class="toc"><b>Содержание</b><ol><li><a href="#d1">Как выбрать режим</a></li><li><a href="#d2">Режимы</a></li><li><a href="#d3">Какой выбрать</a></li><li><a href="#d4">Привязка автомобиля</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Печать</button></aside>
+<article class="body">
+<h2 id="d1">Как выбрать режим</h2>
+<ol>
+<li>В приложении VOOL нажмите <b>Start</b>.</li>
+<li>Выберите разовую или автоматическую зарядку. Автоматическая повторяется при каждом подключении автомобиля.</li>
+<li>Выберите режим и оставьте автомобиль подключённым.</li>
+</ol>
+<h2 id="d2">Режимы</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Режим</th><th scope="col">Что делает</th><th scope="col">Что задать</th></tr></thead><tbody>
+<tr><td>Charge now</td><td>Заряжает сразу</td><td>Ничего</td></tr>
+<tr><td>Schedule</td><td>Заряжает в выбранные часы, каждый день одинаково</td><td>Интервалы времени</td></tr>
+<tr><td>Price-based</td><td>Заряжает, пока цена не выше вашего предела</td><td>Максимальную цену кВт·ч</td></tr>
+<tr><td>Cheapest time</td><td>Сам выбирает самые дешёвые часы</td><td>Длительность и время окончания</td></tr>
+<tr><td>Cheapest energy (Beta)</td><td>Дешевле всего заряжает нужный объём</td><td>Сколько процентов добавить и к какому времени</td></tr>
+<tr><td>Solar charging (Beta)</td><td>Использует излишек солнечной энергии</td><td>Нужен контроллер LMC</td></tr>
+</tbody></table></div>
+<h2 id="d3">Какой выбрать</h2>
+<ul>
+<li>Биржевой тариф – <b>Cheapest time</b>. Задайте столько времени, сколько автомобилю действительно нужно, а не всю ночь.</li>
+<li>Постоянный дневной и ночной тариф – <b>Schedule</b> с ночными часами.</li>
+<li><b>Price-based</b> может вовсе не зарядить, если цена всё время выше предела.</li>
+</ul>
+<div class="note">Пока ожидается запланированное время, приложение показывает 0,0 кВт. Это нормально, кабель не отключайте.</div>
+<h2 id="d4">Привязка автомобиля</h2>
+<p>Все режимы работают и без привязки автомобиля. Для режима <b>Cheapest energy</b> добавьте автомобиль в приложении и укажите ёмкость батареи.</p>
+<p>Показ уровня батареи через учётную запись производителя автомобиля VOOL временно отключила и обещает вернуть в начале 2027 г. Поддерживаемые марки – <a href="https://platform.enode.com/brands">в списке Enode (EN)</a>.</p>
+<p>Подробнее о режимах – <a href="https://support.vool.com/en/articles/9910153-charging-modes-on-vool-mobile-app">на странице VOOL (EN)</a>.</p>
+<div class="src">Подготовлено по документации производителя. Схемы упрощены. При расхождениях руководствуйтесь инструкцией, приложенной к вашей станции.<br>Документы производителя: <a href="https://support.vool.com/en/articles/8259989-installation-guide-vool-charger">Монтаж станции VOOL (EN)</a> · <a href="https://vairema.lt/wp-content/uploads/vool-charger_installation_manual-web-eng-apr24.pdf">Инструкция по монтажу PDF (EN)</a> · <a href="https://support.vool.com/en/articles/8304769-vool-lmc-installation-guide">Монтаж LMC (EN)</a> · <a href="https://ikrautas.lt/produktas/vool-lmc-basic-dinaminis-valdiklis/">Контроллер LMC в магазине</a> · <a href="https://support.vool.com/en/articles/11374455-vool-user-roles-and-permissions">Роли и права (EN)</a></div>
+<div class="next"><a class="btn" href="indikatoriai.html">Следующее руководство: Что означают индикаторы и ошибки</a><a class="btn btn-l" href="index.html">Все руководства для станции</a></div>
+</article></div></div>
+</main>
+<div class="help wrap" id="pagalba"><div class="help-in">
+<div><h2>Нужна помощь?</h2><p>Звоните <a href="tel:+37061248105">+370 612 48105</a> или пишите <a href="mailto:support@ikrautas.lt">support@ikrautas.lt</a>.</p></div>
+<div class="acts"><a class="btn" href="https://wkf.ms/3YCggw3">Сообщить о неисправности</a><a class="btn btn-w" href="tel:+37061248105">Позвонить</a></div>
+</div></div>
+<footer><div class="wrap"><span>© Įkrautas</span><a href="https://ikrautas.lt/">ikrautas.lt</a><a href="https://ikrautas.lt/parduotuve/">Магазин</a><a href="https://ikrautas.lt/duk/">Вопросы (LT)</a><a href="https://ikrautas.lt/kontaktai/">Контакты</a><a href="https://ikrautas.lt/privatumo-politika/">Политика конфиденциальности (LT)</a></div></footer>
+</body>
+</html>

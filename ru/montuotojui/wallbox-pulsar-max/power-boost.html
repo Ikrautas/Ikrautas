@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wallbox Pulsar Max: Управление мощностью Power Boost | Įkrautas</title>
+<meta name="description" content="Место счётчика, провода RS485, положения переключателей и соединение нескольких станций.">
+<link rel="canonical" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/wallbox-pulsar-max/power-boost.html">
+<link rel="alternate" hreflang="lt" href="https://ikrautas.github.io/Ikrautas/montuotojui/wallbox-pulsar-max/power-boost.html">
+<link rel="alternate" hreflang="ru" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/wallbox-pulsar-max/power-boost.html">
+<meta property="og:title" content="Wallbox Pulsar Max: Управление мощностью Power Boost">
+<meta property="og:description" content="Место счётчика, провода RS485, положения переключателей и соединение нескольких станций.">
+<meta property="og:image" content="https://ikrautas.github.io/Ikrautas/assets/img/social.png">
+<meta name="theme-color" content="#001f49">
+<link rel="icon" href="../../../assets/img/icon.png">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#turinys">Перейти к содержанию</a>
+<header class="top"><div class="top-in">
+<a class="logo" href="../../../ru/index.html"><img src="../../../assets/img/logo.png" alt="Įkrautas" width="300" height="45"></a>
+<nav><a href="../../../ru/montuotojui/index.html" aria-current="page">Монтажнику</a><a href="../../../ru/naudotojui/index.html">Пользователю</a><a href="../../../ru/daei/index.html">DAEI</a><a href="#pagalba">Контакты</a></nav>
+<div class="lang"><a href="../../../montuotojui/wallbox-pulsar-max/power-boost.html" hreflang="lt">LT</a><a href="../../../ru/montuotojui/wallbox-pulsar-max/power-boost.html" hreflang="ru" aria-current="true">RU</a></div>
+</div></header>
+<main id="turinys">
+<div class="wrap">
+<div class="head"><div class="crumbs"><a href="../../index.html">Руководства</a> / <a href="../index.html">Монтажнику</a> / <a href="index.html">Wallbox Pulsar Max</a></div>
+<h1>Управление мощностью Power Boost</h1><p class="lead">Место счётчика, провода RS485, положения переключателей и соединение нескольких станций.</p></div>
+<div class="guide">
+<aside class="toc"><b>Содержание</b><ol><li><a href="#d1">Место в щите</a></li><li><a href="#d2">Кабель связи</a></li><li><a href="#d3">Несколько станций (Power Sharing)</a></li><li><a href="#d4">Настройка</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Печать</button></aside>
+<article class="body">
+<h2 id="d1">Место в щите</h2>
+<div class="shots"><figure class="sch"><svg viewBox="0 0 380 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Счётчик измеряет всё здание"><text x="90" y="20" text-anchor="middle" class="t s">Из сети</text><path d="M60 28V330" class="w" stroke="#8a5a2b" stroke-width="5"/><path d="M80 28V330" class="w" stroke="#1d1d1f" stroke-width="5"/><path d="M100 28V330" class="w" stroke="#8b95a0" stroke-width="5"/><path d="M120 28V330" class="w" stroke="#1f6fe5" stroke-width="5"/><rect x="44" y="50" width="70" height="46" rx="6" class="mod"/><rect x="54" y="64" width="50" height="14" rx="3" fill="#001f49"/><text x="190" y="66" text-anchor="start" class="t">Вводной автомат</text><path d="M130 140H190" class="sig"/><rect x="44" y="118" width="92" height="46" rx="6" class="mod"/><rect x="56" y="128" width="46" height="18" rx="2" fill="#bfe9c8"/><rect x="190" y="108" width="176" height="60" rx="8" class="dev"/><text x="278" y="134" text-anchor="middle" class="t b">Счётчик Wallbox</text><path d="M300 168V262" class="sig"/><text x="290" y="196" text-anchor="end" class="t s">RS485, Cat 5e STP</text><path d="M126 245H262" class="w" stroke="#56708a" stroke-width="5"/><text x="152" y="236" text-anchor="start" class="t s"></text><path d="M60 330v14m-5 -6l5 6l5 -6" stroke="#56708a" stroke-width="2.5" fill="none"/><text x="90" y="366" text-anchor="middle" class="t s">Нагрузки дома</text><path d="M262 245V262" class="w" stroke="#56708a" stroke-width="5"/><rect x="242" y="262" width="78" height="88" rx="12" class="dev"/><circle cx="281" cy="314" r="15" class="soc"/><rect x="269" y="274" width="24" height="5" rx="2" fill="#34d4d9"/><text x="281" y="370" text-anchor="middle" class="t b">Pulsar Max</text></svg><figcaption>Счётчик измеряет всё здание</figcaption></figure>
+</div>
+<p>Счётчик ставится сразу после главного выключателя, перед остальными автоматами.</p>
+<div class="note warn">Подходят только счётчики, поставляемые Wallbox (например, EM340, EM112, EM330, SPM1-100-AC, N1CT, PRO2, PRO380).</div>
+<h2 id="d2">Кабель связи</h2>
+<p>Используйте экранированный Cat 5e (STP) не длиннее 500 м. Из каждой пары используйте один провод.</p>
+<div class="tbl"><table><thead><tr><th scope="col">Станция</th><th scope="col">Счётчик</th></tr></thead><tbody>
+<tr><td>D−</td><td>A−</td></tr>
+<tr><td>D+</td><td>B+</td></tr>
+<tr><td>GND</td><td>GND</td></tr>
+</tbody></table></div>
+<p>Переключатель RS485 станции переведите в положение <b>T</b>.</p>
+<h2 id="d3">Несколько станций (Power Sharing)</h2>
+<div class="shots"><figure class="sch"><svg viewBox="0 0 380 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="В первой и последней – T, в промежуточных – NT"><rect x="8" y="50" width="78" height="70" rx="8" class="mod"/><text x="47" y="82" text-anchor="middle" class="t b">Счётчик</text><path d="M86 100C96 160 132 160 132 128" class="sig"/><rect x="112" y="44" width="60" height="84" rx="12" class="dev"/><circle cx="142" cy="94" r="15" class="soc"/><rect x="130" y="56" width="24" height="5" rx="2" fill="#34d4d9"/><text x="142" y="34" text-anchor="middle" class="t b">T</text><path d="M152 100C162 160 220 160 220 128" class="sig"/><rect x="200" y="44" width="60" height="84" rx="12" class="dev"/><circle cx="230" cy="94" r="15" class="soc"/><rect x="218" y="56" width="24" height="5" rx="2" fill="#34d4d9"/><text x="230" y="34" text-anchor="middle" class="t b">NT</text><path d="M240 100C250 160 308 160 308 128" class="sig"/><rect x="288" y="44" width="60" height="84" rx="12" class="dev"/><circle cx="318" cy="94" r="15" class="soc"/><rect x="306" y="56" width="24" height="5" rx="2" fill="#34d4d9"/><text x="318" y="34" text-anchor="middle" class="t b">T</text><path d="M336 128V176" class="sig"/><rect x="314" y="176" width="44" height="16" class="mod"/><text x="372" y="212" text-anchor="end" class="t b">Положение T</text><text x="100" y="190" text-anchor="middle" class="t">CAN, UTP Cat 5e, до 250 м</text></svg><figcaption>В первой и последней – T, в промежуточных – NT</figcaption></figure>
+</div>
+<ol>
+<li>Между собой станции соединяйте кабелем CAN: UTP Cat 5e, до 250 м.</li>
+<li>В первой и последней станции переключатель <b>T</b>, в промежуточных – <b>NT</b>.</li>
+</ol>
+<h2 id="d4">Настройка</h2>
+<ol>
+<li>В приложении откройте параметры монтажника и включите Power Boost.</li>
+<li>Введите максимальный разрешённый ток здания.</li>
+<li>Включите мощный прибор и проверьте, снижается ли ток зарядки.</li>
+</ol>
+<p><span class="led orange blink"></span> Мигающий оранжевый означает, что нет связи со счётчиком: проверьте D+, D− и положение переключателя.</p>
+<div class="src">Подготовлено по документации производителя. Схемы упрощены. При расхождениях руководствуйтесь инструкцией, приложенной к вашей станции.<br>Документы производителя: <a href="https://support.wallbox.com/en/knowledge-base/pulsar-pro-tethered-socket-online-installation-guide/">Руководство по монтажу (EN)</a> · <a href="https://support.wallbox.com/wp-content/uploads/ht_kb/2024/09/EN_EMS_Installation-Guide.pdf">Монтаж Power Boost PDF (EN)</a> · <a href="https://ikrautas.lt/produktas/wallbox-smart-meter-3-mod/">Счётчик Wallbox в магазине</a> · <a href="https://support.wallbox.com/en/knowledge-base/ocpp-activation-and-setup-guide/">Включение OCPP (EN)</a></div>
+<div class="next"><a class="btn btn-l" href="index.html">Все руководства для станции</a></div>
+</article></div></div>
+</main>
+<div class="help wrap" id="pagalba"><div class="help-in">
+<div><h2>Нужна помощь?</h2><p>Звоните <a href="tel:+37061248105">+370 612 48105</a> или пишите <a href="mailto:support@ikrautas.lt">support@ikrautas.lt</a>.</p></div>
+<div class="acts"><a class="btn" href="https://wkf.ms/3YCggw3">Сообщить о неисправности</a><a class="btn btn-w" href="tel:+37061248105">Позвонить</a></div>
+</div></div>
+<footer><div class="wrap"><span>© Įkrautas</span><a href="https://ikrautas.lt/">ikrautas.lt</a><a href="https://ikrautas.lt/parduotuve/">Магазин</a><a href="https://ikrautas.lt/duk/">Вопросы (LT)</a><a href="https://ikrautas.lt/kontaktai/">Контакты</a><a href="https://ikrautas.lt/privatumo-politika/">Политика конфиденциальности (LT)</a></div></footer>
+</body>
+</html>

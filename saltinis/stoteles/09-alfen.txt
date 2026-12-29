@@ -21,12 +21,13 @@ doc: Eve Single S-line parduotuvėje = https://ikrautas.lt/produktas/alfen-eve-s
 @guide m montavimas = Montavimas ir prijungimas :: Rėmas, kabelių paruošimas, gnybtai, skaitiklio ir tinklo jungtys.
 !! **Dėmesio.** Išjunk maitinimą ir patikrink, kad nėra įtampos. Jungti gali tik kvalifikuotas elektrikas.
 ## Apsaugos ir kabelis
->> Automatinis jungiklis = B/C 40 A (32 A įkrovimui) | Nuotėkio relė = A arba B, 4P 40 A, 30 mA | Kabelis (3 fazės) = 5×6 mm² | Stotelė = 32 A
+{{panel 3 | A arba B tipas, 4P 40 A, 30 mA | B arba C 40 A | 5×6 mm² | Eve Single, 32 A}} Maitinimo linija 32 A įkrovimui
 | Įkrovimo srovė | Automatas | 1 fazė | 3 fazės |
 | 16 A | 20 A | 3×4 mm² | 5×4 mm² |
 | 32 A | 40 A | 3×6 mm² | 5×6 mm² |
 Skerspjūviai tinka iki 50 m linijai. Neutralė būtina ir trifaziam prijungimui.
 ## Rėmo tvirtinimas
+{{height 0,8–1,2 m | 300 mm | c}} Montavimo aukštis ir laisva erdvė
 1. Pasirink vietą 800–1200 mm aukštyje, palik 300 mm iš visų pusių.
 2. Pritvirtink rėmą komplekto varžtais ir 5×50 mm kaiščiais (8 mm grąžtas).
 3. Jei kabeliai eina iš sienos, pažymėk skyles žemiau rėmo: duomenų kabeliui 50 mm, maitinimo – 100 mm.
@@ -37,6 +38,7 @@ Skerspjūviai tinka iki 50 m linijai. Neutralė būtina ir trifaziam prijungimui
 4. Pakabink stotelę ant rėmo ir priveržk **10 Nm**.
 5. Apačioje dešinėje prie rėmo prijunk įžeminimo laidą (M8 veržlė ir poveržlė).
 ## Prijungimas
+{{term PE N L1 L2 L3 | | Momentas – modelio lentelėje}} Laidus junk pagal savo varianto schemą. Neutralė būtina
 1. Ant gyslų užspausk antgalius.
 2. Prijunk PE, N, L1 (L2, L3) pagal savo varianto schemą prie gnybtų. Naudok dinamometrinį atsuktuvą.
 3. Jei naudojami duomenų kabeliai:
@@ -53,6 +55,7 @@ Skerspjūviai tinka iki 50 m linijai. Neutralė būtina ir trifaziam prijungimui
 ## Pirmas paleidimas
 S-line įjungus tris kartus blyksteli raudonai. Tai savitikra, ne klaida.
 ## Prisijungimas
+{{phone MyEve | Password = Iš kortelės | Max. current = 32 A | (on) Load balancing | Authorization = RFID | [Save]}} Svarbiausi nustatymai. Schema, ne tikras ekranas
 1. Naudok programėlę **MyEve** arba kompiuterio programą **ACE Service Installer**. Abi skirtos montuotojams.
 2. Slaptažodį rasi pridėtoje kortelėje (QR kodas).
 3. Nustatyk didžiausią srovę pagal automatinį jungiklį.

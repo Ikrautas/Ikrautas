@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABB Terra AC: Динамическое управление мощностью | Įkrautas</title>
+<meta name="description" content="Подключение счётчика по RS485, поддерживаемые модели и настройки в TerraConfig.">
+<link rel="canonical" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/abb-terra-ac/dlm.html">
+<link rel="alternate" hreflang="lt" href="https://ikrautas.github.io/Ikrautas/montuotojui/abb-terra-ac/dlm.html">
+<link rel="alternate" hreflang="ru" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/abb-terra-ac/dlm.html">
+<meta property="og:title" content="ABB Terra AC: Динамическое управление мощностью">
+<meta property="og:description" content="Подключение счётчика по RS485, поддерживаемые модели и настройки в TerraConfig.">
+<meta property="og:image" content="https://ikrautas.github.io/Ikrautas/assets/img/social.png">
+<meta name="theme-color" content="#001f49">
+<link rel="icon" href="../../../assets/img/icon.png">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#turinys">Перейти к содержанию</a>
+<header class="top"><div class="top-in">
+<a class="logo" href="../../../ru/index.html"><img src="../../../assets/img/logo.png" alt="Įkrautas" width="300" height="45"></a>
+<nav><a href="../../../ru/montuotojui/index.html" aria-current="page">Монтажнику</a><a href="../../../ru/naudotojui/index.html">Пользователю</a><a href="../../../ru/daei/index.html">DAEI</a><a href="#pagalba">Контакты</a></nav>
+<div class="lang"><a href="../../../montuotojui/abb-terra-ac/dlm.html" hreflang="lt">LT</a><a href="../../../ru/montuotojui/abb-terra-ac/dlm.html" hreflang="ru" aria-current="true">RU</a></div>
+</div></header>
+<main id="turinys">
+<div class="wrap">
+<div class="head"><div class="crumbs"><a href="../../index.html">Руководства</a> / <a href="../index.html">Монтажнику</a> / <a href="index.html">ABB Terra AC</a></div>
+<h1>Динамическое управление мощностью</h1><p class="lead">Подключение счётчика по RS485, поддерживаемые модели и настройки в TerraConfig.</p></div>
+<div class="guide">
+<aside class="toc"><b>Содержание</b><ol><li><a href="#d1">Как работает</a></li><li><a href="#d2">Поддерживаемые счётчики</a></li><li><a href="#d3">Подключение</a></li><li><a href="#d4">Настройки TerraConfig</a></li><li><a href="#d5">Несколько станций</a></li><li><a href="#d6">Проверка</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Печать</button></aside>
+<article class="body">
+<h2 id="d1">Как работает</h2>
+<div class="shots"><figure class="sch"><svg viewBox="0 0 380 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Счётчик измеряет здание, станция при необходимости снижает зарядку"><text x="90" y="20" text-anchor="middle" class="t s">Из сети</text><path d="M60 28V330" class="w" stroke="#8a5a2b" stroke-width="5"/><path d="M80 28V330" class="w" stroke="#1d1d1f" stroke-width="5"/><path d="M100 28V330" class="w" stroke="#8b95a0" stroke-width="5"/><path d="M120 28V330" class="w" stroke="#1f6fe5" stroke-width="5"/><rect x="44" y="50" width="70" height="46" rx="6" class="mod"/><rect x="54" y="64" width="50" height="14" rx="3" fill="#001f49"/><text x="190" y="66" text-anchor="start" class="t">Вводной автомат</text><path d="M130 140H190" class="sig"/><rect x="44" y="118" width="92" height="46" rx="6" class="mod"/><rect x="56" y="128" width="46" height="18" rx="2" fill="#bfe9c8"/><rect x="190" y="108" width="176" height="60" rx="8" class="dev"/><text x="278" y="134" text-anchor="middle" class="t b">ABB, Siemens или</text><text x="278" y="152" text-anchor="middle" class="t b">Schneider</text><path d="M300 168V262" class="sig"/><text x="290" y="196" text-anchor="end" class="t s">RS485, экранир. витая</text><text x="290" y="214" text-anchor="end" class="t s">пара</text><path d="M126 245H262" class="w" stroke="#56708a" stroke-width="5"/><text x="152" y="236" text-anchor="start" class="t s"></text><path d="M60 330v14m-5 -6l5 6l5 -6" stroke="#56708a" stroke-width="2.5" fill="none"/><text x="90" y="366" text-anchor="middle" class="t s">Нагрузки дома</text><path d="M262 245V262" class="w" stroke="#56708a" stroke-width="5"/><rect x="242" y="262" width="78" height="88" rx="12" class="dev"/><circle cx="281" cy="314" r="15" class="soc"/><rect x="269" y="274" width="24" height="5" rx="2" fill="#34d4d9"/><text x="281" y="370" text-anchor="middle" class="t b">Terra AC</text></svg><figcaption>Счётчик измеряет здание, станция при необходимости снижает зарядку</figcaption></figure>
+<figure><img src="../../../assets/img/foto/abb-skaitiklis.jpg" alt="Счётчик ABB для управления мощностью" loading="lazy"><figcaption>Счётчик ABB для управления мощностью</figcaption></figure>
+</div>
+<h2 id="d2">Поддерживаемые счётчики</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Производитель</th><th scope="col">Модели</th></tr></thead><tbody>
+<tr><td>ABB</td><td>B21, B23, B24, EV1, EV3, A41–A44</td></tr>
+<tr><td>Siemens</td><td>PAC3100</td></tr>
+<tr><td>Schneider</td><td>iEM3000, PM5300</td></tr>
+</tbody></table></div>
+<h2 id="d3">Подключение</h2>
+<ol>
+<li>Отключите питание и установите счётчик в щите после ввода здания.</li>
+<li>Используйте экранированную витую пару, 0,5–2,5 мм². Снимите 5 мм изоляции.</li>
+<li>Подключите и затяните <b>0,5 Нм</b>.</li>
+</ol>
+<div class="tbl"><table><thead><tr><th scope="col">Клемма станции</th><th scope="col">Счётчик</th></tr></thead><tbody>
+<tr><td>485A</td><td>+ / A / D0</td></tr>
+<tr><td>485B</td><td>− / B / D1</td></tr>
+</tbody></table></div>
+<ol style="counter-reset:s 3">
+<li>В счётчике задайте 9600 бит/с, чётность (parity) – none.</li>
+</ol>
+<div class="note">Обозначения A и B у производителей различаются. Если связи нет, сначала поменяйте эти два провода местами.</div>
+<h2 id="d4">Настройки TerraConfig</h2>
+<ol>
+<li>В разделе <b>Energy Management</b> включите <b>Modbus</b>.</li>
+<li>Выберите <b>Local Load Management</b>.</li>
+<li>Выберите модель счётчика и введите <b>Grid Limit</b> – обычно номинал вводного автомата.</li>
+<li>Нажмите <b>SAVE</b> и подтвердите конфигурацию.</li>
+</ol>
+<div class="shots"><figure><img src="../../../assets/img/abb/k13.png" alt="Modbus и Local Load Management" loading="lazy"><figcaption>Modbus и Local Load Management</figcaption></figure>
+</div>
+<h2 id="d5">Несколько станций</h2>
+<p>Кабелем Ethernet последовательно можно соединить до 10 станций.</p>
+<h2 id="d6">Проверка</h2>
+<p>Начните зарядку и включите мощный прибор. Ток зарядки должен снизиться. Ошибка 0x4000 означает, что пропала связь со счётчиком.</p>
+<div class="src">Подготовлено по документации производителя. Схемы упрощены. При расхождениях руководствуйтесь инструкцией, приложенной к вашей станции.<br>Документы производителя: <a href="https://library.e.abb.com/public/fa9fb3e42f284679a03ea4727c88c2e6/DE_Terra%20AC_CEPTB_Installationsanleitung_REV_C.pdf">Инструкция по монтажу PDF (DE)</a> · <a href="https://ikrautas.lt/wp-content/uploads/2024/09/ChargerSync_gidas_LT.pdf">Руководство ChargerSync PDF (LT)</a> · <a href="https://ikrautas.lt/produktas/abb-smart-meter-4-mod/">Счётчик ABB в магазине</a></div>
+<div class="next"><a class="btn" href="klaidos.html">Следующее руководство: Коды ошибок и индикаторы</a><a class="btn btn-l" href="index.html">Все руководства для станции</a></div>
+</article></div></div>
+</main>
+<div class="help wrap" id="pagalba"><div class="help-in">
+<div><h2>Нужна помощь?</h2><p>Звоните <a href="tel:+37061248105">+370 612 48105</a> или пишите <a href="mailto:support@ikrautas.lt">support@ikrautas.lt</a>.</p></div>
+<div class="acts"><a class="btn" href="https://wkf.ms/3YCggw3">Сообщить о неисправности</a><a class="btn btn-w" href="tel:+37061248105">Позвонить</a></div>
+</div></div>
+<footer><div class="wrap"><span>© Įkrautas</span><a href="https://ikrautas.lt/">ikrautas.lt</a><a href="https://ikrautas.lt/parduotuve/">Магазин</a><a href="https://ikrautas.lt/duk/">Вопросы (LT)</a><a href="https://ikrautas.lt/kontaktai/">Контакты</a><a href="https://ikrautas.lt/privatumo-politika/">Политика конфиденциальности (LT)</a></div></footer>
+</body>
+</html>

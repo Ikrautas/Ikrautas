@@ -4,10 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NexBlue Edge 2 / Delta: Konfigūravimas su Partner App | Įkrautas</title>
-<meta name="description" content="Objekto sukūrimas, ryšys ir nuosavybės perdavimas savininkui.">
+<meta name="description" content="Objektas, grandinės riba, PIN, Wi-Fi arba 4G, fazių seka, nuotėkio testas ir perdavimas savininkui.">
 <link rel="canonical" href="https://ikrautas.github.io/Ikrautas/montuotojui/nexblue/konfiguravimas.html">
+<link rel="alternate" hreflang="lt" href="https://ikrautas.github.io/Ikrautas/montuotojui/nexblue/konfiguravimas.html">
+<link rel="alternate" hreflang="ru" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/nexblue/konfiguravimas.html">
 <meta property="og:title" content="NexBlue Edge 2 / Delta: Konfigūravimas su Partner App">
-<meta property="og:description" content="Objekto sukūrimas, ryšys ir nuosavybės perdavimas savininkui.">
+<meta property="og:description" content="Objektas, grandinės riba, PIN, Wi-Fi arba 4G, fazių seka, nuotėkio testas ir perdavimas savininkui.">
 <meta property="og:image" content="https://ikrautas.github.io/Ikrautas/assets/img/social.png">
 <meta name="theme-color" content="#001f49">
 <link rel="icon" href="../../assets/img/icon.png">
@@ -17,32 +19,63 @@
 <a class="skip" href="#turinys">Pereiti prie turinio</a>
 <header class="top"><div class="top-in">
 <a class="logo" href="../../index.html"><img src="../../assets/img/logo.png" alt="Įkrautas" width="300" height="45"></a>
-<nav><a href="../../montuotojui/index.html" aria-current="page">Montuotojui</a><a href="../../naudotojui/index.html">Naudotojui</a><a href="#pagalba">Kontaktai</a></nav>
-<div class="lang"><a href="../../index.html" hreflang="lt" aria-current="true">LT</a><a href="../../ru/index.html" hreflang="ru">RU</a></div>
+<nav><a href="../../montuotojui/index.html" aria-current="page">Montuotojui</a><a href="../../naudotojui/index.html">Naudotojui</a><a href="../../daei/index.html">DAEI</a><a href="#pagalba">Kontaktai</a></nav>
+<div class="lang"><a href="../../montuotojui/nexblue/konfiguravimas.html" hreflang="lt" aria-current="true">LT</a><a href="../../ru/montuotojui/nexblue/konfiguravimas.html" hreflang="ru">RU</a></div>
 </div></header>
 <main id="turinys">
 <div class="wrap">
 <div class="head"><div class="crumbs"><a href="../../index.html">Gidai</a> / <a href="../index.html">Montuotojui</a> / <a href="index.html">NexBlue Edge 2 / Delta</a></div>
-<h1>Konfigūravimas su Partner App</h1><p class="lead">Objekto sukūrimas, ryšys ir nuosavybės perdavimas savininkui.</p></div>
+<h1>Konfigūravimas su Partner App</h1><p class="lead">Objektas, grandinės riba, PIN, Wi-Fi arba 4G, fazių seka, nuotėkio testas ir perdavimas savininkui.</p></div>
 <div class="guide">
-<aside class="toc"><b>Šiame gide</b><ol><li><a href="#d1">Eiga</a></li><li><a href="#d2">Nuotolinė priežiūra</a></li><li><a href="#d3">Prieigos būdai</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Spausdinti</button></aside>
+<aside class="toc"><b>Šiame gide</b><ol><li><a href="#d1">Ko reikės</a></li><li><a href="#d2">1. Objektas ir grandinė</a></li><li><a href="#d3">2. Stotelė ir internetas</a></li><li><a href="#d4">3. Fazių seka ir kontrolinis sąrašas</a></li><li><a href="#d5">4. Nuotėkio apsaugos testas</a></li><li><a href="#d6">5. Perdavimas savininkui</a></li><li><a href="#d7">Nuotolinė priežiūra</a></li><li><a href="#d8">Įmonės tinklas</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Spausdinti</button></aside>
 <article class="body">
-<h2 id="d1">Eiga</h2>
+<h2 id="d1">Ko reikės</h2>
+<ul>
+<li>Programėlės <b>NexBlue Partner</b> ir montuotojo paskyros. Ta pati paskyra tinka portalui <a href="https://partner.nexblue.com">partner.nexblue.com</a>.</li>
+<li>QR kodo nuo stotelės šono arba instrukcijos ir PIN iš instrukcijos.</li>
+<li>Kliento Wi-Fi pavadinimo ir slaptažodžio.</li>
+</ul>
+<div class="note warn">QR kodas ant stotelės skirtas tik montuotojui. Savininkas stotelę gauna per nuosavybės perdavimą, ne skenuodamas šį kodą.</div>
+<h2 id="d2">1. Objektas ir grandinė</h2>
+<div class="shots"><figure class="sch"><svg viewBox="0 0 380 384" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ką suvesti konfigūruojant. Schema, ne tikras ekranas"><rect x="64" y="8" width="252" height="368" rx="26" class="dev"/><rect x="166" y="17" width="48" height="5" rx="2" fill="#cfd9e3"/><text x="190" y="48" text-anchor="middle" class="t b">NexBlue Partner</text><text x="84" y="86" text-anchor="start" class="t s c">Location</text><rect x="80" y="92" width="220" height="32" rx="6" class="fld"/><text x="90" y="113" text-anchor="start" class="t s">Kliento adresas</text><text x="84" y="146" text-anchor="start" class="t s c">Main fuse</text><rect x="80" y="152" width="220" height="32" rx="6" class="fld"/><text x="90" y="173" text-anchor="start" class="t s">25 A</text><text x="84" y="206" text-anchor="start" class="t s c">Circuit fuse</text><rect x="80" y="212" width="220" height="32" rx="6" class="fld"/><text x="90" y="233" text-anchor="start" class="t s">32 A</text><text x="84" y="266" text-anchor="start" class="t s c">Phase rotation</text><rect x="80" y="272" width="220" height="32" rx="6" class="fld"/><text x="90" y="293" text-anchor="start" class="t s">L1, L2, L3</text><rect x="96" y="314" width="188" height="36" rx="18" fill="#34d4d9"/><text x="190" y="338" text-anchor="middle" class="t b">Add charger</text></svg><figcaption>Ką suvesti konfigūruojant. Schema, ne tikras ekranas</figcaption></figure>
+</div>
 <ol>
-<li>Įsidiek <b>NexBlue Partner</b> (montuotojo programėlę) ir įjunk Bluetooth.</li>
-<li>Pridėk stotelę prie naujo arba esamo objekto ir vykdyk programėlės nurodymus.</li>
-<li>Nustatyk automatinio jungiklio nominalą ir didžiausią srovę.</li>
-<li>Prijunk internetą. Pirmumas – Wi-Fi (2,4 GHz) arba LAN. Jei jų nėra, stotelė pati naudos integruotą 4G.</li>
-<li>Jei montuoji Zen matuoklį, pridėk jį prie to paties objekto. Žiūrėk <a href="dlm-zen.html">galios valdymo gidą</a>.</li>
-<li>Atlik bandomąjį įkrovimą.</li>
-<li>Perduok objekto nuosavybę. Savininkas ją priima programėlėje <b>myNexBlue</b>.</li>
+<li>Sukurk naują objektą (<b>Location</b>) arba pasirink esamą.</li>
+<li>Įvesk pagrindinį saugiklį (<b>main fuse</b>). Ši riba galioja visoms objekto stotelėms kartu.</li>
+<li>Sukurk grandinę ir įvesk stotelės linijos automato nominalą.</li>
 </ol>
-<div class="note">PIN kodą palik savininkui. Jo gali prireikti vėliau.</div>
-<h2 id="d2">Nuotolinė priežiūra</h2>
-<p>Stoteles, jų būseną ir klaidas matysi portale <a href="https://partner.nexblue.com">partner.nexblue.com</a>.</p>
-<h2 id="d3">Prieigos būdai</h2>
-<p>Stotelę galima paleisti programėle, RFID (ISO 14443 A, MIFARE Classic), tiesiog prijungus arba per naudotojo portalą. Kabelį galima užrakinti stotelėje nuolat.</p>
-<div class="src">Parengta pagal gamintojo dokumentaciją. Jei gidas ir gamintojo instrukcija skiriasi, vadovaukis instrukcija, pridėta prie tavo stotelės.<br>Gamintojo dokumentai: <a href="https://drive.google.com/file/d/14b_6vH6Hz8y19gpx9ypEIzjiepvJ1x-t/view">Montavimo ir naudojimo instrukcija V2.0</a> · <a href="https://nexblue.com/pages/document-and-manuals">Visi NexBlue dokumentai</a> · <a href="https://nexblue.com/pages/rcd-technical-guide">Nuotėkio apsaugos gidas (EN)</a> · <a href="https://cdn.shopify.com/s/files/1/0686/5276/1363/files/Manual_NexBlue_Zen_Smart_meter.pdf">Zen matuoklio instrukcija (EN)</a> · <a href="https://youtu.be/teCiGitxnjg">Vaizdo gidas montuotojui</a></div>
+<h2 id="d3">2. Stotelė ir internetas</h2>
+<ol>
+<li>Spausk pridėti, nuskenuok QR kodą arba pasirink <b>Add Manually</b>.</li>
+<li>Įvesk PIN.</li>
+<li>Pasirink Wi-Fi (2,4 GHz) ir įvesk slaptažodį.</li>
+<li>Jei Wi-Fi silpnas ar jo nėra, praleisk žingsnį (<b>configure Wi-Fi later</b>). Tada stotelė naudos integruotą 4G eSIM.</li>
+</ol>
+<div class="note">Jei Wi-Fi nustatytas, stotelė jo laikosi, net kai signalas silpnas. Vėliau į 4G perjungsi portale: stotelės skiltis <b>General</b>, tinklo pirmumas.</div>
+<h2 id="d4">3. Fazių seka ir kontrolinis sąrašas</h2>
+<ol>
+<li>Nustatyk fazių seką taip, kaip laidai prijungti iš tikrųjų.</li>
+<li>Jei nori, užpildyk įrengimo sąrašą programėlėje: skydelis, nugarėlė, stotelė. Prie kiekvienos dalies galima pridėti nuotrauką.</li>
+<li>Jei montuoji Zen matuoklį, pridėk jį prie to paties objekto. Žiūrėk <a href="dlm-zen.html">galios valdymo gidą</a>.</li>
+</ol>
+<h2 id="d5">4. Nuotėkio apsaugos testas</h2>
+<ol>
+<li>Stotelės nustatymuose apačioje pasirink <b>RCD test</b>.</li>
+<li>Kai programėlė paprašo, paspausk mygtuką stotelės apačioje.</li>
+<li>Palauk 3–10 sekundžių, kol pasirodys rezultatas.</li>
+</ol>
+<h2 id="d6">5. Perdavimas savininkui</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Būdas</th><th scope="col">Kaip</th></tr></thead><tbody>
+<tr><td>QR kodas vietoje</td><td><b>Finish and transfer ownership → Transfer by QR code</b>. Savininkas nuskenuoja programėle <b>myNexBlue</b></td></tr>
+<tr><td>El. paštu</td><td><b>Transfer by email</b>. Savininkas gaus QR kodą laiške</td></tr>
+<tr><td>Vėliau</td><td>Skiltyje <b>Locations</b> prie objekto spausk <b>Transfer</b></td></tr>
+</tbody></table></div>
+<p>Prieš perduodamas atlik bandomąjį įkrovimą. PIN kodą palik savininkui.</p>
+<h2 id="d7">Nuotolinė priežiūra</h2>
+<p>Stoteles, jų būseną, klaidas ir pamirštą PIN matysi portale <a href="https://partner.nexblue.com">partner.nexblue.com</a>. Objektą kolegai pasidalysi per <b>Permissions → Invite partner</b>.</p>
+<h2 id="d8">Įmonės tinklas</h2>
+<p>Jei stotelė įmonės tinkle nerodoma kaip prisijungusi, IT skyrius turi leisti išeinantį ryšį: TCP 443, TCP 8883, TCP 8888, UDP 53 ir ICMP (ping). Įeinančių prievadų nereikia.</p>
+<div class="src">Parengta pagal gamintojo dokumentaciją. Schemos supaprastintos. Jei gidas ir gamintojo instrukcija skiriasi, vadovaukis instrukcija, pridėta prie tavo stotelės.<br>Gamintojo dokumentai: <a href="https://drive.google.com/file/d/14b_6vH6Hz8y19gpx9ypEIzjiepvJ1x-t/view">Montavimo ir naudojimo instrukcija V2.0</a> · <a href="https://nexblue.com/pages/document-and-manuals">Visi NexBlue dokumentai</a> · <a href="https://nexblue.com/pages/rcd-technical-guide">Nuotėkio apsaugos gidas (EN)</a> · <a href="https://cdn.shopify.com/s/files/1/0686/5276/1363/files/Manual_NexBlue_Zen_Smart_meter.pdf">Zen matuoklio instrukcija (EN)</a> · <a href="https://youtu.be/teCiGitxnjg">Vaizdo gidas montuotojui</a> · <a href="https://nexblue.com/apps/hc">NexBlue pagalbos centras (EN)</a></div>
 <div class="next"><a class="btn" href="dlm-zen.html">Kitas gidas: Galios valdymas su Zen</a><a class="btn btn-l" href="index.html">Visi šios stotelės gidai</a></div>
 </article></div></div>
 </main>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TeltoCharge: Ryšys ir OCPP | Įkrautas</title>
+<meta name="description" content="Wi-Fi, Ethernet, SIM kortelė, OCPP adresas, būsenos ir kas po to išsijungia.">
+<link rel="canonical" href="https://ikrautas.github.io/Ikrautas/montuotojui/teltocharge/rysys-ocpp.html">
+<link rel="alternate" hreflang="lt" href="https://ikrautas.github.io/Ikrautas/montuotojui/teltocharge/rysys-ocpp.html">
+<link rel="alternate" hreflang="ru" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/teltocharge/rysys-ocpp.html">
+<meta property="og:title" content="TeltoCharge: Ryšys ir OCPP">
+<meta property="og:description" content="Wi-Fi, Ethernet, SIM kortelė, OCPP adresas, būsenos ir kas po to išsijungia.">
+<meta property="og:image" content="https://ikrautas.github.io/Ikrautas/assets/img/social.png">
+<meta name="theme-color" content="#001f49">
+<link rel="icon" href="../../assets/img/icon.png">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#turinys">Pereiti prie turinio</a>
+<header class="top"><div class="top-in">
+<a class="logo" href="../../index.html"><img src="../../assets/img/logo.png" alt="Įkrautas" width="300" height="45"></a>
+<nav><a href="../../montuotojui/index.html" aria-current="page">Montuotojui</a><a href="../../naudotojui/index.html">Naudotojui</a><a href="../../daei/index.html">DAEI</a><a href="#pagalba">Kontaktai</a></nav>
+<div class="lang"><a href="../../montuotojui/teltocharge/rysys-ocpp.html" hreflang="lt" aria-current="true">LT</a><a href="../../ru/montuotojui/teltocharge/rysys-ocpp.html" hreflang="ru">RU</a></div>
+</div></header>
+<main id="turinys">
+<div class="wrap">
+<div class="head"><div class="crumbs"><a href="../../index.html">Gidai</a> / <a href="../index.html">Montuotojui</a> / <a href="index.html">TeltoCharge</a></div>
+<h1>Ryšys ir OCPP</h1><p class="lead">Wi-Fi, Ethernet, SIM kortelė, OCPP adresas, būsenos ir kas po to išsijungia.</p></div>
+<div class="guide">
+<aside class="toc"><b>Šiame gide</b><ol><li><a href="#d1">Internetas</a></li><li><a href="#d2">OCPP</a></li><li><a href="#d3">Ką palaiko stotelė</a></li><li><a href="#d4">Jei nesijungia</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Spausdinti</button></aside>
+<article class="body">
+<h2 id="d1">Internetas</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Ryšys</th><th scope="col">Gamykloje</th><th scope="col">Kaip įjungti</th></tr></thead><tbody>
+<tr><td>Ethernet</td><td>Įjungtas</td><td>Įkišk RJ45 kabelį. Pastoviam IP pirma išjunk DHCP</td></tr>
+<tr><td>Wi-Fi</td><td>Išjungtas</td><td><b>Connectivity → Wi-Fi</b>, 2,4 GHz tinklas ir slaptažodis</td></tr>
+<tr><td>Mobile</td><td>Išjungtas</td><td>Įdėk nano SIM, <b>Connectivity → Mobile</b>, jei reikia – APN, naudotojas, PIN</td></tr>
+<tr><td>Bluetooth</td><td>Įjungtas</td><td>–</td></tr>
+</tbody></table></div>
+<p>Mobilusis ryšys yra ne visuose modeliuose.</p>
+<h2 id="d2">OCPP</h2>
+<div class="shots"><figure class="sch"><svg viewBox="0 0 380 304" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="OCPP nustatymai. Schema, ne tikras ekranas"><rect x="64" y="8" width="252" height="288" rx="26" class="dev"/><rect x="166" y="17" width="48" height="5" rx="2" fill="#cfd9e3"/><text x="190" y="48" text-anchor="middle" class="t b">OCPP</text><text x="84" y="94" text-anchor="start" class="t">OCPP</text><rect x="254" y="78" width="42" height="22" rx="11" fill="#1fae54"/><circle cx="285" cy="89" r="9" fill="#fff"/><text x="84" y="126" text-anchor="start" class="t s c">URL</text><rect x="80" y="132" width="220" height="32" rx="6" class="fld"/><text x="90" y="153" text-anchor="start" class="t s">wss://…/</text><text x="84" y="186" text-anchor="start" class="t s c">Charge point identity</text><rect x="80" y="192" width="220" height="32" rx="6" class="fld"/><text x="90" y="213" text-anchor="start" class="t s">Serijinis nr.</text><rect x="96" y="234" width="188" height="36" rx="18" fill="#34d4d9"/><text x="190" y="258" text-anchor="middle" class="t b">Save</text></svg><figcaption>OCPP nustatymai. Schema, ne tikras ekranas</figcaption></figure>
+</div>
+<ol>
+<li>Atidaryk <b>Connectivity → OCPP</b>.</li>
+<li>Įrašyk serverio adresą. Jis <b>turi baigtis</b> pasviruoju brūkšniu <code>/</code>.</li>
+<li>Įrašyk <b>Charge point identity</b> – dažniausiai serijinį numerį.</li>
+<li>Įjunk OCPP ir apačioje spausk <b>Save</b>.</li>
+<li>Palauk, kol būsena pasikeis į „connected“.</li>
+</ol>
+<p>Jungiant prie „Įkrautas“ paskyros, eik per <a href="../../daei/teltocharge.html">DAEI prijungimo gidą</a>.</p>
+<div class="note warn">Įjungus OCPP, įkrovimą tvarko valdymo sistema: programėlėje dalis nustatymų (autorizacija, laikas) dingsta, atsitiktinis įkrovimo vėlinimas nebeveikia.</div>
+<h2 id="d3">Ką palaiko stotelė</h2>
+<ul>
+<li>OCPP 1.6 JSON: pagrindinės funkcijos, vidinis kortelių sąrašas (iki 50 kortelių), išmanusis įkrovimas, rezervavimas, nuotolinis atnaujinimas ir diagnostika.</li>
+<li>Matavimai: energija, galia, srovė, įtampa, temperatūra. Trumpiausias intervalas – 5 sekundės.</li>
+<li>WSS be atskiro sertifikato veikia nuo 1.4.3 programinės įrangos. Prieš jungdamas atnaujink stotelę.</li>
+</ul>
+<h2 id="d4">Jei nesijungia</h2>
+<ol>
+<li>Patikrink, ar stotelė prijungta prie interneto.</li>
+<li>Patikrink adreso pradžią (<code>ws</code> arba <code>wss</code>) ir brūkšnį gale.</li>
+<li>Palygink stotelės ID su įrašytu valdymo sistemoje.</li>
+<li>Išjunk OCPP, išsaugok, įjunk iš naujo.</li>
+<li>Gamintojo pagalbai diagnostikos failą atsisiųsi skiltyje <b>Diagnostics</b>.</li>
+</ol>
+<div class="src">Parengta pagal gamintojo dokumentaciją. Schemos supaprastintos. Jei gidas ir gamintojo instrukcija skiriasi, vadovaukis instrukcija, pridėta prie tavo stotelės.<br>Gamintojo dokumentai: <a href="https://wiki.teltonika-energy.com/images/a/ae/TeltoCharge_InstallationManual.pdf">Montavimo instrukcija PDF (EN)</a> · <a href="https://wiki.teltonika-energy.com/view/Installation_process">Teltonika Energy Wiki (EN)</a> · <a href="https://wiki.teltonika-energy.com/view/Functionalities">Visos funkcijos (EN)</a> · <a href="https://wiki.teltonika-energy.com/view/OCPP_1.6_JSON_guide">OCPP gidas (EN)</a></div>
+<div class="next"><a class="btn" href="klaidos.html">Kitas gidas: Klaidų reikšmės</a><a class="btn btn-l" href="index.html">Visi šios stotelės gidai</a></div>
+</article></div></div>
+</main>
+<div class="help wrap" id="pagalba"><div class="help-in">
+<div><h2>Reikia pagalbos?</h2><p>Skambink <a href="tel:+37061248105">+370 612 48105</a> arba rašyk <a href="mailto:support@ikrautas.lt">support@ikrautas.lt</a>.</p></div>
+<div class="acts"><a class="btn" href="https://wkf.ms/3YCggw3">Pranešti apie gedimą</a><a class="btn btn-w" href="tel:+37061248105">Skambinti</a></div>
+</div></div>
+<footer><div class="wrap"><span>© Įkrautas</span><a href="https://ikrautas.lt/">ikrautas.lt</a><a href="https://ikrautas.lt/parduotuve/">Parduotuvė</a><a href="https://ikrautas.lt/duk/">DUK</a><a href="https://ikrautas.lt/kontaktai/">Kontaktai</a><a href="https://ikrautas.lt/privatumo-politika/">Privatumo politika</a></div></footer>
+</body>
+</html>

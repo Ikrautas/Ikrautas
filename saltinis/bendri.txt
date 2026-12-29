@@ -1,33 +1,170 @@
 name: Bendri gidai
 
-@guide m pries-montuojant = Prieš montuojant stotelę :: Ką patikrinti objekte: tinklas, galia, apsaugos, kabelis ir vieta.
+@guide m pries-montuojant = Prieš montuojant stotelę :: Ką patikrinti objekte: tinklas, galia, apsaugos, kabelio skerspjūvis, vieta ir įrankiai.
 !! **Dėmesio.** Įkrovimo stotelę montuoti ir prijungti gali tik kvalifikuotas elektrikas. Prieš darbus išjunk maitinimą, užblokuok jungiklį ir patikrink, ar nėra įtampos.
+## Darbo eiga trumpai
+1. Įvertink tinklą, laisvą galią ir vietą.
+2. Parink automatinį jungiklį, nuotėkio relę ir kabelį pagal stotelės gidą.
+3. Nutiesk maitinimo ir ryšio kabelius.
+4. Pritvirtink ir prijunk stotelę.
+5. Atlik matavimus, įjunk ir sukonfigūruok programėle.
+6. Išbandyk įkrovimą ir perduok stotelę savininkui.
+{{panel 3 | A tipas, 40 A, 30 mA | C 32 A, 3P | 5×6 mm² | 22 kW stotelė}} Pavyzdys: trifazė 22 kW stotelė. Tikslius duomenis žiūrėk stotelės gide.
+{{panel 1 | A tipas, 40 A, 30 mA | C 32 A, 1P | 3×6 mm² | 7,4 kW stotelė}} Pavyzdys: vienfazė 7,4 kW stotelė
 ## Tinklas ir galia
 - Išsiaiškink įžeminimo sistemą (TN-S, TN-C-S, TT). Kai kurios stotelės kai kurių sistemų nepalaiko – tikrink stotelės gide.
 - Pasižiūrėk įvadinio automatinio jungiklio nominalą ir leistinąją naudoti galią.
-- Nustatyk, kiek srovės lieka stotelei, kai veikia didžiausi namo įrenginiai. Jei per mažai, reikės mažesnės įkrovimo srovės arba dinaminio galios valdymo (DLM).
+- Nustatyk, kiek srovės lieka stotelei, kai veikia didžiausi namo įrenginiai. Jei per mažai, reikės mažesnės įkrovimo srovės arba [dinaminio galios valdymo](dlm-pagrindai.html).
 | Srovė | Viena fazė (230 V) | Trys fazės (400 V) |
 | 6 A | 1,4 kW | 4,1 kW |
 | 10 A | 2,3 kW | 6,9 kW |
+| 13 A | 3 kW | 9 kW |
 | 16 A | 3,7 kW | 11 kW |
+| 20 A | 4,6 kW | 13,8 kW |
+| 25 A | 5,8 kW | 17,3 kW |
 | 32 A | 7,4 kW | 22 kW |
 ## Atskira linija ir apsaugos
->> Įvadas = Įvadinis automatas | Automatinis jungiklis = Pagal stotelės srovę | Nuotėkio relė (RCD) = Pagal gamintoją | Stotelė = Atskira linija
 - Kiekvienai stotelei skirk atskirą liniją iš skydelio.
 - Automatinio jungiklio nominalas turi atitikti stotelės srovę ir kabelio skerspjūvį.
 - Nuotėkio relės tipas priklauso nuo stotelės. Jei stotelė pati aptinka 6 mA nuolatinės srovės nuotėkį, dažniausiai pakanka A tipo 30 mA. Jei gamintojas reikalauja B tipo, rinkis B.
 - Viršįtampių apsaugos poreikį vertink pagal objektą ir gamintojo instrukciją.
-?? **Pastaba.** Gidų lentelėse surašytos gamintojų rekomendacijos. Galutinį kabelio skerspjūvį ir apsaugas parink pagal projektą, linijos ilgį, klojimo būdą ir galiojančias elektros įrenginių įrengimo taisykles.
+| Stotelė | Išorinė nuotėkio relė pagal gamintoją |
+| ABB Terra AC, Morek, VOOL | A tipas, 30 mA |
+| Elinta HomeBox, 3 fazės | A tipas, 30 mA |
+| Alfen Eve Single | A arba B tipas, 30 mA |
+| TeltoCharge | **B tipas**, 30 mA |
+| Easee, NexBlue Edge 2, Tesla, Elinta (1 fazė) | Apsauga yra viduje. Išorinės poreikį sprendi pagal objektą |
+| Wallbox Pulsar Max | Žiūrėk popierinėje instrukcijoje iš dėžės |
+## Kabelio skerspjūvis ir įtampos kritimas
+Lentelėje – apskaičiuotas įtampos kritimas variniam kabeliui, įkaitusiam iki 70 °C. Kuo ilgesnė linija, tuo storesnio kabelio reikia.
+| Kabelis ir srovė | 20 m | 30 m | 50 m |
+| 3×4 mm², 16 A, 1 fazė | 1,6 % | 2,3 % | 3,9 % |
+| 3×6 mm², 32 A, 1 fazė | 2,1 % | 3,1 % | 5,2 % |
+| 3×10 mm², 32 A, 1 fazė | 1,3 % | 1,9 % | 3,1 % |
+| 5×2,5 mm², 16 A, 3 fazės | 1,2 % | 1,9 % | 3,1 % |
+| 5×4 mm², 16 A, 3 fazės | 0,8 % | 1,2 % | 1,9 % |
+| 5×6 mm², 32 A, 3 fazės | 1,0 % | 1,6 % | 2,6 % |
+| 5×10 mm², 32 A, 3 fazės | 0,6 % | 0,9 % | 1,6 % |
+?? **Pastaba.** Tai orientaciniai skaičiai. Galutinį skerspjūvį ir apsaugas parink pagal projektą, klojimo būdą, trumpojo jungimo sroves ir galiojančias elektros įrenginių įrengimo taisykles.
 ## Vieta
 - Automobilio lizdas turi būti pasiekiamas neįtempus kabelio ir nenutiesus jo per taką.
 - Palik laisvą erdvę aplink korpusą, kad stotelė vėsintųsi ir ją būtų galima atidaryti.
+- Venk tiesioginės saulės: perkaitusi stotelė pati mažina galią.
 - Patikrink Wi-Fi arba mobiliojo ryšio signalą **toje vietoje, kur kabės stotelė**, o ne šalia maršrutizatoriaus.
 - Dauguma stotelių jungiasi tik prie 2,4 GHz Wi-Fi tinklo.
+![Stotelė ant kolonos požeminiame garaže: apsauga nuo smūgių ir aiškiai matomas kabelis](foto/abb-garaze.jpg)
+![Stotelės ant stovų lauko aikštelėje](foto/abb-stovai.jpg)
 ## Kabeliai, kuriuos verta nutiesti iš karto
 - Maitinimo kabelis: 3 gyslos vienai fazei, 5 gyslos trims fazėms.
-- Ekranuotas vytos poros kabelis (Cat 5e ar geresnis) nuo skydelio iki stotelės. Jo reikia skaitikliui arba valdikliui, net jei DLM bus montuojamas vėliau.
+- Ekranuotas vytos poros kabelis (Cat 5e ar geresnis) nuo skydelio iki stotelės. Jo reikia skaitikliui arba valdikliui, net jei galios valdymas bus montuojamas vėliau.
 - Atskiras tinklo kabelis, jei Wi-Fi signalas silpnas.
 - Silpnų srovių kabelį klok atskirame vamzdyje nuo maitinimo kabelio.
+## Įrankiai ir medžiagos
+| Darbui | Ko reikės |
+| Tvirtinimui | Gręžtuvas, 6, 8 ir 10 mm grąžtai, gulsčiukas, ruletė |
+| Prijungimui | **Dinamometrinis atsuktuvas**, izoliacijos nuėmiklis, antgaliai ir jų replės, T20 ir T25 antgaliai |
+| Matavimams | Įtampos indikatorius, multimetras, izoliacijos ir nuotėkio relės testeris |
+| Konfigūravimui | Telefonas su Bluetooth ir internetu, gamintojo programėlė, montuotojo paskyra |
+| Patikrai | Elektromobilis arba įkrovimo stotelių testeris |
+
+@guide m dlm-pagrindai = Dinaminis galios valdymas: kaip veikia ir kaip prijungti :: Skaitiklis arba transformatoriai, montavimo vieta, rodyklės kryptis, fazių seka ir RS485 linija.
+## Kam jo reikia
+Dinaminis galios valdymas (DLM) nuolat matuoja pastato srovę. Kai namuose įsijungia viryklė ar šilumos siurblys, stotelė sumažina įkrovimą, kad neišsijungtų įvadinis automatas. Kai prietaisai išsijungia, srovė vėl padidėja.
+{{dlm ct | Valdiklis | Stotelė | | Ryšio kabelis}} Matavimas srovės transformatoriais: žiedai uždedami ant įvado laidų
+{{dlm meter | Skaitiklis | Stotelė | | RS485, vyta pora}} Matavimas skaitikliu: visa pastato srovė teka per jį arba per jo transformatorius
+## Kur montuoti matavimą
+- Iškart už įvadinio automato, **prieš** visus kitus automatus. Matuoti reikia visą pastatą kartu su stotele.
+- Jei matuosi tik namo dalį, stotelė nežinos apie likusius prietaisus ir įvadas gali išsijungti.
+- Jei yra saulės elektrinė, pasitikrink stotelės gide, ar skaitiklis turi stovėti prieš jos prijungimą.
+## Transformatorių kryptis ir fazės
+{{ct Tinklas | Pastatas}} Rodyklė ant transformatoriaus rodo nuo tinklo į pastatą
+1. Išjunk maitinimą.
+2. Transformatoriaus kištuką **pirmiausia** įjunk į valdiklį, tik tada dėk žiedą ant laido.
+3. L1 transformatorių dėk ant L1, L2 – ant L2, L3 – ant L3.
+4. Rodyklę nukreipk nuo tinklo į pastatą (į apkrovą).
+5. Uždaryk žiedą, kol spragtels. Tarp šerdies pusių neturi likti tarpo.
+!! Neatjunk transformatoriaus nuo valdiklio, kol jis uždėtas ant laido, kuriuo teka srovė: atviruose gnybtuose gali atsirasti pavojinga įtampa.
+## RS485 linija
+- Naudok ekranuotą vytą porą. A junk prie A, B prie B. GND – jei tokį gnybtą turi abu įrenginiai.
+- Gamintojai A ir B žymi skirtingai. Jei ryšio nėra, pirmiausia sukeisk šiuos du laidus.
+- Įrenginius junk nuosekliai, ne žvaigžde.
+- Linijos galuose įjunk 120 Ω rezistorius, jei to reikalauja gamintojas.
+- Patikrink skaitiklio adresą ir spartą. Dažniausiai tinka adresas 1 ir 9600 bps.
+## Kokią ribą įrašyti
+Didžiausia pastato srovė – ne daugiau už įvadinio automato nominalą. Jei leistinoji naudoti galia mažesnė, įrašyk mažesnį skaičių. Pavyzdžiui, 11 kW trifaziam įvadui tai apie 16 A.
+## Patikra
+1. Pradėk įkrauti automobilį ir programėlėje pažiūrėk srovę.
+2. Įjunk galingą prietaisą: viryklę, virdulį, boilerį.
+3. Patikrink, ar kiekvienos fazės srovė programėlėje kinta ir ar stotelė sumažino įkrovimą.
+4. Išjunk ryšio kabelį ir pažiūrėk, ką stotelė daro praradusi ryšį. Saugu, jei ji sustoja arba sumažina srovę.
+| Požymis | Dažniausia priežastis |
+| Rodo 0 A | Neprijungtas transformatorius arba pasirinktas ne tas skaitiklio modelis |
+| Rodo neigiamą srovę | Transformatorius uždėtas atvirkščiai |
+| Stotelė mažina srovę įsijungus ne tai fazei | Supainiota fazių seka |
+| Stotelė visai neįkrauna | Prietaisai jau naudoja visą leistiną srovę arba dingo ryšys su skaitikliu |
+
+@guide m internetas-ir-ocpp = Internetas ir OCPP :: Ryšio pasirinkimas, ką atidaryti įmonės ugniasienėje, kas yra OCPP ir kokių duomenų reikia.
+## Kurį ryšį rinktis
+| Ryšys | Kada tinka | Į ką atkreipti dėmesį |
+| Tinklo kabelis (LAN) | Patikimiausias. Rinkis, jei galima nutiesti | Atskiras kabelis nuo maršrutizatoriaus, DHCP įjungtas |
+| Wi-Fi | Namams, kai signalas prie stotelės geras | 2,4 GHz, pavadinimas ir slaptažodis be klaidų |
+| 4G | Garažams ir aikštelėms be interneto | SIM be PIN kodo, teisingas APN, antena už metalinio skydo |
+Jei namų maršrutizatorius 2,4 ir 5 GHz tinklus rodo vienu vardu ir stotelė nesijungia, nustatymų laikui išjunk 5 GHz arba sukurk atskirą 2,4 GHz tinklą.
+## Įmonės tinklas
+Stotelė pati jungiasi į išorę, todėl įeinančių prievadų atidaryti nereikia. IT skyriui perduok:
+- leisti išeinantį ryšį: TCP 443 (HTTPS, WSS), UDP 53 (DNS), UDP 123 (laikas);
+- jei OCPP serverio adrese nurodytas kitas prievadas – ir jį;
+- netikrinti ir nekeisti TLS sertifikatų (SSL inspection);
+- nenaudoti tinklo su prisijungimo puslapiu (captive portal): stotelė jo neužpildys.
+NexBlue stotelėms gamintojas papildomai nurodo TCP 8883 ir ICMP (ping).
+## Kas yra OCPP
+OCPP – bendra kalba, kuria stotelė kalbasi su valdymo sistema. Per ją perduodama įkrauta energija, būsena ir komandos. Šių gidų stotelės naudoja OCPP 1.6 JSON.
+!! Stotelė vienu metu jungiasi prie **vieno** OCPP serverio. Pakeitus adresą, ankstesnė sistema stotelės nebematys, o gamintojo programėlėje gali nebeveikti dalis funkcijų.
+## Kokių duomenų reikia
+| Laukas | Dar vadinamas | Kas tai |
+| Serverio adresas | Server URL, OCPP URL, CSMS URL | Prasideda `ws://` arba `wss://` (šifruotas) |
+| Stotelės ID | Charge Point ID, CP Name, Charge Point Identity | Dažniausiai stotelės serijinis numeris |
+| Slaptažodis | Authorization Key, Password | Tik jei jį davė sistemos valdytojas |
+## Dažniausios klaidos
+- Tarpas adreso pradžioje arba pabaigoje.
+- Telefonas pats pakeičia `wss` į kitą žodį arba pirmą raidę padaro didžiąja.
+- Trūksta arba per daug pasvirojo brūkšnio `/` adreso gale. Vieniems serveriams jo reikia, kitiems ne: įrašyk tiksliai taip, kaip gavai.
+- Stotelės ID skiriasi nuo įvesto valdymo sistemoje. Didžiosios ir mažosios raidės svarbios.
+- Stotelė neperkrauta po pakeitimo.
+Prijungiant stotelę prie mūsų paskyros, naudokis [DAEI prijungimo gidais](../../daei/index.html).
+
+@guide m gedimu-paieska = Gedimų paieška objekte :: Nuo ko pradėti, kai stotelė neįsijungia, neįkrauna, išmuša apsaugas arba dingsta ryšys.
+!! **Dėmesio.** Matuoti atidarytoje stotelėje gali tik kvalifikuotas elektrikas. Prieš liesdamas gnybtus išjunk maitinimą ir patikrink, kad nėra įtampos.
+## Stotelė neįsijungia
+1. Patikrink automatinį jungiklį ir nuotėkio relę.
+2. Išmatuok įtampą stotelės įvado gnybtuose: L–N turi būti apie 230 V, L–L – apie 400 V.
+3. Patikrink vidinius jungiklius ir plokščius kabelius, jei stotelė juos turi.
+4. Kelias minutes palauk: kai kurios stotelės pasileidžia 5–10 minučių.
+## Išmuša apsaugas
+| Kada | Ką tikrinti |
+| Iškart įjungus, be automobilio | Kabelio izoliaciją, drėgmę dėžutėse, N ir PE sukeitimą |
+| Prijungus automobilį | Įkrovimo kabelį, kištuką. Išbandyk kitą automobilį |
+| Po kelių minučių įkrovimo | Gnybtų priveržimą, automato nominalą, kabelio skerspjūvį |
+| Nereguliariai | Drėgmę, bendrą nuotėkio relę su kitais prietaisais |
+!! Jei nuotėkio relė išsijungia pakartotinai, stotelės nenaudok, kol nerasta priežastis.
+## Įsijungia, bet neįkrauna
+1. Pažiūrėk indikatorių ir klaidos kodą programėlėje.
+2. Patikrink, ar nelaukia RFID kortelės, programėlės arba tvarkaraščio.
+3. Patikrink PE: dauguma stotelių be įžeminimo neįkrauna.
+4. Patikrink CP laidą, jei įkrovimo kabelį jungei pats.
+5. Išbandyk kitą automobilį arba testerį.
+## Įkrauna per lėtai
+- Srovės riba programėlėje arba stotelės viduje. Pavyzdžiui, TeltoCharge gamyklinė reikšmė yra 10 A.
+- Galios valdymas mažina srovę. Laikinai pakelk ribą arba išjunk didžiuosius prietaisus ir palygink.
+- Automobilis vienfazis arba jo vidinis įkroviklis priima mažiau.
+- Trūksta vienos fazės: išmatuok visas tris.
+## Nėra ryšio
+1. Telefonu prie stotelės patikrink to paties Wi-Fi signalą.
+2. Įsitikink, kad tinklas 2,4 GHz ir slaptažodis teisingas.
+3. Išbandyk telefono prieigos tašką: jei veikia su juo, problema objekto tinkle.
+4. Jei nesijungia prie OCPP, patikrink [adresą ir stotelės ID](internetas-ir-ocpp.html).
+## Ką atsiųsti pagalbai
+Stotelės modelį, serijinį numerį, programinės įrangos versiją, klaidos kodą, indikatoriaus ir gnybtų nuotrauką, išmatuotas įtampas ir trumpą aprašymą, kada gedimas kartojasi.
 
 @guide m patikra-ir-perdavimas = Patikra ir perdavimas klientui :: Kontrolinis sąrašas po montavimo: matavimai, bandomasis įkrovimas ir ką palikti savininkui.
 ## Prieš įjungiant

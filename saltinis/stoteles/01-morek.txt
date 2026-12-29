@@ -15,35 +15,41 @@ spec: Programėlė = Morek EV Tool (montuotojui), Morek EV (naudotojui)
 doc: Morek žinių bazė (LT) = https://wiki.morek.eu/lt/support/solutions/204000006630
 doc: Montavimo instrukcija = https://wiki.morek.eu/lt/support/solutions/articles/204000001213
 doc: Klaidų sąrašas = https://wiki.morek.eu/lt/support/solutions/articles/204000001210
+doc: Konfigūravimo parametrai (EN) = https://wiki.morek.eu/en/support/solutions/204000006630
 
 @guide m montavimas = Montavimas ir prijungimas :: Tvirtinimas prie sienos, kabelio parinkimas, maitinimo gnybtai ir pirmas įjungimas.
 !! **Dėmesio.** Dirbk tik išjungęs maitinimą ir patikrinęs, kad nėra įtampos. Jungti gali tik kvalifikuotas elektrikas.
 ## Apsaugos ir kabelis
->> Automatinis jungiklis = C charakteristika | Nuotėkio relė = A tipas | Kabelis (22 kW) = 5×6 mm² | Stotelė = Morek EV
-| Galia | Kabelis |
-| 7,4 kW, viena fazė | 3×4 mm² |
-| 11 kW, trys fazės | 5×4 mm² |
-| 22 kW, trys fazės | 5×6 mm² |
-Tai rekomenduojami skerspjūviai. Ilgesnei linijai skaičiuok atskirai.
+{{panel 3 | A tipas, 30 mA | C charakteristika | 5×6 mm² (22 kW) | Morek EV}} Maitinimo linija nuo skydelio iki stotelės
+![Morek EV požeminiame garaže](foto/morek-garaze.jpg)
+![Morek EV ant namo sienos](foto/morek-namas.jpg)
+| Galia | Srovė | Kabelis |
+| 7,4 kW, viena fazė | 32 A | 3×4 mm² |
+| 11 kW, trys fazės | 16 A | 5×4 mm² |
+| 22 kW, trys fazės | 32 A | 5×6 mm² |
+Tai gamintojo rekomenduojami skerspjūviai. Ilgesnei linijai pasitikrink [įtampos kritimą](../bendri/pries-montuojant.html#d4).
 ## Tvirtinimas
+{{height 1,2–1,6 m | | c}} Montavimo aukštis nuo žemės
+![Montavimo šablonas ir tvirtinimo taškai](morek/m2.png wide)
 1. Iš dėžės išimk montavimo šabloną ir pridėk prie sienos 1,2–1,6 m aukštyje.
 2. Išlygiuok gulsčiuku ir pažymėk tris tvirtinimo taškus.
 3. Išgręžk skyles, įdėk kaiščius.
 4. Pritvirtink stotelę ir patikrink, ar ji nejuda.
-![Montavimo šablonas ir tvirtinimo taškai](morek/m2.png wide)
 ## Maitinimo prijungimas
+{{term L1 L2 L3 N PE | | Spyruokliniai gnybtai, veržti nereikia}} Įvado (input) gnybtai. Tvarką tikrink pagal užrašus stotelėje
+![Dešinėje – maitinimo (input), kairėje – Type 2 kabelio (output) gnybtai](morek/m4.png wide)
 1. Įvesk maitinimo kabelį per įvadą ir nuimk išorinę izoliaciją.
 2. Ant gyslų užspausk izoliuotus antgalius.
 3. Įkišk laidus į įvado (**input**) gnybtus: L1, L2, L3, N, PE. Vienfaziame tinkle – L1, N, PE.
 4. Patrauk kiekvieną laidą: jis neturi išslysti.
 5. Uždaryk korpusą ir įjunk maitinimą.
-![Dešinėje – maitinimo (input), kairėje – Type 2 kabelio (output) gnybtai](morek/m4.png wide)
 !! Nesumaišyk grupių: maitinimas jungiamas prie **input**, o įkrovimo kabelis prie **output** gnybtų.
 ## Srovės transformatoriai (jei naudojami)
-Vienfaziam tinklui reikia vieno transformatoriaus ant fazės laido, trifaziam – trijų, po vieną ant L1, L2 ir L3. Jie montuojami ant pastato įvado.
+Vienfaziam tinklui reikia vieno transformatoriaus ant fazės laido, trifaziam – trijų, po vieną ant L1, L2 ir L3. Jie montuojami ant pastato įvado. Kryptis ir patikra – [galios valdymo pagrinduose](../bendri/dlm-pagrindai.html#d3).
 ![Galios valdymo schemos: trys fazės, viena fazė, kelios stotelės](morek/m3.png wide)
 ## Patikra
 - Ekranas arba indikatorius įsijungia, klaidos kodo nėra.
+- Rodant 3 klaidą, pirmiausia tikrink PE, rodant 4 – įtampą ir N.
 - Toliau – [konfigūravimas](konfiguravimas.html).
 
 @guide m type2-kabelis = Type 2 kabelio prijungimas :: Kaip prie stotelės prijungti pastovų įkrovimo kabelį ir kokia spalva kur jungiama.
@@ -66,36 +72,82 @@ PP laidas atskirai nejungiamas.
 5. Uždaryk korpusą, įjunk maitinimą ir atlik bandomąjį įkrovimą.
 ?? Jei įkrovimas neprasideda, o stotelė rodo CP klaidą (6), pirmiausia patikrink baltą CP laidą.
 
-@guide m konfiguravimas = Konfigūravimas su Morek EV Tool :: Prisijungimas per Bluetooth, internetas, srovės riba, įkrovimo režimas ir programinės įrangos atnaujinimas.
+@guide m konfiguravimas = Konfigūravimas su Morek EV Tool :: Visi programėlės parametrai: ryšys, srovė, įkrovimo režimas, galios valdymas, saulės energija ir atnaujinimas.
 ## Prisijungimas
-1. Įsidiek programėlę „Morek EV Tool“ ir įjunk Bluetooth.
-2. Sąraše pasirink stotelę – jos pavadinimas sutampa su serijiniu numeriu.
-3. Įvesk slaptažodį. Gamyklinis yra `12345678`.
+1. Įjunk stotelės maitinimą. Įsidiek programėlę **Morek EV Tool** ir įjunk Bluetooth.
+2. „Android“ telefone leisk naudoti ir vietos nustatymą: be jo Bluetooth paieška neveikia.
+3. Sąraše pasirink stotelę – jos pavadinimas sutampa su serijiniu numeriu.
+4. Įvesk slaptažodį ir spausk **OK**. Gamyklinis yra `12345678`.
 !! Gamyklinį slaptažodį pakeisk iš karto. Kitaip prie stotelės galės prisijungti bet kas, esantis šalia.
-## Pagrindiniai parametrai
+## Internetas
+Programėlės viršuje įjunk tą ryšį, kurį naudosi: WiFi, 4G arba LAN. Tada užpildyk jo laukus.
 | Parametras | Ką nustatyti |
-| WiFi SSID / Password | Objekto 2,4 GHz tinklas |
-| 4G APN | Operatoriaus APN, jei naudojamas 4G modulis |
-| LAN DHCP | Įjungta |
-| Output Current | 16 A = 11 kW, 32 A = 22 kW. Ne daugiau už automatinį jungiklį |
-| Charge Mode | APP, RFID arba Plug&Charge |
-| Server URL, CP Name, Authorization Key | Tik jei jungiama prie valdymo sistemos |
-| Phase Rotation | Pagal faktinę fazių seką |
-Suvedęs spausk **Set** ir palauk užrašo „Set successfully“, tada perkrauk stotelę.
+| WiFi SSID, WiFi Password | Objekto 2,4 GHz tinklas ir jo slaptažodis |
+| 4G APN, 4G Account, 4G Password | Operatoriaus duomenys, jei naudojamas 4G modulis |
+| LAN DHCP | Įjungta. Išjunk tik jei reikia pastovaus IP |
+| IP Address, Subnet Mask, Default Gateway, DNS | Pildyk tik išjungęs DHCP |
+## Įkrovimas
+{{phone Morek EV Tool | Output Current = 32 | Charge Mode = Plug&Charge | (on) Power Distribution Enable | Sampling Method = CT | Home Power Current = 25 | [Set]}} Pavyzdys namui: 22 kW stotelė, 25 A įvadas, srovės transformatoriai. Schema, ne tikras ekranas
+| Parametras | Ką nustatyti |
+| Output Current | Didžiausia srovė vienai fazei: 16 A = 11 kW, 32 A = 22 kW. Ne daugiau už automatinį jungiklį |
+| Charge Mode: **Plug&Charge** | Įkrauna iškart prijungus, patvirtinti nereikia |
+| Charge Mode: **RFID** | Patvirtinama kortele iš stotelės vidinio sąrašo |
+| Charge Mode: **APP** | Valdo programėlė Morek EV arba OCPP sistema |
+| Phase Rotation | Pagal faktinę fazių seką. Aktyvu tik įjungus DLB Mode |
+| Power Supply Mode | Tinklo tipas, pvz., TN |
+| Diode Detection | Automobilio diodo patikra. Palik gamyklinę reikšmę |
 ## Galios valdymas be DLM Hub
 | Parametras | Ką nustatyti |
 | Power Distribution Enable | Įjungti |
 | Sampling Method | CT – srovės transformatoriai, Meter – skaitiklis |
-| Home Power Current | Didžiausia pastatui leidžiama srovė |
-| Solar Mode | Tik jei yra saulės elektrinė |
-?? **Pavyzdys namui:** Charge Mode – Plug&Charge, galios valdymas įjungtas su CT, Home Power Current – 30 A.
+| Home Power Current | Didžiausia pastatui leidžiama srovė vienai fazei |
+| Power Meter Address | Skaitiklio Modbus adresas. Su CT nenaudojamas |
+| DLB Mode | Tik kai naudojamas [DLM Hub](dlm-hub.html) |
+## Saulės energija
+| Parametras | Ką nustatyti |
+| Solar Mode | Įjungti, jei yra saulės elektrinė ir matavimas įvade |
+| Solar Current From Grid | Kiek amperų kiekvienoje fazėje leidžiama imti iš tinklo. 0 – įkrauna tik pertekliumi |
+| Solar Stable Time | Kiek sekundžių laukti prieš tęsiant įkrovimą, kai saulė nepastovi |
+## Išsaugojimas
+1. Spausk **Set** ir palauk užrašo „Set successfully“.
+2. Uždaryk programėlę. Priklausomai nuo pakeitimų, stotelė persikraus.
+3. Vienas pyptelėjimas reiškia, kad stotelė vėl paruošta.
 ## Programinės įrangos atnaujinimas
 1. Prijunk stotelę prie interneto.
 2. Nuslink į apačią ir spausk **Update Firmware**.
 3. Palauk apie 5 minutes ir neuždaryk programėlės.
 4. Atnaujinęs dar kartą patikrink galios valdymo nustatymus.
 ## Perdavimas savininkui
-Savininkas pats prideda stotelę programėlėje „Morek EV“ pagal serijinį numerį ir PIN. Palik jam instrukciją su PIN.
+Savininkas pats prideda stotelę programėlėje **Morek EV** pagal serijinį numerį ir PIN. Kad ji veiktų: Server URL – **MOREK WSS**, CP Name – serijinis numeris, Charge Mode – **APP**. Palik savininkui instrukciją su PIN.
+
+@guide m ocpp = OCPP ir nuotoliniai parametrai :: Prijungimas prie valdymo sistemos ir naudingiausi OCPP raktai derinimui nuotoliu.
+## Prijungimas
+{{phone Morek EV Tool | Server URL = wss://… | CP Name = Serijinis nr. | Authorization Key = (tuščias) | Charge Mode = APP | [Set]}} OCPP laukai programėlėje. Schema, ne tikras ekranas
+1. Morek EV Tool lange **Server URL** įrašyk gautą serverio adresą.
+2. **CP Name** palik stotelės serijinį numerį, jei sistemos valdytojas nenurodė kitaip.
+3. **Authorization Key** palik tuščią arba įrašyk gautą slaptažodį. Jei lauke yra senas įrašas, ištrink.
+4. **Charge Mode** pasirink **APP**.
+5. Spausk **Set** ir palauk, kol stotelė persikraus.
+?? Pačios „Morek EV“ sistemos adresas – `wss://ocpp.morek.eu:8888`. Jį grąžink, jei savininkas vėl nori naudotis programėle Morek EV.
+Jungiant prie „Įkrautas“ paskyros, eik per [DAEI prijungimo gidą](../../daei/morek.html).
+## Naudingi raktai
+Raktai galioja ONE serijos stotelėms su 2.1.7 programine įranga. Pakeitęs perkrauk stotelę (Hard Reset).
+| Raktas | Reikšmė | Ką daro |
+| ChargerMode | 1, 2, 3 | APP, RFID be interneto, Plug&Charge |
+| MaxCurrent | 6–16 arba 6–32 | Didžiausia srovė fazei |
+| ExternalLimitPowerEnable | 0 / 1 | Galios valdymas |
+| ExternalLimitPower | 0–120 | Pastato srovės riba fazei (A) |
+| ExternalSamplingCurWring | 0 / 1 | 0 – transformatoriai, 1 – skaitiklis |
+| PowerMeterAddr | 1 | Skaitiklio Modbus adresas |
+| DLBMode | 0 / 1 | Darbas su DLM Hub |
+| SolarMode | 0 / 1 | Saulės režimas |
+| EnableOfflineDataInPnC | 0 / 1 | 1 – kaupia įkrovimus be ryšio ir Plug&Charge režime |
+| LocalAuthListEnabled | True / False | Vidinis kortelių sąrašas, iki 100 kortelių |
+| ServerURL | adresas | OCPP serveris. Suklydus ryšys dings |
+| LowerLimitProtectionVoltage | 190 | Žemos įtampos riba (V) |
+| UpperLimitProtectionVoltage | 260 | Aukštos įtampos riba (V) |
+| MaxTemperature | 100 | Vidinės temperatūros riba (°C) |
+!! Įtampos ir temperatūros apsaugų ribų be gamintojo nurodymo nekeisk.
 
 @guide m dlm-hub = DLM Hub montavimas ir nustatymas :: Kelių stotelių galios valdymas: gnybtai, RS485 linija, transformatoriai ir parametrai.
 ## Kada reikia

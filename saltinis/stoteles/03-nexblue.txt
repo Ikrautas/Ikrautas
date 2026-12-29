@@ -20,21 +20,27 @@ doc: Visi NexBlue dokumentai = https://nexblue.com/pages/document-and-manuals
 doc: Nuotėkio apsaugos gidas (EN) = https://nexblue.com/pages/rcd-technical-guide
 doc: Zen matuoklio instrukcija (EN) = https://cdn.shopify.com/s/files/1/0686/5276/1363/files/Manual_NexBlue_Zen_Smart_meter.pdf
 doc: Vaizdo gidas montuotojui = https://youtu.be/teCiGitxnjg
+doc: NexBlue pagalbos centras (EN) = https://nexblue.com/apps/hc
 
 @guide m montavimas = Montavimas ir prijungimas :: Nugarėlės tvirtinimas, gnybtai pagal tinklo tipą, ryšio kabeliai ir korpuso uždarymas.
 !! **Dėmesio.** Išjunk maitinimą ir patikrink, kad nėra įtampos. Įjungus liniją nugarėlės gnybtuose yra įtampa, net kai priekinė dalis nuimta.
 ## Apsaugos
->> Automatinis jungiklis = Edge 2 iki 40 A, Delta iki 63 A | Nuotėkio relė = Pagal modelį ir objektą | Kabelis = 2,5–16 mm² | Stotelė = 6–32 A
+{{panel 3 | Pagal modelį ir objektą | Edge 2 iki 40 A, Delta iki 63 A | 2,5–16 mm² | NexBlue 6–32 A}} Maitinimo linija nuo skydelio iki stotelės
+![NexBlue Edge 2 ant stovo prie namo](foto/nexblue-stovas.jpg)
 ?? **Nuotėkio relė.** V2.0 instrukcijoje nurodyta vidinė 6 mA DC ir 30 mA AC apsauga, tačiau ar reikia išorinės relės, sprendžia montuotojas pagal objektą. Delta modeliui gamintojas numato išorinę A tipo relę. Prieš montuodamas pasitikrink [NexBlue nuotėkio apsaugos gide](https://nexblue.com/pages/rcd-technical-guide).
 ## Dėžėje
 Varžtai 5×50 mm (T20) ir kaiščiai 8×40 mm – po 4 vnt., kabelio laikikliai, sandarinimo kamštis, apsauginiai varžtai, RFID kortelė.
 ## Tvirtinimas
+{{height 1,2–1,7 m | | c}} Montavimo aukštis nuo žemės
+![NexBlue stotelė ant medinės sienos](foto/nexblue-siena.jpg)
 1. Pastumk priekinę dalį (NexCore) **į kairę** pagal mėlynus lipdukus ir nuimk nuo nugarėlės.
 2. Pasirink vieną iš 6 kabelio įvadų. Rekomenduojamas 1 įvadas apačioje kairėje.
 3. Nupjauk sandarinimo kamštį pagal kabelio skersmenį.
 4. Pritvirtink nugarėlę 4 varžtais 120–170 cm aukštyje.
 5. Įvesk kabelį per kamštį ir užspausk laikikliu.
 ## Maitinimo prijungimas
+{{term PE L3 L2 L1 N | iki 12 mm | Priveržti 5 Nm}} TN / TT trifazis tinklas. Stotelėje gnybtai išdėstyti iš viršaus į apačią
+{{term PE - - L1 N | iki 12 mm | Priveržti 5 Nm}} TN / TT vienfazis tinklas
 Nuimk ne daugiau kaip 12 mm izoliacijos. Lanksčiam laidui naudok antgalius. Priveržk **5 Nm**.
 | Tinklas | Gnybtai iš viršaus į apačią |
 | TN / TT, 3 fazės | PE, L3, L2, L1, N |
@@ -52,23 +58,45 @@ Nuimk ne daugiau kaip 12 mm izoliacijos. Lanksčiam laidui naudok antgalius. Pri
 4. Nuimk mėlynus lipdukus ir įjunk maitinimą.
 Oranžinė pulsuojanti šviesa reiškia, kad stotelė dar nesukonfigūruota – [tęsk čia](konfiguravimas.html).
 
-@guide m konfiguravimas = Konfigūravimas su Partner App :: Objekto sukūrimas, ryšys ir nuosavybės perdavimas savininkui.
-## Eiga
-1. Įsidiek **NexBlue Partner** (montuotojo programėlę) ir įjunk Bluetooth.
-2. Pridėk stotelę prie naujo arba esamo objekto ir vykdyk programėlės nurodymus.
-3. Nustatyk automatinio jungiklio nominalą ir didžiausią srovę.
-4. Prijunk internetą. Pirmumas – Wi-Fi (2,4 GHz) arba LAN. Jei jų nėra, stotelė pati naudos integruotą 4G.
-5. Jei montuoji Zen matuoklį, pridėk jį prie to paties objekto. Žiūrėk [galios valdymo gidą](dlm-zen.html).
-6. Atlik bandomąjį įkrovimą.
-7. Perduok objekto nuosavybę. Savininkas ją priima programėlėje **myNexBlue**.
-?? PIN kodą palik savininkui. Jo gali prireikti vėliau.
+@guide m konfiguravimas = Konfigūravimas su Partner App :: Objektas, grandinės riba, PIN, Wi-Fi arba 4G, fazių seka, nuotėkio testas ir perdavimas savininkui.
+## Ko reikės
+- Programėlės **NexBlue Partner** ir montuotojo paskyros. Ta pati paskyra tinka portalui [partner.nexblue.com](https://partner.nexblue.com).
+- QR kodo nuo stotelės šono arba instrukcijos ir PIN iš instrukcijos.
+- Kliento Wi-Fi pavadinimo ir slaptažodžio.
+!! QR kodas ant stotelės skirtas tik montuotojui. Savininkas stotelę gauna per nuosavybės perdavimą, ne skenuodamas šį kodą.
+## 1. Objektas ir grandinė
+{{phone NexBlue Partner | Location = Kliento adresas | Main fuse = 25 A | Circuit fuse = 32 A | Phase rotation = L1, L2, L3 | [Add charger]}} Ką suvesti konfigūruojant. Schema, ne tikras ekranas
+1. Sukurk naują objektą (**Location**) arba pasirink esamą.
+2. Įvesk pagrindinį saugiklį (**main fuse**). Ši riba galioja visoms objekto stotelėms kartu.
+3. Sukurk grandinę ir įvesk stotelės linijos automato nominalą.
+## 2. Stotelė ir internetas
+1. Spausk pridėti, nuskenuok QR kodą arba pasirink **Add Manually**.
+2. Įvesk PIN.
+3. Pasirink Wi-Fi (2,4 GHz) ir įvesk slaptažodį.
+4. Jei Wi-Fi silpnas ar jo nėra, praleisk žingsnį (**configure Wi-Fi later**). Tada stotelė naudos integruotą 4G eSIM.
+?? Jei Wi-Fi nustatytas, stotelė jo laikosi, net kai signalas silpnas. Vėliau į 4G perjungsi portale: stotelės skiltis **General**, tinklo pirmumas.
+## 3. Fazių seka ir kontrolinis sąrašas
+1. Nustatyk fazių seką taip, kaip laidai prijungti iš tikrųjų.
+2. Jei nori, užpildyk įrengimo sąrašą programėlėje: skydelis, nugarėlė, stotelė. Prie kiekvienos dalies galima pridėti nuotrauką.
+3. Jei montuoji Zen matuoklį, pridėk jį prie to paties objekto. Žiūrėk [galios valdymo gidą](dlm-zen.html).
+## 4. Nuotėkio apsaugos testas
+1. Stotelės nustatymuose apačioje pasirink **RCD test**.
+2. Kai programėlė paprašo, paspausk mygtuką stotelės apačioje.
+3. Palauk 3–10 sekundžių, kol pasirodys rezultatas.
+## 5. Perdavimas savininkui
+| Būdas | Kaip |
+| QR kodas vietoje | **Finish and transfer ownership → Transfer by QR code**. Savininkas nuskenuoja programėle **myNexBlue** |
+| El. paštu | **Transfer by email**. Savininkas gaus QR kodą laiške |
+| Vėliau | Skiltyje **Locations** prie objekto spausk **Transfer** |
+Prieš perduodamas atlik bandomąjį įkrovimą. PIN kodą palik savininkui.
 ## Nuotolinė priežiūra
-Stoteles, jų būseną ir klaidas matysi portale [partner.nexblue.com](https://partner.nexblue.com).
-## Prieigos būdai
-Stotelę galima paleisti programėle, RFID (ISO 14443 A, MIFARE Classic), tiesiog prijungus arba per naudotojo portalą. Kabelį galima užrakinti stotelėje nuolat.
+Stoteles, jų būseną, klaidas ir pamirštą PIN matysi portale [partner.nexblue.com](https://partner.nexblue.com). Objektą kolegai pasidalysi per **Permissions → Invite partner**.
+## Įmonės tinklas
+Jei stotelė įmonės tinkle nerodoma kaip prisijungusi, IT skyrius turi leisti išeinantį ryšį: TCP 443, TCP 8883, TCP 8888, UDP 53 ir ICMP (ping). Įeinančių prievadų nereikia.
 
-@guide m dlm-zen = Galios valdymas su Zen :: Zen matuoklio prijungimas prie skaitiklio, vieta, šviesos ir susiejimas su stotele.
+@guide m dlm-zen = Galios valdymas su Zen :: Zen matuoklio prijungimas prie skaitiklio, vieta, šviesos, susiejimas ir klaida „Fallback waiting“.
 ## Kokį matavimo būdą rinktis
+{{dlm ct | NexBlue Zen | NexBlue | | Belaidis ryšys}} Zen matuoja įvadą ir siunčia duomenis belaidžiu ryšiu
 | Būdas | Kada tinka |
 | Zen su srovės transformatoriais | Visur |
 | Zen prie išmaniojo skaitiklio | Jei skaitiklis turi P1, HAN arba Kamstrup prievadą |
@@ -94,6 +122,12 @@ Ar skaitiklio prievadas aktyvus, pasitikrink pas skirstomojo tinklo operatorių.
 | ((red)) Raudona | Klaida |
 ## Patikra
 Įjunk galingą prietaisą ir stebėk, ar programėlėje kyla namo srovė ir mažėja įkrovimo srovė. Vienoje vietoje galima valdyti iki 5 Edge 2 stotelių, Delta – be ribos.
+## Klaida „Fallback waiting“
+Stotelė negauna duomenų iš Zen, todėl saugumo sumetimais neįkrauna.
+- Viena stotelė su vienu Zen gali veikti ir be interneto, jei įrenginiai netoli vienas kito (atviroje vietoje iki 50 m).
+- Kelioms stotelėms Zen internetas būtinas. Grąžink Wi-Fi arba LAN ryšį.
+- Jei ryšio greitai atkurti nepavyks: sumažink stotelės srovę tiek, kad įvadas atlaikytų blogiausiu atveju, tada objekto skiltyje **Operator** pasirink **NexBlue** vietoj **NexBlue Zen**. Sutvarkęs Zen, grąžink nustatymus.
+!! Išjungus Zen, pastato srovės niekas neriboja. Srovę parink įvertinęs visus namo prietaisus.
 
 @guide m klaidos = Būsenos ir gedimai :: Stotelės šviesos reikšmės ir pirmi patikros žingsniai.
 ## Stotelės šviesa

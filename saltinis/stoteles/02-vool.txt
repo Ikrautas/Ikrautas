@@ -17,27 +17,37 @@ doc: VOOL stotelės montavimas (EN) = https://support.vool.com/en/articles/82599
 doc: Montavimo instrukcija PDF (EN) = https://vairema.lt/wp-content/uploads/vool-charger_installation_manual-web-eng-apr24.pdf
 doc: LMC montavimas (EN) = https://support.vool.com/en/articles/8304769-vool-lmc-installation-guide
 doc: LMC valdiklis parduotuvėje = https://ikrautas.lt/produktas/vool-lmc-basic-dinaminis-valdiklis/
+doc: Vaidmenys ir teisės (EN) = https://support.vool.com/en/articles/11374455-vool-user-roles-and-permissions
 
 @guide m montavimas = Stotelės montavimas ir prijungimas :: Apsaugos, kabelio paruošimas, gnybtai, valdiklis ir pirmas įjungimas.
 !! **Dėmesio.** Išjunk maitinimą ir patikrink, kad nėra įtampos. Jungti gali tik kvalifikuotas elektrikas.
 ## Apsaugos ir kabelis
->> Automatinis jungiklis = B 32 A 3P | Nuotėkio relė = A tipas, 40 A, 30 mA | Kabelis = 5×6 mm² | Stotelė = VOOL 22 kW
-11 kW linijai: automatinis jungiklis 16 A 3P, nuotėkio relė 25 A, A tipas, 30 mA.
-## Kabelio paruošimas
-1. Pasirink įvadą: iš apačios arba iš viršaus (kabelis eina kanalu už nugarėlės).
-2. Pritvirtink nugarėlę prie sienos, patikrink gulsčiuku.
-3. Nuimk apie 400 mm išorinės izoliacijos. Mažiausias lenkimo spindulys – 60 mm.
-4. Perkišk kabelį per sandariklį taip, kad virš stabdiklio liktų 5–10 mm išorinės izoliacijos.
-5. Daugiagysles gyslas užspausk antgaliais.
-## Prijungimas
-1. Junk šia tvarka: **PE, N, L1, L2, L3**.
-2. Patrauk kiekvieną laidą.
-3. Įstatyk įkrovimo valdiklį, kol spragtels.
-4. Prijunk gnybtų bloką prie kairiojo lizdo, įkrovimo kabelį – prie dešiniojo.
-5. Jei naudoji tinklo kabelį: **kairysis** lizdas skirtas LAN ir CAN, **dešinysis** – tik CAN.
-6. Prijunk dangčio laidą ir uždėk priekinį skydelį.
+{{panel 3 | A tipas, 4P 40 A, 30 mA | B 32 A 3P | 5×6 mm² | VOOL 22 kW}} Maitinimo linija 22 kW stotelei
+![Sumontuota VOOL stotelė su kabelio laikikliu](foto/vool-siena.jpg)
+| Galia | Automatinis jungiklis | Nuotėkio relė |
+| 11 kW | 16 A 3P, bent B charakteristika | A tipas, 4P, 25 A, 30 mA |
+| 22 kW | 32 A 3P, bent B charakteristika | A tipas, 4P, 40 A, 30 mA |
+## Tvirtinimas ir kabelio įvedimas
+1. Pridėk korpusą prie sienos kaip šabloną, išlygiuok gulsčiuku ir pažymėk skyles.
+2. Išgręžk, įdėk kaiščius.
+3. Pasirink įvadą: iš apačios arba iš viršaus. Iš viršaus kabelis eina kanalu už korpuso, todėl išlaužk pažymėtą viršaus dalį.
+4. Nuimk apie 400 mm išorinės izoliacijos. Lenkdamas kabelį palik bent 60 mm vidinį skersmenį.
+5. Didesniame sandariklyje išpjauk skylę pagal kabelį ir įstatyk jį į korpusą.
+6. Įkišk kabelį **prieš** tvirtindamas korpusą prie sienos, tada pritvirtink.
+7. Priveržk kabelio laikiklį dviem varžtais. Virš jo palik 5–10 mm išorinės izoliacijos.
+## Maitinimo prijungimas
+{{term PE N L1 L2 L3 | | Daugiagyslėms – antgaliai}} Gnybtų bloko tvarka. Vienfaziame tinkle – PE, N, L1
+1. Atsuk gnybtų varžtus. Standžius laidus kišk tiesiai, daugiagyslius – su antgaliais.
+2. Junk šia tvarka: **PE, N, L1, L2, L3**. Priveržk ir patrauk kiekvieną laidą.
+3. Gnybtų bloką įjunk į valdiklio **kairįjį** lizdą, įkrovimo kabelį – į **dešinįjį**.
+4. Įstumk valdiklį į korpusą, kol spragtels.
 ?? Gamintojo instrukcijoje gnybtų priveržimo momentas nenurodytas. Ieškok jo ant gnybtų bloko arba teiraukis VOOL pagalbos.
 !! Jei stotelė veiks su LMC, fazių seka stotelėje ir LMC turi sutapti. Kitaip galios valdymas matuos ne tą fazę.
+## Ryšio kabelis ir dangtis
+1. Tinklo kabelį vesk per mažesnę skylę su mažesniu sandarikliu.
+2. **Kairysis** lizdas skirtas LAN ir CAN, **dešinysis** – tik CAN.
+3. CAN kabeliu stoteles galima jungti vieną po kitos. LAN taip nejungiamas: kiekvienai stotelei reikia savo kabelio iki maršrutizatoriaus.
+4. Prijunk dangčio laidą prie plokštės po valdiklio dangteliu ir uždėk priekinį skydelį.
 ## Pirmas įjungimas
 | Logotipas | Reikšmė |
 | ((green)) Žalias | Viskas gerai |
@@ -45,63 +55,83 @@ doc: LMC valdiklis parduotuvėje = https://ikrautas.lt/produktas/vool-lmc-basic-
 | ((red blink)) Mirksi raudonai | Neteisingas prijungimas |
 Toliau – [stotelės konfigūravimas](konfiguravimas.html).
 
-@guide m konfiguravimas = Stotelės konfigūravimas :: Stotelės pridėjimas VOOL portale arba programėlėje, ryšys ir automatinis paleidimas.
+@guide m konfiguravimas = Stotelės konfigūravimas :: Montuotojo režimas, stotelės pridėjimas, Bluetooth, ryšys, automatinis paleidimas ir perdavimas savininkui.
 ## Ko reikės
 - Serijinio numerio ir PIN. Lipdukas yra po oranžiniu valdikliu ir instrukcijoje.
-- Paskyros VOOL portale arba programėlės VOOL.
-## Per portalą
-1. Atidaryk [app.vool.com](https://app.vool.com).
-2. Eik į **Sites** ir sukurk arba pasirink objektą.
-3. Spausk **Add a device**, įvesk serijinį numerį ir PIN.
-## Per programėlę
-1. Programėlės VOOL profilyje įjunk **Installer mode**.
-2. Pridėk stotelę pagal serijinį numerį ir PIN.
-3. Per Bluetooth atidaryk **Device settings → Basic settings**.
-4. Nustatyk ryšį: Wi-Fi (tik 2,4 GHz), LAN, 4G arba per LMC.
-5. Pasirink, ar įjungti **Autostart**. Tada įkrovimas prasideda prijungus automobilį.
-## Srovės riba
-Didžiausia stotelės srovė neturi viršyti automatinio jungiklio nominalo.
-## Patikra
+- Naujausios programėlės **VOOL** arba portalo [app.vool.com](https://app.vool.com).
+- Įjungto montuotojo režimo.
+## Montuotojo režimas
+Nuo 2026 m. lapkričio jį įsijungi pats, gamintojui rašyti nereikia.
+1. Programėlėje atidaryk savo profilį ir spausk **Installer mode**.
+2. Perskaityk sąlygas ir pažymėk, kad sutinki. Jose, be kita ko, įsipareigoji klientams atsakyti per 2 darbo dienas.
+3. Įrašyk telefono numerį su šalies kodu ir spausk **Enable installer mode**.
+## Stotelės pridėjimas
+1. Montuotojo režime pradėk naują įrengimą ir įvesk objekto adresą.
+2. Nuskenuok stotelės QR kodą arba įvesk serijinį numerį ir PIN.
+3. Portale tą patį padarysi per **Sites → Add a device**.
+## Nustatymai per Bluetooth
+{{phone Basic settings | Connection = LMC / Wi-Fi / LAN / 4G | Max current = 32 A | (on) Autostart | (off) 4G | [Save]}} Svarbiausi nustatymai. Schema, ne tikras ekranas
+1. Būdamas prie stotelės atidaryk **Device settings → Basic settings**. Senesnėje programėlėje mygtukas vadinasi **Bluetooth**.
+2. Nustatyk ryšį: Wi-Fi (tik 2,4 GHz), LAN, 4G arba per LMC.
+3. Nustatyk didžiausią srovę. Ji neturi viršyti automatinio jungiklio nominalo.
+4. Pasirink, ar įjungti **Autostart**. Tada įkrovimas prasideda vos prijungus automobilį.
+!! Nuo 2.12 programinės įrangos Bluetooth susiejimas veikia tik **1 valandą** po pirmo įjungimo. Norėdamas įjungti iš naujo, tris kartus iš eilės išjunk ir įjunk maitinimą. Išjungtą laikyk trumpiau nei 10 sekundžių.
+## Patikra ir perdavimas
 1. Logotipas šviečia žaliai arba mėlynai.
 2. Atlik bandomąjį įkrovimą.
-3. Perduok objektą savininkui portale.
+3. Perduok objektą savininkui: **Handover ownership**, įvesk jo el. paštą.
 ?? Be interneto stotelė su įjungtu Autostart vis tiek įkrauna.
+## Prieiga prie esamo kliento objekto
+Jei klientas stotelę jau turi, jis tave pakviečia: portale **Access management → Members → Invite people**, vaidmuo **Installer**. Tau pirma turi būti įjungtas montuotojo režimas. Šis vaidmuo leidžia keisti objektus, įrenginius ir OCPP parametrus, bet nerodo sąskaitų.
 
-@guide m lmc = LMC valdiklio montavimas ir nustatymas :: Dinaminis galios valdymas: transformatoriai, CAN ryšys su stotele, antenos ir objekto parametrai.
+@guide m lmc = LMC valdiklio montavimas ir nustatymas :: Dinaminis galios valdymas: transformatoriai, CAN ryšys su stotele, jungimo variantai ir automatinis konfigūravimas.
 ## Ko reikės
 | Dalis | Reikalavimas |
 | Vieta | 3,5 modulio ant DIN bėgio |
 | Maitinimo apsauga | B 6 A 3P |
 | Transformatoriai | 50, 100, 250, 600 arba 1000 A (skersmuo 10, 16, 24, 35, 45 mm) |
 | Ryšio kabelis | CAT6 iki stotelės |
+Transformatorių rinkis pagal įvado srovę ir kabelio storį **su izoliacija**.
 ## Montavimas
+{{dlm ct | VOOL LMC | VOOL | | CAN: CAT6 4 ir 5 laidai}} LMC matuoja įvadą ir valdo stotelę
+{{ct Tinklas | Pastatas}} Transformatorių kryptis
 1. Išjunk maitinimą ir uždėk LMC ant DIN bėgio.
-2. Prijunk L1, L2, L3, N per 6 A automatinį jungiklį.
+2. Prijunk L1, L2, L3, N ir PE per 6 A automatinį jungiklį.
 3. **Pirma** įjunk transformatorių jungtį į LMC, **tik tada** dėk juos ant laidų.
 4. Transformatorius uždėk ant įvado L1, L2, L3. Rodyklė turi rodyti nuo tinklo į pastatą.
 5. Antenas iškelk už metalinio skydo, statyk vertikaliai, tarp jų palik bent 20 cm.
 !! Niekada neatjunk transformatoriaus nuo LMC, kol jis uždėtas ant laido, kuriuo teka srovė.
 ## Ryšys su stotele (CAN)
+{{bus LMC | 1;2;3 | CAN, CAT6 4 ir 5 laidai | Pabaigos rezistorius}} Kelios stotelės jungiamos viena po kitos
 1. Naudok CAT6 kabelio 4 ir 5 laidus.
 2. Kelias stoteles junk nuosekliai.
 3. Paskutinėje stotelėje įjunk linijos pabaigos rezistorių.
-?? Rekomenduojama schema: stotelės su LMC jungiasi per CAN, o prie interneto – tik LMC. Tada stotelės nustatymuose OCPP šaltinis yra „LMC“.
-## Skaitiklis per Modbus RTU
+## Kurį jungimo variantą rinktis
+| Variantas | Kada tinka |
+| Stotelės su LMC per CAN, prie interneto tik LMC | **Rekomenduojama.** Stotelėms atskiro interneto nereikia |
+| LMC su LTE, stotelės per CAN | Garažai, naujos statybos, vietos be tinklo |
+| Stotelės ir LMC tame pačiame tinkle kabeliais | Kai CAN nutiesti negalima |
+| Stotelės ir LMC tame pačiame Wi-Fi | Tik jei signalas labai geras |
+| Per CAN, bet stotelės pačios prisijungusios per Wi-Fi ar 4G | Automatinis konfigūravimas neveikia, viską nustatai ranka |
+Rekomenduojamame variante stotelės nustatymuose OCPP šaltinis yra „LMC“. Stotelė, praradusi ryšį su LMC, galios valdyme nebedalyvauja.
+## Skaitiklis per Modbus
+Vietoj transformatorių galima naudoti esamą skaitiklį su Modbus RTU arba Modbus TCP (tame pačiame tinkle). Suderinamumą pasitikrink su VOOL.
 | Kontaktas | Paskirtis |
 | 1 | B |
 | 2 | A |
 | 3, 4 | GND |
 | 5 | DI1 |
 ## Prisijungimas prie LMC
-- **Pagaminti nuo 2025 m. rugpjūčio:** laikyk Bluetooth mygtuką bent 1 sekundę ir junkis programėle.
-- **Senesni:** junkis prie Wi-Fi „LMC ID…“ su slaptažodžiu `Vool1234` ir atidaryk `http://172.20.0.10`.
+- **Pagaminti po 2025 m. rugpjūčio:** laikyk Bluetooth mygtuką bent 1 sekundę, kol ryšio lemputė taps mėlyna, ir junkis programėle.
+- **Senesni:** junkis prie Wi-Fi „LMC ID…“ su slaptažodžiu `Vool1234` ir atidaryk `http://172.20.0.10` (ne https).
 Interneto pirmumas: Ethernet, tada Wi-Fi, tada LTE.
 ## Objekto nustatymai
 1. Portale pridėk LMC pagal serijinį numerį ir PIN.
 2. Įvesk įvadinio saugiklio nominalą (**main fuse**).
 3. Pasirink transformatorių komplektą.
-4. Perkrauk LMC.
-5. Įjunk galingą prietaisą ir patikrink, ar portale matai teisingas sroves visose fazėse.
+4. Kiekvienai stotelei priskirk LMC grupę.
+5. Perkrauk LMC ir paleisk automatinį konfigūravimą (**autoconfiguration**).
+6. Įjunk galingą prietaisą ir patikrink, ar portale matai teisingas sroves visose fazėse.
 Galios valdymas veikia ir be interneto.
 
 @guide m klaidos = Klaidų kodai ir indikatoriai :: Klaidos 01–08, logotipo spalvos ir ką tikrinti.

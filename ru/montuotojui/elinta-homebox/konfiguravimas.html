@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elinta HomeBox: Связь и настройка | Įkrautas</title>
+<meta name="description" content="Подключение Wi-Fi, 4G и LAN, положения DIP-переключателей и локальные настройки.">
+<link rel="canonical" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/elinta-homebox/konfiguravimas.html">
+<link rel="alternate" hreflang="lt" href="https://ikrautas.github.io/Ikrautas/montuotojui/elinta-homebox/konfiguravimas.html">
+<link rel="alternate" hreflang="ru" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/elinta-homebox/konfiguravimas.html">
+<meta property="og:title" content="Elinta HomeBox: Связь и настройка">
+<meta property="og:description" content="Подключение Wi-Fi, 4G и LAN, положения DIP-переключателей и локальные настройки.">
+<meta property="og:image" content="https://ikrautas.github.io/Ikrautas/assets/img/social.png">
+<meta name="theme-color" content="#001f49">
+<link rel="icon" href="../../../assets/img/icon.png">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#turinys">Перейти к содержанию</a>
+<header class="top"><div class="top-in">
+<a class="logo" href="../../../ru/index.html"><img src="../../../assets/img/logo.png" alt="Įkrautas" width="300" height="45"></a>
+<nav><a href="../../../ru/montuotojui/index.html" aria-current="page">Монтажнику</a><a href="../../../ru/naudotojui/index.html">Пользователю</a><a href="../../../ru/daei/index.html">DAEI</a><a href="#pagalba">Контакты</a></nav>
+<div class="lang"><a href="../../../montuotojui/elinta-homebox/konfiguravimas.html" hreflang="lt">LT</a><a href="../../../ru/montuotojui/elinta-homebox/konfiguravimas.html" hreflang="ru" aria-current="true">RU</a></div>
+</div></header>
+<main id="turinys">
+<div class="wrap">
+<div class="head"><div class="crumbs"><a href="../../index.html">Руководства</a> / <a href="../index.html">Монтажнику</a> / <a href="index.html">Elinta HomeBox</a></div>
+<h1>Связь и настройка</h1><p class="lead">Подключение Wi-Fi, 4G и LAN, положения DIP-переключателей и локальные настройки.</p></div>
+<div class="guide">
+<aside class="toc"><b>Содержание</b><ol><li><a href="#d1">Положения DIP-переключателей (плата HB в крышке)</a></li><li><a href="#d2">Wi-Fi</a></li><li><a href="#d3">LAN</a></li><li><a href="#d4">4G</a></li><li><a href="#d5">Локальная настройка</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Печать</button></aside>
+<article class="body">
+<div class="note warn"><b>Внимание.</b> DIP-переключатели меняйте только при отключённом питании. Перед изменением сфотографируйте текущее положение.</div>
+<h2 id="d1">Положения DIP-переключателей (плата HB в крышке)</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Назначение</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th></tr></thead><tbody>
+<tr><td>Настройка Wi-Fi</td><td>ON</td><td>ON</td><td>OFF</td><td>ON</td></tr>
+<tr><td>Обычная работа после настройки Wi-Fi</td><td>OFF</td><td>OFF</td><td>OFF</td><td>ON</td></tr>
+<tr><td>Локальный доступ через роутер (DHCP)</td><td>OFF</td><td>OFF</td><td>OFF</td><td>OFF</td></tr>
+<tr><td>Локальный доступ напрямую с компьютера</td><td>ON</td><td>ON</td><td>OFF</td><td>OFF</td></tr>
+</tbody></table></div>
+<div class="shots"><figure class="sch"><svg viewBox="0 0 380 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Только пока подключаете станцию к Wi-Fi"><rect x="78" y="44" width="224" height="96" rx="8" fill="#b3261e"/><text x="190" y="28" text-anchor="middle" class="t b">Настройка Wi-Fi</text><rect x="100" y="58" width="30" height="54" rx="4" fill="#5c0f0a"/><rect x="103" y="61" width="24" height="24" rx="3" fill="#fff"/><text x="115" y="132" text-anchor="middle" class="t s" style="fill:#fff">1 ON</text><rect x="150" y="58" width="30" height="54" rx="4" fill="#5c0f0a"/><rect x="153" y="61" width="24" height="24" rx="3" fill="#fff"/><text x="165" y="132" text-anchor="middle" class="t s" style="fill:#fff">2 ON</text><rect x="200" y="58" width="30" height="54" rx="4" fill="#5c0f0a"/><rect x="203" y="85" width="24" height="24" rx="3" fill="#fff"/><text x="215" y="132" text-anchor="middle" class="t s" style="fill:#fff">3 OFF</text><rect x="250" y="58" width="30" height="54" rx="4" fill="#5c0f0a"/><rect x="253" y="61" width="24" height="24" rx="3" fill="#fff"/><text x="265" y="132" text-anchor="middle" class="t s" style="fill:#fff">4 ON</text></svg><figcaption>Только пока подключаете станцию к Wi-Fi</figcaption></figure>
+<figure class="sch"><svg viewBox="0 0 380 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Верните после настройки Wi-Fi"><rect x="78" y="44" width="224" height="96" rx="8" fill="#b3261e"/><text x="190" y="28" text-anchor="middle" class="t b">Обычная работа</text><rect x="100" y="58" width="30" height="54" rx="4" fill="#5c0f0a"/><rect x="103" y="85" width="24" height="24" rx="3" fill="#fff"/><text x="115" y="132" text-anchor="middle" class="t s" style="fill:#fff">1 OFF</text><rect x="150" y="58" width="30" height="54" rx="4" fill="#5c0f0a"/><rect x="153" y="85" width="24" height="24" rx="3" fill="#fff"/><text x="165" y="132" text-anchor="middle" class="t s" style="fill:#fff">2 OFF</text><rect x="200" y="58" width="30" height="54" rx="4" fill="#5c0f0a"/><rect x="203" y="85" width="24" height="24" rx="3" fill="#fff"/><text x="215" y="132" text-anchor="middle" class="t s" style="fill:#fff">3 OFF</text><rect x="250" y="58" width="30" height="54" rx="4" fill="#5c0f0a"/><rect x="253" y="61" width="24" height="24" rx="3" fill="#fff"/><text x="265" y="132" text-anchor="middle" class="t s" style="fill:#fff">4 ON</text></svg><figcaption>Верните после настройки Wi-Fi</figcaption></figure>
+</div>
+<h2 id="d2">Wi-Fi</h2>
+<ol>
+<li>Отключите станцию и установите DIP: ON, ON, OFF, ON.</li>
+<li>Включите станцию и найдите на телефоне сеть <b>CC Config XXXX</b>.</li>
+<li>Подключитесь с паролем <code>elioscitycharge</code>.</li>
+<li>В браузере откройте <code>192.168.4.1</code>, войдите с тем же паролем.</li>
+<li>Выберите Wi-Fi объекта и введите его пароль.</li>
+<li>Отключите станцию, установите DIP: OFF, OFF, OFF, ON, и включите.</li>
+</ol>
+<p>При успешном подключении сеть «CC Config» исчезает.</p>
+<h2 id="d3">LAN</h2>
+<p>Используйте кабель Cat 5e или лучше. В роутере должен работать DHCP. По поводу постоянного IP обратитесь в Elinta Charge.</p>
+<h2 id="d4">4G</h2>
+<p>Отключите станцию и вставьте SIM-карту в роутер внизу корпуса.</p>
+<h2 id="d5">Локальная настройка</h2>
+<p>Для станций без облака: чтобы изменить предел тока, параметры DLM или сети. Производитель просит предварительно посоветоваться с поддержкой Elinta Charge.</p>
+<ol>
+<li>Отключите станцию и установите DIP по таблице.</li>
+<li>При прямом подключении задайте на компьютере IP <code>192.168.0.2</code>, маску <code>255.255.255.0</code>, шлюз <code>192.168.0.1</code>.</li>
+<li>В браузере откройте IP-адрес станции. Он указан в Elios Cloud: <b>Stations → Hardware</b>.</li>
+<li>Войдите: пользователь <code>admin</code>, пароль <code>admin123</code>.</li>
+<li>Закончив, верните DIP в прежнее положение, иначе станция не будет работать.</li>
+</ol>
+<div class="tbl"><table><thead><tr><th scope="col">Настройка</th><th scope="col">Значение</th></tr></thead><tbody>
+<tr><td>Charger current total</td><td>Максимальный ток всей станции</td></tr>
+<tr><td>Socket current min</td><td>Не менее 6 А</td></tr>
+<tr><td>Socket current max</td><td>Максимальный ток одной розетки</td></tr>
+<tr><td>Session activation mode</td><td>Без RFID или с RFID</td></tr>
+<tr><td>Session start / stop mode</td><td>Когда запирается кабель и заканчивается сессия</td></tr>
+</tbody></table></div>
+<div class="src">Подготовлено по документации производителя. Схемы упрощены. При расхождениях руководствуйтесь инструкцией, приложенной к вашей станции.<br>Документы производителя: <a href="https://drive.google.com/file/d/12AR37yW3Z166ezQzPzUktRnwYNrFgtf4/view">Инструкция HomeBox Slim (EN)</a> · <a href="https://ikrautas.lt/wp-content/uploads/2024/07/Elinta-HomeBox-Lite_DATASHEET.pdf">Технические данные HomeBox Lite</a> · <a href="https://elintacharge.com/content-library">Документы Elinta Charge</a></div>
+<div class="next"><a class="btn" href="dlm.html">Следующее руководство: Динамическое управление мощностью (DLM)</a><a class="btn btn-l" href="index.html">Все руководства для станции</a></div>
+</article></div></div>
+</main>
+<div class="help wrap" id="pagalba"><div class="help-in">
+<div><h2>Нужна помощь?</h2><p>Звоните <a href="tel:+37061248105">+370 612 48105</a> или пишите <a href="mailto:support@ikrautas.lt">support@ikrautas.lt</a>.</p></div>
+<div class="acts"><a class="btn" href="https://wkf.ms/3YCggw3">Сообщить о неисправности</a><a class="btn btn-w" href="tel:+37061248105">Позвонить</a></div>
+</div></div>
+<footer><div class="wrap"><span>© Įkrautas</span><a href="https://ikrautas.lt/">ikrautas.lt</a><a href="https://ikrautas.lt/parduotuve/">Магазин</a><a href="https://ikrautas.lt/duk/">Вопросы (LT)</a><a href="https://ikrautas.lt/kontaktai/">Контакты</a><a href="https://ikrautas.lt/privatumo-politika/">Политика конфиденциальности (LT)</a></div></footer>
+</body>
+</html>

@@ -4,10 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NexBlue Edge 2 / Delta: Galios valdymas su Zen | Įkrautas</title>
-<meta name="description" content="Zen matuoklio prijungimas prie skaitiklio, vieta, šviesos ir susiejimas su stotele.">
+<meta name="description" content="Zen matuoklio prijungimas prie skaitiklio, vieta, šviesos, susiejimas ir klaida „Fallback waiting“.">
 <link rel="canonical" href="https://ikrautas.github.io/Ikrautas/montuotojui/nexblue/dlm-zen.html">
+<link rel="alternate" hreflang="lt" href="https://ikrautas.github.io/Ikrautas/montuotojui/nexblue/dlm-zen.html">
+<link rel="alternate" hreflang="ru" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/nexblue/dlm-zen.html">
 <meta property="og:title" content="NexBlue Edge 2 / Delta: Galios valdymas su Zen">
-<meta property="og:description" content="Zen matuoklio prijungimas prie skaitiklio, vieta, šviesos ir susiejimas su stotele.">
+<meta property="og:description" content="Zen matuoklio prijungimas prie skaitiklio, vieta, šviesos, susiejimas ir klaida „Fallback waiting“.">
 <meta property="og:image" content="https://ikrautas.github.io/Ikrautas/assets/img/social.png">
 <meta name="theme-color" content="#001f49">
 <link rel="icon" href="../../assets/img/icon.png">
@@ -17,17 +19,19 @@
 <a class="skip" href="#turinys">Pereiti prie turinio</a>
 <header class="top"><div class="top-in">
 <a class="logo" href="../../index.html"><img src="../../assets/img/logo.png" alt="Įkrautas" width="300" height="45"></a>
-<nav><a href="../../montuotojui/index.html" aria-current="page">Montuotojui</a><a href="../../naudotojui/index.html">Naudotojui</a><a href="#pagalba">Kontaktai</a></nav>
-<div class="lang"><a href="../../index.html" hreflang="lt" aria-current="true">LT</a><a href="../../ru/index.html" hreflang="ru">RU</a></div>
+<nav><a href="../../montuotojui/index.html" aria-current="page">Montuotojui</a><a href="../../naudotojui/index.html">Naudotojui</a><a href="../../daei/index.html">DAEI</a><a href="#pagalba">Kontaktai</a></nav>
+<div class="lang"><a href="../../montuotojui/nexblue/dlm-zen.html" hreflang="lt" aria-current="true">LT</a><a href="../../ru/montuotojui/nexblue/dlm-zen.html" hreflang="ru">RU</a></div>
 </div></header>
 <main id="turinys">
 <div class="wrap">
 <div class="head"><div class="crumbs"><a href="../../index.html">Gidai</a> / <a href="../index.html">Montuotojui</a> / <a href="index.html">NexBlue Edge 2 / Delta</a></div>
-<h1>Galios valdymas su Zen</h1><p class="lead">Zen matuoklio prijungimas prie skaitiklio, vieta, šviesos ir susiejimas su stotele.</p></div>
+<h1>Galios valdymas su Zen</h1><p class="lead">Zen matuoklio prijungimas prie skaitiklio, vieta, šviesos, susiejimas ir klaida „Fallback waiting“.</p></div>
 <div class="guide">
-<aside class="toc"><b>Šiame gide</b><ol><li><a href="#d1">Kokį matavimo būdą rinktis</a></li><li><a href="#d2">Kabelio ilgis</a></li><li><a href="#d3">Montavimas</a></li><li><a href="#d4">Zen šviesos</a></li><li><a href="#d5">Patikra</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Spausdinti</button></aside>
+<aside class="toc"><b>Šiame gide</b><ol><li><a href="#d1">Kokį matavimo būdą rinktis</a></li><li><a href="#d2">Kabelio ilgis</a></li><li><a href="#d3">Montavimas</a></li><li><a href="#d4">Zen šviesos</a></li><li><a href="#d5">Patikra</a></li><li><a href="#d6">Klaida „Fallback waiting“</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Spausdinti</button></aside>
 <article class="body">
 <h2 id="d1">Kokį matavimo būdą rinktis</h2>
+<div class="shots"><figure class="sch"><svg viewBox="0 0 380 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Zen matuoja įvadą ir siunčia duomenis belaidžiu ryšiu"><text x="90" y="20" text-anchor="middle" class="t s">Iš tinklo</text><path d="M60 28V330" class="w" stroke="#8a5a2b" stroke-width="5"/><path d="M80 28V330" class="w" stroke="#1d1d1f" stroke-width="5"/><path d="M100 28V330" class="w" stroke="#8b95a0" stroke-width="5"/><path d="M120 28V330" class="w" stroke="#1f6fe5" stroke-width="5"/><rect x="44" y="50" width="70" height="46" rx="6" class="mod"/><rect x="54" y="64" width="50" height="14" rx="3" fill="#001f49"/><text x="190" y="66" text-anchor="start" class="t">Įvadinis automatas</text><ellipse cx="60" cy="140" rx="9" ry="14" fill="none" stroke="#f07b1a" stroke-width="5"/><path d="M60 160v14m-4 -6l4 6l4 -6" stroke="#f07b1a" stroke-width="2.5" fill="none"/><ellipse cx="80" cy="140" rx="9" ry="14" fill="none" stroke="#f07b1a" stroke-width="5"/><path d="M80 160v14m-4 -6l4 6l4 -6" stroke="#f07b1a" stroke-width="2.5" fill="none"/><ellipse cx="100" cy="140" rx="9" ry="14" fill="none" stroke="#f07b1a" stroke-width="5"/><path d="M100 160v14m-4 -6l4 6l4 -6" stroke="#f07b1a" stroke-width="2.5" fill="none"/><path d="M110 140H190" class="sig"/><rect x="190" y="108" width="176" height="60" rx="8" class="dev"/><text x="278" y="134" text-anchor="middle" class="t b">NexBlue Zen</text><path d="M300 168V262" class="sig"/><text x="290" y="196" text-anchor="end" class="t s">Belaidis ryšys</text><path d="M126 245H262" class="w" stroke="#56708a" stroke-width="5"/><text x="152" y="236" text-anchor="start" class="t s"></text><path d="M60 330v14m-5 -6l5 6l5 -6" stroke="#56708a" stroke-width="2.5" fill="none"/><text x="90" y="366" text-anchor="middle" class="t s">Namo prietaisai</text><path d="M262 245V262" class="w" stroke="#56708a" stroke-width="5"/><rect x="242" y="262" width="78" height="88" rx="12" class="dev"/><circle cx="281" cy="314" r="15" class="soc"/><rect x="269" y="274" width="24" height="5" rx="2" fill="#34d4d9"/><text x="281" y="370" text-anchor="middle" class="t b">NexBlue</text></svg><figcaption>Zen matuoja įvadą ir siunčia duomenis belaidžiu ryšiu</figcaption></figure>
+</div>
 <div class="tbl"><table><thead><tr><th scope="col">Būdas</th><th scope="col">Kada tinka</th></tr></thead><tbody>
 <tr><td>Zen su srovės transformatoriais</td><td>Visur</td></tr>
 <tr><td>Zen prie išmaniojo skaitiklio</td><td>Jei skaitiklis turi P1, HAN arba Kamstrup prievadą</td></tr>
@@ -58,7 +62,15 @@
 </tbody></table></div>
 <h2 id="d5">Patikra</h2>
 <p>Įjunk galingą prietaisą ir stebėk, ar programėlėje kyla namo srovė ir mažėja įkrovimo srovė. Vienoje vietoje galima valdyti iki 5 Edge 2 stotelių, Delta – be ribos.</p>
-<div class="src">Parengta pagal gamintojo dokumentaciją. Jei gidas ir gamintojo instrukcija skiriasi, vadovaukis instrukcija, pridėta prie tavo stotelės.<br>Gamintojo dokumentai: <a href="https://drive.google.com/file/d/14b_6vH6Hz8y19gpx9ypEIzjiepvJ1x-t/view">Montavimo ir naudojimo instrukcija V2.0</a> · <a href="https://nexblue.com/pages/document-and-manuals">Visi NexBlue dokumentai</a> · <a href="https://nexblue.com/pages/rcd-technical-guide">Nuotėkio apsaugos gidas (EN)</a> · <a href="https://cdn.shopify.com/s/files/1/0686/5276/1363/files/Manual_NexBlue_Zen_Smart_meter.pdf">Zen matuoklio instrukcija (EN)</a> · <a href="https://youtu.be/teCiGitxnjg">Vaizdo gidas montuotojui</a></div>
+<h2 id="d6">Klaida „Fallback waiting“</h2>
+<p>Stotelė negauna duomenų iš Zen, todėl saugumo sumetimais neįkrauna.</p>
+<ul>
+<li>Viena stotelė su vienu Zen gali veikti ir be interneto, jei įrenginiai netoli vienas kito (atviroje vietoje iki 50 m).</li>
+<li>Kelioms stotelėms Zen internetas būtinas. Grąžink Wi-Fi arba LAN ryšį.</li>
+<li>Jei ryšio greitai atkurti nepavyks: sumažink stotelės srovę tiek, kad įvadas atlaikytų blogiausiu atveju, tada objekto skiltyje <b>Operator</b> pasirink <b>NexBlue</b> vietoj <b>NexBlue Zen</b>. Sutvarkęs Zen, grąžink nustatymus.</li>
+</ul>
+<div class="note warn">Išjungus Zen, pastato srovės niekas neriboja. Srovę parink įvertinęs visus namo prietaisus.</div>
+<div class="src">Parengta pagal gamintojo dokumentaciją. Schemos supaprastintos. Jei gidas ir gamintojo instrukcija skiriasi, vadovaukis instrukcija, pridėta prie tavo stotelės.<br>Gamintojo dokumentai: <a href="https://drive.google.com/file/d/14b_6vH6Hz8y19gpx9ypEIzjiepvJ1x-t/view">Montavimo ir naudojimo instrukcija V2.0</a> · <a href="https://nexblue.com/pages/document-and-manuals">Visi NexBlue dokumentai</a> · <a href="https://nexblue.com/pages/rcd-technical-guide">Nuotėkio apsaugos gidas (EN)</a> · <a href="https://cdn.shopify.com/s/files/1/0686/5276/1363/files/Manual_NexBlue_Zen_Smart_meter.pdf">Zen matuoklio instrukcija (EN)</a> · <a href="https://youtu.be/teCiGitxnjg">Vaizdo gidas montuotojui</a> · <a href="https://nexblue.com/apps/hc">NexBlue pagalbos centras (EN)</a></div>
 <div class="next"><a class="btn" href="klaidos.html">Kitas gidas: Būsenos ir gedimai</a><a class="btn btn-l" href="index.html">Visi šios stotelės gidai</a></div>
 </article></div></div>
 </main>

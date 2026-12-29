@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elinta HomeBox: Динамическое управление мощностью (DLM) | Įkrautas</title>
+<meta name="description" content="Подключение счётчика, провода данных, главная станция и настройки Elios Cloud.">
+<link rel="canonical" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/elinta-homebox/dlm.html">
+<link rel="alternate" hreflang="lt" href="https://ikrautas.github.io/Ikrautas/montuotojui/elinta-homebox/dlm.html">
+<link rel="alternate" hreflang="ru" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/elinta-homebox/dlm.html">
+<meta property="og:title" content="Elinta HomeBox: Динамическое управление мощностью (DLM)">
+<meta property="og:description" content="Подключение счётчика, провода данных, главная станция и настройки Elios Cloud.">
+<meta property="og:image" content="https://ikrautas.github.io/Ikrautas/assets/img/social.png">
+<meta name="theme-color" content="#001f49">
+<link rel="icon" href="../../../assets/img/icon.png">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#turinys">Перейти к содержанию</a>
+<header class="top"><div class="top-in">
+<a class="logo" href="../../../ru/index.html"><img src="../../../assets/img/logo.png" alt="Įkrautas" width="300" height="45"></a>
+<nav><a href="../../../ru/montuotojui/index.html" aria-current="page">Монтажнику</a><a href="../../../ru/naudotojui/index.html">Пользователю</a><a href="../../../ru/daei/index.html">DAEI</a><a href="#pagalba">Контакты</a></nav>
+<div class="lang"><a href="../../../montuotojui/elinta-homebox/dlm.html" hreflang="lt">LT</a><a href="../../../ru/montuotojui/elinta-homebox/dlm.html" hreflang="ru" aria-current="true">RU</a></div>
+</div></header>
+<main id="turinys">
+<div class="wrap">
+<div class="head"><div class="crumbs"><a href="../../index.html">Руководства</a> / <a href="../index.html">Монтажнику</a> / <a href="index.html">Elinta HomeBox</a></div>
+<h1>Динамическое управление мощностью (DLM)</h1><p class="lead">Подключение счётчика, провода данных, главная станция и настройки Elios Cloud.</p></div>
+<div class="guide">
+<aside class="toc"><b>Содержание</b><ol><li><a href="#d1">Схема</a></li><li><a href="#d2">Монтаж счётчика</a></li><li><a href="#d3">Связь</a></li><li><a href="#d4">Elios Cloud</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Печать</button></aside>
+<article class="body">
+<h2 id="d1">Схема</h2>
+<div class="shots"><figure class="sch"><svg viewBox="0 0 380 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="В станции – красная и чёрная клеммы"><text x="90" y="20" text-anchor="middle" class="t s">Из сети</text><path d="M60 28V330" class="w" stroke="#8a5a2b" stroke-width="5"/><path d="M80 28V330" class="w" stroke="#1d1d1f" stroke-width="5"/><path d="M100 28V330" class="w" stroke="#8b95a0" stroke-width="5"/><path d="M120 28V330" class="w" stroke="#1f6fe5" stroke-width="5"/><rect x="44" y="50" width="70" height="46" rx="6" class="mod"/><rect x="54" y="64" width="50" height="14" rx="3" fill="#001f49"/><text x="190" y="66" text-anchor="start" class="t">Вводной автомат</text><path d="M130 140H190" class="sig"/><rect x="44" y="118" width="92" height="46" rx="6" class="mod"/><rect x="56" y="128" width="46" height="18" rx="2" fill="#bfe9c8"/><rect x="190" y="108" width="176" height="60" rx="8" class="dev"/><text x="278" y="134" text-anchor="middle" class="t b">Счётчик, клеммы 22 и</text><text x="278" y="152" text-anchor="middle" class="t b">23</text><path d="M300 168V262" class="sig"/><text x="290" y="196" text-anchor="end" class="t s">Витая пара Cat 5 / 6,</text><text x="290" y="214" text-anchor="end" class="t s">до 100 м</text><path d="M126 245H262" class="w" stroke="#56708a" stroke-width="5"/><text x="152" y="236" text-anchor="start" class="t s"></text><path d="M60 330v14m-5 -6l5 6l5 -6" stroke="#56708a" stroke-width="2.5" fill="none"/><text x="90" y="366" text-anchor="middle" class="t s">Нагрузки дома</text><path d="M262 245V262" class="w" stroke="#56708a" stroke-width="5"/><rect x="242" y="262" width="78" height="88" rx="12" class="dev"/><circle cx="281" cy="314" r="15" class="soc"/><rect x="269" y="274" width="24" height="5" rx="2" fill="#34d4d9"/><text x="281" y="370" text-anchor="middle" class="t b">Главная станция</text></svg><figcaption>В станции – красная и чёрная клеммы</figcaption></figure>
+</div>
+<div class="tbl"><table><thead><tr><th scope="col">Вариант</th><th scope="col">Как измеряет</th></tr></thead><tbody>
+<tr><td>DLM H</td><td>Ток идёт прямо через счётчик (вход и выход L1, L2, L3)</td></tr>
+<tr><td>DLM B</td><td>Через трансформаторы тока</td></tr>
+</tbody></table></div>
+<h2 id="d2">Монтаж счётчика</h2>
+<ol>
+<li>Отключите питание и установите счётчик в щит.</li>
+<li><b>DLM H:</b> подключите входы и выходы L1, L2, L3 и N.</li>
+<li><b>DLM B:</b> напряжение подключите к клеммам 10 (L1), 12 (L2), 14 (L3) и UN. Трансформаторы наденьте на ввод, стрелка – к нагрузке.</li>
+<li><b>DLM B:</b> проверьте, есть ли со стороны счётчика резистор 120 Ом.</li>
+</ol>
+<h2 id="d3">Связь</h2>
+<ol>
+<li>От клемм 22 и 23 счётчика проведите витую пару до станции.</li>
+<li>Внизу станции подключите к красной и чёрной клеммам. Цвета на обоих концах должны совпадать.</li>
+<li>Эта станция – <b>главная (Master)</b>. В её CP-Box включите DIP-переключатель 3 (ON).</li>
+<li>Остальные станции (Slave) соедините с главной кабелями LAN через сетевой коммутатор. Тогда DLM будет работать и без интернета.</li>
+</ol>
+<h2 id="d4">Elios Cloud</h2>
+<ol>
+<li>Войдите на <a href="https://elios.cloud">elios.cloud</a> с данными, предоставленными Elinta Charge.</li>
+<li>В разделе <b>Stations</b> выберите станцию, затем откройте <b>Balancing</b>.</li>
+<li>Для главной станции выберите <b>Local Dynamic Master</b>, для остальных – <b>Local Dynamic Slave</b>.</li>
+</ol>
+<div class="tbl"><table><thead><tr><th scope="col">Параметр</th><th scope="col">Что ввести</th></tr></thead><tbody>
+<tr><td>Dynamic input</td><td>Номинал вводного автомата</td></tr>
+<tr><td>Dynamic reserve</td><td>Резерв для здания, рекомендуется 10 % ввода</td></tr>
+<tr><td>Dynamic capacity</td><td>Общий ток всех станций</td></tr>
+<tr><td>Minimum current</td><td>Не менее 6 А</td></tr>
+</tbody></table></div>
+<div class="src">Подготовлено по документации производителя. Схемы упрощены. При расхождениях руководствуйтесь инструкцией, приложенной к вашей станции.<br>Документы производителя: <a href="https://drive.google.com/file/d/12AR37yW3Z166ezQzPzUktRnwYNrFgtf4/view">Инструкция HomeBox Slim (EN)</a> · <a href="https://ikrautas.lt/wp-content/uploads/2024/07/Elinta-HomeBox-Lite_DATASHEET.pdf">Технические данные HomeBox Lite</a> · <a href="https://elintacharge.com/content-library">Документы Elinta Charge</a></div>
+<div class="next"><a class="btn" href="klaidos.html">Следующее руководство: Неисправности и обслуживание</a><a class="btn btn-l" href="index.html">Все руководства для станции</a></div>
+</article></div></div>
+</main>
+<div class="help wrap" id="pagalba"><div class="help-in">
+<div><h2>Нужна помощь?</h2><p>Звоните <a href="tel:+37061248105">+370 612 48105</a> или пишите <a href="mailto:support@ikrautas.lt">support@ikrautas.lt</a>.</p></div>
+<div class="acts"><a class="btn" href="https://wkf.ms/3YCggw3">Сообщить о неисправности</a><a class="btn btn-w" href="tel:+37061248105">Позвонить</a></div>
+</div></div>
+<footer><div class="wrap"><span>© Įkrautas</span><a href="https://ikrautas.lt/">ikrautas.lt</a><a href="https://ikrautas.lt/parduotuve/">Магазин</a><a href="https://ikrautas.lt/duk/">Вопросы (LT)</a><a href="https://ikrautas.lt/kontaktai/">Контакты</a><a href="https://ikrautas.lt/privatumo-politika/">Политика конфиденциальности (LT)</a></div></footer>
+</body>
+</html>

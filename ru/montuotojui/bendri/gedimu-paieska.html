@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Поиск неисправностей на объекте | Įkrautas</title>
+<meta name="description" content="С чего начать, если станция не включается, не заряжает, срабатывает защита или пропадает связь.">
+<link rel="canonical" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/bendri/gedimu-paieska.html">
+<link rel="alternate" hreflang="lt" href="https://ikrautas.github.io/Ikrautas/montuotojui/bendri/gedimu-paieska.html">
+<link rel="alternate" hreflang="ru" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/bendri/gedimu-paieska.html">
+<meta property="og:title" content="Поиск неисправностей на объекте">
+<meta property="og:description" content="С чего начать, если станция не включается, не заряжает, срабатывает защита или пропадает связь.">
+<meta property="og:image" content="https://ikrautas.github.io/Ikrautas/assets/img/social.png">
+<meta name="theme-color" content="#001f49">
+<link rel="icon" href="../../../assets/img/icon.png">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#turinys">Перейти к содержанию</a>
+<header class="top"><div class="top-in">
+<a class="logo" href="../../../ru/index.html"><img src="../../../assets/img/logo.png" alt="Įkrautas" width="300" height="45"></a>
+<nav><a href="../../../ru/montuotojui/index.html" aria-current="page">Монтажнику</a><a href="../../../ru/naudotojui/index.html">Пользователю</a><a href="../../../ru/daei/index.html">DAEI</a><a href="#pagalba">Контакты</a></nav>
+<div class="lang"><a href="../../../montuotojui/bendri/gedimu-paieska.html" hreflang="lt">LT</a><a href="../../../ru/montuotojui/bendri/gedimu-paieska.html" hreflang="ru" aria-current="true">RU</a></div>
+</div></header>
+<main id="turinys">
+<div class="wrap">
+<div class="head"><div class="crumbs"><a href="../../index.html">Руководства</a> / <a href="../index.html">Монтажнику</a> / Для всех станций</div>
+<h1>Поиск неисправностей на объекте</h1><p class="lead">С чего начать, если станция не включается, не заряжает, срабатывает защита или пропадает связь.</p></div>
+<div class="guide">
+<aside class="toc"><b>Содержание</b><ol><li><a href="#d1">Станция не включается</a></li><li><a href="#d2">Срабатывает защита</a></li><li><a href="#d3">Включается, но не заряжает</a></li><li><a href="#d4">Заряжает слишком медленно</a></li><li><a href="#d5">Нет связи</a></li><li><a href="#d6">Что прислать в поддержку</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Печать</button></aside>
+<article class="body">
+<div class="note warn"><b>Внимание.</b> Измерения в открытой станции может выполнять только квалифицированный электрик. Прежде чем касаться клемм, отключите питание и проверьте отсутствие напряжения.</div>
+<h2 id="d1">Станция не включается</h2>
+<ol>
+<li>Проверьте автомат и УЗО.</li>
+<li>Измерьте напряжение на вводных клеммах станции: L–N должно быть около 230 В, L–L – около 400 В.</li>
+<li>Проверьте внутренние выключатели и плоские кабели, если они есть.</li>
+<li>Подождите несколько минут: некоторые станции запускаются 5–10 минут.</li>
+</ol>
+<h2 id="d2">Срабатывает защита</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Когда</th><th scope="col">Что проверять</th></tr></thead><tbody>
+<tr><td>Сразу при включении, без автомобиля</td><td>Изоляцию кабеля, влагу в коробках, не перепутаны ли N и PE</td></tr>
+<tr><td>При подключении автомобиля</td><td>Зарядный кабель, вилку. Попробуйте другой автомобиль</td></tr>
+<tr><td>Через несколько минут зарядки</td><td>Затяжку клемм, номинал автомата, сечение кабеля</td></tr>
+<tr><td>Нерегулярно</td><td>Влагу, общее УЗО с другими приборами</td></tr>
+</tbody></table></div>
+<div class="note warn">Если УЗО срабатывает повторно, не используйте станцию, пока не найдена причина.</div>
+<h2 id="d3">Включается, но не заряжает</h2>
+<ol>
+<li>Посмотрите на индикатор и код ошибки в приложении.</li>
+<li>Проверьте, не ждёт ли станция RFID-карту, приложение или расписание.</li>
+<li>Проверьте PE: большинство станций без заземления не заряжает.</li>
+<li>Проверьте провод CP, если зарядный кабель подключали сами.</li>
+<li>Попробуйте другой автомобиль или тестер.</li>
+</ol>
+<h2 id="d4">Заряжает слишком медленно</h2>
+<ul>
+<li>Предел тока в приложении или внутри станции. Например, заводское значение TeltoCharge – 10 А.</li>
+<li>Управление мощностью снижает ток. Временно поднимите предел или отключите мощные приборы и сравните.</li>
+<li>Автомобиль однофазный, или его бортовое зарядное устройство принимает меньше.</li>
+<li>Нет одной фазы: измерьте все три.</li>
+</ul>
+<h2 id="d5">Нет связи</h2>
+<ol>
+<li>Телефоном возле станции проверьте сигнал той же сети Wi-Fi.</li>
+<li>Убедитесь, что сеть 2,4 ГГц и пароль правильный.</li>
+<li>Попробуйте точку доступа телефона: если с ней работает, проблема в сети объекта.</li>
+<li>Если не подключается к OCPP, проверьте <a href="internetas-ir-ocpp.html">адрес и ID станции</a>.</li>
+</ol>
+<h2 id="d6">Что прислать в поддержку</h2>
+<p>Модель станции, серийный номер, версию прошивки, код ошибки, фото индикатора и клемм, измеренные напряжения и краткое описание, когда повторяется неисправность.</p>
+<div class="src">Подготовлено по документации производителя. Схемы упрощены. При расхождениях руководствуйтесь инструкцией, приложенной к вашей станции.</div>
+<div class="next"><a class="btn" href="patikra-ir-perdavimas.html">Следующее руководство: Проверка и передача клиенту</a><a class="btn btn-l" href="index.html">Все руководства раздела</a></div>
+</article></div></div>
+</main>
+<div class="help wrap" id="pagalba"><div class="help-in">
+<div><h2>Нужна помощь?</h2><p>Звоните <a href="tel:+37061248105">+370 612 48105</a> или пишите <a href="mailto:support@ikrautas.lt">support@ikrautas.lt</a>.</p></div>
+<div class="acts"><a class="btn" href="https://wkf.ms/3YCggw3">Сообщить о неисправности</a><a class="btn btn-w" href="tel:+37061248105">Позвонить</a></div>
+</div></div>
+<footer><div class="wrap"><span>© Įkrautas</span><a href="https://ikrautas.lt/">ikrautas.lt</a><a href="https://ikrautas.lt/parduotuve/">Магазин</a><a href="https://ikrautas.lt/duk/">Вопросы (LT)</a><a href="https://ikrautas.lt/kontaktai/">Контакты</a><a href="https://ikrautas.lt/privatumo-politika/">Политика конфиденциальности (LT)</a></div></footer>
+</body>
+</html>

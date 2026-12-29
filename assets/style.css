@@ -45,7 +45,7 @@ a:hover { color: var(--navy); }
 }
 .top .logo { margin-right: auto; display: block; line-height: 0; }
 .top .logo img { width: 190px; }
-.top nav { display: flex; gap: 28px; }
+.top nav { display: flex; flex-wrap: wrap; gap: 4px 28px; }
 .top nav a, .lang a { color: #fff; text-decoration: none; padding: 6px 0; border-bottom: 2px solid transparent; }
 .top nav a:hover, .top nav a[aria-current], .lang a[aria-current] { border-color: var(--turquoise); }
 .lang { display: flex; gap: 14px; }
@@ -185,6 +185,35 @@ td:first-child { color: var(--navy); font-weight: 500; }
 .shots img { border: 1px solid var(--line); border-radius: 14px; background: #fff; display: block; }
 figcaption { font-size: 14px; color: var(--slate); margin-top: 6px; line-height: 1.4; }
 
+/* Schemos */
+.shots figure.sch { flex: 0 1 370px; }
+.sch svg { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+.sch .t { font: 400 15px Roboto, Arial, sans-serif; fill: var(--text); }
+.sch .t.s { font-size: 13px; }
+.sch .t.b { font-weight: 700; fill: var(--navy); }
+.sch .t.c { fill: var(--slate); }
+.sch .w { fill: none; }
+.sch .dev { fill: #f3f7fb; stroke: var(--navy); stroke-width: 2; }
+.sch .mod { fill: #fff; stroke: var(--navy); stroke-width: 2; }
+.sch .tb { fill: #dfe7ef; stroke: #9aa9b8; }
+.sch .scr { fill: #fff; stroke: var(--slate); stroke-width: 2; }
+.sch .soc { fill: var(--navy); }
+.sch .fld { fill: #fff; stroke: #9aa9b8; }
+.sch .dim { fill: none; stroke: #d2470a; stroke-width: 2; }
+.sch .sig { fill: none; stroke: #f07b1a; stroke-width: 3; stroke-dasharray: 7 5; }
+
+/* DAEI */
+.daei { margin-top: 56px; background: var(--turquoise-soft); border-radius: var(--radius); padding: 36px; }
+.daei p { max-width: 44em; margin: 10px 0 24px; }
+.daei .btn { margin-top: 24px; }
+.daei .btn:hover { background: #fff; }
+.cards.mini { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
+.cards.mini a { padding: 18px; }
+.cards.mini img { height: 96px; margin-bottom: 12px; }
+.cards.mini h3 { font-size: 18px; }
+.cards.mini p { margin: 0; font-size: 15px; }
+.guides a.hl { background: var(--turquoise-soft); border-color: var(--turquoise); }
+
 .src { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 15px; color: var(--slate); }
 .next { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
 
@@ -210,7 +239,7 @@ footer span:first-child { margin-right: auto; }
   .top { padding: 10px 10px 0; }
   .top-in { padding: 16px 18px; }
   .top .logo img { width: 150px; }
-  .top nav { order: 3; width: 100%; gap: 22px; }
+  .top nav { order: 3; width: 100%; gap: 0 18px; }
   .hero { margin-top: -134px; padding: 190px 0 130px; }
   .roles { grid-template-columns: 1fr; gap: 16px; }
   .role { min-height: 0; padding: 28px 24px; }
@@ -223,6 +252,12 @@ footer span:first-child { margin-right: auto; }
   .cards a { display: grid; grid-template-columns: 84px 1fr; column-gap: 18px; align-content: center; padding: 16px; }
   .cards img { width: 84px; height: 84px; margin: 0; grid-row: 1 / 3; }
   .cards h3 { align-self: end; }
+  .cards.mini, .cards { grid-template-columns: 1fr; }
+  .cards.mini a { padding: 12px 16px; }
+  .cards.mini img { width: 64px; height: 64px; margin: 0; }
+  .cards.mini a { grid-template-columns: 64px 1fr; }
+  .daei { padding: 24px 18px; margin-top: 40px; }
+  .shots figure.sch { flex-basis: 100%; }
   .cards.plain a { display: block; padding: 20px; }
   .chain { grid-auto-flow: row; gap: 18px; }
   .chain li:not(:last-child)::after { left: 24px; top: 100%; width: 3px; height: 19px; }

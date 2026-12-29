@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABB Terra AC: OCPP, internetas ir kortelės | Įkrautas</title>
+<meta name="description" content="Valdymo sistemos adresas, stotelės ID, paruošimas, RFID kortelių tipai ir sinchronizavimas su ABB.">
+<link rel="canonical" href="https://ikrautas.github.io/Ikrautas/montuotojui/abb-terra-ac/ocpp.html">
+<link rel="alternate" hreflang="lt" href="https://ikrautas.github.io/Ikrautas/montuotojui/abb-terra-ac/ocpp.html">
+<link rel="alternate" hreflang="ru" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/abb-terra-ac/ocpp.html">
+<meta property="og:title" content="ABB Terra AC: OCPP, internetas ir kortelės">
+<meta property="og:description" content="Valdymo sistemos adresas, stotelės ID, paruošimas, RFID kortelių tipai ir sinchronizavimas su ABB.">
+<meta property="og:image" content="https://ikrautas.github.io/Ikrautas/assets/img/social.png">
+<meta name="theme-color" content="#001f49">
+<link rel="icon" href="../../assets/img/icon.png">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#turinys">Pereiti prie turinio</a>
+<header class="top"><div class="top-in">
+<a class="logo" href="../../index.html"><img src="../../assets/img/logo.png" alt="Įkrautas" width="300" height="45"></a>
+<nav><a href="../../montuotojui/index.html" aria-current="page">Montuotojui</a><a href="../../naudotojui/index.html">Naudotojui</a><a href="../../daei/index.html">DAEI</a><a href="#pagalba">Kontaktai</a></nav>
+<div class="lang"><a href="../../montuotojui/abb-terra-ac/ocpp.html" hreflang="lt" aria-current="true">LT</a><a href="../../ru/montuotojui/abb-terra-ac/ocpp.html" hreflang="ru">RU</a></div>
+</div></header>
+<main id="turinys">
+<div class="wrap">
+<div class="head"><div class="crumbs"><a href="../../index.html">Gidai</a> / <a href="../index.html">Montuotojui</a> / <a href="index.html">ABB Terra AC</a></div>
+<h1>OCPP, internetas ir kortelės</h1><p class="lead">Valdymo sistemos adresas, stotelės ID, paruošimas, RFID kortelių tipai ir sinchronizavimas su ABB.</p></div>
+<div class="guide">
+<aside class="toc"><b>Šiame gide</b><ol><li><a href="#d1">Montuotojo paskyra</a></li><li><a href="#d2">Pirmiausia – internetas</a></li><li><a href="#d3">OCPP serveris</a></li><li><a href="#d4">Kas keičiasi</a></li><li><a href="#d5">RFID kortelės</a></li><li><a href="#d6">Baigus darbą</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Spausdinti</button></aside>
+<article class="body">
+<h2 id="d1">Montuotojo paskyra</h2>
+<p>TerraConfig paskyrą suteikia ABB. Aktyvavęs ją, portale gali sukurti paskyras kitiems įmonės montuotojams ir iš anksto paruošti OCPP serverio nustatymus, kad objekte jų nereikėtų rašyti ranka.</p>
+<h2 id="d2">Pirmiausia – internetas</h2>
+<ol>
+<li>Prisijunk prie stotelės per Bluetooth ir atnaujink programinę įrangą.</li>
+<li><b>Connections</b> skiltyje nustatyk Wi-Fi (tik 2,4 GHz), Ethernet arba 4G. 4G įrašyk operatoriaus APN.</li>
+<li>Patvirtink konfigūraciją ir palauk, kol tinklo lemputė ims šviesti nemirksėdama.</li>
+</ol>
+<div class="note">Pirmą kartą palik išjungtą išorinį serverį: taip patikrinsi, ar stotelė pasiekia patį ABB serverį. Jei pasiekia, internetas tvarkingas ir gali keisti OCPP adresą.</div>
+<h2 id="d3">OCPP serveris</h2>
+<div class="shots"><figure class="sch"><svg viewBox="0 0 380 364" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="OCPP nustatymai. Schema, ne tikras ekranas"><rect x="64" y="8" width="252" height="348" rx="26" class="dev"/><rect x="166" y="17" width="48" height="5" rx="2" fill="#cfd9e3"/><text x="190" y="48" text-anchor="middle" class="t b">OCPP Server</text><text x="84" y="94" text-anchor="start" class="t">Enable External Server</text><rect x="254" y="78" width="42" height="22" rx="11" fill="#1fae54"/><circle cx="285" cy="89" r="9" fill="#fff"/><text x="84" y="126" text-anchor="start" class="t s c">Server Name</text><rect x="80" y="132" width="220" height="32" rx="6" class="fld"/><text x="90" y="153" text-anchor="start" class="t s">Pavadinimas</text><text x="84" y="186" text-anchor="start" class="t s c">Server URL</text><rect x="80" y="192" width="220" height="32" rx="6" class="fld"/><text x="90" y="213" text-anchor="start" class="t s">wss://…</text><text x="84" y="246" text-anchor="start" class="t s c">Charge Point ID</text><rect x="80" y="252" width="220" height="32" rx="6" class="fld"/><text x="90" y="273" text-anchor="start" class="t s">Serijinis nr.</text><rect x="96" y="294" width="188" height="36" rx="18" fill="#34d4d9"/><text x="190" y="318" text-anchor="middle" class="t b">Confirm Configuration</text></svg><figcaption>OCPP nustatymai. Schema, ne tikras ekranas</figcaption></figure>
+<figure><img src="../../assets/img/abb/k11.png" alt="OCPP Server skiltis programėlėje TerraConfig" loading="lazy"><figcaption>OCPP Server skiltis programėlėje TerraConfig</figcaption></figure>
+</div>
+<ol>
+<li>Atidaryk <b>OCPP Server</b> ir įjunk <b>Enable External Server</b>.</li>
+<li>Jei sistema yra sąraše <b>Available Servers</b>, ją atsisiųsk. Jei ne – pasirink <b>Custom server</b>.</li>
+<li>Įrašyk pavadinimą ir gautą adresą (<code>ws://</code> arba <code>wss://</code>).</li>
+<li><b>Charge Point ID</b> yra stotelės serijinis numeris. Didžiosios ir mažosios raidės svarbios.</li>
+<li>Spausk <b>Confirm Configuration</b>, išsaugok ir perkrauk stotelę.</li>
+<li><b>Free vending</b> nustatyk pagal valdymo sistemą: jei įkrovimą turi patvirtinti ji, išjunk.</li>
+</ol>
+<p>Ranka įvestas serveris saugomas tik tavo telefone, kitas montuotojas jo sąraše nematys.</p>
+<p>Jungiant prie „Įkrautas“ paskyros, eik per <a href="../../daei/abb-terra-ac.html">DAEI prijungimo gidą</a>.</p>
+<h2 id="d4">Kas keičiasi</h2>
+<p>Prijungus kitą OCPP serverį, ABB programėlė <b>ChargerSync</b> ir ABB portalas stotelės nuotoliu nebevaldo. Tai normalu.</p>
+<h2 id="d5">RFID kortelės</h2>
+<ul>
+<li>Tinka ISO 14443 A ir B, MIFARE Classic kortelės.</li>
+<li><b>External cards</b> įjunk, jei bus naudojamos ne ABB kortelės.</li>
+<li>Prijungus prie OCPP, korteles tvarko valdymo sistema.</li>
+</ul>
+<h2 id="d6">Baigus darbą</h2>
+<ol>
+<li>Spausk <b>Device Sync</b>, jei jis rodomas: stotelės duomenys susitvarkys su ABB sistema.</li>
+<li><b>Device Info</b> skiltyje pasižymėk serijinį numerį ir versiją. Ten pat rasi klaidų žurnalą.</li>
+<li>Perkrauk stotelę ir po kelių minučių patikrink tinklo lemputę.</li>
+</ol>
+<div class="src">Parengta pagal gamintojo dokumentaciją. Schemos supaprastintos. Jei gidas ir gamintojo instrukcija skiriasi, vadovaukis instrukcija, pridėta prie tavo stotelės.<br>Gamintojo dokumentai: <a href="https://library.e.abb.com/public/fa9fb3e42f284679a03ea4727c88c2e6/DE_Terra%20AC_CEPTB_Installationsanleitung_REV_C.pdf">Montavimo instrukcija PDF (DE)</a> · <a href="https://ikrautas.lt/wp-content/uploads/2024/09/ChargerSync_gidas_LT.pdf">ChargerSync vartotojo gidas PDF (LT)</a> · <a href="https://ikrautas.lt/produktas/abb-smart-meter-4-mod/">ABB skaitiklis parduotuvėje</a></div>
+<div class="next"><a class="btn" href="dlm.html">Kitas gidas: Dinaminis galios valdymas</a><a class="btn btn-l" href="index.html">Visi šios stotelės gidai</a></div>
+</article></div></div>
+</main>
+<div class="help wrap" id="pagalba"><div class="help-in">
+<div><h2>Reikia pagalbos?</h2><p>Skambink <a href="tel:+37061248105">+370 612 48105</a> arba rašyk <a href="mailto:support@ikrautas.lt">support@ikrautas.lt</a>.</p></div>
+<div class="acts"><a class="btn" href="https://wkf.ms/3YCggw3">Pranešti apie gedimą</a><a class="btn btn-w" href="tel:+37061248105">Skambinti</a></div>
+</div></div>
+<footer><div class="wrap"><span>© Įkrautas</span><a href="https://ikrautas.lt/">ikrautas.lt</a><a href="https://ikrautas.lt/parduotuve/">Parduotuvė</a><a href="https://ikrautas.lt/duk/">DUK</a><a href="https://ikrautas.lt/kontaktai/">Kontaktai</a><a href="https://ikrautas.lt/privatumo-politika/">Privatumo politika</a></div></footer>
+</body>
+</html>

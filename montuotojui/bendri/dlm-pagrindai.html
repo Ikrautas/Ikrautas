@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dinaminis galios valdymas: kaip veikia ir kaip prijungti | Įkrautas</title>
+<meta name="description" content="Skaitiklis arba transformatoriai, montavimo vieta, rodyklės kryptis, fazių seka ir RS485 linija.">
+<link rel="canonical" href="https://ikrautas.github.io/Ikrautas/montuotojui/bendri/dlm-pagrindai.html">
+<link rel="alternate" hreflang="lt" href="https://ikrautas.github.io/Ikrautas/montuotojui/bendri/dlm-pagrindai.html">
+<link rel="alternate" hreflang="ru" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/bendri/dlm-pagrindai.html">
+<meta property="og:title" content="Dinaminis galios valdymas: kaip veikia ir kaip prijungti">
+<meta property="og:description" content="Skaitiklis arba transformatoriai, montavimo vieta, rodyklės kryptis, fazių seka ir RS485 linija.">
+<meta property="og:image" content="https://ikrautas.github.io/Ikrautas/assets/img/social.png">
+<meta name="theme-color" content="#001f49">
+<link rel="icon" href="../../assets/img/icon.png">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#turinys">Pereiti prie turinio</a>
+<header class="top"><div class="top-in">
+<a class="logo" href="../../index.html"><img src="../../assets/img/logo.png" alt="Įkrautas" width="300" height="45"></a>
+<nav><a href="../../montuotojui/index.html" aria-current="page">Montuotojui</a><a href="../../naudotojui/index.html">Naudotojui</a><a href="../../daei/index.html">DAEI</a><a href="#pagalba">Kontaktai</a></nav>
+<div class="lang"><a href="../../montuotojui/bendri/dlm-pagrindai.html" hreflang="lt" aria-current="true">LT</a><a href="../../ru/montuotojui/bendri/dlm-pagrindai.html" hreflang="ru">RU</a></div>
+</div></header>
+<main id="turinys">
+<div class="wrap">
+<div class="head"><div class="crumbs"><a href="../../index.html">Gidai</a> / <a href="../index.html">Montuotojui</a> / Visoms stotelėms</div>
+<h1>Dinaminis galios valdymas: kaip veikia ir kaip prijungti</h1><p class="lead">Skaitiklis arba transformatoriai, montavimo vieta, rodyklės kryptis, fazių seka ir RS485 linija.</p></div>
+<div class="guide">
+<aside class="toc"><b>Šiame gide</b><ol><li><a href="#d1">Kam jo reikia</a></li><li><a href="#d2">Kur montuoti matavimą</a></li><li><a href="#d3">Transformatorių kryptis ir fazės</a></li><li><a href="#d4">RS485 linija</a></li><li><a href="#d5">Kokią ribą įrašyti</a></li><li><a href="#d6">Patikra</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Spausdinti</button></aside>
+<article class="body">
+<h2 id="d1">Kam jo reikia</h2>
+<p>Dinaminis galios valdymas (DLM) nuolat matuoja pastato srovę. Kai namuose įsijungia viryklė ar šilumos siurblys, stotelė sumažina įkrovimą, kad neišsijungtų įvadinis automatas. Kai prietaisai išsijungia, srovė vėl padidėja.</p>
+<div class="shots"><figure class="sch"><svg viewBox="0 0 380 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Matavimas srovės transformatoriais: žiedai uždedami ant įvado laidų"><text x="90" y="20" text-anchor="middle" class="t s">Iš tinklo</text><path d="M60 28V330" class="w" stroke="#8a5a2b" stroke-width="5"/><path d="M80 28V330" class="w" stroke="#1d1d1f" stroke-width="5"/><path d="M100 28V330" class="w" stroke="#8b95a0" stroke-width="5"/><path d="M120 28V330" class="w" stroke="#1f6fe5" stroke-width="5"/><rect x="44" y="50" width="70" height="46" rx="6" class="mod"/><rect x="54" y="64" width="50" height="14" rx="3" fill="#001f49"/><text x="190" y="66" text-anchor="start" class="t">Įvadinis automatas</text><ellipse cx="60" cy="140" rx="9" ry="14" fill="none" stroke="#f07b1a" stroke-width="5"/><path d="M60 160v14m-4 -6l4 6l4 -6" stroke="#f07b1a" stroke-width="2.5" fill="none"/><ellipse cx="80" cy="140" rx="9" ry="14" fill="none" stroke="#f07b1a" stroke-width="5"/><path d="M80 160v14m-4 -6l4 6l4 -6" stroke="#f07b1a" stroke-width="2.5" fill="none"/><ellipse cx="100" cy="140" rx="9" ry="14" fill="none" stroke="#f07b1a" stroke-width="5"/><path d="M100 160v14m-4 -6l4 6l4 -6" stroke="#f07b1a" stroke-width="2.5" fill="none"/><path d="M110 140H190" class="sig"/><rect x="190" y="108" width="176" height="60" rx="8" class="dev"/><text x="278" y="134" text-anchor="middle" class="t b">Valdiklis</text><path d="M300 168V262" class="sig"/><text x="290" y="196" text-anchor="end" class="t s">Ryšio kabelis</text><path d="M126 245H262" class="w" stroke="#56708a" stroke-width="5"/><text x="152" y="236" text-anchor="start" class="t s"></text><path d="M60 330v14m-5 -6l5 6l5 -6" stroke="#56708a" stroke-width="2.5" fill="none"/><text x="90" y="366" text-anchor="middle" class="t s">Namo prietaisai</text><path d="M262 245V262" class="w" stroke="#56708a" stroke-width="5"/><rect x="242" y="262" width="78" height="88" rx="12" class="dev"/><circle cx="281" cy="314" r="15" class="soc"/><rect x="269" y="274" width="24" height="5" rx="2" fill="#34d4d9"/><text x="281" y="370" text-anchor="middle" class="t b">Stotelė</text></svg><figcaption>Matavimas srovės transformatoriais: žiedai uždedami ant įvado laidų</figcaption></figure>
+<figure class="sch"><svg viewBox="0 0 380 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Matavimas skaitikliu: visa pastato srovė teka per jį arba per jo transformatorius"><text x="90" y="20" text-anchor="middle" class="t s">Iš tinklo</text><path d="M60 28V330" class="w" stroke="#8a5a2b" stroke-width="5"/><path d="M80 28V330" class="w" stroke="#1d1d1f" stroke-width="5"/><path d="M100 28V330" class="w" stroke="#8b95a0" stroke-width="5"/><path d="M120 28V330" class="w" stroke="#1f6fe5" stroke-width="5"/><rect x="44" y="50" width="70" height="46" rx="6" class="mod"/><rect x="54" y="64" width="50" height="14" rx="3" fill="#001f49"/><text x="190" y="66" text-anchor="start" class="t">Įvadinis automatas</text><path d="M130 140H190" class="sig"/><rect x="44" y="118" width="92" height="46" rx="6" class="mod"/><rect x="56" y="128" width="46" height="18" rx="2" fill="#bfe9c8"/><rect x="190" y="108" width="176" height="60" rx="8" class="dev"/><text x="278" y="134" text-anchor="middle" class="t b">Skaitiklis</text><path d="M300 168V262" class="sig"/><text x="290" y="196" text-anchor="end" class="t s">RS485, vyta pora</text><path d="M126 245H262" class="w" stroke="#56708a" stroke-width="5"/><text x="152" y="236" text-anchor="start" class="t s"></text><path d="M60 330v14m-5 -6l5 6l5 -6" stroke="#56708a" stroke-width="2.5" fill="none"/><text x="90" y="366" text-anchor="middle" class="t s">Namo prietaisai</text><path d="M262 245V262" class="w" stroke="#56708a" stroke-width="5"/><rect x="242" y="262" width="78" height="88" rx="12" class="dev"/><circle cx="281" cy="314" r="15" class="soc"/><rect x="269" y="274" width="24" height="5" rx="2" fill="#34d4d9"/><text x="281" y="370" text-anchor="middle" class="t b">Stotelė</text></svg><figcaption>Matavimas skaitikliu: visa pastato srovė teka per jį arba per jo transformatorius</figcaption></figure>
+</div>
+<h2 id="d2">Kur montuoti matavimą</h2>
+<ul>
+<li>Iškart už įvadinio automato, <b>prieš</b> visus kitus automatus. Matuoti reikia visą pastatą kartu su stotele.</li>
+<li>Jei matuosi tik namo dalį, stotelė nežinos apie likusius prietaisus ir įvadas gali išsijungti.</li>
+<li>Jei yra saulės elektrinė, pasitikrink stotelės gide, ar skaitiklis turi stovėti prieš jos prijungimą.</li>
+</ul>
+<h2 id="d3">Transformatorių kryptis ir fazės</h2>
+<div class="shots"><figure class="sch"><svg viewBox="0 0 380 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rodyklė ant transformatoriaus rodo nuo tinklo į pastatą"><path d="M20 50H360" class="w" stroke="#8a5a2b" stroke-width="9"/><text x="8" y="40" text-anchor="start" class="t b">L1</text><rect x="160" y="35" width="60" height="30" rx="6" fill="#24242f"/><path d="M172 50H206m-8 -6l8 6l-8 6" stroke="#fff" stroke-width="3" fill="none"/><path d="M20 94H360" class="w" stroke="#1d1d1f" stroke-width="9"/><text x="8" y="84" text-anchor="start" class="t b">L2</text><rect x="160" y="79" width="60" height="30" rx="6" fill="#24242f"/><path d="M172 94H206m-8 -6l8 6l-8 6" stroke="#fff" stroke-width="3" fill="none"/><path d="M20 138H360" class="w" stroke="#8b95a0" stroke-width="9"/><text x="8" y="128" text-anchor="start" class="t b">L3</text><rect x="160" y="123" width="60" height="30" rx="6" fill="#24242f"/><path d="M172 138H206m-8 -6l8 6l-8 6" stroke="#fff" stroke-width="3" fill="none"/><text x="20" y="178" text-anchor="start" class="t">← Tinklas</text><text x="360" y="178" text-anchor="end" class="t">Pastatas →</text></svg><figcaption>Rodyklė ant transformatoriaus rodo nuo tinklo į pastatą</figcaption></figure>
+</div>
+<ol>
+<li>Išjunk maitinimą.</li>
+<li>Transformatoriaus kištuką <b>pirmiausia</b> įjunk į valdiklį, tik tada dėk žiedą ant laido.</li>
+<li>L1 transformatorių dėk ant L1, L2 – ant L2, L3 – ant L3.</li>
+<li>Rodyklę nukreipk nuo tinklo į pastatą (į apkrovą).</li>
+<li>Uždaryk žiedą, kol spragtels. Tarp šerdies pusių neturi likti tarpo.</li>
+</ol>
+<div class="note warn">Neatjunk transformatoriaus nuo valdiklio, kol jis uždėtas ant laido, kuriuo teka srovė: atviruose gnybtuose gali atsirasti pavojinga įtampa.</div>
+<h2 id="d4">RS485 linija</h2>
+<ul>
+<li>Naudok ekranuotą vytą porą. A junk prie A, B prie B. GND – jei tokį gnybtą turi abu įrenginiai.</li>
+<li>Gamintojai A ir B žymi skirtingai. Jei ryšio nėra, pirmiausia sukeisk šiuos du laidus.</li>
+<li>Įrenginius junk nuosekliai, ne žvaigžde.</li>
+<li>Linijos galuose įjunk 120 Ω rezistorius, jei to reikalauja gamintojas.</li>
+<li>Patikrink skaitiklio adresą ir spartą. Dažniausiai tinka adresas 1 ir 9600 bps.</li>
+</ul>
+<h2 id="d5">Kokią ribą įrašyti</h2>
+<p>Didžiausia pastato srovė – ne daugiau už įvadinio automato nominalą. Jei leistinoji naudoti galia mažesnė, įrašyk mažesnį skaičių. Pavyzdžiui, 11 kW trifaziam įvadui tai apie 16 A.</p>
+<h2 id="d6">Patikra</h2>
+<ol>
+<li>Pradėk įkrauti automobilį ir programėlėje pažiūrėk srovę.</li>
+<li>Įjunk galingą prietaisą: viryklę, virdulį, boilerį.</li>
+<li>Patikrink, ar kiekvienos fazės srovė programėlėje kinta ir ar stotelė sumažino įkrovimą.</li>
+<li>Išjunk ryšio kabelį ir pažiūrėk, ką stotelė daro praradusi ryšį. Saugu, jei ji sustoja arba sumažina srovę.</li>
+</ol>
+<div class="tbl"><table><thead><tr><th scope="col">Požymis</th><th scope="col">Dažniausia priežastis</th></tr></thead><tbody>
+<tr><td>Rodo 0 A</td><td>Neprijungtas transformatorius arba pasirinktas ne tas skaitiklio modelis</td></tr>
+<tr><td>Rodo neigiamą srovę</td><td>Transformatorius uždėtas atvirkščiai</td></tr>
+<tr><td>Stotelė mažina srovę įsijungus ne tai fazei</td><td>Supainiota fazių seka</td></tr>
+<tr><td>Stotelė visai neįkrauna</td><td>Prietaisai jau naudoja visą leistiną srovę arba dingo ryšys su skaitikliu</td></tr>
+</tbody></table></div>
+<div class="src">Parengta pagal gamintojo dokumentaciją. Schemos supaprastintos. Jei gidas ir gamintojo instrukcija skiriasi, vadovaukis instrukcija, pridėta prie tavo stotelės.</div>
+<div class="next"><a class="btn" href="internetas-ir-ocpp.html">Kitas gidas: Internetas ir OCPP</a><a class="btn btn-l" href="index.html">Visi šios skilties gidai</a></div>
+</article></div></div>
+</main>
+<div class="help wrap" id="pagalba"><div class="help-in">
+<div><h2>Reikia pagalbos?</h2><p>Skambink <a href="tel:+37061248105">+370 612 48105</a> arba rašyk <a href="mailto:support@ikrautas.lt">support@ikrautas.lt</a>.</p></div>
+<div class="acts"><a class="btn" href="https://wkf.ms/3YCggw3">Pranešti apie gedimą</a><a class="btn btn-w" href="tel:+37061248105">Skambinti</a></div>
+</div></div>
+<footer><div class="wrap"><span>© Įkrautas</span><a href="https://ikrautas.lt/">ikrautas.lt</a><a href="https://ikrautas.lt/parduotuve/">Parduotuvė</a><a href="https://ikrautas.lt/duk/">DUK</a><a href="https://ikrautas.lt/kontaktai/">Kontaktai</a><a href="https://ikrautas.lt/privatumo-politika/">Privatumo politika</a></div></footer>
+</body>
+</html>
