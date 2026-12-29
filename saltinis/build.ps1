@@ -77,6 +77,7 @@ function Read-Source([string]$file) {
       $g = @{ role = $Matches[1]; file = $Matches[2]; title = $Matches[3]; desc = $Matches[4]; lines = New-Object Collections.Generic.List[string] }
       $d.guides.Add($g)
     }
+    elseif ($l -match '^@') { throw "Netaisyklinga @guide eilutė faile ${file}: $l" }
     elseif ($g) { $g.lines.Add($l) }
     elseif ($l -match '^spec: (.+?) = (.+)$') { $d.specs += , @($Matches[1], $Matches[2]) }
     elseif ($l -match '^doc: (.+?) = (\S+)$') { $d.docs += , @($Matches[1], $Matches[2]) }

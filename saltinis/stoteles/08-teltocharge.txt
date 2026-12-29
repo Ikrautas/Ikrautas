@@ -124,7 +124,7 @@ Reikės susiejimo kodo (**Pairing code**). Lipdukas yra ant naudotojo instrukcij
 3. Skydelyje išjunk stotelės automatinį jungiklį, palauk minutę ir vėl įjunk.
 4. Pridėk stotelę iš naujo: [pirmas prisijungimas](pradzia.html#d2). Jei nustatymai išliko, tuos žingsnius praleisk.
 
-@guide n klaidos =Jei šviečia raudonai :: Ką daryti pagal klaidos grupę programėlėje.
+@guide n klaidos = Jei šviečia raudonai :: Ką daryti pagal klaidos grupę programėlėje.
 ## Ką daryti
 | Klaidos grupė | Ką daryti |
 | D arba G (ryšys, kabelis) | Ištrauk kabelį, apžiūrėk, prijunk iš naujo |

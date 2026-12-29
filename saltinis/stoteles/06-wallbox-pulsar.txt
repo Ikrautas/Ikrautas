@@ -178,7 +178,7 @@ Taip dingsta visi nustatymai, taip pat ir montuotojo.
 4. Pridėk stotelę iš naujo: [pirmas prisijungimas](pradzia.html#d2).
 !! Jei naudojamas Power Boost, po atkūrimo jį reikės nustatyti iš naujo. Jei nežinai reikšmių, pirma susisiek su mumis.
 
-@guide n indikatoriai =Ką reiškia šviesos :: Žiedo spalvos ir ką daryti pasirodžius raudonai ar oranžinei.
+@guide n indikatoriai = Ką reiškia šviesos :: Žiedo spalvos ir ką daryti pasirodžius raudonai ar oranžinei.
 ## Spalvos
 Reikšmės paimtos iš „Pulsar Plus“ aprašymo, kuriame naudojama ta pati šviesų sistema. Naujesnėse versijose atspalviai gali skirtis.
 | Šviesa | Reikšmė |

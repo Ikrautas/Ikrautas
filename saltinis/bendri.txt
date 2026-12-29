@@ -140,7 +140,7 @@ Tinka, jei tavo stotelė prijungta prie „Įkrautas“ sistemos. Jei nežinai, 
 ![Pridėti RFID žymą](ikrautas/home10.jpg)
 ?? Jei rakto pridėti nepavyksta dėl silpno mobiliojo ryšio, atsiųsk rakto ID kodą savo vadybininkui – pridėsime patys.
 
-@guide n neikrauna =Stotelė neįkrauna: ką patikrinti :: Penkios patikros, kurios išsprendžia daugumą atvejų, dar neskambinus meistrui.
+@guide n neikrauna = Stotelė neįkrauna: ką patikrinti :: Penkios patikros, kurios išsprendžia daugumą atvejų, dar neskambinus meistrui.
 ## 1. Ar kabelis prijungtas iki galo
 Ištrauk kištuką iš automobilio ir stotelės, patikrink, ar jungtyse nėra purvo ar ledo, ir prijunk iš naujo.
 ## 2. Ar automobilis neatidėjo įkrovimo
