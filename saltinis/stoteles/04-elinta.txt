@@ -21,8 +21,8 @@ doc: Elinta Charge dokumentai = https://elintacharge.com/content-library
 @guide m montavimas = Montavimas ir prijungimas :: Tvirtinimas, 1 ir 3 fazių prijungimas, nuotėkio apsauga ir pirmas įjungimas.
 !! **Dėmesio.** Išjunk maitinimą ir patikrink, kad kabelyje nėra įtampos. Jungti gali tik kvalifikuotas elektrikas.
 ## Apsaugos ir kabelis
-{{panel 3 | A tipas, 30 mA | 32 A (22 kW) arba 16 A (11 kW) | 5×6 mm² (22 kW) | HomeBox, 3 fazės}} Trifazė stotelė: nuotėkio relė skydelyje būtina
-{{panel 1 | - | 32 A | 3×6 mm² | HomeBox, 1 fazė}} Vienfazė stotelė: nuotėkio relė yra stotelės viduje
+![Elinta HomeBox stotelės ant stovo](foto/elinta-stovas.jpg)
+![Prijungtas kabelis: stotelė su lizdu](foto/elinta-ikrauna.jpg)
 | Galia | Srovė | Varis | Aliuminis |
 | 7,4 kW | 32 A, 1 fazė | 3×6 mm² | 3×10 mm² |
 | 11 kW | 16 A, 3 fazės | 5×4 mm² | 5×6 mm² |
@@ -34,14 +34,13 @@ doc: Elinta Charge dokumentai = https://elintacharge.com/content-library
 ## Įrankiai
 Dinamometrinis atsuktuvas, plokščias 5 mm ir PH2 (bent 100 mm ilgio) antgaliai, 6 mm grąžtas, multimetras.
 ## Tvirtinimas
-{{height apie 1,15 m iki lizdo | | c}} Lizdo aukštis nuo žemės
 1. Pagal šabloną pažymėk 4 skyles (6 mm). Lizdas turėtų būti apie 115 cm nuo žemės.
 2. Išgręžk ir įdėk kaiščius.
 3. PH2 atsuktuvu atsuk 6 dangčio varžtus.
 4. Pritvirtink stotelę prie sienos.
 5. Įvesk maitinimo kabelį ir, jei reikia, atskirus LAN bei DLM kabelius.
 ## Prijungimas
-{{term PE N L1 L2 L3 | | Priveržti 1,5 Nm}} Spalvos: geltonai žalias – PE, mėlynas – N, pilki – L1, L2, L3. Vietą tikrink stotelėje
+Atidarytos stotelės ir gnybtų vaizdai yra originalioje [HomeBox Slim instrukcijoje (EN)](https://drive.google.com/file/d/12AR37yW3Z166ezQzPzUktRnwYNrFgtf4/view).
 1. Lankstaus laido galus užspausk antgaliais.
 2. PE junk prie geltonai žalio gnybto, N – prie mėlyno, L1 (L2, L3) – prie pilkų.
 3. Priveržk plokščiu dinamometriniu atsuktuvu **1,5 Nm**.
@@ -62,8 +61,6 @@ Dinamometrinis atsuktuvas, plokščias 5 mm ir PH2 (bent 100 mm ilgio) antgaliai
 | Įprastas darbas nustačius Wi-Fi | OFF | OFF | OFF | ON |
 | Vietinė prieiga per maršrutizatorių (DHCP) | OFF | OFF | OFF | OFF |
 | Vietinė prieiga tiesiai kompiuteriu | ON | ON | OFF | OFF |
-{{dip ON ON OFF ON | Wi-Fi nustatymas}} Tik kol jungi stotelę prie Wi-Fi
-{{dip OFF OFF OFF ON | Įprastas darbas}} Grąžink baigęs nustatyti Wi-Fi
 ## Wi-Fi
 1. Išjunk stotelę ir nustatyk DIP: ON, ON, OFF, ON.
 2. Įjunk stotelę ir telefone surask tinklą **CC Config XXXX**.
@@ -91,8 +88,9 @@ Skirta stotelėms be debesies: srovės ribai, DLM ar tinklo parametrams keisti. 
 | Session start / stop mode | Kada užrakinamas kabelis ir baigiama sesija |
 
 @guide m dlm = Dinaminis galios valdymas (DLM) :: Skaitiklio prijungimas, duomenų laidai, pagrindinė stotelė ir Elios Cloud nustatymai.
-## Schema
-{{dlm meter | Skaitiklis, gnybtai 22 ir 23 | Pagrindinė stotelė | | Vyta pora Cat 5 / 6, iki 100 m}} Stotelėje – raudonas ir juodas gnybtai
+## Skaitiklis
+![Elinta skaitiklis galios valdymui](foto/elinta-skaitiklis.jpg)
+Skaitiklis montuojamas skydelyje ir su pagrindine stotele sujungiamas Cat 5 arba Cat 6 vyta pora, iki 100 m.
 | Variantas | Kaip matuoja |
 | DLM H | Srovė teka tiesiai per skaitiklį (L1, L2, L3 įėjimas ir išėjimas) |
 | DLM B | Per srovės transformatorius |
@@ -135,6 +133,7 @@ Dingus ir vėl atsiradus elektrai, stotelė įkrovimą tęsia po 120–720 sekun
 !! Bateriją gamintojas nurodo keisti **įjungus** stotelės maitinimą, todėl šis darbas atliekamas prie įtampos. Jį gali atlikti tik tam kvalifikuotas specialistas.
 
 @guide n naudojimas = Kaip įkrauti :: Įkrovimas be patvirtinimo, su RFID kortele arba programėle.
+![Automobilis prijungtas prie Elinta HomeBox](foto/elinta-naudojimas.jpg)
 ## Prieš pradedant
 Stotelė turi šviesti ((green)) žaliai. Po įjungimo ji pasileidžia per 5–10 minučių.
 ## Kaip pradėti

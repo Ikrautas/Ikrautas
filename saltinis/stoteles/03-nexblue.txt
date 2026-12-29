@@ -25,13 +25,12 @@ doc: NexBlue pagalbos centras (EN) = https://nexblue.com/apps/hc
 @guide m montavimas = Montavimas ir prijungimas :: Nugarėlės tvirtinimas, gnybtai pagal tinklo tipą, ryšio kabeliai ir korpuso uždarymas.
 !! **Dėmesio.** Išjunk maitinimą ir patikrink, kad nėra įtampos. Įjungus liniją nugarėlės gnybtuose yra įtampa, net kai priekinė dalis nuimta.
 ## Apsaugos
-{{panel 3 | Pagal modelį ir objektą | Edge 2 iki 40 A, Delta iki 63 A | 2,5–16 mm² | NexBlue 6–32 A}} Maitinimo linija nuo skydelio iki stotelės
+Edge 2 modeliui tinka iki 40 A automatinis jungiklis, Delta modeliui – iki 63 A. Laidai – 2,5–16 mm².
 ![NexBlue Edge 2 ant stovo prie namo](foto/nexblue-stovas.jpg)
 ?? **Nuotėkio relė.** V2.0 instrukcijoje nurodyta vidinė 6 mA DC ir 30 mA AC apsauga, tačiau ar reikia išorinės relės, sprendžia montuotojas pagal objektą. Delta modeliui gamintojas numato išorinę A tipo relę. Prieš montuodamas pasitikrink [NexBlue nuotėkio apsaugos gide](https://nexblue.com/pages/rcd-technical-guide).
 ## Dėžėje
 Varžtai 5×50 mm (T20) ir kaiščiai 8×40 mm – po 4 vnt., kabelio laikikliai, sandarinimo kamštis, apsauginiai varžtai, RFID kortelė.
 ## Tvirtinimas
-{{height 1,2–1,7 m | | c}} Montavimo aukštis nuo žemės
 ![NexBlue stotelė ant medinės sienos](foto/nexblue-siena.jpg)
 1. Pastumk priekinę dalį (NexCore) **į kairę** pagal mėlynus lipdukus ir nuimk nuo nugarėlės.
 2. Pasirink vieną iš 6 kabelio įvadų. Rekomenduojamas 1 įvadas apačioje kairėje.
@@ -39,8 +38,7 @@ Varžtai 5×50 mm (T20) ir kaiščiai 8×40 mm – po 4 vnt., kabelio laikikliai
 4. Pritvirtink nugarėlę 4 varžtais 120–170 cm aukštyje.
 5. Įvesk kabelį per kamštį ir užspausk laikikliu.
 ## Maitinimo prijungimas
-{{term PE L3 L2 L1 N | iki 12 mm | Priveržti 5 Nm}} TN / TT trifazis tinklas. Stotelėje gnybtai išdėstyti iš viršaus į apačią
-{{term PE - - L1 N | iki 12 mm | Priveržti 5 Nm}} TN / TT vienfazis tinklas
+Prijungimo vaizdai yra originalioje [NexBlue instrukcijoje V2.0](https://drive.google.com/file/d/14b_6vH6Hz8y19gpx9ypEIzjiepvJ1x-t/view), visa eiga parodyta [NexBlue vaizdo įraše](https://youtu.be/teCiGitxnjg).
 Nuimk ne daugiau kaip 12 mm izoliacijos. Lanksčiam laidui naudok antgalius. Priveržk **5 Nm**.
 | Tinklas | Gnybtai iš viršaus į apačią |
 | TN / TT, 3 fazės | PE, L3, L2, L1, N |
@@ -65,7 +63,6 @@ Oranžinė pulsuojanti šviesa reiškia, kad stotelė dar nesukonfigūruota – 
 - Kliento Wi-Fi pavadinimo ir slaptažodžio.
 !! QR kodas ant stotelės skirtas tik montuotojui. Savininkas stotelę gauna per nuosavybės perdavimą, ne skenuodamas šį kodą.
 ## 1. Objektas ir grandinė
-{{phone NexBlue Partner | Location = Kliento adresas | Main fuse = 25 A | Circuit fuse = 32 A | Phase rotation = L1, L2, L3 | [Add charger]}} Ką suvesti konfigūruojant. Schema, ne tikras ekranas
 1. Sukurk naują objektą (**Location**) arba pasirink esamą.
 2. Įvesk pagrindinį saugiklį (**main fuse**). Ši riba galioja visoms objekto stotelėms kartu.
 3. Sukurk grandinę ir įvesk stotelės linijos automato nominalą.
@@ -96,7 +93,7 @@ Jei stotelė įmonės tinkle nerodoma kaip prisijungusi, IT skyrius turi leisti 
 
 @guide m dlm-zen = Galios valdymas su Zen :: Zen matuoklio prijungimas prie skaitiklio, vieta, šviesos, susiejimas ir klaida „Fallback waiting“.
 ## Kokį matavimo būdą rinktis
-{{dlm ct | NexBlue Zen | NexBlue | | Belaidis ryšys}} Zen matuoja įvadą ir siunčia duomenis belaidžiu ryšiu
+Zen matuoklio vaizdai originalioje instrukcijoje: [jungimas prie skaitiklio, 8 psl.](https://cdn.shopify.com/s/files/1/0686/5276/1363/files/Manual_NexBlue_Zen_Smart_meter.pdf#page=8), [vieta skydelyje, 9 psl.](https://cdn.shopify.com/s/files/1/0686/5276/1363/files/Manual_NexBlue_Zen_Smart_meter.pdf#page=9)
 | Būdas | Kada tinka |
 | Zen su srovės transformatoriais | Visur |
 | Zen prie išmaniojo skaitiklio | Jei skaitiklis turi P1, HAN arba Kamstrup prievadą |
@@ -149,6 +146,7 @@ Stotelė negauna duomenų iš Zen, todėl saugumo sumetimais neįkrauna.
 Nuotėkio apsaugą stotelė pasitikrina pati prieš kiekvieną įkrovimą arba bent kas 24 valandas. Rankinei patikrai skirtas mygtukas apačioje dešinėje, naudojamas kartu su programėle.
 
 @guide n naudojimas = Kaip įkrauti :: Įkrovimas programėle, kortele arba tiesiog prijungus ir kabelio užraktas.
+![NexBlue Edge 2 ant stovo prie namo](foto/nexblue-stovas.jpg)
 ## Pirmas kartas
 1. Įsidiek programėlę **myNexBlue** ir susikurk paskyrą.
 2. Priimk montuotojo perduotą stotelės nuosavybę.

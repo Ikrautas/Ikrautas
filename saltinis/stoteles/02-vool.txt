@@ -22,7 +22,6 @@ doc: Vaidmenys ir teisės (EN) = https://support.vool.com/en/articles/11374455-v
 @guide m montavimas = Stotelės montavimas ir prijungimas :: Apsaugos, kabelio paruošimas, gnybtai, valdiklis ir pirmas įjungimas.
 !! **Dėmesio.** Išjunk maitinimą ir patikrink, kad nėra įtampos. Jungti gali tik kvalifikuotas elektrikas.
 ## Apsaugos ir kabelis
-{{panel 3 | A tipas, 4P 40 A, 30 mA | B 32 A 3P | 5×6 mm² | VOOL 22 kW}} Maitinimo linija 22 kW stotelei
 ![Sumontuota VOOL stotelė su kabelio laikikliu](foto/vool-siena.jpg)
 | Galia | Automatinis jungiklis | Nuotėkio relė |
 | 11 kW | 16 A 3P, bent B charakteristika | A tipas, 4P, 25 A, 30 mA |
@@ -36,7 +35,8 @@ doc: Vaidmenys ir teisės (EN) = https://support.vool.com/en/articles/11374455-v
 6. Įkišk kabelį **prieš** tvirtindamas korpusą prie sienos, tada pritvirtink.
 7. Priveržk kabelio laikiklį dviem varžtais. Virš jo palik 5–10 mm išorinės izoliacijos.
 ## Maitinimo prijungimas
-{{term PE N L1 L2 L3 | | Daugiagyslėms – antgaliai}} Gnybtų bloko tvarka. Vienfaziame tinkle – PE, N, L1
+![VOOL korpusas be dangčio: oranžinis valdiklis viduje](foto/vool-viduje.jpg)
+Prijungimo vaizdai originalioje VOOL instrukcijoje: [viena fazė, 21 psl.](https://vairema.lt/wp-content/uploads/vool-charger_installation_manual-web-eng-apr24.pdf#page=21), [trys fazės, 22 psl.](https://vairema.lt/wp-content/uploads/vool-charger_installation_manual-web-eng-apr24.pdf#page=22), [valdiklio jungtys, 23 psl.](https://vairema.lt/wp-content/uploads/vool-charger_installation_manual-web-eng-apr24.pdf#page=23) Vienfaziame tinkle jungiami PE, N ir L1.
 1. Atsuk gnybtų varžtus. Standžius laidus kišk tiesiai, daugiagyslius – su antgaliais.
 2. Junk šia tvarka: **PE, N, L1, L2, L3**. Priveržk ir patrauk kiekvieną laidą.
 3. Gnybtų bloką įjunk į valdiklio **kairįjį** lizdą, įkrovimo kabelį – į **dešinįjį**.
@@ -70,7 +70,6 @@ Nuo 2026 m. lapkričio jį įsijungi pats, gamintojui rašyti nereikia.
 2. Nuskenuok stotelės QR kodą arba įvesk serijinį numerį ir PIN.
 3. Portale tą patį padarysi per **Sites → Add a device**.
 ## Nustatymai per Bluetooth
-{{phone Basic settings | Connection = LMC / Wi-Fi / LAN / 4G | Max current = 32 A | (on) Autostart | (off) 4G | [Save]}} Svarbiausi nustatymai. Schema, ne tikras ekranas
 1. Būdamas prie stotelės atidaryk **Device settings → Basic settings**. Senesnėje programėlėje mygtukas vadinasi **Bluetooth**.
 2. Nustatyk ryšį: Wi-Fi (tik 2,4 GHz), LAN, 4G arba per LMC.
 3. Nustatyk didžiausią srovę. Ji neturi viršyti automatinio jungiklio nominalo.
@@ -93,8 +92,7 @@ Jei klientas stotelę jau turi, jis tave pakviečia: portale **Access management
 | Ryšio kabelis | CAT6 iki stotelės |
 Transformatorių rinkis pagal įvado srovę ir kabelio storį **su izoliacija**.
 ## Montavimas
-{{dlm ct | VOOL LMC | VOOL | | CAN: CAT6 4 ir 5 laidai}} LMC matuoja įvadą ir valdo stotelę
-{{ct Tinklas | Pastatas}} Transformatorių kryptis
+Prijungimo vaizdai – [VOOL LMC montavimo gide (EN)](https://support.vool.com/en/articles/8304769-vool-lmc-installation-guide).
 1. Išjunk maitinimą ir uždėk LMC ant DIN bėgio.
 2. Prijunk L1, L2, L3, N ir PE per 6 A automatinį jungiklį.
 3. **Pirma** įjunk transformatorių jungtį į LMC, **tik tada** dėk juos ant laidų.
@@ -102,7 +100,6 @@ Transformatorių rinkis pagal įvado srovę ir kabelio storį **su izoliacija**.
 5. Antenas iškelk už metalinio skydo, statyk vertikaliai, tarp jų palik bent 20 cm.
 !! Niekada neatjunk transformatoriaus nuo LMC, kol jis uždėtas ant laido, kuriuo teka srovė.
 ## Ryšys su stotele (CAN)
-{{bus LMC | 1;2;3 | CAN, CAT6 4 ir 5 laidai | Pabaigos rezistorius}} Kelios stotelės jungiamos viena po kitos
 1. Naudok CAT6 kabelio 4 ir 5 laidus.
 2. Kelias stoteles junk nuosekliai.
 3. Paskutinėje stotelėje įjunk linijos pabaigos rezistorių.
@@ -151,6 +148,7 @@ Galios valdymas veikia ir be interneto.
 | ((yellow blink)) Bėganti geltona | Atnaujinama programinė įranga |
 
 @guide n naudojimas = Kaip įkrauti :: Kaip pradėti ir baigti įkrovimą, kada prireikia programėlės ar kortelės.
+![Automobilis įkraunamas VOOL stotele](foto/vool-ikrauna.jpg)
 ## Kaip pradėti
 1. Prijunk stotelės kabelį prie automobilio.
 2. Jei įjungtas Autostart, įkrovimas prasidės pats. Taip nustatyta gamykloje.

@@ -22,7 +22,7 @@ doc: OCPP įjungimas (EN) = https://support.wallbox.com/en/knowledge-base/ocpp-a
 ## Įrankiai
 T20 su skyle (security), T15, kryžminis ir plokščias atsuktuvai, 8 mm grąžtas, pakopinis grąžtas iki 32 mm, peilis, gulsčiukas, multimetras.
 ![Įrengimo pabaiga: stotelė konfigūruojama planšete](foto/wallbox-montavimas.jpg)
-{{panel 3 | Pagal instrukciją iš dėžės | Pagal srovės jungiklio padėtį | Pagal srovę ir ilgį | Pulsar Max}} Maitinimo linija nuo skydelio iki stotelės
+Automatinį jungiklį ir kabelį rinkis pagal sukamojo jungiklio srovę ir linijos ilgį. Nuotėkio relės tipą žiūrėk instrukcijoje iš dėžės.
 ## Tvirtinimas
 1. Iš abiejų šonų palik bent 500 mm laisvos erdvės.
 2. Atklijuok juostą ir atskirk nugarėlę nuo stotelės. Pridėk prie sienos, išlygiuok ir pažymėk skyles.
@@ -38,8 +38,7 @@ T20 su skyle (security), T15, kryžminis ir plokščias atsuktuvai, 8 mm grąžt
 | Iš galo | Pirma įpjauk galinį sandariklį ir įkišk kabelį, tada pakabink stotelę ir prisuk |
 Sandariklis turi glaudžiai apimti kabelį.
 ## Prijungimas
-{{term L1 L2 L3 N PE | | Priveržti pagal instrukciją iš dėžės}} Laidus junk pagal žymėjimą prie gnybtų. Vienfaziame tinkle – L1, N, PE
-{{dial 1}} Srovės jungiklis plokštėje. 0, 8 ir 9 padėčių nenaudok
+Atidarytos stotelės, gnybtų ir sukamojo jungiklio vaizdai yra [originaliame Wallbox gide (EN)](https://support.wallbox.com/en/knowledge-base/pulsar-pro-tethered-socket-online-installation-guide/).
 1. Prijunk L1 (L2, L3), N ir PE pagal žymėjimą prie gnybtų.
 2. Išmatuok įtampą: tarp L ir N ji turi būti mažesnė nei 264 V.
 3. Vėl išjunk maitinimą ir sukamuoju jungikliu nustatyk srovę.
@@ -54,7 +53,9 @@ Sandariklis turi glaudžiai apimti kabelį.
 
 @guide m konfiguravimas = Konfigūravimas programėlėje :: Stotelės registravimas, internetas, srovė, užraktas, atnaujinimas ir perdavimas.
 ## Eiga
-{{phone Wallbox | SN = Nuo lipduko | UID = Kodas nuo lipduko | Network = Wi-Fi 2,4 GHz | Max current = 32 A | [Add charger]}} Ką suvesti pridedant stotelę. Schema, ne tikras ekranas
+![Add charger](wallbox/wb05.jpg)
+![Connect](wallbox/wb08.jpg)
+![Wi-Fi tinklo pasirinkimas](wallbox/wb10.jpg)
 1. Programėlėje **Wallbox** prisijunk arba sukurk paskyrą.
 2. Spausk **Add charger** ir nuskenuok QR kodą arba įvesk serijinį numerį (SN) ir UID kodą nuo lipduko.
 3. Prisijunk per Bluetooth.
@@ -81,7 +82,7 @@ Sandariklis turi glaudžiai apimti kabelį.
 - Iš sistemos valdytojo gauk adresą (**URL**), stotelės ID (**Charge Point ID**) ir, jei reikia, slaptažodį.
 - Naujos Wallbox stotelės palaiko OCPP 1.6J. Jei meniu punkto nėra, kreipkis į Wallbox.
 ## Prijungimas
-{{phone OCPP | (on) Enable | URL = wss://… | Charge Point ID = Iš valdytojo | Password = Jei reikia | [Save]}} OCPP nustatymai. Schema, ne tikras ekranas
+Programėlės ekranų vaizdai – [Wallbox OCPP gide (EN)](https://support.wallbox.com/en/knowledge-base/ocpp-activation-and-setup-guide/).
 1. Programėlėje atidaryk stotelę ir spausk krumpliaratį.
 2. Nuslink iki **External Management** ir pasirink **OCPP**.
 3. Pasirink teikėją iš sąrašo arba adresą įrašyk ranka.
@@ -100,7 +101,9 @@ Per OCPP sistemą nuo tol tvarkomi naudotojai ir srovės ribos. Programėlėje W
 
 @guide m power-boost = Power Boost galios valdymas :: Skaitiklio vieta, RS485 laidai, jungiklių padėtys ir kelių stotelių jungimas.
 ## Vieta skydelyje
-{{dlm meter | Wallbox skaitiklis | Pulsar Max | | RS485, Cat 5e STP}} Skaitiklis matuoja visą pastatą
+![Wallbox skaitiklis](foto/wallbox-skaitiklis.jpg)
+![Skaitiklio dydis rankoje](foto/wallbox-skaitiklis-rankoje.jpg)
+Kiekvieno skaitiklio jungimo vaizdas: [Wallbox instrukcija, 38 psl. (EN)](https://support.wallbox.com/wp-content/uploads/ht_kb/2024/09/EN_EMS_Installation-Guide.pdf#page=38)
 Skaitiklis montuojamas iškart po pagrindinio jungiklio, prieš kitus automatus.
 !! Tinka tik „Wallbox“ tiekiami skaitikliai (pvz., EM340, EM112, EM330, SPM1-100-AC, N1CT, PRO2, PRO380).
 ## Ryšio kabelis
@@ -111,7 +114,7 @@ Naudok ekranuotą Cat 5e (STP), ne ilgesnį kaip 500 m. Iš kiekvienos poros nau
 | GND | GND |
 Stotelės RS485 jungiklį perjunk į **T** padėtį.
 ## Kelios stotelės (Power Sharing)
-{{bus Skaitiklis | T;NT;T | CAN, UTP Cat 5e, iki 250 m | T padėtis}} Pirmoje ir paskutinėje – T, tarpinėse – NT
+Kelių stotelių jungimo vaizdas: [Wallbox instrukcija, 40 psl. (EN)](https://support.wallbox.com/wp-content/uploads/ht_kb/2024/09/EN_EMS_Installation-Guide.pdf#page=40)
 1. Stoteles tarpusavyje junk CAN kabeliu: UTP Cat 5e, iki 250 m.
 2. Pirmoje ir paskutinėje stotelėje jungiklis **T**, tarpinėse – **NT**.
 ## Nustatymas

@@ -20,16 +20,17 @@ doc: Trifazio modelio instrukcija PDF (EN) = https://energylibrary.tesla.com/doc
 @guide m montavimas = Montavimas ir prijungimas :: Montažinė dėžutė, kabelio įvadas, gnybtai ir stotelės uždėjimas.
 !! **Dėmesio.** Išjunk maitinimą ir patikrink, kad nėra įtampos. Jungti gali tik kvalifikuotas elektrikas.
 ## Apsaugos ir kabelis
-{{panel 3 | - | Pagal įkrovimo srovę | Nuo 4 mm², 32 A – 6 mm² | Wall Connector}} Nuotėkio apsauga yra stotelės viduje: A tipas ir 6 mA DC
+![Tesla Wall Connector ant sienos garaže](foto/tesla-garaze.jpg)
+![Wall Connector ir ant jo suvyniotas kabelis](foto/tesla-siena.jpg)
+Nuotėkio apsauga yra stotelės viduje: A tipas ir 6 mA DC. Automatinį jungiklį rinkis pagal įkrovimo srovę, kabelį – nuo 4 mm², 32 A srovei 6 mm².
 Kiekvienai stotelei reikia atskiros linijos. Ar papildomai reikia išorinės nuotėkio relės, sprendžia vietinės taisyklės.
 ## Tvirtinimas
-{{height 1,15 m (iki 1,52 m) | | c}} Rekomenduojamas aukštis
 1. Pasirink vietą: rekomenduojamas aukštis 1,15 m, daugiausia 1,52 m, mažiausia 0,45 m viduje ir 0,6 m lauke.
 2. Montažinę dėžutę (wirebox) naudok kaip šabloną.
 3. Pasirink įvadą: iš viršaus, apačios (28 mm) arba iš galo.
 4. Pritvirtink 4 varžtais su kaiščiais (6 mm grąžtas).
 ## Prijungimas
-{{term L1 L2 L3 N PE | 12 mm | Priveržti 5,6 Nm}} Laidus junk pagal žymėjimą dėžutėje
+Dėžutės ir gnybtų vaizdai yra [originalioje Tesla instrukcijoje (EN)](https://digitalassets.tesla.com/tesla-contents/image/upload/gen-3-wall-connector-manual-en.pdf).
 1. Nuimk apie 12 mm izoliacijos.
 2. Prijunk laidus pagal žymėjimą: L1, L2, L3, N, PE. Vienfaziame tinkle – L1, N, PE.
 3. Priveržk **5,6 Nm** ir patrauk kiekvieną laidą.
@@ -39,7 +40,6 @@ Kiekvienai stotelei reikia atskiros linijos. Ar papildomai reikia išorinės nuo
 
 @guide m konfiguravimas = Konfigūravimas su Tesla One :: Prisijungimas prie stotelės, automato dydis, Wi-Fi, prieiga ir kelių stotelių grupė.
 ## Eiga
-{{phone Tesla One | Country = Lithuania | Breaker size = 32 A | Wi-Fi = 2,4 GHz tinklas | Access = Visi automobiliai | [Finish]}} Ką suvesti programėlėje. Schema, ne tikras ekranas
 1. Įsidiek programėlę **Tesla One** (ne senesnę kaip 10.8).
 2. Nuskaityk QR kodą nuo Quick Start Guide.
 3. Jei stotelės tinklo nematyti, 5 sekundes laikyk rankenos mygtuką, kol ims pulsuoti žalia šviesa.
@@ -52,7 +52,6 @@ Kiekvienai stotelei reikia atskiros linijos. Ar papildomai reikia išorinės nuo
 Iki 6 stotelių gali dalytis viena linija (group power management). Jos bendrauja belaidžiu ryšiu, viena nustatoma kaip pagrindinė.
 ## Dinaminis valdymas pagal namo apkrovą
 Reikia Tesla palaikomo skaitiklio su srovės transformatoriais. Prie stotelės jis jungiamas RS485 kabeliu, ne ilgesniu kaip 120 m.
-{{dlm ct | Tesla palaikomas skaitiklis | Wall Connector | | RS485, iki 120 m}} Transformatoriai – ant pastato įvado
 
 @guide m klaidos = Šviesos ir klaidos :: Raudonų blyksnių skaičius ir ką tikrinti.
 ## Raudona šviesa
@@ -73,6 +72,7 @@ Suskaičiuok blyksnius tarp pauzių.
 | ((blue blink)) Du mėlyni blyksniai | Stotelė nepasiruošusi |
 
 @guide n naudojimas = Kaip įkrauti :: Prijungimas, atjungimas ir kabelio laikymas.
+![Automobilis įkraunamas Wall Connector stotele](foto/tesla-ikrauna.jpg)
 ## Kaip pradėti
 1. Jei turi Tesla, prikišk rankeną prie lizdo ir spausk jos mygtuką – dangtelis atsidarys.
 2. Įkišk kištuką iki galo. Bėganti žalia šviesa reiškia, kad įkrauna.

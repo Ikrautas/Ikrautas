@@ -20,7 +20,7 @@ doc: Konfigūravimo parametrai (EN) = https://wiki.morek.eu/en/support/solutions
 @guide m montavimas = Montavimas ir prijungimas :: Tvirtinimas prie sienos, kabelio parinkimas, maitinimo gnybtai ir pirmas įjungimas.
 !! **Dėmesio.** Dirbk tik išjungęs maitinimą ir patikrinęs, kad nėra įtampos. Jungti gali tik kvalifikuotas elektrikas.
 ## Apsaugos ir kabelis
-{{panel 3 | A tipas, 30 mA | C charakteristika | 5×6 mm² (22 kW) | Morek EV}} Maitinimo linija nuo skydelio iki stotelės
+Skydelyje reikia C charakteristikos automatinio jungiklio ir A tipo 30 mA nuotėkio relės.
 ![Morek EV požeminiame garaže](foto/morek-garaze.jpg)
 ![Morek EV ant namo sienos](foto/morek-namas.jpg)
 | Galia | Srovė | Kabelis |
@@ -29,14 +29,12 @@ doc: Konfigūravimo parametrai (EN) = https://wiki.morek.eu/en/support/solutions
 | 22 kW, trys fazės | 32 A | 5×6 mm² |
 Tai gamintojo rekomenduojami skerspjūviai. Ilgesnei linijai pasitikrink [įtampos kritimą](../bendri/pries-montuojant.html#d4).
 ## Tvirtinimas
-{{height 1,2–1,6 m | | c}} Montavimo aukštis nuo žemės
 ![Montavimo šablonas ir tvirtinimo taškai](morek/m2.png wide)
 1. Iš dėžės išimk montavimo šabloną ir pridėk prie sienos 1,2–1,6 m aukštyje.
 2. Išlygiuok gulsčiuku ir pažymėk tris tvirtinimo taškus.
 3. Išgręžk skyles, įdėk kaiščius.
 4. Pritvirtink stotelę ir patikrink, ar ji nejuda.
 ## Maitinimo prijungimas
-{{term L1 L2 L3 N PE | | Spyruokliniai gnybtai, veržti nereikia}} Įvado (input) gnybtai. Tvarką tikrink pagal užrašus stotelėje
 ![Dešinėje – maitinimo (input), kairėje – Type 2 kabelio (output) gnybtai](morek/m4.png wide)
 1. Įvesk maitinimo kabelį per įvadą ir nuimk išorinę izoliaciją.
 2. Ant gyslų užspausk izoliuotus antgalius.
@@ -87,7 +85,7 @@ Programėlės viršuje įjunk tą ryšį, kurį naudosi: WiFi, 4G arba LAN. Tada
 | LAN DHCP | Įjungta. Išjunk tik jei reikia pastovaus IP |
 | IP Address, Subnet Mask, Default Gateway, DNS | Pildyk tik išjungęs DHCP |
 ## Įkrovimas
-{{phone Morek EV Tool | Output Current = 32 | Charge Mode = Plug&Charge | (on) Power Distribution Enable | Sampling Method = CT | Home Power Current = 25 | [Set]}} Pavyzdys namui: 22 kW stotelė, 25 A įvadas, srovės transformatoriai. Schema, ne tikras ekranas
+Programėlės ekranų vaizdai yra [Morek žinių bazėje (EN)](https://wiki.morek.eu/en/support/solutions/204000006630). Pavyzdys: 22 kW stotelė, 25 A įvadas, srovės transformatoriai – **Output Current** 32, **Home Power Current** 25, **Sampling Method** CT.
 | Parametras | Ką nustatyti |
 | Output Current | Didžiausia srovė vienai fazei: 16 A = 11 kW, 32 A = 22 kW. Ne daugiau už automatinį jungiklį |
 | Charge Mode: **Plug&Charge** | Įkrauna iškart prijungus, patvirtinti nereikia |
@@ -122,7 +120,6 @@ Savininkas pats prideda stotelę programėlėje **Morek EV** pagal serijinį num
 
 @guide m ocpp = OCPP ir nuotoliniai parametrai :: Prijungimas prie valdymo sistemos ir naudingiausi OCPP raktai derinimui nuotoliu.
 ## Prijungimas
-{{phone Morek EV Tool | Server URL = wss://… | CP Name = Serijinis nr. | Authorization Key = (tuščias) | Charge Mode = APP | [Set]}} OCPP laukai programėlėje. Schema, ne tikras ekranas
 1. Morek EV Tool lange **Server URL** įrašyk gautą serverio adresą.
 2. **CP Name** palik stotelės serijinį numerį, jei sistemos valdytojas nenurodė kitaip.
 3. **Authorization Key** palik tuščią arba įrašyk gautą slaptažodį. Jei lauke yra senas įrašas, ištrink.
@@ -221,6 +218,8 @@ Programėlėje „Morek EV Tool“ įrašyk operatoriaus **4G APN**, spausk **Se
 !! Jei 1 ar 3 klaida kartojasi atjungus automobilį, stotelės nenaudok, kol nerasta priežastis.
 
 @guide n naudojimas = Kaip įkrauti :: Įkrovimo pradžia ir pabaiga su kortele, programėle arba tiesiog prijungus.
+![Morek EV ant stovo](foto/morek-stovas.jpg)
+![Įkrovimas po saulės elektrine](foto/morek-saule.jpg)
 ## Kaip pradėti
 1. Prijunk kabelį prie automobilio (ir prie stotelės, jei ji su lizdu).
 2. Toliau priklauso nuo nustatyto režimo:

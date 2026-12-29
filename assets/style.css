@@ -186,21 +186,6 @@ td:first-child { color: var(--navy); font-weight: 500; }
 figcaption { font-size: 14px; color: var(--slate); margin-top: 6px; line-height: 1.4; }
 
 /* Schemos */
-.shots figure.sch { flex: 0 1 370px; }
-.sch svg { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
-.sch .t { font: 400 15px Roboto, Arial, sans-serif; fill: var(--text); }
-.sch .t.s { font-size: 13px; }
-.sch .t.b { font-weight: 700; fill: var(--navy); }
-.sch .t.c { fill: var(--slate); }
-.sch .w { fill: none; }
-.sch .dev { fill: #f3f7fb; stroke: var(--navy); stroke-width: 2; }
-.sch .mod { fill: #fff; stroke: var(--navy); stroke-width: 2; }
-.sch .tb { fill: #dfe7ef; stroke: #9aa9b8; }
-.sch .scr { fill: #fff; stroke: var(--slate); stroke-width: 2; }
-.sch .soc { fill: var(--navy); }
-.sch .fld { fill: #fff; stroke: #9aa9b8; }
-.sch .dim { fill: none; stroke: #d2470a; stroke-width: 2; }
-.sch .sig { fill: none; stroke: #f07b1a; stroke-width: 3; stroke-dasharray: 7 5; }
 
 /* DAEI */
 .daei { margin-top: 56px; background: var(--turquoise-soft); border-radius: var(--radius); padding: 36px; }
@@ -257,7 +242,6 @@ footer span:first-child { margin-right: auto; }
   .cards.mini img { width: 64px; height: 64px; margin: 0; }
   .cards.mini a { grid-template-columns: 64px 1fr; }
   .daei { padding: 24px 18px; margin-top: 40px; }
-  .shots figure.sch { flex-basis: 100%; }
   .cards.plain a { display: block; padding: 20px; }
   .chain { grid-auto-flow: row; gap: 18px; }
   .chain li:not(:last-child)::after { left: 24px; top: 100%; width: 3px; height: 19px; }

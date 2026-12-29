@@ -18,7 +18,6 @@ function Inline([string]$s) {
   $s = [regex]::Replace($s, '\*\*(.+?)\*\*', '<b>$1</b>')
   [regex]::Replace($s, '\[([^\]]+)\]\(([^)\s]+)\)', '<a href="$2">$1</a>')
 }
-. (Join-Path $src 'schemos.ps1')
 
 # Paprasto žymėjimo vertimas į HTML
 function Convert-Body([string[]]$lines, [string]$root, [string]$lang = 'lt') {
@@ -31,7 +30,7 @@ function Convert-Body([string[]]$lines, [string]$root, [string]$lang = 'lt') {
   foreach ($raw in $lines) {
     $l = $raw.Trim()
     $new = ''
-    if ($l -match '^- ') { $new = 'ul' } elseif ($l -match '^\d+\. ') { $new = 'ol' } elseif ($l -match '^\|') { $new = 'tbl' } elseif ($l -match '^(!\[|\{\{)') { $new = 'shots' }
+    if ($l -match '^- ') { $new = 'ul' } elseif ($l -match '^\d+\. ') { $new = 'ol' } elseif ($l -match '^\|') { $new = 'tbl' } elseif ($l -match '^!\[') { $new = 'shots' }
     if ($new -ne $mode) {
       . $close
       $mode = $new; $row = 0
@@ -48,13 +47,6 @@ function Convert-Body([string[]]$lines, [string]$root, [string]$lang = 'lt') {
         $row++; break
       }
       'shots' {
-        if ($l.StartsWith('{{')) {
-          if ($l -notmatch '^\{\{(.+)\}\}\s*(.*)$') { throw "Netaisyklinga schema: $l" }
-          $cap = $Matches[2]; $pr = @($Matches[1].Split('|') | ForEach-Object { $_.Trim() })
-          $ty, $p1 = $pr[0].Split(" ", 2); $arg = @("$p1") + @($pr | Select-Object -Skip 1)
-          $svg = (Convert-Schema $ty $arg $lang).Replace('@@ALT@@', (Esc $cap))
-          [void]$sb.Append("<figure class=`"sch`">$svg<figcaption>$(Inline $cap)</figcaption></figure>`n"); break
-        }
         $m = [regex]::Match($l, '^!\[([^\]]*)\]\(([^)\s]+)( wide)?\)')
         $cls = if ($m.Groups[3].Success) { ' class="wide"' } else { '' }
         $alt = Esc $m.Groups[1].Value
@@ -98,7 +90,7 @@ function Read-Source([string]$file) {
 $UI = @{
   lt = @{ m = 'Montuotojui'; n = 'Naudotojui'; contact = 'Kontaktai'; home = 'Gidai'; toc = 'Šiame gide'; print = 'Spausdinti'; docs = 'Gamintojo dokumentai'; specs = 'Pagrindiniai duomenys'; docsH = 'Dokumentai ir nuorodos'
     helpH = 'Reikia pagalbos?'; helpP = 'Skambink <a href="tel:+37061248105">+370 612 48105</a> arba rašyk <a href="mailto:support@ikrautas.lt">support@ikrautas.lt</a>.'; form = 'Pranešti apie gedimą'; call = 'Skambinti'
-    src = 'Parengta pagal gamintojo dokumentaciją. Schemos supaprastintos. Jei gidas ir gamintojo instrukcija skiriasi, vadovaukis instrukcija, pridėta prie tavo stotelės.'; next = 'Kitas gidas'; all = 'Visi šios stotelės gidai'; allg = 'Visi šios skilties gidai'; shop = 'Stotelė ikrautas.lt parduotuvėje'; skip = 'Pereiti prie turinio'
+    src = 'Parengta pagal gamintojo dokumentaciją. Jei gidas ir gamintojo instrukcija skiriasi, vadovaukis instrukcija, pridėta prie tavo stotelės.'; next = 'Kitas gidas'; all = 'Visi šios stotelės gidai'; allg = 'Visi šios skilties gidai'; shop = 'Stotelė ikrautas.lt parduotuvėje'; skip = 'Pereiti prie turinio'
     fshop = 'Parduotuvė'; fduk = 'DUK'; fpriv = 'Privatumo politika'
     mH = 'Montuotojo gidai'; mL = 'Pasirink stotelę, kurią montuoji: rasi montavimo, prijungimo, konfigūravimo, galios valdymo ir klaidų gidus.'
     nH = 'Naudotojo gidai'; nL = 'Pasirink savo stotelę: kaip pradėti ir baigti įkrovimą, ką rodo lemputės ir ką daryti, jei neįkrauna.'
@@ -110,7 +102,7 @@ $UI = @{
     hT = 'Įkrovimo stotelių gidai montuotojams ir naudotojams'; hD = 'Elektromobilių įkrovimo stotelių montavimo, konfigūravimo ir naudojimo gidai lietuvių kalba.' }
   ru = @{ m = 'Монтажнику'; n = 'Пользователю'; contact = 'Контакты'; home = 'Руководства'; toc = 'Содержание'; print = 'Печать'; docs = 'Документы производителя'; specs = 'Основные данные'; docsH = 'Документы и ссылки'
     helpH = 'Нужна помощь?'; helpP = 'Звоните <a href="tel:+37061248105">+370 612 48105</a> или пишите <a href="mailto:support@ikrautas.lt">support@ikrautas.lt</a>.'; form = 'Сообщить о неисправности'; call = 'Позвонить'
-    src = 'Подготовлено по документации производителя. Схемы упрощены. При расхождениях руководствуйтесь инструкцией, приложенной к вашей станции.'; next = 'Следующее руководство'; all = 'Все руководства для станции'; allg = 'Все руководства раздела'; shop = 'Станция в магазине ikrautas.lt'; skip = 'Перейти к содержанию'
+    src = 'Подготовлено по документации производителя. При расхождениях руководствуйтесь инструкцией, приложенной к вашей станции.'; next = 'Следующее руководство'; all = 'Все руководства для станции'; allg = 'Все руководства раздела'; shop = 'Станция в магазине ikrautas.lt'; skip = 'Перейти к содержанию'
     fshop = 'Магазин'; fduk = 'Вопросы (LT)'; fpriv = 'Политика конфиденциальности (LT)'
     mH = 'Руководства для монтажника'; mL = 'Выберите станцию, которую монтируете: монтаж, подключение, настройка, управление мощностью и коды ошибок.'
     nH = 'Руководства для пользователя'; nL = 'Выберите свою станцию: как начать и закончить зарядку, что означают индикаторы и что делать, если зарядка не идёт.'
@@ -215,7 +207,7 @@ foreach ($lang in 'lt', 'ru') {
 
   # abiejose kalbose turi būti tie patys gidai ir tiek pat skyrių
   $now = @{}
-  foreach ($x in $devices + $general + $daei) { foreach ($g in $x.guides) { $now["$($x.slug)/$($g.role)/$($g.file)"] = "{0}s{1}v" -f @($g.lines -match '^## ').Count, @($g.lines -match '^(!\[|\{\{)').Count } }
+  foreach ($x in $devices + $general + $daei) { foreach ($g in $x.guides) { $now["$($x.slug)/$($g.role)/$($g.file)"] = "{0}s{1}v" -f @($g.lines -match '^## ').Count, @($g.lines -match '^!\[').Count } }
   if ($lang -eq 'lt') { $shape = $now }
   else { foreach ($k in @($shape.Keys) + @($now.Keys) | Sort-Object -Unique) { if ($shape[$k] -ne $now[$k]) { "SKIRIASI LT/RU: $k lt=$($shape[$k]) ru=$($now[$k])" } } }
 

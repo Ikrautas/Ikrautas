@@ -20,14 +20,13 @@ doc: ABB skaitiklis parduotuvėje = https://ikrautas.lt/produktas/abb-smart-mete
 @guide m montavimas = Montavimas ir prijungimas :: Apsaugos, tvirtinimas, maitinimo gnybtai (1,2 Nm), ryšio kabeliai ir pirmas įjungimas.
 !! **Dėmesio.** Išjunk maitinimą, palauk bent 1 minutę ir patikrink, kad nėra įtampos. Jungti gali tik kvalifikuotas elektrikas.
 ## Apsaugos ir kabelis
-{{panel 3 | A tipas, 40 A, 30 mA | C 32 A | 5×6 mm² | Terra AC, 22 kW}} Maitinimo linija 22 kW stotelei
 ![Terra AC požeminiame garaže](foto/abb-garaze.jpg)
 | Galia | Nuotėkio relė (ABB pavyzdys) | Automatinis jungiklis (ABB pavyzdys) | Mažiausias laidas |
 | 11 kW | F204 A-25/0,03 | S203-C20 | 2,5 mm² |
 | 22 kW | F204 A-40/0,03 | S203-C32 | 6 mm² |
 Tinka ir A tipo nuotėkio automatas. 6 mA nuolatinės srovės nuotėkį stotelė aptinka pati.
 ## Tvirtinimas
-{{height 0,45–1,2 m viduje, 0,6–1,2 m lauke | > 200 mm | b}} Aukštis matuojamas iki stotelės apačios
+Stotelės apačia turi būti 0,45–1,2 m aukštyje viduje ir 0,6–1,2 m lauke. Vaizdai originalioje ABB instrukcijoje: [skylės, 36 psl.](https://library.e.abb.com/public/fa9fb3e42f284679a03ea4727c88c2e6/DE_Terra%20AC_CEPTB_Installationsanleitung_REV_C.pdf#page=36), [tvirtinimas, 37 psl.](https://library.e.abb.com/public/fa9fb3e42f284679a03ea4727c88c2e6/DE_Terra%20AC_CEPTB_Installationsanleitung_REV_C.pdf#page=37)
 1. Pridėk šabloną prie sienos ir išlygiuok. Siena – ne plonesnė kaip 89 mm.
 2. Aplink palik daugiau kaip 200 mm.
 3. Išgręžk skyles ir įdėk kaiščius (viršuje 8×60, apačioje 10×60).
@@ -35,7 +34,7 @@ Tinka ir A tipo nuotėkio automatas. 6 mA nuolatinės srovės nuotėkį stotelė
 5. Pakabink stotelę, įsuk apatinius M6×120 varžtus ir priveržk **4,4 Nm**.
 6. Nuimk priekinį ir aptarnavimo dangčius.
 ## Maitinimo prijungimas
-{{term PE N L1 L2 L3 | 10 mm | Priveržti 1,2 Nm}} Laidus junk pagal žymėjimą prie gnybtų. 7,4 kW stotelei – PE, N, L1
+Gnybtų vaizdai originalioje ABB instrukcijoje: [viena fazė, 39 psl.](https://library.e.abb.com/public/fa9fb3e42f284679a03ea4727c88c2e6/DE_Terra%20AC_CEPTB_Installationsanleitung_REV_C.pdf#page=39), [trys fazės, 40 psl.](https://library.e.abb.com/public/fa9fb3e42f284679a03ea4727c88c2e6/DE_Terra%20AC_CEPTB_Installationsanleitung_REV_C.pdf#page=40)
 1. Sandariklyje išpjauk skylę pagal kabelį ir jį įvesk.
 2. Nuimk 10 mm izoliacijos, daugiagysles gyslas užspausk antgaliais.
 3. Prijunk PE, N, L1 (22 ir 11 kW – dar L2 ir L3).
@@ -90,6 +89,9 @@ Tinka ir A tipo nuotėkio automatas. 6 mA nuolatinės srovės nuotėkį stotelė
 - **Input/Output:** paprastai nekeičiama.
 - **External cards:** įjunk, jei savininkas naudos savo RFID korteles. Tada ir komplekto korteles reikės pridėti iš naujo.
 - **Schedule:** nustatyk tik savininkui paprašius. Įvesk laiką, dienas, srovę, spausk **ADD**, tada **Save**.
+![Input/Output](abb/k14.png)
+![External cards](abb/k15.png)
+![Schedule](abb/k16.png)
 ## Išsaugojimas
 1. Spausk **CONFIRM CONFIGURATION** ir palauk apie minutę.
 2. Jei rodo klaidą, spausk **RETRY**. Jei klaida kartojasi ties Energy Management, tikrink skaitiklio prijungimą.
@@ -107,7 +109,6 @@ TerraConfig paskyrą suteikia ABB. Aktyvavęs ją, portale gali sukurti paskyras
 3. Patvirtink konfigūraciją ir palauk, kol tinklo lemputė ims šviesti nemirksėdama.
 ?? Pirmą kartą palik išjungtą išorinį serverį: taip patikrinsi, ar stotelė pasiekia patį ABB serverį. Jei pasiekia, internetas tvarkingas ir gali keisti OCPP adresą.
 ## OCPP serveris
-{{phone OCPP Server | (on) Enable External Server | Server Name = Pavadinimas | Server URL = wss://… | Charge Point ID = Serijinis nr. | [Confirm Configuration]}} OCPP nustatymai. Schema, ne tikras ekranas
 ![OCPP Server skiltis programėlėje TerraConfig](abb/k11.png)
 1. Atidaryk **OCPP Server** ir įjunk **Enable External Server**.
 2. Jei sistema yra sąraše **Available Servers**, ją atsisiųsk. Jei ne – pasirink **Custom server**.
@@ -130,7 +131,7 @@ Prijungus kitą OCPP serverį, ABB programėlė **ChargerSync** ir ABB portalas 
 
 @guide m dlm = Dinaminis galios valdymas :: Skaitiklio prijungimas per RS485, palaikomi modeliai ir nustatymai TerraConfig.
 ## Kaip veikia
-{{dlm meter | ABB, Siemens arba Schneider | Terra AC | | RS485, ekranuota vyta pora}} Skaitiklis matuoja pastatą, stotelė prireikus sumažina įkrovimą
+Skaitiklio gnybtų vaizdas: [ABB instrukcija, 43 psl.](https://library.e.abb.com/public/fa9fb3e42f284679a03ea4727c88c2e6/DE_Terra%20AC_CEPTB_Installationsanleitung_REV_C.pdf#page=43)
 ![ABB skaitiklis galios valdymui](foto/abb-skaitiklis.jpg)
 ## Palaikomi skaitikliai
 | Gamintojas | Modeliai |
@@ -197,6 +198,7 @@ Internetas nebūtinas: būdamas šalia, stotelę valdysi per Bluetooth. Norėdam
 3. Įvesk Wi-Fi duomenis. Žalias ženklas reiškia, kad ryšys nustatytas.
 
 @guide n naudojimas = Kaip įkrauti :: Įkrovimas su RFID kortele, programėle ChargerSync arba automatiškai.
+![Terra AC stotelės ant stovų](foto/abb-stovai.jpg)
 ## Kaip pradėti
 1. Prijunk kabelį prie stotelės ir automobilio. Jei kabelis pritvirtintas prie stotelės, tik prie automobilio.
 2. Jei mirksi **Cable / EV** lemputė, pridėk RFID kortelę arba patvirtink programėlėje **ChargerSync**.

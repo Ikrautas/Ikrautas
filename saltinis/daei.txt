@@ -57,7 +57,6 @@ Kad galėtume skaičiuoti energiją, stotelė turi siųsti duomenis į mūsų si
 - Stotelės PIN kodo iš lipduko arba kortelės.
 - Buvimo prie stotelės: jungiamasi per Bluetooth.
 ## Prijungimas
-{{phone OCPP Server | (on) Enable External Server | Server Name = Ampra | Server URL = Iš vadybininko | Charge Point ID = Serijinis nr. | [Confirm Configuration]}} Ką suvesti. Schema, ne tikras ekranas
 ![OCPP Server skiltis programėlėje TerraConfig](abb/k11.png)
 1. Atidaryk TerraConfig, spausk **Configure A Charger**, pasirink stotelę ir įvesk PIN.
 2. Skiltyje **Firmware** įdiek naujausią versiją.
@@ -81,7 +80,7 @@ Kad galėtume skaičiuoti energiją, stotelė turi siųsti duomenis į mūsų si
 - Stotelės Bluetooth slaptažodžio. Gamyklinis – `12345678`, jei montuotojas nepakeitė.
 - Buvimo prie stotelės.
 ## Prijungimas
-{{phone Morek EV Tool | Server URL = Iš vadybininko | CP Name = Serijinis nr. | Authorization Key = (tuščias) | Charge Mode = APP | [Set]}} Ką suvesti. Schema, ne tikras ekranas
+![Morek EV stotelė](foto/morek-siena.jpg)
 1. Telefone įjunk Bluetooth, atidaryk **Morek EV Tool** ir pasirink stotelę pagal serijinį numerį.
 2. Įvesk slaptažodį ir spausk **OK**.
 3. Nufotografuok esamus nustatymus. Jei suklysi, bus lengva grąžinti.
@@ -104,7 +103,8 @@ Srovės ir galios valdymo laukų nekeisk.
 - Programėlės **Teltonika Energy**, kurioje stotelė jau pridėta.
 - Buvimo prie stotelės: jungiamasi per Bluetooth.
 ## Prijungimas
-{{phone OCPP | (on) OCPP | URL = Iš vadybininko, gale / | Charge point identity = Serijinis nr. | [Save]}} Ką suvesti. Schema, ne tikras ekranas
+![TeltoCharge stotelė](foto/teltocharge-lizdas.jpg)
+Ekranų vaizdai – [Teltonika OCPP gide (EN)](https://wiki.teltonika-energy.com/view/OCPP_1.6_JSON_guide).
 1. Atidaryk programėlę ir pasirink stotelę.
 2. Jei siūlo, atnaujink programinę įrangą. Reikia bent 1.4.3 versijos.
 3. Atidaryk **Connectivity** ir patikrink, ar prijungtas Wi-Fi, Ethernet arba mobilusis ryšys.
@@ -124,7 +124,8 @@ Srovės ir galios valdymo laukų nekeisk.
 - Wallbox paskyros, prie kurios pridėta stotelė.
 - Stotelės, prijungtos prie interneto. Vien Bluetooth neužtenka.
 ## Per programėlę
-{{phone OCPP | (on) Enable | URL = Iš vadybininko | Charge Point ID = Iš vadybininko | Password = Jei gavai | [Save]}} Ką suvesti. Schema, ne tikras ekranas
+![Wallbox stotelės nustatymas planšete](foto/wallbox-montavimas.jpg)
+Ekranų vaizdai – [Wallbox OCPP gide (EN)](https://support.wallbox.com/en/knowledge-base/ocpp-activation-and-setup-guide/).
 1. Atidaryk programėlę **Wallbox** ir pasirink stotelę.
 2. Spausk krumpliaratį ir nuslink iki **External Management**.
 3. Pasirink **OCPP** ir įjunk.
@@ -149,7 +150,7 @@ Atlik trumpą bandomąjį įkrovimą.
 - VOOL paskyros, kurioje esi savininkas (Owner) arba administratorius (Admin).
 !! VOOL siūlo ir savo DAEI paslaugą. Jei pasirašei sutartį su mumis, joje neregistruokis: stotelė gali dalyvauti tik vienoje DAEI programoje.
 ## Per portalą
-{{phone Invite people | Email = Iš vadybininko | Role = Installer | [Invite]}} Ką suvesti. Schema, ne tikras ekranas
+![VOOL stotelė](foto/vool-siena.jpg)
 1. Kompiuteryje arba telefone atidaryk [app.vool.com](https://app.vool.com) ir prisijunk.
 2. Jei turi kelias darbo erdves, pasirink tą, kurioje yra stotelė.
 3. Atidaryk **Access management → Members**.
@@ -179,7 +180,8 @@ Programėlėje **myNexBlue** paprastas pasidalijimas (**Share charger**) leidži
 2. Jei montuotojo nepasieki, parašyk savo vadybininkui stotelės serijinį numerį – padėsime.
 !! Nenaudok funkcijos **Transfer ownership**. Ji perduoda visą stotelę kitam žmogui, ir tu netektum prieigos.
 ## Dalijimasis per montuotojo portalą
-{{phone Invite partner | Share with = Individual | Email = Iš vadybininko | [Invite]}} Ką suvesti. Schema, ne tikras ekranas
+![NexBlue stotelė](foto/nexblue-siena.jpg)
+Gamintojo aprašymas su vaizdais – [NexBlue pagalbos centre (EN)](https://nexblue.com/apps/hc/partnerships/how-to-share-a-location-with-an-individualorganisation).
 1. Atidaryk [partner.nexblue.com](https://partner.nexblue.com) ir prisijunk.
 2. Skiltyje **Locations** pasirink objektą, kuriame yra stotelė.
 3. Atidaryk **Permissions**. Čia matyti, kas jau turi prieigą.
@@ -199,7 +201,7 @@ Parašyk vadybininkui, kad pasidalijai objektu. Priėmę kvietimą, savo portale
 - Easee paskyros, kurioje esi objekto savininkas (**Site Owner**).
 Jei programėlėje matai tik stotelę, bet ne objektą, objekto nuosavybė tau dar neperduota. Parašyk montuotojui arba vadybininkui.
 ## Kvietimas per Easee Control
-{{phone Installer | Installer = Iš sąrašo | [Set installer] | Email = Iš vadybininko | [Invite installer]}} Du variantai: pasirinkti iš sąrašo arba pakviesti. Schema, ne tikras ekranas
+![Easee stotelė](foto/easee-siena.jpg)
 1. Naršyklėje atidaryk [control.easee.com](https://control.easee.com) ir prisijunk ta pačia paskyra kaip programėlėje.
 2. Pasirink savo objektą (**Site**).
 3. Kairiajame meniu atidaryk **Tools → Installer**.

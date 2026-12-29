@@ -9,8 +9,6 @@ name: Bendri gidai
 4. Pritvirtink ir prijunk stotelę.
 5. Atlik matavimus, įjunk ir sukonfigūruok programėle.
 6. Išbandyk įkrovimą ir perduok stotelę savininkui.
-{{panel 3 | A tipas, 40 A, 30 mA | C 32 A, 3P | 5×6 mm² | 22 kW stotelė}} Pavyzdys: trifazė 22 kW stotelė. Tikslius duomenis žiūrėk stotelės gide.
-{{panel 1 | A tipas, 40 A, 30 mA | C 32 A, 1P | 3×6 mm² | 7,4 kW stotelė}} Pavyzdys: vienfazė 7,4 kW stotelė
 ## Tinklas ir galia
 - Išsiaiškink įžeminimo sistemą (TN-S, TN-C-S, TT). Kai kurios stotelės kai kurių sistemų nepalaiko – tikrink stotelės gide.
 - Pasižiūrėk įvadinio automatinio jungiklio nominalą ir leistinąją naudoti galią.
@@ -70,14 +68,13 @@ Lentelėje – apskaičiuotas įtampos kritimas variniam kabeliui, įkaitusiam i
 @guide m dlm-pagrindai = Dinaminis galios valdymas: kaip veikia ir kaip prijungti :: Skaitiklis arba transformatoriai, montavimo vieta, rodyklės kryptis, fazių seka ir RS485 linija.
 ## Kam jo reikia
 Dinaminis galios valdymas (DLM) nuolat matuoja pastato srovę. Kai namuose įsijungia viryklė ar šilumos siurblys, stotelė sumažina įkrovimą, kad neišsijungtų įvadinis automatas. Kai prietaisai išsijungia, srovė vėl padidėja.
-{{dlm ct | Valdiklis | Stotelė | | Ryšio kabelis}} Matavimas srovės transformatoriais: žiedai uždedami ant įvado laidų
-{{dlm meter | Skaitiklis | Stotelė | | RS485, vyta pora}} Matavimas skaitikliu: visa pastato srovė teka per jį arba per jo transformatorius
+![Skaitiklis, matuojantis pastato srovę](foto/abb-skaitiklis.jpg)
+![Kitas skaitiklio pavyzdys: Wallbox](foto/wallbox-skaitiklis-rankoje.jpg)
 ## Kur montuoti matavimą
 - Iškart už įvadinio automato, **prieš** visus kitus automatus. Matuoti reikia visą pastatą kartu su stotele.
 - Jei matuosi tik namo dalį, stotelė nežinos apie likusius prietaisus ir įvadas gali išsijungti.
 - Jei yra saulės elektrinė, pasitikrink stotelės gide, ar skaitiklis turi stovėti prieš jos prijungimą.
 ## Transformatorių kryptis ir fazės
-{{ct Tinklas | Pastatas}} Rodyklė ant transformatoriaus rodo nuo tinklo į pastatą
 1. Išjunk maitinimą.
 2. Transformatoriaus kištuką **pirmiausia** įjunk į valdiklį, tik tada dėk žiedą ant laido.
 3. L1 transformatorių dėk ant L1, L2 – ant L2, L3 – ant L3.
