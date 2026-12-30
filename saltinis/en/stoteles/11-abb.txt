@@ -16,6 +16,7 @@ spec: Free space = more than 200 mm
 doc: Installation manual PDF (DE) = https://library.e.abb.com/public/fa9fb3e42f284679a03ea4727c88c2e6/DE_Terra%20AC_CEPTB_Installationsanleitung_REV_C.pdf
 doc: Installation manual PDF (EN) = https://search.abb.com/library/Download.aspx?DocumentID=9AKK108468A6910
 doc: ChargerSync user guide PDF (LT) = https://ikrautas.lt/wp-content/uploads/2024/09/ChargerSync_gidas_LT.pdf
+doc: Solar charging PDF (EN) = https://library.e.abb.com/public/d14b08584fc94724a17bed51eb9b624b/ABB%20Terra%20AC%20Wallbox_Configuration%20Guide%20-%20Solar%20Charging%20Mode_New0317.pdf
 doc: ABB meter in the shop = https://ikrautas.lt/produktas/abb-smart-meter-4-mod/
 
 @guide m montavimas = Mounting and wiring :: Protection, mounting, supply terminals (1.2 Nm), communication cables and first power-up.
@@ -176,7 +177,7 @@ The meter measures the building's current, and the charger lowers or raises the 
 | Charger terminal | Meter |
 | 485A | + / A / D0 |
 | 485B | − / B / D1 |
-4. Set the meter to 9600 bps, parity none.
+4. Set the same communication settings in the meter and TerraConfig, e.g. 9600 bps and parity none. For the [solar mode](saule.html), ABB recommends 19200 bps and even.
 ![ABB meter terminals 35, 36, 37 and the charger connector](abb/g-d3.jpg wide)
 ![Meter and charger connected](abb/g-d4.jpg wide)
 ![120 Ω resistors at the ends of the line](abb/g-d9.png wide)
@@ -196,6 +197,61 @@ Up to 10 chargers can be connected in series with Ethernet cables.
 This shares only the internet, and the chargers do not communicate with each other. It needs the model with two Ethernet sockets.
 ## Check
 Start charging and turn on a powerful appliance. The charging current must fall. Error 0x4000 means the connection to the meter is lost.
+
+@guide m saule = Charging with solar energy :: Suitable meters, their position, TerraConfig settings, the meter check and the Solar, Eco mix and Max speed modes.
+!! **Warning.** Switch off the power and the solar system before working in the panel. The work is done by a qualified electrician.
+## What you need
+- A Terra AC (CE or MID model) with firmware newer than 1.8.2.
+- **TerraConfig** 2.1.0 and **ChargerSync** 3.0.0 or later.
+- A solar system that can export energy to the grid.
+- A meter that measures in both directions and connects with an RS485 cable.
+| Manufacturer | Suitable for the solar mode |
+| ABB | B21, B23, B24, A41–A44, EV3, D11, D13 (Modbus versions) |
+| Siemens | PAC3100 |
+| Schneider | iEM3000, PM5300 |
+Not every version in these series is suitable. The app shows **Solar supported** next to a suitable model.
+## Meter position
+Fit the meter directly after the main switch. It must see the house, the charger and the solar system.
+![ABB diagram: the meter after the main switch, before all branches](abb/s-vieta.png wide)
+For wires and terminals, see the [load management guide](dlm.html#d3). If there is a battery, choose the [wiring diagram](../bendri/saule-kaupiklis.html) first.
+## TerraConfig settings
+1. Update the charger's firmware.
+2. Open **Energy Management** and turn on **Modbus**.
+3. Select **Local load management**, then **Modbus RTU (RS485)**.
+4. Select the meter manufacturer and a model marked **Solar supported**.
+5. Enter the communication settings. The meter must have the same ones.
+| Field | ABB recommends |
+| Modbus address | 1 |
+| Baud rate | 19200 |
+| Parity | Even |
+| Stop bit | 1 |
+6. **Grid Limit** is the main breaker rating. Tap **SAVE**, then **Confirm Configuration**.
+![Modbus, Local load management, meter model and communication](abb/s-modbus.jpg wide)
+## Checking the meter direction
+1. Once the configuration is saved, tap **Verify grid meter installation**.
+2. Switch off the solar inverter.
+3. Turn on a few appliances in the house.
+4. Read the instantaneous power on the meter's display and select what you see in the app. It must be **Positive value**.
+5. Switch the inverter on again at the end.
+![Verify grid meter installation](abb/s-patikra.jpg)
+![Positive, negative or zero value](abb/s-kryptis.jpg)
+!! If the value is negative or zero, the meter is wired incorrectly. The charger may then mistake power drawn from the grid for solar surplus.
+## Modes
+The owner selects the mode in the **ChargerSync** app: [user guide](../../naudotojui/abb-terra-ac/saule-naudotojui.html).
+| Mode | How it charges |
+| **Solar** | From solar surplus only. When there is too little, it stops and resumes later |
+| **Eco mix** | Always at least 6 A, with the shortfall from the grid. Surplus is used to raise the current |
+| **Max speed** | Maximum power from solar and the grid |
+How much surplus **Solar** needs to start charging:
+| Charger | Smallest surplus for Solar mode |
+| Single-phase | 1.4 kW (6 A) |
+| Three-phase | about 4.2 kW, 6 A on each phase |
+## Battery and other systems
+- **Solar** relies on the energy exported to the grid. To be sure the battery does not charge the car, wire the charger according to [diagram 4](../bendri/saule-kaupiklis.html).
+- **Eco mix** and **Max speed** can use battery energy if the charger is wired according to diagram 3.
+- Load management that protects the main supply (**Local load management**) works together with the solar mode.
+- Load management through the ChargerSync portal (**Cloud load management**) does not work with the solar mode. The solar mode is meant for one charger in one house.
+- ABB states that the solar mode also works when the charger is connected to an OCPP system. After connecting, check that the mode has been kept.
 
 @guide m klaidos = Error codes and indicators :: The status lights, codes from 0x0002 to 0x4000 and what to check.
 ## Error codes
@@ -292,6 +348,27 @@ Open **My chargers → Charger list** and select the charger. Here you can chang
 ## Language and notifications
 **App settings**: language, currency, notifications and account details.
 All screens are shown in the [ChargerSync user guide (PDF, LT)](https://ikrautas.lt/wp-content/uploads/2024/09/ChargerSync_gidas_LT.pdf).
+
+@guide n saule-naudotojui = Charging with solar energy :: The Solar, Eco mix and Max speed modes in the ChargerSync app.
+## What you need
+The installer must have fitted a meter that sees the solar surplus and set it up in TerraConfig. If you are not sure, ask your installer.
+## How to turn it on
+1. Update the **ChargerSync** app and the [charger's firmware](chargersync.html#d4).
+2. Open the charger settings and the **Charging mode** section. It is between **Load balance** and **Energy plan**.
+3. Turn on **I have solar panels**.
+4. Select a mode.
+![Charging mode: Max speed, Eco mix, Solar](abb/s-rezimai.jpg)
+The names may differ slightly in newer versions of the app.
+## Which mode to choose
+| Mode | How it charges | When to choose it |
+| **Solar** | From solar surplus only. When there is too little, it stops and resumes by itself later | The car is at home during the day and there is no hurry |
+| **Eco mix** | Constantly at minimum power or more. The shortfall comes from the grid | A smaller solar system or a cloudy day |
+| **Max speed** | As fast as possible, from solar and the grid | You need to charge quickly |
+**Solar** needs a surplus of at least 1.4 kW for a single-phase charger and about 4.2 kW for a three-phase one. While there is less, the app shows **Paused**. This is not a fault.
+## What you see while charging
+You can also change the mode on the main screen, in the **Charge mode** field. It also shows what share of the energy came from the sun.
+![Charging with solar energy: power and solar share](abb/s-krauna.jpg)
+?? If the house has a battery, **Eco mix** and **Max speed** may use its energy too. It depends on how the charger is wired.
 
 @guide n indikatoriai = What the lights and errors mean :: The Power, Network, Cable, Charging and Error lights in simple terms.
 ## Lights

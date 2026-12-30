@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABB Terra AC: Зарядка солнечной энергией | Įkrautas</title>
+<meta name="description" content="Подходящие счётчики, их место, настройки TerraConfig, проверка счётчика и режимы Solar, Eco mix, Max speed.">
+<link rel="canonical" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/abb-terra-ac/saule.html">
+<link rel="alternate" hreflang="lt" href="https://ikrautas.github.io/Ikrautas/montuotojui/abb-terra-ac/saule.html">
+<link rel="alternate" hreflang="ru" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/abb-terra-ac/saule.html">
+<link rel="alternate" hreflang="en" href="https://ikrautas.github.io/Ikrautas/en/montuotojui/abb-terra-ac/saule.html">
+<meta property="og:title" content="ABB Terra AC: Зарядка солнечной энергией">
+<meta property="og:description" content="Подходящие счётчики, их место, настройки TerraConfig, проверка счётчика и режимы Solar, Eco mix, Max speed.">
+<meta property="og:image" content="https://ikrautas.github.io/Ikrautas/assets/img/social.png">
+<meta name="theme-color" content="#001f49">
+<link rel="icon" href="../../../assets/img/icon.png">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#turinys">Перейти к содержанию</a>
+<header class="top"><div class="top-in">
+<a class="logo" href="../../../ru/index.html"><img src="../../../assets/img/logo.png" alt="Įkrautas" width="300" height="45"></a>
+<nav><a href="../../../ru/montuotojui/index.html" aria-current="page">Монтажнику</a><a href="../../../ru/naudotojui/index.html">Пользователю</a><a href="../../../ru/daei/index.html">DAEI</a><a href="#pagalba">Контакты</a></nav>
+<div class="lang"><a href="../../../montuotojui/abb-terra-ac/saule.html" hreflang="lt">LT</a><a href="../../../ru/montuotojui/abb-terra-ac/saule.html" hreflang="ru" aria-current="true">RU</a><a href="../../../en/montuotojui/abb-terra-ac/saule.html" hreflang="en">EN</a></div>
+</div></header>
+<main id="turinys">
+<div class="wrap">
+<div class="head"><div class="crumbs"><a href="../../index.html">Руководства</a> / <a href="../index.html">Монтажнику</a> / <a href="index.html">ABB Terra AC</a></div>
+<h1>Зарядка солнечной энергией</h1><p class="lead">Подходящие счётчики, их место, настройки TerraConfig, проверка счётчика и режимы Solar, Eco mix, Max speed.</p></div>
+<div class="guide">
+<aside class="toc"><b>Содержание</b><ol><li><a href="#d1">Что понадобится</a></li><li><a href="#d2">Место счётчика</a></li><li><a href="#d3">Настройки TerraConfig</a></li><li><a href="#d4">Проверка направления счётчика</a></li><li><a href="#d5">Режимы</a></li><li><a href="#d6">Накопитель и другие системы</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Печать</button></aside>
+<article class="body">
+<div class="note warn"><b>Внимание.</b> При работе в щите отключите питание и солнечную электростанцию. Работы выполняет квалифицированный электрик.</div>
+<h2 id="d1">Что понадобится</h2>
+<ul>
+<li>Terra AC (модель CE или MID) с прошивкой новее 1.8.2.</li>
+<li><b>TerraConfig</b> 2.1.0 и <b>ChargerSync</b> 3.0.0 или новее.</li>
+<li>Солнечная электростанция, которая может отдавать энергию в сеть.</li>
+<li>Счётчик, который измеряет в обоих направлениях и подключается кабелем RS485.</li>
+</ul>
+<div class="tbl"><table><thead><tr><th scope="col">Производитель</th><th scope="col">Подходит для солнечного режима</th></tr></thead><tbody>
+<tr><td>ABB</td><td>B21, B23, B24, A41–A44, EV3, D11, D13 (версии Modbus)</td></tr>
+<tr><td>Siemens</td><td>PAC3100</td></tr>
+<tr><td>Schneider</td><td>iEM3000, PM5300</td></tr>
+</tbody></table></div>
+<p>Подходят не все версии этих серий. В приложении рядом с подходящей моделью написано <b>Solar supported</b>.</p>
+<h2 id="d2">Место счётчика</h2>
+<p>Установите счётчик сразу после главного выключателя. Он должен видеть и дом, и станцию, и солнечную электростанцию.</p>
+<div class="shots"><figure class="wide"><img src="../../../assets/img/abb/s-vieta.png" alt="Схема ABB: счётчик после главного выключателя, перед всеми ответвлениями" loading="lazy"><figcaption>Схема ABB: счётчик после главного выключателя, перед всеми ответвлениями</figcaption></figure>
+</div>
+<p>Провода и клеммы – в <a href="dlm.html#d3">руководстве по управлению мощностью</a>. Если есть накопитель, сначала выберите <a href="../bendri/saule-kaupiklis.html">схему подключения</a>.</p>
+<h2 id="d3">Настройки TerraConfig</h2>
+<ol>
+<li>Обновите прошивку станции.</li>
+<li>Откройте <b>Energy Management</b> и включите <b>Modbus</b>.</li>
+<li>Выберите <b>Local load management</b>, затем <b>Modbus RTU (RS485)</b>.</li>
+<li>Выберите производителя счётчика и модель с отметкой <b>Solar supported</b>.</li>
+<li>Введите параметры связи. Такие же должны быть и в счётчике.</li>
+</ol>
+<div class="tbl"><table><thead><tr><th scope="col">Поле</th><th scope="col">ABB рекомендует</th></tr></thead><tbody>
+<tr><td>Modbus address</td><td>1</td></tr>
+<tr><td>Baud rate</td><td>19200</td></tr>
+<tr><td>Parity</td><td>Even</td></tr>
+<tr><td>Stop bit</td><td>1</td></tr>
+</tbody></table></div>
+<ol style="counter-reset:s 5">
+<li><b>Grid Limit</b> – номинал вводного автомата. Нажмите <b>SAVE</b>, затем <b>Confirm Configuration</b>.</li>
+</ol>
+<div class="shots"><figure class="wide"><img src="../../../assets/img/abb/s-modbus.jpg" alt="Modbus, Local load management, модель счётчика и связь" loading="lazy"><figcaption>Modbus, Local load management, модель счётчика и связь</figcaption></figure>
+</div>
+<h2 id="d4">Проверка направления счётчика</h2>
+<ol>
+<li>Когда конфигурация записана, нажмите <b>Verify grid meter installation</b>.</li>
+<li>Отключите солнечный инвертор.</li>
+<li>Включите в доме несколько приборов.</li>
+<li>Посмотрите на экране счётчика мгновенную мощность и выберите в приложении, что видите. Должно быть <b>Positive value</b>.</li>
+<li>В конце снова включите инвертор.</li>
+</ol>
+<div class="shots"><figure><img src="../../../assets/img/abb/s-patikra.jpg" alt="Verify grid meter installation" loading="lazy"><figcaption>Verify grid meter installation</figcaption></figure>
+<figure><img src="../../../assets/img/abb/s-kryptis.jpg" alt="Положительное, отрицательное или нулевое значение" loading="lazy"><figcaption>Положительное, отрицательное или нулевое значение</figcaption></figure>
+</div>
+<div class="note warn">Если значение отрицательное или ноль, счётчик подключён неправильно. Тогда станция может принять потребление из сети за солнечный излишек.</div>
+<h2 id="d5">Режимы</h2>
+<p>Режим владелец выбирает в приложении <b>ChargerSync</b>: <a href="../../naudotojui/abb-terra-ac/saule-naudotojui.html">руководство пользователя</a>.</p>
+<div class="tbl"><table><thead><tr><th scope="col">Режим</th><th scope="col">Как заряжает</th></tr></thead><tbody>
+<tr><td><b>Solar</b></td><td>Только солнечным излишком. Когда его мало, останавливается и позже продолжает</td></tr>
+<tr><td><b>Eco mix</b></td><td>Всегда не менее 6 А, недостающее берёт из сети. Излишек использует для увеличения тока</td></tr>
+<tr><td><b>Max speed</b></td><td>Наибольшая мощность от солнца и сети</td></tr>
+</tbody></table></div>
+<p>Сколько излишка нужно, чтобы <b>Solar</b> начал зарядку:</p>
+<div class="tbl"><table><thead><tr><th scope="col">Станция</th><th scope="col">Наименьший излишек для режима Solar</th></tr></thead><tbody>
+<tr><td>Однофазная</td><td>1,4 кВт (6 А)</td></tr>
+<tr><td>Трёхфазная</td><td>около 4,2 кВт, по 6 А на каждой фазе</td></tr>
+</tbody></table></div>
+<h2 id="d6">Накопитель и другие системы</h2>
+<ul>
+<li><b>Solar</b> опирается на энергию, отдаваемую в сеть. Чтобы накопитель точно не заряжал автомобиль, подключите станцию по <a href="../bendri/saule-kaupiklis.html">схеме 4</a>.</li>
+<li><b>Eco mix</b> и <b>Max speed</b> могут использовать энергию накопителя, если станция подключена по схеме 3.</li>
+<li>Управление мощностью для защиты ввода (<b>Local load management</b>) работает вместе с солнечным режимом.</li>
+<li>Управление мощностью через портал ChargerSync (<b>Cloud load management</b>) с солнечным режимом не работает. Солнечный режим предназначен для одной станции в одном доме.</li>
+<li>ABB указывает, что солнечный режим работает и при подключении станции к системе OCPP. После подключения проверьте, сохранился ли режим.</li>
+</ul>
+<div class="src">Подготовлено по документации производителя. При расхождениях руководствуйтесь инструкцией, приложенной к вашей станции.<br>Документы производителя: <a href="https://library.e.abb.com/public/fa9fb3e42f284679a03ea4727c88c2e6/DE_Terra%20AC_CEPTB_Installationsanleitung_REV_C.pdf">Инструкция по монтажу PDF (DE)</a> · <a href="https://search.abb.com/library/Download.aspx?DocumentID=9AKK108468A6910">Инструкция по монтажу PDF (EN)</a> · <a href="https://ikrautas.lt/wp-content/uploads/2024/09/ChargerSync_gidas_LT.pdf">Руководство ChargerSync PDF (LT)</a> · <a href="https://library.e.abb.com/public/d14b08584fc94724a17bed51eb9b624b/ABB%20Terra%20AC%20Wallbox_Configuration%20Guide%20-%20Solar%20Charging%20Mode_New0317.pdf">Зарядка солнечной энергией PDF (EN)</a> · <a href="https://ikrautas.lt/produktas/abb-smart-meter-4-mod/">Счётчик ABB в магазине</a></div>
+<div class="next"><a class="btn" href="klaidos.html">Следующее руководство: Коды ошибок и индикаторы</a><a class="btn btn-l" href="index.html">Все руководства для станции</a></div>
+</article></div></div>
+</main>
+<div class="help wrap" id="pagalba"><div class="help-in">
+<div><h2>Нужна помощь?</h2><p>Звоните <a href="tel:+37061248105">+370 612 48105</a> или пишите <a href="mailto:support@ikrautas.lt">support@ikrautas.lt</a>.</p></div>
+<div class="acts"><a class="btn" href="https://wkf.ms/3YCggw3">Сообщить о неисправности</a><a class="btn btn-w" href="tel:+37061248105">Позвонить</a></div>
+</div></div>
+<footer><div class="wrap"><span>© Įkrautas</span><a href="https://ikrautas.lt/">ikrautas.lt</a><a href="https://ikrautas.lt/parduotuve/">Магазин</a><a href="https://ikrautas.lt/duk/">Вопросы (LT)</a><a href="https://ikrautas.lt/kontaktai/">Контакты</a><a href="https://ikrautas.lt/privatumo-politika/">Политика конфиденциальности (LT)</a></div></footer>
+</body>
+</html>

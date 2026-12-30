@@ -181,7 +181,8 @@ In diagrams 1 and 4, the inverter app will not show the charger's consumption or
 | Wallbox | [Meter, Power Boost](../wallbox-pulsar-max/power-boost.html) | Eco-Smart: Full green (solar only) or Eco mode |
 | TeltoCharge | [Meter](../teltocharge/konfiguravimas.html) | Solar only, ECO or ECO+ |
 | Alfen | [Meter, Active Load Balancing](../alfen-eve-single/konfiguravimas.html) | Green (solar only) or Comfort. [Alfen description (EN)](https://aceservice.alfen.com/en-us/knowledgebase/article/KA-01197) |
-| Elinta, ABB, Tesla | [Elinta DLM](../elinta-homebox/dlm.html), [ABB DLM](../abb-terra-ac/dlm.html), [Tesla meter](../tesla-wall-connector/konfiguravimas.html) | Our guides do not include a solar mode. Load management works. Check with the manufacturer about charging from surplus |
+| ABB | [ABB meter](../abb-terra-ac/saule.html) | Solar (solar only) or Eco mix. Selected in the ChargerSync app |
+| Elinta, Tesla | [Elinta DLM](../elinta-homebox/dlm.html), [Tesla meter](../tesla-wall-connector/konfiguravimas.html) | Our guides do not include a solar mode. Load management works. Check with the manufacturer about charging from surplus |
 Diagram 1 does not need a solar mode, so it suits every charger with load management. Diagram 4 requires a mode that charges **only** from surplus.
 ## Check
 Test on a sunny day with the solar system and battery running.

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABB Terra AC: Зарядка солнечной энергией | Įkrautas</title>
+<meta name="description" content="Режимы Solar, Eco mix и Max speed в приложении ChargerSync.">
+<link rel="canonical" href="https://ikrautas.github.io/Ikrautas/ru/naudotojui/abb-terra-ac/saule-naudotojui.html">
+<link rel="alternate" hreflang="lt" href="https://ikrautas.github.io/Ikrautas/naudotojui/abb-terra-ac/saule-naudotojui.html">
+<link rel="alternate" hreflang="ru" href="https://ikrautas.github.io/Ikrautas/ru/naudotojui/abb-terra-ac/saule-naudotojui.html">
+<link rel="alternate" hreflang="en" href="https://ikrautas.github.io/Ikrautas/en/naudotojui/abb-terra-ac/saule-naudotojui.html">
+<meta property="og:title" content="ABB Terra AC: Зарядка солнечной энергией">
+<meta property="og:description" content="Режимы Solar, Eco mix и Max speed в приложении ChargerSync.">
+<meta property="og:image" content="https://ikrautas.github.io/Ikrautas/assets/img/social.png">
+<meta name="theme-color" content="#001f49">
+<link rel="icon" href="../../../assets/img/icon.png">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#turinys">Перейти к содержанию</a>
+<header class="top"><div class="top-in">
+<a class="logo" href="../../../ru/index.html"><img src="../../../assets/img/logo.png" alt="Įkrautas" width="300" height="45"></a>
+<nav><a href="../../../ru/montuotojui/index.html">Монтажнику</a><a href="../../../ru/naudotojui/index.html" aria-current="page">Пользователю</a><a href="../../../ru/daei/index.html">DAEI</a><a href="#pagalba">Контакты</a></nav>
+<div class="lang"><a href="../../../naudotojui/abb-terra-ac/saule-naudotojui.html" hreflang="lt">LT</a><a href="../../../ru/naudotojui/abb-terra-ac/saule-naudotojui.html" hreflang="ru" aria-current="true">RU</a><a href="../../../en/naudotojui/abb-terra-ac/saule-naudotojui.html" hreflang="en">EN</a></div>
+</div></header>
+<main id="turinys">
+<div class="wrap">
+<div class="head"><div class="crumbs"><a href="../../index.html">Руководства</a> / <a href="../index.html">Пользователю</a> / <a href="index.html">ABB Terra AC</a></div>
+<h1>Зарядка солнечной энергией</h1><p class="lead">Режимы Solar, Eco mix и Max speed в приложении ChargerSync.</p></div>
+<div class="guide">
+<aside class="toc"><b>Содержание</b><ol><li><a href="#d1">Что нужно</a></li><li><a href="#d2">Как включить</a></li><li><a href="#d3">Какой режим выбрать</a></li><li><a href="#d4">Что видно во время зарядки</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Печать</button></aside>
+<article class="body">
+<h2 id="d1">Что нужно</h2>
+<p>Монтажник должен установить и настроить в TerraConfig счётчик, который видит солнечный излишек. Если Вы не уверены, спросите монтажника.</p>
+<h2 id="d2">Как включить</h2>
+<ol>
+<li>Обновите приложение <b>ChargerSync</b> и <a href="chargersync.html#d4">прошивку станции</a>.</li>
+<li>Откройте настройки станции и раздел <b>Charging mode</b> (режим зарядки). Он находится между <b>Load balance</b> и <b>Energy plan</b>.</li>
+<li>Включите <b>I have solar panels</b> (у меня есть солнечные панели).</li>
+<li>Выберите режим.</li>
+</ol>
+<div class="shots"><figure><img src="../../../assets/img/abb/s-rezimai.jpg" alt="Charging mode: Max speed, Eco mix, Solar" loading="lazy"><figcaption>Charging mode: Max speed, Eco mix, Solar</figcaption></figure>
+</div>
+<p>В примерах приложение на английском, на других языках названия могут отличаться.</p>
+<h2 id="d3">Какой режим выбрать</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Режим</th><th scope="col">Как заряжает</th><th scope="col">Когда выбирать</th></tr></thead><tbody>
+<tr><td><b>Solar</b></td><td>Только солнечным излишком. Когда его мало, останавливается и позже продолжает сама</td><td>Автомобиль днём стоит дома, спешить не нужно</td></tr>
+<tr><td><b>Eco mix</b></td><td>Постоянно не менее минимальной мощности. Недостающее берёт из сети</td><td>Небольшая электростанция или облачный день</td></tr>
+<tr><td><b>Max speed</b></td><td>Как можно быстрее, от солнца и сети</td><td>Нужно быстро зарядить</td></tr>
+</tbody></table></div>
+<p>Для режима <b>Solar</b> нужно не менее 1,4 кВт излишка для однофазной станции и около 4,2 кВт для трёхфазной. Пока его меньше, приложение показывает <b>Paused</b>. Это не неисправность.</p>
+<h2 id="d4">Что видно во время зарядки</h2>
+<p>Режим можно сменить и в главном окне, в поле <b>Charge mode</b>. Там же видно, какая доля энергии получена от солнца.</p>
+<div class="shots"><figure><img src="../../../assets/img/abb/s-krauna.jpg" alt="Зарядка солнечной энергией: мощность и доля солнца" loading="lazy"><figcaption>Зарядка солнечной энергией: мощность и доля солнца</figcaption></figure>
+</div>
+<div class="note">Если дома есть накопитель, <b>Eco mix</b> и <b>Max speed</b> могут использовать и его энергию. Это зависит от того, как подключена станция.</div>
+<div class="src">Подготовлено по документации производителя. При расхождениях руководствуйтесь инструкцией, приложенной к вашей станции.<br>Документы производителя: <a href="https://library.e.abb.com/public/fa9fb3e42f284679a03ea4727c88c2e6/DE_Terra%20AC_CEPTB_Installationsanleitung_REV_C.pdf">Инструкция по монтажу PDF (DE)</a> · <a href="https://search.abb.com/library/Download.aspx?DocumentID=9AKK108468A6910">Инструкция по монтажу PDF (EN)</a> · <a href="https://ikrautas.lt/wp-content/uploads/2024/09/ChargerSync_gidas_LT.pdf">Руководство ChargerSync PDF (LT)</a> · <a href="https://library.e.abb.com/public/d14b08584fc94724a17bed51eb9b624b/ABB%20Terra%20AC%20Wallbox_Configuration%20Guide%20-%20Solar%20Charging%20Mode_New0317.pdf">Зарядка солнечной энергией PDF (EN)</a> · <a href="https://ikrautas.lt/produktas/abb-smart-meter-4-mod/">Счётчик ABB в магазине</a></div>
+<div class="next"><a class="btn" href="indikatoriai.html">Следующее руководство: Что означают индикаторы и ошибки</a><a class="btn btn-l" href="index.html">Все руководства для станции</a></div>
+</article></div></div>
+</main>
+<div class="help wrap" id="pagalba"><div class="help-in">
+<div><h2>Нужна помощь?</h2><p>Звоните <a href="tel:+37061248105">+370 612 48105</a> или пишите <a href="mailto:support@ikrautas.lt">support@ikrautas.lt</a>.</p></div>
+<div class="acts"><a class="btn" href="https://wkf.ms/3YCggw3">Сообщить о неисправности</a><a class="btn btn-w" href="tel:+37061248105">Позвонить</a></div>
+</div></div>
+<footer><div class="wrap"><span>© Įkrautas</span><a href="https://ikrautas.lt/">ikrautas.lt</a><a href="https://ikrautas.lt/parduotuve/">Магазин</a><a href="https://ikrautas.lt/duk/">Вопросы (LT)</a><a href="https://ikrautas.lt/kontaktai/">Контакты</a><a href="https://ikrautas.lt/privatumo-politika/">Политика конфиденциальности (LT)</a></div></footer>
+</body>
+</html>

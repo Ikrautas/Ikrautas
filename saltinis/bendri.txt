@@ -181,7 +181,8 @@ Inverterio programėlė 1 ir 4 schemose stotelės suvartojimo nerodys arba rodys
 | Wallbox | [Skaitiklis, Power Boost](../wallbox-pulsar-max/power-boost.html) | Eco-Smart: Full green (tik saulė) arba Eco mode |
 | TeltoCharge | [Skaitiklis](../teltocharge/konfiguravimas.html) | Solar only, ECO arba ECO+ |
 | Alfen | [Skaitiklis, Active Load Balancing](../alfen-eve-single/konfiguravimas.html) | Green (tik saulė) arba Comfort. [Alfen aprašymas (EN)](https://aceservice.alfen.com/en-us/knowledgebase/article/KA-01197) |
-| Elinta, ABB, Tesla | [Elinta DLM](../elinta-homebox/dlm.html), [ABB DLM](../abb-terra-ac/dlm.html), [Tesla skaitiklis](../tesla-wall-connector/konfiguravimas.html) | Savo gide saulės režimo nepateikiame. Galios valdymas veikia. Dėl įkrovimo pertekliumi pasitikrink pas gamintoją |
+| ABB | [ABB skaitiklis](../abb-terra-ac/saule.html) | Solar (tik saulė) arba Eco mix. Renkamasi programėlėje ChargerSync |
+| Elinta, Tesla | [Elinta DLM](../elinta-homebox/dlm.html), [Tesla skaitiklis](../tesla-wall-connector/konfiguravimas.html) | Savo gide saulės režimo nepateikiame. Galios valdymas veikia. Dėl įkrovimo pertekliumi pasitikrink pas gamintoją |
 1 schemai saulės režimo nereikia, todėl ji tinka visoms stotelėms, turinčioms galios valdymą. 4 schemai būtinas režimas, kuris krauna **tik** pertekliumi.
 ## Patikra
 Tikrink saulėtą dieną, kai saulės elektrinė ir kaupiklis veikia.

@@ -16,6 +16,7 @@ spec: Laisva erdvė = daugiau kaip 200 mm
 doc: Montavimo instrukcija PDF (DE) = https://library.e.abb.com/public/fa9fb3e42f284679a03ea4727c88c2e6/DE_Terra%20AC_CEPTB_Installationsanleitung_REV_C.pdf
 doc: Montavimo instrukcija PDF (EN) = https://search.abb.com/library/Download.aspx?DocumentID=9AKK108468A6910
 doc: ChargerSync vartotojo gidas PDF (LT) = https://ikrautas.lt/wp-content/uploads/2024/09/ChargerSync_gidas_LT.pdf
+doc: Įkrovimas saulės energija PDF (EN) = https://library.e.abb.com/public/d14b08584fc94724a17bed51eb9b624b/ABB%20Terra%20AC%20Wallbox_Configuration%20Guide%20-%20Solar%20Charging%20Mode_New0317.pdf
 doc: ABB skaitiklis parduotuvėje = https://ikrautas.lt/produktas/abb-smart-meter-4-mod/
 
 @guide m montavimas = Montavimas ir prijungimas :: Apsaugos, tvirtinimas, maitinimo gnybtai (1,2 Nm), ryšio kabeliai ir pirmas įjungimas.
@@ -176,7 +177,7 @@ Skaitiklis matuoja pastato srovę, o stotelė pagal ją mažina arba didina įkr
 | Stotelės gnybtas | Skaitiklis |
 | 485A | + / A / D0 |
 | 485B | − / B / D1 |
-4. Skaitiklyje nustatyk 9600 bps, lyginumas (parity) – none.
+4. Skaitiklyje ir TerraConfig nustatyk vienodus ryšio duomenis, pvz., 9600 bps ir lyginumą (parity) none. [Saulės režimui](saule.html) ABB rekomenduoja 19200 bps ir even.
 ![ABB skaitiklio 35, 36, 37 gnybtai ir stotelės jungtis](abb/g-d3.jpg wide)
 ![Prijungtas skaitiklis ir stotelė](abb/g-d4.jpg wide)
 ![120 Ω rezistoriai linijos galuose](abb/g-d9.png wide)
@@ -196,6 +197,61 @@ Ethernet kabeliu nuosekliai galima sujungti iki 10 stotelių.
 Taip dalijamasi tik internetu, stotelės tarpusavyje nebendrauja. Tam reikia modelio su dviem Ethernet lizdais.
 ## Patikra
 Pradėk įkrovimą ir įjunk galingą prietaisą. Įkrovimo srovė turi sumažėti. Klaida 0x4000 reiškia, kad dingo ryšys su skaitikliu.
+
+@guide m saule = Įkrovimas saulės energija :: Tinkami skaitikliai, jų vieta, TerraConfig nustatymai, skaitiklio patikra ir režimai Solar, Eco mix, Max speed.
+!! **Dėmesio.** Dirbant skydelyje išjunk maitinimą ir saulės elektrinę. Darbus atlieka kvalifikuotas elektrikas.
+## Ko reikės
+- Terra AC (CE arba MID modelio) su programine įranga, naujesne nei 1.8.2.
+- **TerraConfig** 2.1.0 ir **ChargerSync** 3.0.0 arba naujesnės.
+- Saulės elektrinės, kuri gali atiduoti energiją į tinklą.
+- Skaitiklio, kuris matuoja abiem kryptimis ir jungiamas RS485 kabeliu.
+| Gamintojas | Saulės režimui tinka |
+| ABB | B21, B23, B24, A41–A44, EV3, D11, D13 (Modbus versijos) |
+| Siemens | PAC3100 |
+| Schneider | iEM3000, PM5300 |
+Tinka ne visos šių serijų versijos. Programėlėje prie tinkamo modelio rašoma **Solar supported**.
+## Skaitiklio vieta
+Skaitiklį montuok iškart už pagrindinio jungiklio. Jis turi matyti ir namą, ir stotelę, ir saulės elektrinę.
+![ABB schema: skaitiklis už pagrindinio jungiklio, prieš visas atšakas](abb/s-vieta.png wide)
+Laidai ir gnybtai – [galios valdymo gide](dlm.html#d3). Jei yra kaupiklis, pirmiausia pasirink [jungimo schemą](../bendri/saule-kaupiklis.html).
+## Nustatymai TerraConfig
+1. Atnaujink stotelės programinę įrangą.
+2. Atidaryk **Energy Management** ir įjunk **Modbus**.
+3. Pasirink **Local load management**, tada **Modbus RTU (RS485)**.
+4. Pasirink skaitiklio gamintoją ir modelį su ženklu **Solar supported**.
+5. Įrašyk ryšio duomenis. Tokie patys turi būti ir skaitiklyje.
+| Laukas | ABB rekomenduoja |
+| Modbus address | 1 |
+| Baud rate | 19200 |
+| Parity | Even |
+| Stop bit | 1 |
+6. **Grid Limit** – įvadinio automato nominalas. Spausk **SAVE**, tada **Confirm Configuration**.
+![Modbus, Local load management, skaitiklio modelis ir ryšys](abb/s-modbus.jpg wide)
+## Skaitiklio krypties patikra
+1. Kai konfigūracija įrašyta, spausk **Verify grid meter installation**.
+2. Išjunk saulės inverterį.
+3. Namuose įjunk kelis prietaisus.
+4. Skaitiklio ekrane pažiūrėk momentinę galią ir programėlėje pasirink, ką matai. Turi būti **Positive value**.
+5. Pabaigoje vėl įjunk inverterį.
+![Verify grid meter installation](abb/s-patikra.jpg)
+![Teigiama, neigiama arba nulinė reikšmė](abb/s-kryptis.jpg)
+!! Jei reikšmė neigiama arba nulis, skaitiklis prijungtas blogai. Stotelė tada ėmimą iš tinklo gali palaikyti saulės pertekliumi.
+## Režimai
+Režimą savininkas pasirenka programėlėje **ChargerSync**: [naudotojo gidas](../../naudotojui/abb-terra-ac/saule-naudotojui.html).
+| Režimas | Kaip krauna |
+| **Solar** | Tik saulės pertekliumi. Kai jo per mažai, sustoja ir vėliau tęsia |
+| **Eco mix** | Visada bent 6 A, trūkumą ima iš tinklo. Perteklių naudoja srovei didinti |
+| **Max speed** | Didžiausia galia iš saulės ir tinklo |
+Kiek pertekliaus reikia, kad **Solar** pradėtų krauti:
+| Stotelė | Mažiausias perteklius režimui Solar |
+| Vienfazė | 1,4 kW (6 A) |
+| Trifazė | apie 4,2 kW, po 6 A kiekvienoje fazėje |
+## Kaupiklis ir kitos sistemos
+- **Solar** remiasi į tinklą atiduodama energija. Kad kaupiklis tikrai nekrautų automobilio, stotelę junk pagal [4 schemą](../bendri/saule-kaupiklis.html).
+- **Eco mix** ir **Max speed** gali naudoti kaupiklio energiją, jei stotelė prijungta pagal 3 schemą.
+- Galios valdymas įvadui apsaugoti (**Local load management**) veikia kartu su saulės režimu.
+- Galios valdymas per ChargerSync portalą (**Cloud load management**) su saulės režimu neveikia. Saulės režimas skirtas vienai stotelei viename name.
+- ABB nurodo, kad saulės režimas veikia ir prijungus stotelę prie OCPP sistemos. Prijungęs patikrink, ar režimas išliko.
 
 @guide m klaidos = Klaidų kodai ir indikatoriai :: Keturios lemputės, kodai nuo 0x0002 iki 0x4000 ir ką tikrinti.
 ## Klaidų kodai
@@ -290,6 +346,27 @@ Atidaryk **Mano įkrovikliai → Įkroviklių sąrašas** ir pasirink stotelę. 
 ## Kalba ir pranešimai
 **Programėlės nustatymai**: kalba (yra lietuvių), valiuta, pranešimai ir paskyros duomenys.
 Visi ekranai parodyti [ChargerSync vartotojo gide (PDF)](https://ikrautas.lt/wp-content/uploads/2024/09/ChargerSync_gidas_LT.pdf).
+
+@guide n saule-naudotojui = Įkrovimas saulės energija :: Režimai Solar, Eco mix ir Max speed programėlėje ChargerSync.
+## Ko reikia
+Montuotojas turi būti įrengęs ir programėlėje TerraConfig nustatęs skaitiklį, kuris mato saulės perteklių. Jei nesi tikras, paklausk montuotojo.
+## Kaip įjungti
+1. Atnaujink programėlę **ChargerSync** ir [stotelės programinę įrangą](chargersync.html#d4).
+2. Atidaryk stotelės nustatymus ir skiltį **Charging mode** (įkrovimo režimas). Ji yra tarp **Load balance** ir **Energijos plano**.
+3. Įjunk **I have solar panels** (turiu saulės modulius).
+4. Pasirink režimą.
+![Charging mode: Max speed, Eco mix, Solar](abb/s-rezimai.jpg)
+Pavyzdžiuose programėlė angliška, lietuviškoje versijoje pavadinimai gali skirtis.
+## Kurį režimą rinktis
+| Režimas | Kaip krauna | Kada rinktis |
+| **Solar** | Tik saulės pertekliumi. Kai jo per mažai, sustoja ir vėliau tęsia pati | Automobilis dieną stovi namie, skubėti nereikia |
+| **Eco mix** | Pastoviai bent mažiausia galia. Ko trūksta, ima iš tinklo | Mažesnė elektrinė arba debesuota diena |
+| **Max speed** | Kuo greičiau, iš saulės ir tinklo | Reikia greitai įkrauti |
+Režimui **Solar** reikia bent 1,4 kW pertekliaus vienfazei stotelei ir apie 4,2 kW trifazei. Kol jo mažiau, programėlė rodo **Paused**. Tai ne gedimas.
+## Ką matysi kraunant
+Režimą gali pakeisti ir pagrindiniame lange, laukelyje **Charge mode**. Ten pat matysi, kokia energijos dalis gauta iš saulės.
+![Kraunama saulės energija: galia ir saulės dalis](abb/s-krauna.jpg)
+?? Jei namuose yra kaupiklis, **Eco mix** ir **Max speed** gali naudoti ir jo energiją. Tai priklauso nuo to, kaip prijungta stotelė.
 
 @guide n indikatoriai = Ką reiškia lemputės ir klaidos :: Power, Network, Cable, Charging ir Error lemputės paprastai.
 ## Lemputės

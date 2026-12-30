@@ -181,7 +181,8 @@ name: Общие руководства
 | Wallbox | [Счётчик, Power Boost](../wallbox-pulsar-max/power-boost.html) | Eco-Smart: Full green (только солнце) или Eco mode |
 | TeltoCharge | [Счётчик](../teltocharge/konfiguravimas.html) | Solar only, ECO или ECO+ |
 | Alfen | [Счётчик, Active Load Balancing](../alfen-eve-single/konfiguravimas.html) | Green (только солнце) или Comfort. [Описание Alfen (EN)](https://aceservice.alfen.com/en-us/knowledgebase/article/KA-01197) |
-| Elinta, ABB, Tesla | [Elinta DLM](../elinta-homebox/dlm.html), [ABB DLM](../abb-terra-ac/dlm.html), [счётчик Tesla](../tesla-wall-connector/konfiguravimas.html) | В наших руководствах солнечного режима нет. Управление мощностью работает. О зарядке излишком уточните у производителя |
+| ABB | [счётчик ABB](../abb-terra-ac/saule.html) | Solar (только солнце) или Eco mix. Выбирается в приложении ChargerSync |
+| Elinta, Tesla | [Elinta DLM](../elinta-homebox/dlm.html), [счётчик Tesla](../tesla-wall-connector/konfiguravimas.html) | В наших руководствах солнечного режима нет. Управление мощностью работает. О зарядке излишком уточните у производителя |
 Для схемы 1 солнечный режим не нужен, поэтому она подходит всем станциям с управлением мощностью. Для схемы 4 обязателен режим, который заряжает **только** излишком.
 ## Проверка
 Проверяйте в солнечный день, когда солнечная электростанция и накопитель работают.

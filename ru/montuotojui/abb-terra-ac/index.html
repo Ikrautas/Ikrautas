@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ABB Terra AC – руководства монтажнику | Įkrautas</title>
-<meta name="description" content="ABB Terra AC: монтаж и подключение, настройка в terraconfig, ocpp, интернет и карты, динамическое управление мощностью, коды ошибок и индикаторы.">
+<meta name="description" content="ABB Terra AC: монтаж и подключение, настройка в terraconfig, ocpp, интернет и карты, динамическое управление мощностью, зарядка солнечной энергией, коды ошибок и индикаторы.">
 <link rel="canonical" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/abb-terra-ac/">
 <link rel="alternate" hreflang="lt" href="https://ikrautas.github.io/Ikrautas/montuotojui/abb-terra-ac/">
 <link rel="alternate" hreflang="ru" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/abb-terra-ac/">
 <link rel="alternate" hreflang="en" href="https://ikrautas.github.io/Ikrautas/en/montuotojui/abb-terra-ac/">
 <meta property="og:title" content="ABB Terra AC – руководства монтажнику">
-<meta property="og:description" content="ABB Terra AC: монтаж и подключение, настройка в terraconfig, ocpp, интернет и карты, динамическое управление мощностью, коды ошибок и индикаторы.">
+<meta property="og:description" content="ABB Terra AC: монтаж и подключение, настройка в terraconfig, ocpp, интернет и карты, динамическое управление мощностью, зарядка солнечной энергией, коды ошибок и индикаторы.">
 <meta property="og:image" content="https://ikrautas.github.io/Ikrautas/assets/img/social.png">
 <meta name="theme-color" content="#001f49">
 <link rel="icon" href="../../../assets/img/icon.png">
@@ -32,10 +32,11 @@
 <li><a href="konfiguravimas.html"><h3>Настройка в TerraConfig</h3><span>Шаги с изображениями экрана: PIN, прошивка, интернет, доступ и ток.</span></a></li>
 <li><a href="ocpp.html"><h3>OCPP, интернет и карты</h3><span>Адрес системы управления, ID станции, подготовка, типы RFID-карт и синхронизация с ABB.</span></a></li>
 <li><a href="dlm.html"><h3>Динамическое управление мощностью</h3><span>Подключение счётчика по RS485, поддерживаемые модели и настройки в TerraConfig.</span></a></li>
+<li><a href="saule.html"><h3>Зарядка солнечной энергией</h3><span>Подходящие счётчики, их место, настройки TerraConfig, проверка счётчика и режимы Solar, Eco mix, Max speed.</span></a></li>
 <li><a href="klaidos.html"><h3>Коды ошибок и индикаторы</h3><span>Индикаторы, коды от 0x0002 до 0x4000 и что проверять.</span></a></li></ul>
 <h2 class="sub">Подписали с нами договор DAEI?</h2><ul class="guides"><li><a class="hl" href="../../daei/abb-terra-ac.html"><h3>Как подключить станцию к нашей учётной записи</h3><span>Монтажник вводит адрес сервера Ampra в приложении TerraConfig.</span></a></li></ul>
 <h2 class="sub">Основные данные</h2><div class="tbl"><table><tbody><tr><td>Мощность</td><td>3,7 / 7,4 кВт (1 фаза), 11 кВт (16 А), 22 кВт (32 А)</td></tr><tr><td>Сеть</td><td>TN-S, TN-C-S, TT, IT</td></tr><tr><td>Автомат</td><td>Тип C, рекомендация ABB: 20 А (станция 16 А), 40 А (станция 32 А)</td></tr><tr><td>УЗО</td><td>Тип A, до 30 мА (6 мА DC обнаруживает станция)</td></tr><tr><td>Провода</td><td>2,5–10 мм²; при 32 А рекомендуется 6 мм²</td></tr><tr><td>Момент клемм питания</td><td>1,2 Нм</td></tr><tr><td>Высота до низа</td><td>450–1200 мм в помещении, 600–1200 мм на улице</td></tr><tr><td>Свободное место</td><td>более 200 мм</td></tr></tbody></table></div>
-<h2 class="sub">Документы и ссылки</h2><ul class="links"><li><a href="https://library.e.abb.com/public/fa9fb3e42f284679a03ea4727c88c2e6/DE_Terra%20AC_CEPTB_Installationsanleitung_REV_C.pdf">Инструкция по монтажу PDF (DE)</a></li><li><a href="https://search.abb.com/library/Download.aspx?DocumentID=9AKK108468A6910">Инструкция по монтажу PDF (EN)</a></li><li><a href="https://ikrautas.lt/wp-content/uploads/2024/09/ChargerSync_gidas_LT.pdf">Руководство ChargerSync PDF (LT)</a></li><li><a href="https://ikrautas.lt/produktas/abb-smart-meter-4-mod/">Счётчик ABB в магазине</a></li></ul>
+<h2 class="sub">Документы и ссылки</h2><ul class="links"><li><a href="https://library.e.abb.com/public/fa9fb3e42f284679a03ea4727c88c2e6/DE_Terra%20AC_CEPTB_Installationsanleitung_REV_C.pdf">Инструкция по монтажу PDF (DE)</a></li><li><a href="https://search.abb.com/library/Download.aspx?DocumentID=9AKK108468A6910">Инструкция по монтажу PDF (EN)</a></li><li><a href="https://ikrautas.lt/wp-content/uploads/2024/09/ChargerSync_gidas_LT.pdf">Руководство ChargerSync PDF (LT)</a></li><li><a href="https://library.e.abb.com/public/d14b08584fc94724a17bed51eb9b624b/ABB%20Terra%20AC%20Wallbox_Configuration%20Guide%20-%20Solar%20Charging%20Mode_New0317.pdf">Зарядка солнечной энергией PDF (EN)</a></li><li><a href="https://ikrautas.lt/produktas/abb-smart-meter-4-mod/">Счётчик ABB в магазине</a></li></ul>
 </div></div></div>
 </main>
 <div class="help wrap" id="pagalba"><div class="help-in">
