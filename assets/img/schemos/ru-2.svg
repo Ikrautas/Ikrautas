@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 894" width="760" height="894" fill="none" font-family="Roboto, Arial, sans-serif">
+<rect width="760" height="894" fill="#ffffff"/>
+<rect x="10" y="500" width="250" height="178" rx="12" fill="#eef4fa" stroke="#001f49" stroke-width="2.5"/>
+<text transform="translate(48 589) rotate(-90)" font-size="21" fill="#001f49" text-anchor="middle" font-weight="700">Щит дома</text>
+<path d="M140 66L140 382" stroke="#1769c2" stroke-width="8" stroke-linecap="round"/>
+<path d="M140 382L140 540" stroke="#8fa3b7" stroke-width="4" stroke-linecap="round"/>
+<path d="M140 540L140 634" stroke="#1f9d57" stroke-width="8" stroke-linecap="round"/>
+<path d="M140 382L430 382" stroke="#1769c2" stroke-width="8" stroke-linecap="round"/>
+<path d="M140 540L430 540" stroke="#1f9d57" stroke-width="8" stroke-linecap="round"/>
+<path d="M140 634L430 634" stroke="#1f9d57" stroke-width="8" stroke-linecap="round"/>
+<circle cx="140" cy="382" r="8" fill="#001f49"/><circle cx="140" cy="540" r="8" fill="#001f49"/>
+<path d="M-12 -13L14 0L-12 13Z" transform="translate(408 382) rotate(0)" fill="#1769c2"/>
+<path d="M-12 -13L14 0L-12 13Z" transform="translate(408 540) rotate(0)" fill="#1f9d57"/>
+<path d="M-12 -13L14 0L-12 13Z" transform="translate(300 634) rotate(180)" fill="#1f9d57"/>
+<path d="M-12 -13L14 0L-12 13Z" transform="translate(140 158) rotate(90)" fill="#1769c2"/>
+<path d="M-12 -13L14 0L-12 13Z" transform="translate(140 325) rotate(90)" fill="#1769c2"/>
+<rect x="200" y="371" width="34" height="22" rx="4" fill="#fff" stroke="#001f49" stroke-width="2.5"/><path d="M209 386L225 377" stroke="#001f49" stroke-width="2.5"/>
+<rect x="200" y="529" width="34" height="22" rx="4" fill="#fff" stroke="#001f49" stroke-width="2.5"/><path d="M209 544L225 535" stroke="#001f49" stroke-width="2.5"/>
+<rect x="200" y="623" width="34" height="22" rx="4" fill="#fff" stroke="#001f49" stroke-width="2.5"/><path d="M209 638L225 629" stroke="#001f49" stroke-width="2.5"/>
+<rect x="10" y="10" width="260" height="56" rx="12" fill="#e8f1fb" stroke="#001f49" stroke-width="2.5"/>
+<text x="140" y="46" font-size="23" fill="#001f49" text-anchor="middle" font-weight="700">Электросеть</text>
+<rect x="10" y="90" width="260" height="56" rx="12" fill="#ffffff" stroke="#001f49" stroke-width="2.5"/>
+<text x="140" y="115" font-size="23" fill="#001f49" text-anchor="middle" font-weight="700">Электросчётчик</text>
+<text x="140" y="139" font-size="18" fill="#56708a" text-anchor="middle" font-weight="400">учёт ESO</text>
+<rect x="10" y="170" width="260" height="56" rx="12" fill="#ffffff" stroke="#001f49" stroke-width="2.5"/>
+<text x="140" y="206" font-size="23" fill="#001f49" text-anchor="middle" font-weight="700">Вводной автомат</text>
+<rect x="430" y="340" width="320" height="84" rx="12" fill="#dff8f9" stroke="#001f49" stroke-width="2.5"/>
+<text x="590" y="379" font-size="23" fill="#001f49" text-anchor="middle" font-weight="700">Зарядная станция</text>
+<text x="590" y="403" font-size="18" fill="#56708a" text-anchor="middle" font-weight="400">своя линия и защита</text>
+<rect x="430" y="508" width="320" height="64" rx="12" fill="#ffffff" stroke="#001f49" stroke-width="2.5"/>
+<text x="590" y="548" font-size="23" fill="#001f49" text-anchor="middle" font-weight="700">Приборы дома</text>
+<path d="M505 666L505 706" stroke="#1f9d57" stroke-width="8" stroke-linecap="round"/>
+<path d="M675 666L675 706" stroke="#1f9d57" stroke-width="8" stroke-linecap="round"/>
+<rect x="430" y="602" width="320" height="64" rx="12" fill="#eafaf0" stroke="#001f49" stroke-width="2.5"/>
+<text x="590" y="642" font-size="23" fill="#001f49" text-anchor="middle" font-weight="700">Гибридный инвертор</text>
+<rect x="430" y="706" width="152" height="76" rx="12" fill="#fff7dc" stroke="#001f49" stroke-width="2.5"/>
+<text x="506" y="741" font-size="23" fill="#001f49" text-anchor="middle" font-weight="700">Солнечные</text>
+<text x="506" y="765" font-size="18" fill="#56708a" text-anchor="middle" font-weight="400">модули</text>
+<rect x="598" y="706" width="152" height="76" rx="12" fill="#f3ecfb" stroke="#001f49" stroke-width="2.5"/>
+<text x="674" y="741" font-size="23" fill="#001f49" text-anchor="middle" font-weight="700">Накопитель</text>
+<text x="674" y="765" font-size="18" fill="#56708a" text-anchor="middle" font-weight="400">только дому</text>
+<ellipse cx="140" cy="262" rx="30" ry="11" fill="none" stroke="#e07b00" stroke-width="7"/>
+<text x="184" y="250" font-size="22" fill="#e07b00" text-anchor="start" font-weight="700">1. Датчики контроллера</text>
+<path d="M172 262H640V340" stroke="#e07b00" stroke-width="3.5" stroke-dasharray="9 7" fill="none"/>
+<path d="M-12 -13L14 0L-12 13Z" transform="translate(640 328) rotate(90)" fill="#e07b00"/>
+<ellipse cx="140" cy="462" rx="30" ry="11" fill="none" stroke="#7b3fb5" stroke-width="7"/>
+<text x="184" y="450" font-size="22" fill="#7b3fb5" text-anchor="start" font-weight="700">2. Датчики инвертора</text>
+<path d="M172 462H350V614H430" stroke="#7b3fb5" stroke-width="3.5" stroke-dasharray="9 7" fill="none"/>
+<path d="M20 818L62 818" stroke="#1769c2" stroke-width="8" stroke-linecap="round"/>
+<text x="76" y="825" font-size="20" fill="#001f49" text-anchor="start" font-weight="400">Энергия из сети</text>
+<path d="M390 818L432 818" stroke="#1f9d57" stroke-width="8" stroke-linecap="round"/>
+<text x="446" y="825" font-size="20" fill="#001f49" text-anchor="start" font-weight="400">Энергия солнца или накопителя</text>
+<path d="M20 858H62" stroke="#e07b00" stroke-width="3.5" stroke-dasharray="9 7" fill="none"/>
+<path d="M20 866H62" stroke="#7b3fb5" stroke-width="3.5" stroke-dasharray="9 7" fill="none"/>
+<text x="76" y="867" font-size="20" fill="#001f49" text-anchor="start" font-weight="400">Кабель измерения и связи</text>
+</svg>

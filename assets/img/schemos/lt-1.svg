@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 848" width="760" height="848" fill="none" font-family="Roboto, Arial, sans-serif">
+<rect width="760" height="848" fill="#ffffff"/>
+<rect x="10" y="350" width="250" height="282" rx="12" fill="#eef4fa" stroke="#001f49" stroke-width="2.5"/>
+<text transform="translate(48 491) rotate(-90)" font-size="21" fill="#001f49" text-anchor="middle" font-weight="700">Namo skydelis</text>
+<path d="M140 66L140 350" stroke="#8fa3b7" stroke-width="4" stroke-linecap="round"/>
+<path d="M140 350L140 392" stroke="#8fa3b7" stroke-width="4" stroke-linecap="round"/>
+<path d="M140 392L140 588" stroke="#1f9d57" stroke-width="8" stroke-linecap="round"/>
+<path d="M140 392L430 392" stroke="#1f9d57" stroke-width="8" stroke-linecap="round"/>
+<path d="M140 490L430 490" stroke="#1f9d57" stroke-width="8" stroke-linecap="round"/>
+<path d="M140 588L430 588" stroke="#1f9d57" stroke-width="8" stroke-linecap="round"/>
+<circle cx="140" cy="392" r="8" fill="#001f49"/><circle cx="140" cy="490" r="8" fill="#001f49"/>
+<path d="M-12 -13L14 0L-12 13Z" transform="translate(408 392) rotate(0)" fill="#1f9d57"/>
+<path d="M-12 -13L14 0L-12 13Z" transform="translate(408 490) rotate(0)" fill="#1f9d57"/>
+<path d="M-12 -13L14 0L-12 13Z" transform="translate(300 588) rotate(180)" fill="#1f9d57"/>
+<path d="M-12 -13L14 0L-12 13Z" transform="translate(140 442) rotate(270)" fill="#1f9d57"/>
+<rect x="200" y="381" width="34" height="22" rx="4" fill="#fff" stroke="#001f49" stroke-width="2.5"/><path d="M209 396L225 387" stroke="#001f49" stroke-width="2.5"/>
+<rect x="200" y="479" width="34" height="22" rx="4" fill="#fff" stroke="#001f49" stroke-width="2.5"/><path d="M209 494L225 485" stroke="#001f49" stroke-width="2.5"/>
+<rect x="200" y="577" width="34" height="22" rx="4" fill="#fff" stroke="#001f49" stroke-width="2.5"/><path d="M209 592L225 583" stroke="#001f49" stroke-width="2.5"/>
+<rect x="10" y="10" width="260" height="56" rx="12" fill="#e8f1fb" stroke="#001f49" stroke-width="2.5"/>
+<text x="140" y="46" font-size="23" fill="#001f49" text-anchor="middle" font-weight="700">Elektros tinklas</text>
+<rect x="10" y="90" width="260" height="56" rx="12" fill="#ffffff" stroke="#001f49" stroke-width="2.5"/>
+<text x="140" y="115" font-size="23" fill="#001f49" text-anchor="middle" font-weight="700">Elektros skaitiklis</text>
+<text x="140" y="139" font-size="18" fill="#56708a" text-anchor="middle" font-weight="400">ESO apskaita</text>
+<rect x="10" y="170" width="260" height="56" rx="12" fill="#ffffff" stroke="#001f49" stroke-width="2.5"/>
+<text x="140" y="206" font-size="23" fill="#001f49" text-anchor="middle" font-weight="700">Įvadinis automatas</text>
+<rect x="430" y="350" width="320" height="84" rx="12" fill="#dff8f9" stroke="#001f49" stroke-width="2.5"/>
+<text x="590" y="389" font-size="23" fill="#001f49" text-anchor="middle" font-weight="700">Įkrovimo stotelė</text>
+<text x="590" y="413" font-size="18" fill="#56708a" text-anchor="middle" font-weight="400">atskira linija ir apsaugos</text>
+<rect x="430" y="458" width="320" height="64" rx="12" fill="#ffffff" stroke="#001f49" stroke-width="2.5"/>
+<text x="590" y="498" font-size="23" fill="#001f49" text-anchor="middle" font-weight="700">Namo prietaisai</text>
+<path d="M505 620L505 660" stroke="#1f9d57" stroke-width="8" stroke-linecap="round"/>
+<rect x="430" y="556" width="320" height="64" rx="12" fill="#eafaf0" stroke="#001f49" stroke-width="2.5"/>
+<text x="590" y="596" font-size="23" fill="#001f49" text-anchor="middle" font-weight="700">Inverteris</text>
+<rect x="430" y="660" width="152" height="76" rx="12" fill="#fff7dc" stroke="#001f49" stroke-width="2.5"/>
+<text x="506" y="695" font-size="23" fill="#001f49" text-anchor="middle" font-weight="700">Saulės</text>
+<text x="506" y="719" font-size="18" fill="#56708a" text-anchor="middle" font-weight="400">moduliai</text>
+<ellipse cx="140" cy="262" rx="30" ry="11" fill="none" stroke="#e07b00" stroke-width="7"/>
+<text x="184" y="250" font-size="22" fill="#e07b00" text-anchor="start" font-weight="700">1. Galios valdiklio jutikliai</text>
+<path d="M172 262H640V350" stroke="#e07b00" stroke-width="3.5" stroke-dasharray="9 7" fill="none"/>
+<path d="M-12 -13L14 0L-12 13Z" transform="translate(640 338) rotate(90)" fill="#e07b00"/>
+<path d="M20 772L62 772" stroke="#1f9d57" stroke-width="8" stroke-linecap="round"/>
+<text x="76" y="779" font-size="20" fill="#001f49" text-anchor="start" font-weight="400">Energija iš saulės ar kaupiklio</text>
+<path d="M20 812H62" stroke="#e07b00" stroke-width="3.5" stroke-dasharray="9 7" fill="none"/>
+<text x="76" y="821" font-size="20" fill="#001f49" text-anchor="start" font-weight="400">Matavimo ir ryšio kabelis</text>
+</svg>

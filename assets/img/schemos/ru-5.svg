@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 848" width="760" height="848" fill="none" font-family="Roboto, Arial, sans-serif">
+<rect width="760" height="848" fill="#ffffff"/>
+<rect x="10" y="350" width="250" height="282" rx="12" fill="#eef4fa" stroke="#001f49" stroke-width="2.5"/>
+<text transform="translate(48 491) rotate(-90)" font-size="21" fill="#001f49" text-anchor="middle" font-weight="700">Щит дома</text>
+<path d="M140 66L140 350" stroke="#8fa3b7" stroke-width="4" stroke-linecap="round"/>
+<path d="M140 350L140 392" stroke="#8fa3b7" stroke-width="4" stroke-linecap="round"/>
+<path d="M140 392L140 588" stroke="#8fa3b7" stroke-width="4" stroke-linecap="round"/>
+<path d="M140 392L430 392" stroke="#8fa3b7" stroke-width="4" stroke-linecap="round"/>
+<path d="M140 490L430 490" stroke="#8fa3b7" stroke-width="4" stroke-linecap="round"/>
+<path d="M140 588L430 588" stroke="#8fa3b7" stroke-width="4" stroke-linecap="round"/>
+<circle cx="140" cy="392" r="8" fill="#001f49"/><circle cx="140" cy="490" r="8" fill="#001f49"/>
+<rect x="200" y="381" width="34" height="22" rx="4" fill="#fff" stroke="#001f49" stroke-width="2.5"/><path d="M209 396L225 387" stroke="#001f49" stroke-width="2.5"/>
+<rect x="200" y="479" width="34" height="22" rx="4" fill="#fff" stroke="#001f49" stroke-width="2.5"/><path d="M209 494L225 485" stroke="#001f49" stroke-width="2.5"/>
+<rect x="200" y="577" width="34" height="22" rx="4" fill="#fff" stroke="#001f49" stroke-width="2.5"/><path d="M209 592L225 583" stroke="#001f49" stroke-width="2.5"/>
+<rect x="10" y="10" width="260" height="56" rx="12" fill="#e8f1fb" stroke="#001f49" stroke-width="2.5"/>
+<text x="140" y="46" font-size="23" fill="#001f49" text-anchor="middle" font-weight="700">Электросеть</text>
+<rect x="10" y="90" width="260" height="56" rx="12" fill="#ffffff" stroke="#001f49" stroke-width="2.5"/>
+<text x="140" y="115" font-size="23" fill="#001f49" text-anchor="middle" font-weight="700">Электросчётчик</text>
+<text x="140" y="139" font-size="18" fill="#56708a" text-anchor="middle" font-weight="400">учёт ESO</text>
+<rect x="10" y="170" width="260" height="56" rx="12" fill="#ffffff" stroke="#001f49" stroke-width="2.5"/>
+<text x="140" y="206" font-size="23" fill="#001f49" text-anchor="middle" font-weight="700">Вводной автомат</text>
+<rect x="430" y="350" width="320" height="84" rx="12" fill="#dff8f9" stroke="#001f49" stroke-width="2.5"/>
+<text x="590" y="389" font-size="23" fill="#001f49" text-anchor="middle" font-weight="700">Зарядная станция</text>
+<text x="590" y="413" font-size="18" fill="#56708a" text-anchor="middle" font-weight="400">своя линия и защита</text>
+<rect x="430" y="458" width="320" height="64" rx="12" fill="#ffffff" stroke="#001f49" stroke-width="2.5"/>
+<text x="590" y="498" font-size="23" fill="#001f49" text-anchor="middle" font-weight="700">Приборы дома</text>
+<path d="M505 620L505 660" stroke="#8fa3b7" stroke-width="4" stroke-linecap="round"/>
+<path d="M675 620L675 660" stroke="#8fa3b7" stroke-width="4" stroke-linecap="round"/>
+<rect x="430" y="556" width="320" height="64" rx="12" fill="#eafaf0" stroke="#001f49" stroke-width="2.5"/>
+<text x="590" y="596" font-size="23" fill="#001f49" text-anchor="middle" font-weight="700">Гибридный инвертор</text>
+<rect x="430" y="660" width="152" height="76" rx="12" fill="#fff7dc" stroke="#001f49" stroke-width="2.5"/>
+<text x="506" y="695" font-size="23" fill="#001f49" text-anchor="middle" font-weight="700">Солнечные</text>
+<text x="506" y="719" font-size="18" fill="#56708a" text-anchor="middle" font-weight="400">модули</text>
+<rect x="598" y="660" width="152" height="76" rx="12" fill="#f3ecfb" stroke="#001f49" stroke-width="2.5"/>
+<text x="674" y="706" font-size="23" fill="#001f49" text-anchor="middle" font-weight="700">Накопитель</text>
+<ellipse cx="140" cy="262" rx="30" ry="11" fill="none" stroke="#1f9d57" stroke-width="7"/>
+<text x="184" y="270" font-size="22" fill="#1f9d57" text-anchor="start" font-weight="700">Правильное место</text>
+<ellipse cx="340" cy="392" rx="10" ry="27" fill="none" stroke="#d42a2a" stroke-width="7"/>
+<path d="M328 380l24 24m0 -24l-24 24" stroke="#d42a2a" stroke-width="6" stroke-linecap="round"/>
+<text x="372" y="380" font-size="24" fill="#d42a2a" text-anchor="start" font-weight="700">A</text>
+<ellipse cx="340" cy="490" rx="10" ry="27" fill="none" stroke="#d42a2a" stroke-width="7"/>
+<path d="M328 478l24 24m0 -24l-24 24" stroke="#d42a2a" stroke-width="6" stroke-linecap="round"/>
+<text x="372" y="478" font-size="24" fill="#d42a2a" text-anchor="start" font-weight="700">B</text>
+<ellipse cx="340" cy="588" rx="10" ry="27" fill="none" stroke="#d42a2a" stroke-width="7"/>
+<path d="M328 576l24 24m0 -24l-24 24" stroke="#d42a2a" stroke-width="6" stroke-linecap="round"/>
+<text x="372" y="576" font-size="24" fill="#d42a2a" text-anchor="start" font-weight="700">C</text>
+<text x="20" y="786" font-size="22" fill="#d42a2a" text-anchor="start" font-weight="700">Не подходит: A, B, C</text>
+</svg>

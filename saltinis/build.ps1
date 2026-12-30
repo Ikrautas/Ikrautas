@@ -50,7 +50,9 @@ function Convert-Body([string[]]$lines, [string]$root, [string]$lang = 'lt') {
         $m = [regex]::Match($l, '^!\[([^\]]*)\]\(([^)\s]+)( wide)?\)')
         $cls = if ($m.Groups[3].Success) { ' class="wide"' } else { '' }
         $alt = Esc $m.Groups[1].Value
-        [void]$sb.Append("<figure$cls><img src=`"$($root)assets/img/$($m.Groups[2].Value)`" alt=`"$alt`" loading=`"lazy`"><figcaption>$alt</figcaption></figure>`n"); break
+        $im = "<img src=`"$($root)assets/img/$($m.Groups[2].Value)`" alt=`"$alt`" loading=`"lazy`">"
+        if ($m.Groups[2].Value -like '*.svg') { $im = "<a href=`"$($root)assets/img/$($m.Groups[2].Value)`">$im</a>" }
+        [void]$sb.Append("<figure$cls>$im<figcaption>$alt</figcaption></figure>`n"); break
       }
       default {
         if ($l -match '^### (.+)') { [void]$sb.Append("<h3>$(Inline $Matches[1])</h3>`n") }

@@ -73,7 +73,7 @@ Dinaminis galios valdymas (DLM) nuolat matuoja pastato srovę. Kai namuose įsij
 ## Kur montuoti matavimą
 - Iškart už įvadinio automato, **prieš** visus kitus automatus. Matuoti reikia visą pastatą kartu su stotele.
 - Jei matuosi tik namo dalį, stotelė nežinos apie likusius prietaisus ir įvadas gali išsijungti.
-- Jei yra saulės elektrinė, pasitikrink stotelės gide, ar skaitiklis turi stovėti prieš jos prijungimą.
+- Jei yra saulės elektrinė ar kaupiklis, vieta ta pati. Visos jungimo schemos – [gide apie stotelę su saulės elektrine ir kaupikliu](saule-kaupiklis.html).
 ## Transformatorių kryptis ir fazės
 1. Išjunk maitinimą.
 2. Transformatoriaus kištuką **pirmiausia** įjunk į valdiklį, tik tada dėk žiedą ant laido.
@@ -99,6 +99,111 @@ Didžiausia pastato srovė – ne daugiau už įvadinio automato nominalą. Jei 
 | Rodo neigiamą srovę | Transformatorius uždėtas atvirkščiai |
 | Stotelė mažina srovę įsijungus ne tai fazei | Supainiota fazių seka |
 | Stotelė visai neįkrauna | Prietaisai jau naudoja visą leistiną srovę arba dingo ryšys su skaitikliu |
+
+@guide m saule-kaupiklis = Stotelė su saulės elektrine ir kaupikliu :: Keturios jungimo schemos, galios valdiklio vieta ir nustatymai: tinklas, saulė, saulė su kaupikliu, saulė be kaupiklio.
+!! **Dėmesio.** Schemos supaprastintos: neparodytos visos apsaugos, N ir PE. Darbus atlieka kvalifikuotas elektrikas pagal projektą. Išjungus įvadą, inverterio ir modulių laiduose įtampa gali likti – atjunk ir saulės elektrinę, ir kaupiklį pagal jų instrukcijas.
+## Kurią schemą rinktis
+| Ko nori klientas | Schema | Stotelės vieta | Stotelės režimas |
+| Krauti tik iš namo įvado | 1 | Prieš inverterio jutiklius | Įprastas, su galios valdymu |
+| Krauti saulės pertekliumi, kaupiklio nėra | 2 | Namo skydelyje | Saulės |
+| Krauti ir iš saulės, ir iš kaupiklio | 3 | Namo skydelyje, už inverterio jutiklių | Įprastas arba saulės |
+| Krauti iš saulės, bet ne iš kaupiklio | 4 | Prieš inverterio jutiklius | Saulės |
+Schemose yra dvi matavimo vietos, jų nesupainiok:
+- **1. Galios valdiklio jutikliai** (oranžiniai) saugo įvadą ir stotelei parodo saulės perteklių.
+- **2. Inverterio jutikliai** (violetiniai) inverteriui parodo, kiek energijos naudoja namas. Pagal juos kaupiklis atiduoda energiją.
+Kaupiklis dengia tik tą apkrovą, kurią mato inverterio jutikliai. Todėl nuo jų vietos priklauso, ar kaupiklis kraus automobilį.
+## Kur montuoti dinaminį galios valdiklį
+Visose keturiose schemose vieta ta pati: **iškart už įvadinio automato, prieš pirmą atšaką**. Per jutiklius turi tekėti visa srovė: namo, stotelės, saulės elektrinės ir kaupiklio.
+![Teisinga galios valdiklio jutiklių vieta ir trys netinkamos](schemos/lt-5.svg wide)
+| Vieta | Kodėl netinka |
+| A – stotelės linijoje | Mato tik stotelę. Neapsaugo įvado ir nerodo pertekliaus |
+| B – namo prietaisų linijoje | Nemato stotelės ir saulės elektrinės |
+| C – inverterio linijoje | Mato tik gamybą, o ne perteklių. Čia dedamas tik papildomas jutiklių komplektas, jei jo reikalauja gamintojas (pvz., NexBlue Zen) |
+- Pats valdiklis montuojamas skydelyje ant DIN bėgio, jo jutikliai – ant įvado fazių. Kai kuriose stotelėse valdiklio funkciją atlieka skaitiklis, prijungtas RS485 kabeliu.
+- Rodyklė – nuo tinklo į namą. L1, L2 ir L3 jutikliai – ant tų pačių fazių, prie kurių prijungta stotelė.
+- Kai energija teka į tinklą, srovė arba galia turi būti rodoma **su minuso ženklu**. Todėl skaitiklis turi matuoti abiem kryptimis.
+- Inverterio jutiklių nenaudok stotelei ir neperkelk jų be inverterio gamintojo leidimo. Du jutiklių komplektai ant to paties laido vienas kitam netrukdo.
+Jungimas, kryptis ir RS485 išsamiau – [dinaminio galios valdymo gide](dlm-pagrindai.html).
+!! Valdiklis mato tik įvado srovę. Skydelio šynomis kartu gali tekėti ir tinklo, ir inverterio srovė. Patikrink, ar šynos, jungikliai ir laidai tinka abiejų šaltinių srovei.
+## 1 schema: tik iš namo įvado
+Automobilis kraunamas iš tinklo, o kaupiklis lieka namui.
+![1a. Namas be saulės elektrinės](schemos/lt-0.svg wide)
+![1b. Namas su saulės elektrine ir kaupikliu](schemos/lt-2.svg wide)
+1. Stotelės liniją prijunk už galios valdiklio jutiklių, bet **prieš** inverterio jutiklius.
+2. Atšakai įrenk savo apsaugą: automatinį jungiklį ir nuotėkio relę pagal stotelės gidą.
+3. Stotelėje įjunk galios valdymą, saulės režimą palik išjungtą.
+4. Didžiausią srovę įrašyk pagal įvadą.
+?? **Svarbu klientui.** Jei saulės elektrinė tuo metu atiduoda perteklių, jis vis tiek pirmiausia pateks į stotelę, nes ji arčiausiai. Fiziškai atskirti saulės ir tinklo energijos šioje jungtyje negalima. Ši schema užtikrina, kad nebus eikvojamas kaupiklis.
+## 2 schema: iš saulės, kaupiklio nėra
+Stotelė krauna tuo, ko nesunaudoja namas ir kas kitaip iškeliautų į tinklą.
+![2. Saulės elektrinė be kaupiklio](schemos/lt-1.svg wide)
+1. Stotelę, namo prietaisus ir inverterį junk už galios valdiklio jutiklių.
+2. Stotelėje nurodyk, kad yra saulės elektrinė, ir pasirink saulės režimą.
+3. Pasirink, ką daryti, kai saulės per mažai: sustoti ar trūkumą imti iš tinklo.
+| Įkrovimas | Mažiausias perteklius (6 A) |
+| Viena fazė | apie 1,4 kW |
+| Trys fazės | apie 4,1 kW, po 6 A kiekvienoje fazėje |
+- Jei inverteris vienfazis, o stotelė krauna trimis fazėmis, perteklius bus tik vienoje fazėje. Dalis valdiklių fazių nesumuoja, todėl vien saulės režimas gali neprasidėti. Tada stotelę nustatyk krauti viena faze – ta, prie kurios prijungtas inverteris.
+- Mažai elektrinei labiau tinka režimas, kuris trūkumą ima iš tinklo.
+- Debesuotą dieną įkrovimas gali sustoti ir vėl prasidėti. Jei stotelė turi delso nustatymą, jį padidink.
+## 3 schema: iš saulės ir kaupiklio
+Inverteris stotelę mato kaip dar vieną namo prietaisą ir jos apkrovą dengia saule bei kaupikliu.
+![3. Kaupiklis maitina ir namą, ir stotelę](schemos/lt-3.svg wide)
+1. Stotelę junk namo skydelyje, **už abiejų** jutiklių komplektų.
+2. Jei klientas nori krauti ir naudodamas kaupiklį, palik įprastą režimą su galios valdymu.
+3. Inverteryje nustatyk žemiausią kaupiklio įkrovos ribą, kad energijos liktų namui.
+4. Patikrink didžiausią inverterio ir kaupiklio galią. Jei stotelei reikia daugiau, likusi dalis imama iš tinklo.
+- Įjungus saulės režimą, stotelė laukia pertekliaus įvade. Kol kaupiklis neįkrautas, jis perteklių dažniausiai pasiima pirmas. Pirmumą keisk inverterio nustatymuose, jei jis tai leidžia.
+- Kaupiklis gali ištuštėti per vieną įkrovimą: 11 kW stotelė 10 kWh kaupiklį iškrautų maždaug per valandą, jei inverteris leistų tokią galią.
+## 4 schema: iš saulės, bet ne iš kaupiklio
+Saulė pirmiausia maitina namą ir įkrauna kaupiklį, o likutis keliauja į automobilį. Inverteris stotelės nemato, todėl kaupiklio jai neatiduoda.
+![4. Kaupiklis maitina tik namą, automobilis gauna saulės perteklių](schemos/lt-4.svg wide)
+1. Stotelės liniją prijunk tarp galios valdiklio jutiklių ir inverterio jutiklių.
+2. Stotelėje pasirink režimą **tik saulės pertekliumi**.
+3. Kaupiklį nustatyk veikti namo reikmėms (dažnai vadinama „Self-consumption“). Išjunk kaupiklio energijos pardavimą į tinklą, kitaip ji pateks į stotelę.
+4. Patikrink, ar inverteris gali atiduoti perteklių.
+!! Jei inverteryje nustatytas **nulinis atidavimas į tinklą**, 4 schema neveiks: inverteris sumažins gamybą, o perteklius stotelės nepasieks. Tokiu atveju reikia inverterio gamintojo sprendimo.
+Jei perkelti stotelės linijos ar jutiklių neįmanoma, palik 3 schemą ir ieškok inverteryje vieno iš šių nustatymų:
+- kaupiklio iškrovos draudimas pagal laiką arba signalą, kai kraunamas automobilis;
+- stotelės apkrovos atėmimas, kai inverteris ją matuoja atskiru skaitikliu;
+- to paties gamintojo energijos valdymo sistema.
+Inverterio programėlė 1 ir 4 schemose stotelės suvartojimo nerodys arba rodys jį kaip atidavimą į tinklą. Įspėk apie tai klientą. Prieš jungdamas pasitikrink, ar inverterio gamintojas tokią jutiklių vietą leidžia.
+## Atsarginis maitinimas
+- Stotelės nejunk prie inverterio atsarginio išėjimo (**EPS**, **Backup**, **Load**), nebent inverterio ir stotelės gamintojai tai leidžia. Įkrovimo galia gali jį perkrauti.
+- Jei visas namas maitinamas per atsarginį išėjimą, stotelės linija turi likti tinklo pusėje arba automatiškai atsijungti dingus tinklui.
+- Veikiant be tinklo keičiasi įžeminimo sąlygos. Apsaugas patikrink ir šiuo režimu.
+## Ką nustatyti stotelėje
+| Stotelė | Kuo matuoja | Saulės režimas |
+| Morek | [DLM Hub](../morek/dlm-hub.html) arba transformatoriai | [Solar Mode – ECO](../morek/konfiguravimas.html). Solar Current From Grid 0 – tik saulė |
+| VOOL | [LMC valdiklis](../vool/lmc.html) | Solar charging (Beta) |
+| NexBlue | [Zen](../nexblue/dlm-zen.html). Saulei – antras jutiklių komplektas inverterio linijoje | Solar surplus only arba Solar surplus first |
+| Easee | [Equalizer](../easee-charge-up/equalizer.html) | Surplus only arba Limited grid usage. [Easee aprašymas (EN)](https://support.easee.com/hc/en-gb/articles/9057419633425-Solar-and-surplus-charging-with-Easee-chargers) |
+| Wallbox | [Skaitiklis, Power Boost](../wallbox-pulsar-max/power-boost.html) | Eco-Smart: Full green (tik saulė) arba Eco mode |
+| TeltoCharge | [Skaitiklis](../teltocharge/konfiguravimas.html) | Solar only, ECO arba ECO+ |
+| Alfen | [Skaitiklis, Active Load Balancing](../alfen-eve-single/konfiguravimas.html) | Green (tik saulė) arba Comfort. [Alfen aprašymas (EN)](https://aceservice.alfen.com/en-us/knowledgebase/article/KA-01197) |
+| Elinta, ABB, Tesla | [Elinta DLM](../elinta-homebox/dlm.html), [ABB DLM](../abb-terra-ac/dlm.html), [Tesla skaitiklis](../tesla-wall-connector/konfiguravimas.html) | Savo gide saulės režimo nepateikiame. Galios valdymas veikia. Dėl įkrovimo pertekliumi pasitikrink pas gamintoją |
+1 schemai saulės režimo nereikia, todėl ji tinka visoms stotelėms, turinčioms galios valdymą. 4 schemai būtinas režimas, kuris krauna **tik** pertekliumi.
+## Patikra
+Tikrink saulėtą dieną, kai saulės elektrinė ir kaupiklis veikia.
+1. Išjunk stotelę. Kai gaminama daugiau, nei naudojama, galios valdiklis turi rodyti minusą, o jo skaičius – maždaug sutapti su elektros skaitikliu.
+2. Įjunk galingą namo prietaisą: minusas turi sumažėti arba virsti pliusu.
+3. Pradėk krauti automobilį pasirinktu režimu ir palygink su lentele.
+| Schema | Kas turi vykti kraunant |
+| 1 | Kaupiklio iškrova nepadidėja. Stotelė mažina srovę, kai priartėja įvado riba |
+| 2 | Įvado galia laikosi apie nulį. Užslinkus debesiui, srovė mažėja arba įkrovimas sustoja |
+| 3 | Įprastu režimu padidėja saulės naudojimas arba kaupiklio iškrova |
+| 4 | Kaupiklio iškrova nepadidėja, o įkrovimo srovė kinta kartu su pertekliumi |
+4. Galios valdymą išbandyk ir tada, kai saulė negamina: įvadas turi būti apsaugotas visada.
+| Požymis | Dažniausia priežastis |
+| Šviečia saulė, bet stotelė laukia | Perteklius mažesnis nei 6 A, kraunasi kaupiklis arba jutikliai uždėti atvirkščiai |
+| Stotelė krauna visa galia be saulės | Jutikliai atvirkšti: ėmimą iš tinklo valdiklis laiko pertekliumi |
+| Kaupiklis tuštėja, nors neturėtų | Stotelė prijungta už inverterio jutiklių (3 schema) arba kaupiklis parduoda energiją į tinklą |
+| Srovė nuolat šokinėja | Stotelė ir kaupiklis reguliuojasi vienu metu. Padidink stotelės delsą arba pakeisk pirmumą |
+| Išsijungia įvadas | Jutikliai ne prieš pirmą atšaką arba įrašyta per didelė riba |
+## Ką palikti klientui
+- Skydelio schemą su pažymėtomis abiejų jutiklių vietomis.
+- Pasirinktos schemos numerį ir stotelės režimo pavadinimą.
+- Paaiškinimą, kada automobilis krausis iš saulės, tinklo ir kaupiklio.
 
 @guide m internetas-ir-ocpp = Internetas ir OCPP :: Ryšio pasirinkimas, ką atidaryti įmonės ugniasienėje, kas yra OCPP ir kokių duomenų reikia.
 ## Kurį ryšį rinktis
