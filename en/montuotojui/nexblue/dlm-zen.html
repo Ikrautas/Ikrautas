@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NexBlue Edge 2 / Delta: Load management with Zen | Įkrautas</title>
+<meta name="description" content="Connecting the Zen meter, position, lights, pairing and the &quot;Fallback waiting&quot; error.">
+<link rel="canonical" href="https://ikrautas.github.io/Ikrautas/en/montuotojui/nexblue/dlm-zen.html">
+<link rel="alternate" hreflang="lt" href="https://ikrautas.github.io/Ikrautas/montuotojui/nexblue/dlm-zen.html">
+<link rel="alternate" hreflang="ru" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/nexblue/dlm-zen.html">
+<link rel="alternate" hreflang="en" href="https://ikrautas.github.io/Ikrautas/en/montuotojui/nexblue/dlm-zen.html">
+<meta property="og:title" content="NexBlue Edge 2 / Delta: Load management with Zen">
+<meta property="og:description" content="Connecting the Zen meter, position, lights, pairing and the &quot;Fallback waiting&quot; error.">
+<meta property="og:image" content="https://ikrautas.github.io/Ikrautas/assets/img/social.png">
+<meta name="theme-color" content="#001f49">
+<link rel="icon" href="../../../assets/img/icon.png">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#turinys">Skip to content</a>
+<header class="top"><div class="top-in">
+<a class="logo" href="../../../en/index.html"><img src="../../../assets/img/logo.png" alt="Įkrautas" width="300" height="45"></a>
+<nav><a href="../../../en/montuotojui/index.html" aria-current="page">Installer</a><a href="../../../en/naudotojui/index.html">User</a><a href="../../../en/daei/index.html">DAEI</a><a href="#pagalba">Contact</a></nav>
+<div class="lang"><a href="../../../montuotojui/nexblue/dlm-zen.html" hreflang="lt">LT</a><a href="../../../ru/montuotojui/nexblue/dlm-zen.html" hreflang="ru">RU</a><a href="../../../en/montuotojui/nexblue/dlm-zen.html" hreflang="en" aria-current="true">EN</a></div>
+</div></header>
+<main id="turinys">
+<div class="wrap">
+<div class="head"><div class="crumbs"><a href="../../index.html">Guides</a> / <a href="../index.html">Installer</a> / <a href="index.html">NexBlue Edge 2 / Delta</a></div>
+<h1>Load management with Zen</h1><p class="lead">Connecting the Zen meter, position, lights, pairing and the &quot;Fallback waiting&quot; error.</p></div>
+<div class="guide">
+<aside class="toc"><b>In this guide</b><ol><li><a href="#d1">Which measuring method to choose</a></li><li><a href="#d2">Cable length</a></li><li><a href="#d3">Installation</a></li><li><a href="#d4">Zen 2 and Zen Pro with current sensors</a></li><li><a href="#d5">Zen lights</a></li><li><a href="#d6">Check</a></li><li><a href="#d7">Charging modes with a solar system</a></li><li><a href="#d8">&quot;Fallback waiting&quot; error</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Print</button></aside>
+<article class="body">
+<h2 id="d1">Which measuring method to choose</h2>
+<p>Pictures of the Zen meter in the original manual: <a href="https://cdn.shopify.com/s/files/1/0686/5276/1363/files/Manual_NexBlue_Zen_Smart_meter.pdf#page=8">connection to the utility meter, page 8</a>, <a href="https://cdn.shopify.com/s/files/1/0686/5276/1363/files/Manual_NexBlue_Zen_Smart_meter.pdf#page=9">position in the panel, page 9</a></p>
+<div class="tbl"><table><thead><tr><th scope="col">Method</th><th scope="col">When it suits</th></tr></thead><tbody>
+<tr><td>Zen with current transformers</td><td>Everywhere</td></tr>
+<tr><td>Zen on a smart utility meter</td><td>If the meter has a P1, HAN or Kamstrup port</td></tr>
+<tr><td>Wired transformers to the charger</td><td>Only in some markets</td></tr>
+</tbody></table></div>
+<p>Check with the distribution system operator whether the meter's port is active.</p>
+<h2 id="d2">Cable length</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Port</th><th scope="col">Maximum length</th></tr></thead><tbody>
+<tr><td>P1</td><td>20 m</td></tr>
+<tr><td>HAN</td><td>200 m</td></tr>
+<tr><td>Kamstrup</td><td>5 m</td></tr>
+</tbody></table></div>
+<h2 id="d3">Installation</h2>
+<ol>
+<li>Fit the Zen indoors. It holds with a magnet.</li>
+<li>Connect the supplied cable to the meter port. Extend it with a network cable if needed.</li>
+<li>Bring the antenna outside a metal cabinet.</li>
+<li>Wait about 90 seconds for the device to start.</li>
+<li>When the violet light flashes, scan the QR code in the NexBlue Partner app.</li>
+<li>Set the main breaker rating.</li>
+</ol>
+<div class="shots"><figure class="wide"><img src="../../../assets/img/nexblue/s1.png" alt="Connecting the Zen to P1, HAN or Kamstrup" loading="lazy"><figcaption>Connecting the Zen to P1, HAN or Kamstrup</figcaption></figure>
+<figure class="wide"><img src="../../../assets/img/nexblue/s2.png" alt="Position in the panel, antenna outside" loading="lazy"><figcaption>Position in the panel, antenna outside</figcaption></figure>
+<figure><img src="../../../assets/img/nexblue/s3.png" alt="Extra power supply" loading="lazy"><figcaption>Extra power supply</figcaption></figure>
+</div>
+<p>If the light does not come on after 120 seconds, the power from the meter is not enough: connect an extra power supply.</p>
+<h2 id="d4">Zen 2 and Zen Pro with current sensors</h2>
+<div class="shots"><figure><img src="../../../assets/img/nexblue/z8.png" alt="Zen 2 / Zen Pro connections" loading="lazy"><figcaption>Zen 2 / Zen Pro connections</figcaption></figure>
+<figure><img src="../../../assets/img/nexblue/z9.png" alt="Current sensors (up to 300 A) or Rogowski coils (up to 1500 A)" loading="lazy"><figcaption>Current sensors (up to 300 A) or Rogowski coils (up to 1500 A)</figcaption></figure>
+</div>
+<ol>
+<li>Switch the power off. Fit the Zen on a DIN rail, directly after the building's main switch.</li>
+<li>Feed it from its own breaker, C10 1P is recommended. Connect L to <b>L1</b> and N to N.</li>
+<li>Fit the sensors on the matching phases. The K→L arrow must point from the grid to the house.</li>
+<li>Plug the sensor connector into the <b>Grid</b> socket, not <b>Solar panel</b>.</li>
+<li>If there is a solar system, fit a second set of sensors between the inverter and the house panel and plug it into the <b>Solar panel</b> socket.</li>
+<li>Check the wires, switch the power on and add the Zen in the NexBlue Partner app.</li>
+</ol>
+<div class="shots"><figure><img src="../../../assets/img/nexblue/z1.png" alt="Mounting and supply" loading="lazy"><figcaption>Mounting and supply</figcaption></figure>
+<figure><img src="../../../assets/img/nexblue/z2.png" alt="Sensor direction" loading="lazy"><figcaption>Sensor direction</figcaption></figure>
+<figure><img src="../../../assets/img/nexblue/z3.png" alt="Grid and Solar panel sockets" loading="lazy"><figcaption>Grid and Solar panel sockets</figcaption></figure>
+<figure><img src="../../../assets/img/nexblue/z7.png" alt="LAN sockets" loading="lazy"><figcaption>LAN sockets</figcaption></figure>
+<figure class="wide"><img src="../../../assets/img/nexblue/z4.png" alt="TN/TT, three-phase" loading="lazy"><figcaption>TN/TT, three-phase</figcaption></figure>
+<figure class="wide"><img src="../../../assets/img/nexblue/z5.png" alt="Single-phase" loading="lazy"><figcaption>Single-phase</figcaption></figure>
+<figure class="wide"><img src="../../../assets/img/nexblue/z6.png" alt="With a solar system" loading="lazy"><figcaption>With a solar system</figcaption></figure>
+</div>
+<div class="note warn">On a single-phase supply, the L2 and L3 sensors are not used.</div>
+<h3>Zen setup in the app</h3>
+<div class="shots"><figure class="wide"><img src="../../../assets/img/nexblue/p-zen1.jpg" alt="Network: Wi-Fi or Ethernet" loading="lazy"><figcaption>Network: Wi-Fi or Ethernet</figcaption></figure>
+<figure class="wide"><img src="../../../assets/img/nexblue/p-zen2.jpg" alt="Phases, sensor type and solar system" loading="lazy"><figcaption>Phases, sensor type and solar system</figcaption></figure>
+</div>
+<h2 id="d5">Zen lights</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Light</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td><span class="led blue"></span> Blue</td><td>Working</td></tr>
+<tr><td><span class="led purple blink"></span> Flashing violet</td><td>Waiting for configuration</td></tr>
+<tr><td><span class="led purple"></span> Steady violet</td><td>No internet</td></tr>
+<tr><td><span class="led red"></span> Red</td><td>Error</td></tr>
+</tbody></table></div>
+<h2 id="d6">Check</h2>
+<p>Turn on a powerful appliance and see whether the house current rises and the charging current falls in the app. Up to 5 Edge 2 chargers can be managed at one location. For the Delta there is no limit.</p>
+<h2 id="d7">Charging modes with a solar system</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Mode</th><th scope="col">How it works</th></tr></thead><tbody>
+<tr><td><b>Dynamic load balance</b></td><td>Charges as fast as the main supply allows</td></tr>
+<tr><td><b>Solar surplus only</b></td><td>Charges only from solar surplus. Below 6 A it stops and resumes later</td></tr>
+<tr><td><b>Solar surplus first</b></td><td>Charges from solar surplus and, below 6 A, takes the shortfall from the grid</td></tr>
+</tbody></table></div>
+<div class="shots"><figure><img src="../../../assets/img/nexblue/p-sol.jpg" alt="Choosing the mode in the app" loading="lazy"><figcaption>Choosing the mode in the app</figcaption></figure>
+</div>
+<h2 id="d8">&quot;Fallback waiting&quot; error</h2>
+<p>The charger is not receiving data from the Zen, so for safety it does not charge.</p>
+<ul>
+<li>One charger with one Zen can work without internet if the devices are close together (up to 50 m in the open).</li>
+<li>With several chargers, the Zen must have internet. Restore the Wi-Fi or LAN connection.</li>
+<li>If the connection cannot be restored quickly: lower the charger current so that the main supply copes in the worst case, then in the location's <b>Operator</b> section choose <b>NexBlue</b> instead of <b>NexBlue Zen</b>. Restore the settings once the Zen is fixed.</li>
+</ul>
+<div class="note warn">With the Zen off, nothing limits the building's current. Choose the current taking all the house appliances into account.</div>
+<div class="shots"><figure class="wide"><img src="../../../assets/img/nexblue/p-fb.jpg" alt="Operator: NexBlue and Activate the operator" loading="lazy"><figcaption>Operator: NexBlue and Activate the operator</figcaption></figure>
+</div>
+<div class="src">Based on the manufacturer documentation. If this guide and the manual differ, follow the manual supplied with your charger.<br>Manufacturer documents: <a href="https://drive.google.com/file/d/14b_6vH6Hz8y19gpx9ypEIzjiepvJ1x-t/view">Installation and user manual V2.0</a> · <a href="https://nexblue.com/pages/document-and-manuals">All NexBlue documents</a> · <a href="https://nexblue.com/pages/rcd-technical-guide">Residual current protection guide (EN)</a> · <a href="https://cdn.shopify.com/s/files/1/0686/5276/1363/files/Manual_NexBlue_Zen_Smart_meter.pdf">Zen meter manual (EN)</a> · <a href="https://youtu.be/teCiGitxnjg">Video guide for installers</a> · <a href="https://nexblue.com/apps/hc">NexBlue help centre (EN)</a></div>
+<div class="next"><a class="btn" href="klaidos.html">Next guide: Statuses and faults</a><a class="btn btn-l" href="index.html">All guides for this charger</a></div>
+</article></div></div>
+</main>
+<div class="help wrap" id="pagalba"><div class="help-in">
+<div><h2>Need help?</h2><p>Call <a href="tel:+37061248105">+370 612 48105</a> or write to <a href="mailto:support@ikrautas.lt">support@ikrautas.lt</a>.</p></div>
+<div class="acts"><a class="btn" href="https://wkf.ms/3YCggw3">Report a fault</a><a class="btn btn-w" href="tel:+37061248105">Call</a></div>
+</div></div>
+<footer><div class="wrap"><span>© Įkrautas</span><a href="https://ikrautas.lt/">ikrautas.lt</a><a href="https://ikrautas.lt/parduotuve/">Shop</a><a href="https://ikrautas.lt/duk/">FAQ (LT)</a><a href="https://ikrautas.lt/kontaktai/">Contact</a><a href="https://ikrautas.lt/privatumo-politika/">Privacy policy (LT)</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,276 @@
+slug: wallbox-pulsar-max
+name: Wallbox Pulsar Max
+brand: Wallbox
+models: Pulsar Max, also Pulsar Plus
+find: pulsar plus pro power boost
+img: wallbox-pulsar.webp
+shop: wallbox-pulsar-max
+intro: Small charger with a fixed cable. Controlled with the Wallbox app.
+spec: Power = 7.4 kW (1 phase), 11 or 22 kW (3 phases)
+spec: Current = 6–32 A, set with a rotary switch inside
+spec: L–N voltage = below 264 V
+spec: Free space = 500 mm on each side
+spec: Load management = Power Boost with a Wallbox meter
+spec: App = Wallbox
+doc: Installation guide (EN) = https://support.wallbox.com/en/knowledge-base/pulsar-pro-tethered-socket-online-installation-guide/
+doc: Power Boost installation PDF (EN) = https://support.wallbox.com/wp-content/uploads/ht_kb/2024/09/EN_EMS_Installation-Guide.pdf
+doc: Wallbox meter in the shop = https://ikrautas.lt/produktas/wallbox-smart-meter-3-mod/
+doc: Turning OCPP on (EN) = https://support.wallbox.com/en/knowledge-base/ocpp-activation-and-setup-guide/
+
+@guide m montavimas = Mounting and wiring :: Backplate, cable entry, supply terminals, current switch and first power-up.
+!! **Warning.** Switch the power off and check that no voltage is present. Only a qualified electrician may do the wiring. If the charger has already been powered, wait 10 minutes before opening it.
+## Tools
+T20 with a hole (security), T15, cross-head and flat screwdrivers, 8 mm drill bit, step drill up to 32 mm, knife, spirit level, multimeter.
+![Finishing the installation: configuring the charger on a tablet](foto/wallbox-montavimas.jpg)
+Choose the circuit breaker and cable according to the rotary switch current and the length of the run. For the RCD type, see the manual in the box.
+## Mounting
+1. Leave at least 500 mm of free space on both sides.
+2. Peel off the tape and separate the backplate from the charger. Hold it against the wall, level it and mark the holes.
+3. Drill, insert wall plugs in masonry or concrete and fix the backplate. Do not overtighten the screws.
+4. If the cable comes out of the wall, pass it through the opening in the backplate before fixing.
+## Opening
+1. Undo the two corner screws and carefully lift the cover.
+2. A ribbon cable connects the cover to the board. Press the side catches and disconnect it.
+3. Put the cover aside.
+## Cable entry
+| Entry | Steps |
+| From below | First hang the charger on the backplate and screw it on, then cut the lower seal and push the cable in |
+| From behind | First cut the rear seal and push the cable in, then hang the charger and screw it on |
+The seal must fit tightly around the cable.
+## Wiring
+Pictures of the open charger, terminals and rotary switch are in the [original Wallbox guide (EN)](https://support.wallbox.com/en/knowledge-base/pulsar-pro-tethered-socket-online-installation-guide/).
+![Open Pulsar Max, RS485 connector marked in red](wallbox/g-d5.png wide)
+1. Connect L1 (L2, L3), N and PE according to the markings at the terminals.
+2. Measure the voltage: between L and N it must be below 264 V.
+3. Switch the power off again and set the current with the rotary switch.
+| Position | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+| Current | 6 A | 10 A | 13 A | 16 A | 20 A | 25 A | 32 A |
+!! Do not leave the switch in position 0, 8 or 9. The current must not exceed the circuit breaker rating.
+4. If you will use load management, connect the [meter's RS485 cable](power-boost.html) now.
+5. Connect the ribbon cable, fit the cover and screw it on.
+?? The manufacturer's online guide does not state the terminal torque or RCD type. Use the printed manual from the box and local rules.
+## Pulsar Plus: pictures from the manual
+The Pulsar Plus is mounted differently from the Pulsar Max, so use these pictures for it.
+![Template and height](wallbox/g-1.png)
+![Cable from behind](wallbox/g-2.png)
+![Cable from below](wallbox/g-4.png)
+![Fixing the enclosure](wallbox/g-3.png)
+![Terminals, three-phase](wallbox/g-5.png)
+![Current switch](wallbox/g-6.png)
+![Ribbon cable](wallbox/g-7.png)
+![Closed charger](wallbox/g-8.png)
+![Cable holder](wallbox/g-9.png)
+![Template dimensions: 79.5 and 110 mm](wallbox/g-10.png wide)
+![Terminals, single-phase](wallbox/g-5a.png)
+| Pulsar Plus data | Value |
+| Mounting height | 1.3–1.7 m |
+| Free space around | 350 mm |
+| Fixing | 3 holes, 8 mm |
+| External RCD | Type A or B, according to local rules |
+| Cable | up to 5×10 mm² |
+| Cover screw | 0.7 Nm |
+## First power-up
+A green light means the charger has started. It then goes to standby (turquoise). Next: [configuration](konfiguravimas.html).
+
+@guide m konfiguravimas = Configuration in the app :: Registering the charger, internet, current, lock, update and handover.
+## Steps
+![Add charger](wallbox/wb05.jpg)
+![Connect](wallbox/wb08.jpg)
+![Choosing the Wi-Fi network](wallbox/wb10.jpg)
+1. Sign in or create an account in the **Wallbox** app.
+2. Tap **Add charger** and scan the QR code, or enter the serial number (SN) and UID code from the label.
+3. Connect over Bluetooth.
+4. Set up the Wi-Fi.
+5. Set the maximum current. It cannot exceed the rotary switch value.
+6. Update the firmware. Do not switch the power off while the light is white.
+7. Run a test charge.
+!! It is best to add the charger to the **owner's** account straight away. Before removing the charger from your account, make sure the label with the codes is still there: without it, the owner cannot add the charger.
+![Removing the charger from an account](wallbox/g-10.png wide)
+## Installer settings
+| Setting | Where to find it | What it is for |
+| Power Boost | Settings, installer options | [Load management for the building](power-boost.html) |
+| Power Sharing | Settings, installer options | Several chargers on one line |
+| Eco-Smart | Settings | Solar energy. A meter is needed |
+| OCPP | Settings → External Management → OCPP | [Management system](ocpp.html) |
+| Auto Lock | Settings → Advanced Options | Lock against strangers |
+## Automatic lock
+**Settings → Advanced Options → Auto Lock**. Turn it on if strangers can reach the charger.
+## Restoring factory settings
+**Settings → Installation options → Restore**. It usually takes about 5 minutes, sometimes up to 15. Afterwards, set the current, Power Boost and OCPP again.
+
+@guide m ocpp = Connecting to OCPP :: Management system address, charger ID, status meanings and what is then managed elsewhere.
+## Before you start
+- The charger must be added in the app and connected to the internet.
+- Get the address (**URL**), charger ID (**Charge Point ID**) and, if needed, password from the system operator.
+- New Wallbox chargers support OCPP 1.6J. If the menu item is missing, contact Wallbox.
+## Connecting
+For app screenshots see the [Wallbox OCPP guide (EN)](https://support.wallbox.com/en/knowledge-base/ocpp-activation-and-setup-guide/).
+1. Open the charger in the app and tap the gear icon.
+2. Scroll to **External Management** and select **OCPP**.
+3. Select the provider from the list or enter the address manually.
+4. Enter the charger ID and, if you were given one, the password. Save.
+5. The charger will restart by itself. An OCPP icon appears in its window.
+You can do the same on the [my.wallbox.com](https://my.wallbox.com/) portal, in the charger settings.
+To connect to the Įkrautas account, follow the [DAEI connection guide](../../daei/wallbox-pulsar-max.html).
+## Statuses
+| Status | Meaning | What to do |
+| Connected | Working | – |
+| Connecting | Trying to connect | If it does not change, check the internet and address |
+| Connection Rejected | The system does not accept the charger | Check the charger ID, contact the operator |
+| Certificate Validation Failed | The certificate is not suitable | Contact the operator |
+## What changes
+From then on, users and current limits are managed in the OCPP system. Updates, network, restart, Power Boost and the solar mode stay in the Wallbox app. If both limits are active, the lower current applies.
+
+@guide m power-boost = Power Boost load management :: Meter position, RS485 wires, switch positions and connecting several chargers.
+## Position in the panel
+![Wallbox meter](foto/wallbox-skaitiklis.jpg)
+![The size of the meter in the hand](foto/wallbox-skaitiklis-rankoje.jpg)
+Wiring picture for each meter: [Wallbox manual, page 38 (EN)](https://support.wallbox.com/wp-content/uploads/ht_kb/2024/09/EN_EMS_Installation-Guide.pdf#page=38)
+![EM340 terminals on the enclosure](wallbox/g-d1.png)
+The meter is fitted directly after the main switch, before the other breakers.
+!! Only meters supplied by Wallbox are suitable (e.g. EM340, EM112, EM330, SPM1-100-AC, N1CT, PRO2, PRO380).
+## Communication cable
+Use shielded Cat 5e (STP), no longer than 500 m. Use one wire from each pair.
+| Charger | Meter |
+| D− | A− |
+| D+ | B+ |
+| GND | GND |
+Set the charger's RS485 switch to position **T**.
+EM340 example: join terminals 7 (T) and 9 (A−) and run them to D−, 8 (B+) to D+ and 10 to GND.
+![Connecting the EM340 and the charger](wallbox/g-d2.png wide)
+![Pulsar Plus RS485 switch and connector](wallbox/g-d4.png)
+![Correct: one cable. Wrong: two](wallbox/g-d3.png wide)
+## Several chargers (Power Sharing)
+Wiring picture for several chargers: [Wallbox manual, page 40 (EN)](https://support.wallbox.com/wp-content/uploads/ht_kb/2024/09/EN_EMS_Installation-Guide.pdf#page=40)
+1. Connect the chargers to each other with a CAN cable: UTP Cat 5e, up to 250 m.
+2. In the first and last charger, set the switch to **T**, in those between to **NT**.
+## Setup
+1. Open the installer options in the app and turn on Power Boost.
+2. Enter the maximum current allowed for the building.
+![Settings through the gear icon](wallbox/g-d6.png wide)
+![Power Boost current](wallbox/g-d7.png)
+3. Turn on a powerful appliance and check that the charging current falls.
+((orange blink)) Flashing orange means there is no connection to the meter: check D+, D− and the switch position.
+
+@guide n pradzia = Connecting to the charger for the first time :: Account in the Wallbox app, adding the charger and connecting it to the internet.
+## Account
+1. Install the **Wallbox** app ([Android](https://play.google.com/store/apps/details?id=com.wallbox), [iOS](https://apps.apple.com/us/app/wallbox/id1188288011)) and turn Bluetooth on.
+2. Tap **Continue with email**, then **Register** at the bottom. Fill in the details and tap **Accept**.
+3. Open the e-mail from the manufacturer and confirm the registration.
+![Continue with email](wallbox/wb01.jpg)
+## Adding the charger
+1. Sign in and tap **Add charger**.
+2. Scan the QR code on the side of the charger and tap **Add**.
+3. Tap **Connect**. If the phone asks, confirm the Bluetooth pairing.
+![Add charger](wallbox/wb05.jpg)
+![Connect](wallbox/wb08.jpg)
+If you unlinked the charger and are adding it again, start from this section.
+## Internet over Wi-Fi
+With the charger on the internet, you can control it from anywhere, it updates itself, and it is easier to help you remotely.
+1. Tap **Enable Cloud Connectivity**. If you do not need internet, choose **Maybe later** and you are done.
+2. Wait for your network to appear in the list and select it.
+3. Enter the Wi-Fi password and tap **Join**.
+4. Tap **Let’s get started**.
+![Enable Cloud Connectivity](wallbox/wb09.jpg)
+![Choosing the Wi-Fi network](wallbox/wb10.jpg)
+You can connect to the internet later here: **settings → Network → Wi-Fi**. The connected network is shown under "Connected to".
+## Internet by cable
+If a network cable runs to the charger:
+1. Open **settings → Network → Ethernet**.
+2. Turn the switch on, choose **Automatic** and tap **Save**.
+?? The charger is reachable over the internet after a couple of minutes. Reopen the app: there must be a Wi-Fi or Ethernet icon next to the charger.
+
+@guide n naudojimas = How to charge :: Connecting, the app, the lock and the schedule.
+## How to start
+1. Connect the cable to the car. Charging starts by itself.
+2. If the light is yellow, the charger is locked: unlock it in the app.
+## How to stop
+1. Tap **Stop** in the app or stop in the car.
+2. Unlock the car, pull out the plug and coil the cable on the charger.
+## Useful settings
+| Function | Where to find it |
+| Schedule | Add schedules |
+| Automatic lock | Settings → Advanced Options → Auto Lock |
+| Continue a stopped charge | Resume |
+
+@guide n nustatymai = Lock, users and solar energy :: Auto Lock, inviting other users, RFID, Power Boost and Eco-Smart.
+To open the settings, connect to the charger and tap the gear icon at the top right.
+## So that only you can charge (Auto Lock)
+1. Open **Auto-Lock** in the settings. In older app versions it is under **Advanced options**.
+2. Turn the function on and tap **Save**.
+3. The charger locks 1 minute after the car is disconnected. Change the time with the **Automatic lock after** slider (up to 60 min).
+To charge, tap **Unlock** in the app. When charging is finished, the charger locks again by itself.
+![Auto-Lock](wallbox/lock3.jpg)
+## Additional user
+1. Open [my.wallbox.com](https://my.wallbox.com/) in a browser and sign in with the same account as in the app.
+2. Choose **Users → Invite users**.
+3. Enter the person's e-mail address. If they have a Wallbox account, the address must be the same. If not, they will be invited to create one.
+4. If the charger has an RFID reader, you can also enter a card code.
+5. To invite more people, click **Add another user**, then **Continue**.
+6. Choose the rights: **User** or **Admin**. For different rights, repeat the invitation separately.
+7. Choose **Custom access**, tick the chargers and click **Continue**.
+8. Choose **Free Charging** and click **Send invitations**.
+## RFID key
+The Pulsar Plus and Pulsar Max have no RFID reader, so you unlock them with the app. On other Wallbox models with a reader (e.g. Copper):
+1. On the [my.wallbox.com](https://my.wallbox.com/) portal, open **Settings → RFID → Edit**.
+2. Enter the ID code printed on the key and click **Save**.
+3. Leave the charger connected to the internet for at least 5 minutes so that the key list updates.
+One key can be assigned to one account.
+## Dynamic load management (Power Boost)
+This works if a power meter was installed with the charger. The charger reduces the charging power when the house uses a lot of electricity.
+1. Open **Power Boost** in the settings and turn it on.
+2. Enter the main breaker rating. For example, if it says C25, enter 25.
+3. Tap **Save**.
+!! Do not enter a number higher than the one on the main breaker. If you are not sure, ask your installer.
+If the section is inactive, check on the invoice for the work whether a meter was installed. If it was, contact us.
+## Solar energy (Eco-Smart)
+This also needs a power meter. Change the setting while standing at the charger, over Bluetooth.
+1. Open **Eco-Smart** in the settings and turn it on.
+2. Choose a mode and tap **Save**.
+| Mode | How it charges | When to choose it |
+| Eco mode | From solar surplus, with the shortfall from the grid | The surplus is usually below 4 kW |
+| Full green | From solar surplus only | The surplus is usually above 4 kW |
+The 4 kW limit applies to three-phase charging. For single-phase it is about 1.4 kW. While the surplus is lower, Full green does not start charging.
+![Eco-Smart in the settings](wallbox/eco2.jpg)
+![Eco-Smart modes](wallbox/eco3.jpg)
+
+@guide n nepavyksta-prisijungti = Cannot connect to the charger :: Bluetooth, restarting the charger, unlinking and restoring factory settings.
+Try these in order. The first two steps usually help.
+## 1. Phone
+1. Close the Wallbox app.
+2. Turn Bluetooth off and on again.
+3. Try to connect once more.
+## 2. Restarting the charger
+1. Close the app.
+2. Switch off the charger's circuit breaker in the panel, wait 1 minute and switch it on again.
+3. Wait a few minutes for the charger to start and try to connect.
+## 3. Unlinking and adding again
+!! First make sure the label with the QR code is still on the charger. Without it you cannot add the charger again.
+1. Tap the gear icon, choose **Unlink charger** at the bottom of the settings and confirm.
+2. In the phone's Bluetooth settings, forget the **WBxxxxxx** device (the digits are the charger's serial number).
+3. Add the charger again: [connecting for the first time](pradzia.html#d2).
+## 4. Factory settings
+This erases all settings, including the installer's.
+1. At the bottom of the settings, choose **Restore**, then **Restore charger**.
+2. Wait. It usually takes about 5 minutes, sometimes up to 15.
+3. In the phone's Bluetooth settings, forget **WBxxxxxx**.
+4. Add the charger again: [connecting for the first time](pradzia.html#d2).
+!! If Power Boost is used, it must be set up again after the restore. If you do not know the values, contact us first.
+
+@guide n indikatoriai = What the lights mean :: Ring colours and what to do if you see red or orange.
+## Colours
+The meanings come from the Pulsar Plus description, which uses the same light system. Shades may differ in newer versions.
+| Light | Meaning |
+| ((lblue)) Turquoise | Waiting, paused or battery full |
+| ((lblue blink)) Flashing turquoise | Waiting for the schedule |
+| ((blue blink)) Dark blue, slow flash | Charging |
+| ((yellow)) Yellow | Locked |
+| ((white blink)) Rotating white | Updating, do not switch off |
+| ((green)) Green | Started up |
+| ((orange blink)) Flashing orange | No connection to the meter |
+| ((red)) Red | Error |
+## If it is red
+1. Disconnect the car.
+2. Look at the message in the app.
+3. Switch off the charger's circuit breaker for a minute and on again.
+4. If that does not help, contact us.

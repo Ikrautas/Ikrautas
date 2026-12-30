@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TeltoCharge: What the errors mean | Įkrautas</title>
+<meta name="description" content="Red LED combinations, groups A–G, and what to check.">
+<link rel="canonical" href="https://ikrautas.github.io/Ikrautas/en/montuotojui/teltocharge/klaidos.html">
+<link rel="alternate" hreflang="lt" href="https://ikrautas.github.io/Ikrautas/montuotojui/teltocharge/klaidos.html">
+<link rel="alternate" hreflang="ru" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/teltocharge/klaidos.html">
+<link rel="alternate" hreflang="en" href="https://ikrautas.github.io/Ikrautas/en/montuotojui/teltocharge/klaidos.html">
+<meta property="og:title" content="TeltoCharge: What the errors mean">
+<meta property="og:description" content="Red LED combinations, groups A–G, and what to check.">
+<meta property="og:image" content="https://ikrautas.github.io/Ikrautas/assets/img/social.png">
+<meta name="theme-color" content="#001f49">
+<link rel="icon" href="../../../assets/img/icon.png">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#turinys">Skip to content</a>
+<header class="top"><div class="top-in">
+<a class="logo" href="../../../en/index.html"><img src="../../../assets/img/logo.png" alt="Įkrautas" width="300" height="45"></a>
+<nav><a href="../../../en/montuotojui/index.html" aria-current="page">Installer</a><a href="../../../en/naudotojui/index.html">User</a><a href="../../../en/daei/index.html">DAEI</a><a href="#pagalba">Contact</a></nav>
+<div class="lang"><a href="../../../montuotojui/teltocharge/klaidos.html" hreflang="lt">LT</a><a href="../../../ru/montuotojui/teltocharge/klaidos.html" hreflang="ru">RU</a><a href="../../../en/montuotojui/teltocharge/klaidos.html" hreflang="en" aria-current="true">EN</a></div>
+</div></header>
+<main id="turinys">
+<div class="wrap">
+<div class="head"><div class="crumbs"><a href="../../index.html">Guides</a> / <a href="../index.html">Installer</a> / <a href="index.html">TeltoCharge</a></div>
+<h1>What the errors mean</h1><p class="lead">Red LED combinations, groups A–G, and what to check.</p></div>
+<div class="guide">
+<aside class="toc"><b>In this guide</b><ol><li><a href="#d1">Error groups</a></li><li><a href="#d2">Other lights</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Print</button></aside>
+<article class="body">
+<h2 id="d1">Error groups</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Group</th><th scope="col">Meaning</th><th scope="col">What to check</th></tr></thead><tbody>
+<tr><td>A</td><td>Input voltage or wrong wiring</td><td>Voltage on all phases, N and PE</td></tr>
+<tr><td>B</td><td>Output voltage or current</td><td>Car, cable</td></tr>
+<tr><td>C</td><td>Residual current</td><td>Disconnect the car. Check the cable, whether the socket is clean and the boards free of dust and moisture</td></tr>
+<tr><td>D</td><td>Cable lock or the diode in the car</td><td>Whether the lock clicks. Connect again</td></tr>
+<tr><td>E</td><td>Temperature has reached the limit</td><td>Ventilation, terminals. The temperature is shown in <b>Device info</b></td></tr>
+<tr><td>F</td><td>Internal power supply</td><td>Restart. If it repeats, service is needed</td></tr>
+<tr><td>G</td><td>CP signal</td><td>The plug, connect again</td></tr>
+</tbody></table></div>
+<p>Red LEDs also show the group:</p>
+<div class="shots"><figure><img src="../../../assets/img/teltocharge/t-eA.jpg" alt="A: input voltage" loading="lazy"><figcaption>A: input voltage</figcaption></figure>
+<figure><img src="../../../assets/img/teltocharge/t-eB.jpg" alt="B: output" loading="lazy"><figcaption>B: output</figcaption></figure>
+<figure><img src="../../../assets/img/teltocharge/t-eC.jpg" alt="C: residual current" loading="lazy"><figcaption>C: residual current</figcaption></figure>
+<figure><img src="../../../assets/img/teltocharge/t-eD.jpg" alt="D: cable" loading="lazy"><figcaption>D: cable</figcaption></figure>
+<figure><img src="../../../assets/img/teltocharge/t-eE.jpg" alt="E: temperature" loading="lazy"><figcaption>E: temperature</figcaption></figure>
+<figure><img src="../../../assets/img/teltocharge/t-eF.jpg" alt="F: internal error" loading="lazy"><figcaption>F: internal error</figcaption></figure>
+<figure><img src="../../../assets/img/teltocharge/t-eG.jpg" alt="G: CP signal" loading="lazy"><figcaption>G: CP signal</figcaption></figure>
+</div>
+<h2 id="d2">Other lights</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Light</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td><span class="led white blink"></span> White running upwards</td><td>The charger is starting</td></tr>
+<tr><td><span class="led green blink"></span> All green pulsing</td><td>Preparing to charge</td></tr>
+<tr><td><span class="led white blink"></span> Pulsing white</td><td>Waiting for a car</td></tr>
+<tr><td><span class="led yellow blink"></span> Pulsing yellow</td><td>Waiting for a car, settings are still factory ones</td></tr>
+<tr><td><span class="led yellow"></span> All yellow on</td><td>The car needs the simplified charging sequence</td></tr>
+<tr><td><span class="led purple"></span> All violet on</td><td>The car requires ventilation</td></tr>
+<tr><td><span class="led red"></span> Four middle LEDs red</td><td>The system did not approve charging</td></tr>
+<tr><td><span class="led green"></span> Four middle LEDs green</td><td>The system approved charging</td></tr>
+</tbody></table></div>
+<p>If the light is yellow, turn on <b>Allow simplified charging sequence</b> in the installer menu. If violet, turn on <b>Charging location is ventilated</b>, but only if the place really is ventilated.</p>
+<div class="shots"><figure><img src="../../../assets/img/teltocharge/t-led1.jpg" alt="Red in the middle, white and yellow pulsing" loading="lazy"><figcaption>Red in the middle, white and yellow pulsing</figcaption></figure>
+<figure><img src="../../../assets/img/teltocharge/t-led2.jpg" alt="Adding a card, waiting, simplified sequence" loading="lazy"><figcaption>Adding a card, waiting, simplified sequence</figcaption></figure>
+<figure><img src="../../../assets/img/teltocharge/t-led3.jpg" alt="Preparing, waiting for approval, finished" loading="lazy"><figcaption>Preparing, waiting for approval, finished</figcaption></figure>
+<figure><img src="../../../assets/img/teltocharge/t-led4.jpg" alt="Ventilation, start-up, approved" loading="lazy"><figcaption>Ventilation, start-up, approved</figcaption></figure>
+</div>
+<div class="src">Based on the manufacturer documentation. If this guide and the manual differ, follow the manual supplied with your charger.<br>Manufacturer documents: <a href="https://wiki.teltonika-energy.com/images/a/ae/TeltoCharge_InstallationManual.pdf">Installation manual PDF (EN)</a> · <a href="https://wiki.teltonika-energy.com/view/Installation_process">Teltonika Energy Wiki (EN)</a> · <a href="https://wiki.teltonika-energy.com/view/Functionalities">All functions (EN)</a> · <a href="https://wiki.teltonika-energy.com/view/OCPP_1.6_JSON_guide">OCPP guide (EN)</a></div>
+<div class="next"><a class="btn btn-l" href="index.html">All guides for this charger</a></div>
+</article></div></div>
+</main>
+<div class="help wrap" id="pagalba"><div class="help-in">
+<div><h2>Need help?</h2><p>Call <a href="tel:+37061248105">+370 612 48105</a> or write to <a href="mailto:support@ikrautas.lt">support@ikrautas.lt</a>.</p></div>
+<div class="acts"><a class="btn" href="https://wkf.ms/3YCggw3">Report a fault</a><a class="btn btn-w" href="tel:+37061248105">Call</a></div>
+</div></div>
+<footer><div class="wrap"><span>© Įkrautas</span><a href="https://ikrautas.lt/">ikrautas.lt</a><a href="https://ikrautas.lt/parduotuve/">Shop</a><a href="https://ikrautas.lt/duk/">FAQ (LT)</a><a href="https://ikrautas.lt/kontaktai/">Contact</a><a href="https://ikrautas.lt/privatumo-politika/">Privacy policy (LT)</a></div></footer>
+</body>
+</html>

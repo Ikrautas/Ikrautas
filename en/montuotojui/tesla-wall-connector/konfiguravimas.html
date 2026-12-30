@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tesla Wall Connector: Configuration with Tesla One | Įkrautas</title>
+<meta name="description" content="Connecting to the charger, breaker size, Wi-Fi, access and a group of chargers.">
+<link rel="canonical" href="https://ikrautas.github.io/Ikrautas/en/montuotojui/tesla-wall-connector/konfiguravimas.html">
+<link rel="alternate" hreflang="lt" href="https://ikrautas.github.io/Ikrautas/montuotojui/tesla-wall-connector/konfiguravimas.html">
+<link rel="alternate" hreflang="ru" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/tesla-wall-connector/konfiguravimas.html">
+<link rel="alternate" hreflang="en" href="https://ikrautas.github.io/Ikrautas/en/montuotojui/tesla-wall-connector/konfiguravimas.html">
+<meta property="og:title" content="Tesla Wall Connector: Configuration with Tesla One">
+<meta property="og:description" content="Connecting to the charger, breaker size, Wi-Fi, access and a group of chargers.">
+<meta property="og:image" content="https://ikrautas.github.io/Ikrautas/assets/img/social.png">
+<meta name="theme-color" content="#001f49">
+<link rel="icon" href="../../../assets/img/icon.png">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#turinys">Skip to content</a>
+<header class="top"><div class="top-in">
+<a class="logo" href="../../../en/index.html"><img src="../../../assets/img/logo.png" alt="Įkrautas" width="300" height="45"></a>
+<nav><a href="../../../en/montuotojui/index.html" aria-current="page">Installer</a><a href="../../../en/naudotojui/index.html">User</a><a href="../../../en/daei/index.html">DAEI</a><a href="#pagalba">Contact</a></nav>
+<div class="lang"><a href="../../../montuotojui/tesla-wall-connector/konfiguravimas.html" hreflang="lt">LT</a><a href="../../../ru/montuotojui/tesla-wall-connector/konfiguravimas.html" hreflang="ru">RU</a><a href="../../../en/montuotojui/tesla-wall-connector/konfiguravimas.html" hreflang="en" aria-current="true">EN</a></div>
+</div></header>
+<main id="turinys">
+<div class="wrap">
+<div class="head"><div class="crumbs"><a href="../../index.html">Guides</a> / <a href="../index.html">Installer</a> / <a href="index.html">Tesla Wall Connector</a></div>
+<h1>Configuration with Tesla One</h1><p class="lead">Connecting to the charger, breaker size, Wi-Fi, access and a group of chargers.</p></div>
+<div class="guide">
+<aside class="toc"><b>In this guide</b><ol><li><a href="#d1">Steps</a></li><li><a href="#d2">Several chargers</a></li><li><a href="#d3">Dynamic management by house load</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Print</button></aside>
+<article class="body">
+<h2 id="d1">Steps</h2>
+<ol>
+<li>Install the <b>Tesla One</b> app (version 10.8 or later).</li>
+<li>Scan the QR code on the Quick Start Guide.</li>
+<li>If you cannot see the charger's network, hold the button on the handle for 5 seconds until a green light pulses.</li>
+<li>Tap <b>Join</b> and connect.</li>
+<li>Select the country and the <b>circuit breaker rating</b>.</li>
+<li>Connect a 2.4 GHz Wi-Fi network.</li>
+<li>Update the firmware and register the charger.</li>
+<li>Set who may charge: everyone, Tesla only or selected cars only.</li>
+</ol>
+<div class="shots"><figure><img src="../../../assets/img/tesla/one-meniu.png" alt="More → Tesla Device Setup" loading="lazy"><figcaption>More → Tesla Device Setup</figcaption></figure>
+<figure><img src="../../../assets/img/tesla/one-qr.png" alt="Scanning the QR code" loading="lazy"><figcaption>Scanning the QR code</figcaption></figure>
+<figure><img src="../../../assets/img/tesla/one-join.jpg" alt="The Join button" loading="lazy"><figcaption>The Join button</figcaption></figure>
+<figure><img src="../../../assets/img/tesla/one-laukia.png" alt="Waiting for configuration: Installation Settings" loading="lazy"><figcaption>Waiting for configuration: Installation Settings</figcaption></figure>
+<figure><img src="../../../assets/img/tesla/one-wifi.png" alt="Wi-Fi" loading="lazy"><figcaption>Wi-Fi</figcaption></figure>
+<figure><img src="../../../assets/img/tesla/one-prieiga.png" alt="Who may charge" loading="lazy"><figcaption>Who may charge</figcaption></figure>
+</div>
+<p>The screens are from the US version, so the currents shown are different. Select your own country and breaker rating.</p>
+<div class="note">On TT and IT supplies, the charger may wrongly show an earth error. Earth monitoring (earth assurance) can then be turned off in the settings, but only after checking that PE is in order. On a TN supply it is always on.</div>
+<h2 id="d2">Several chargers</h2>
+<p>Up to 6 chargers can share one circuit (group power management). They communicate wirelessly, and one is set as the leader.</p>
+<div class="shots"><figure><img src="../../../assets/img/tesla/one-grupe.png" alt="Power Sharing: the leader and the other chargers" loading="lazy"><figcaption>Power Sharing: the leader and the other chargers</figcaption></figure>
+</div>
+<h2 id="d3">Dynamic management by house load</h2>
+<p>You need a meter supported by Tesla with current transformers. It connects to the charger with an RS485 cable of no more than 120 m.</p>
+<p>Use the Tesla Remote Meter kit: meter, 200 A transformers, voltage wires and an RS485 cable. The charger's firmware must be 25.42.1 or later.</p>
+<ol>
+<li>Switch the power off and fit the meter in the panel.</li>
+<li>Connect the voltage wires to L1, L2, L3 and N.</li>
+<li>Fit the transformers on the main supply: L1 to port 1 or 4, L2 to 2, L3 to 3. The marking <b>SOURCE THIS SIDE</b> must face the grid.</li>
+<li>Connect the red RS485 wire to the red socket on the charger and the black one to the white. Use a shielded twisted pair, 1.5 mm².</li>
+<li>Switch the power on and open <b>Meter</b> in Tesla One. Turn off the solar inverter while commissioning.</li>
+</ol>
+<div class="shots"><figure><img src="../../../assets/img/tesla/matuoklis.png" alt="Parts of the kit" loading="lazy"><figcaption>Parts of the kit</figcaption></figure>
+<figure><img src="../../../assets/img/tesla/skydas.png" alt="Three-phase connection in the panel" loading="lazy"><figcaption>Three-phase connection in the panel</figcaption></figure>
+<figure><img src="../../../assets/img/tesla/ct.png" alt="Transformer direction" loading="lazy"><figcaption>Transformer direction</figcaption></figure>
+<figure><img src="../../../assets/img/tesla/rs485.jpg" alt="RS485 sockets in the charger" loading="lazy"><figcaption>RS485 sockets in the charger</figcaption></figure>
+</div>
+<div class="src">Based on the manufacturer documentation. If this guide and the manual differ, follow the manual supplied with your charger.<br>Manufacturer documents: <a href="https://digitalassets.tesla.com/tesla-contents/image/upload/gen-3-wall-connector-manual-en.pdf">Installation manual PDF (EN)</a> · <a href="https://energylibrary.tesla.com/docs/Public/Charging/WallConnector/Gen3/Install/3PT2/APAC/AUSNZ/g3_wc_install_ausnz.pdf">Three-phase model manual PDF (EN)</a></div>
+<div class="next"><a class="btn" href="klaidos.html">Next guide: Lights and errors</a><a class="btn btn-l" href="index.html">All guides for this charger</a></div>
+</article></div></div>
+</main>
+<div class="help wrap" id="pagalba"><div class="help-in">
+<div><h2>Need help?</h2><p>Call <a href="tel:+37061248105">+370 612 48105</a> or write to <a href="mailto:support@ikrautas.lt">support@ikrautas.lt</a>.</p></div>
+<div class="acts"><a class="btn" href="https://wkf.ms/3YCggw3">Report a fault</a><a class="btn btn-w" href="tel:+37061248105">Call</a></div>
+</div></div>
+<footer><div class="wrap"><span>© Įkrautas</span><a href="https://ikrautas.lt/">ikrautas.lt</a><a href="https://ikrautas.lt/parduotuve/">Shop</a><a href="https://ikrautas.lt/duk/">FAQ (LT)</a><a href="https://ikrautas.lt/kontaktai/">Contact</a><a href="https://ikrautas.lt/privatumo-politika/">Privacy policy (LT)</a></div></footer>
+</body>
+</html>

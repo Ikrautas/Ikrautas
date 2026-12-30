@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VOOL: LMC controller installation and setup | Įkrautas</title>
+<meta name="description" content="Dynamic load management: transformers, CAN connection to the charger, wiring options and autoconfiguration.">
+<link rel="canonical" href="https://ikrautas.github.io/Ikrautas/en/montuotojui/vool/lmc.html">
+<link rel="alternate" hreflang="lt" href="https://ikrautas.github.io/Ikrautas/montuotojui/vool/lmc.html">
+<link rel="alternate" hreflang="ru" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/vool/lmc.html">
+<link rel="alternate" hreflang="en" href="https://ikrautas.github.io/Ikrautas/en/montuotojui/vool/lmc.html">
+<meta property="og:title" content="VOOL: LMC controller installation and setup">
+<meta property="og:description" content="Dynamic load management: transformers, CAN connection to the charger, wiring options and autoconfiguration.">
+<meta property="og:image" content="https://ikrautas.github.io/Ikrautas/assets/img/social.png">
+<meta name="theme-color" content="#001f49">
+<link rel="icon" href="../../../assets/img/icon.png">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#turinys">Skip to content</a>
+<header class="top"><div class="top-in">
+<a class="logo" href="../../../en/index.html"><img src="../../../assets/img/logo.png" alt="Įkrautas" width="300" height="45"></a>
+<nav><a href="../../../en/montuotojui/index.html" aria-current="page">Installer</a><a href="../../../en/naudotojui/index.html">User</a><a href="../../../en/daei/index.html">DAEI</a><a href="#pagalba">Contact</a></nav>
+<div class="lang"><a href="../../../montuotojui/vool/lmc.html" hreflang="lt">LT</a><a href="../../../ru/montuotojui/vool/lmc.html" hreflang="ru">RU</a><a href="../../../en/montuotojui/vool/lmc.html" hreflang="en" aria-current="true">EN</a></div>
+</div></header>
+<main id="turinys">
+<div class="wrap">
+<div class="head"><div class="crumbs"><a href="../../index.html">Guides</a> / <a href="../index.html">Installer</a> / <a href="index.html">VOOL</a></div>
+<h1>LMC controller installation and setup</h1><p class="lead">Dynamic load management: transformers, CAN connection to the charger, wiring options and autoconfiguration.</p></div>
+<div class="guide">
+<aside class="toc"><b>In this guide</b><ol><li><a href="#d1">What you need</a></li><li><a href="#d2">Installation</a></li><li><a href="#d3">Connection to the charger (CAN)</a></li><li><a href="#d4">Which wiring option to choose</a></li><li><a href="#d5">Meter over Modbus</a></li><li><a href="#d6">Connecting to the LMC</a></li><li><a href="#d7">Site settings</a></li><li><a href="#d8">LMC lights</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Print</button></aside>
+<article class="body">
+<h2 id="d1">What you need</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Part</th><th scope="col">Requirement</th></tr></thead><tbody>
+<tr><td>Space</td><td>3.5 modules on a DIN rail</td></tr>
+<tr><td>Supply protection</td><td>B 6 A 3P</td></tr>
+<tr><td>Transformers</td><td>50, 100, 250, 600 or 1000 A (diameter 10, 16, 24, 35, 45 mm)</td></tr>
+<tr><td>Communication cable</td><td>CAT6 to the charger</td></tr>
+</tbody></table></div>
+<p>Choose transformers according to the supply current and the cable thickness <b>including insulation</b>.</p>
+<h2 id="d2">Installation</h2>
+<div class="shots"><figure><img src="../../../assets/img/vool/v-lmc.jpg" alt="LMC controller and its parts" loading="lazy"><figcaption>LMC controller and its parts</figcaption></figure>
+<figure><img src="../../../assets/img/vool/v-din.png" alt="LMC on a DIN rail" loading="lazy"><figcaption>LMC on a DIN rail</figcaption></figure>
+<figure><img src="../../../assets/img/vool/v-lgn3.png" alt="Three-phase" loading="lazy"><figcaption>Three-phase</figcaption></figure>
+<figure><img src="../../../assets/img/vool/v-lgn1.png" alt="Single-phase" loading="lazy"><figcaption>Single-phase</figcaption></figure>
+</div>
+<p>Order of the LMC supply terminals: PE, N, L3, L2, L1. On a single-phase supply: PE, N and L1.</p>
+<ol>
+<li>Switch the power off and fit the LMC on the DIN rail.</li>
+<li>Connect L1, L2, L3, N and PE through a 6 A circuit breaker.</li>
+<li>Plug the transformer connector into the LMC <b>first</b> and <b>only then</b> fit the transformers on the wires.</li>
+<li>Fit the transformers on L1, L2 and L3 of the main supply. The arrow must point from the grid to the building.</li>
+<li>Bring the antennas outside a metal cabinet, stand them upright and leave at least 20 cm between them.</li>
+</ol>
+<div class="shots"><figure><img src="../../../assets/img/vool/v-ct.png" alt="Transformers on the supply wires" loading="lazy"><figcaption>Transformers on the supply wires</figcaption></figure>
+</div>
+<div class="note warn">Never disconnect a transformer from the LMC while it is on a wire carrying current.</div>
+<h2 id="d3">Connection to the charger (CAN)</h2>
+<ol>
+<li>Use wires 4 and 5 of the CAT6 cable.</li>
+<li>Connect several chargers in series.</li>
+<li>Turn on the line termination resistor in the last charger.</li>
+</ol>
+<div class="shots"><figure class="wide"><img src="../../../assets/img/vool/g-5.jpg" alt="Line termination resistor in the charger socket" loading="lazy"><figcaption>Line termination resistor in the charger socket</figcaption></figure>
+</div>
+<h2 id="d4">Which wiring option to choose</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Option</th><th scope="col">When it suits</th></tr></thead><tbody>
+<tr><td>Chargers to the LMC over CAN, only the LMC on the internet</td><td><b>Recommended.</b> The chargers need no internet of their own</td></tr>
+<tr><td>LMC with LTE, chargers over CAN</td><td>Garages, new buildings, places without a network</td></tr>
+<tr><td>Chargers and LMC on the same wired network</td><td>When CAN cannot be run</td></tr>
+<tr><td>Chargers and LMC on the same Wi-Fi</td><td>Only if the signal is very good</td></tr>
+<tr><td>Over CAN, but chargers have their own Wi-Fi or 4G</td><td>Autoconfiguration does not work, you set everything manually</td></tr>
+</tbody></table></div>
+<p>In the recommended option, the OCPP source in the charger settings is &quot;LMC&quot;. A charger that loses its connection to the LMC no longer takes part in load management.</p>
+<div class="shots"><figure class="wide"><img src="../../../assets/img/vool/g-3.png" alt="Over CAN, internet only on the LMC" loading="lazy"><figcaption>Over CAN, internet only on the LMC</figcaption></figure>
+<figure class="wide"><img src="../../../assets/img/vool/g-4.jpg" alt="Over CAN, chargers with their own Wi-Fi or 4G" loading="lazy"><figcaption>Over CAN, chargers with their own Wi-Fi or 4G</figcaption></figure>
+<figure class="wide"><img src="../../../assets/img/vool/g-1.png" alt="Everything wired through a router" loading="lazy"><figcaption>Everything wired through a router</figcaption></figure>
+<figure class="wide"><img src="../../../assets/img/vool/g-2.png" alt="Everything over Wi-Fi" loading="lazy"><figcaption>Everything over Wi-Fi</figcaption></figure>
+</div>
+<h2 id="d5">Meter over Modbus</h2>
+<p>Instead of transformers, you can use an existing meter with Modbus RTU or Modbus TCP (on the same network). Check compatibility with VOOL.</p>
+<div class="tbl"><table><thead><tr><th scope="col">Contact</th><th scope="col">Purpose</th></tr></thead><tbody>
+<tr><td>1</td><td>B</td></tr>
+<tr><td>2</td><td>A</td></tr>
+<tr><td>3, 4</td><td>GND</td></tr>
+<tr><td>5</td><td>DI1</td></tr>
+</tbody></table></div>
+<div class="shots"><figure><img src="../../../assets/img/vool/v-skait.png" alt="Connecting a meter over Modbus" loading="lazy"><figcaption>Connecting a meter over Modbus</figcaption></figure>
+</div>
+<h2 id="d6">Connecting to the LMC</h2>
+<ul>
+<li><b>Made after August 2025:</b> hold the Bluetooth button for at least 1 second until the connection light turns blue, then connect with the app.</li>
+<li><b>Older:</b> connect to the Wi-Fi &quot;LMC ID…&quot; with the password <code>Vool1234</code> and open <code>http://172.20.0.10</code> (not https).</li>
+</ul>
+<div class="shots"><figure><img src="../../../assets/img/vool/g-6.png" alt="LMC Wi-Fi setup" loading="lazy"><figcaption>LMC Wi-Fi setup</figcaption></figure>
+</div>
+<p>Internet priority: Ethernet, then Wi-Fi, then LTE.</p>
+<h2 id="d7">Site settings</h2>
+<ol>
+<li>On the portal, add the LMC using its serial number and PIN.</li>
+<li>Enter the main fuse rating (<b>main fuse</b>).</li>
+<li>Select the transformer set.</li>
+<li>Assign an LMC group to each charger.</li>
+<li>Restart the LMC and run <b>autoconfiguration</b>.</li>
+<li>Turn on a powerful appliance and check that the portal shows the right currents on all phases.</li>
+</ol>
+<div class="shots"><figure><img src="../../../assets/img/vool/g-15.png" alt="LMC settings in the app" loading="lazy"><figcaption>LMC settings in the app</figcaption></figure>
+</div>
+<p>Load management also works without internet.</p>
+<p>After connecting the LMC to the internet, leave it on for at least 15 minutes: it updates during that time.</p>
+<h2 id="d8">LMC lights</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Light</th><th scope="col">How it flashes</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td>LED1</td><td>On</td><td>Power is on</td></tr>
+<tr><td>LED2</td><td>Slow pulse</td><td>Everything is fine</td></tr>
+<tr><td>LED2</td><td>Slow flash</td><td>Warning</td></tr>
+<tr><td>LED2</td><td>Fast flash</td><td>Fault</td></tr>
+<tr><td>LED3</td><td>Two short flashes every 2 s</td><td>No chargers found</td></tr>
+<tr><td>LED3</td><td>Slow, once a second</td><td>Waiting</td></tr>
+<tr><td>LED3</td><td>Fast</td><td>Controlling charging</td></tr>
+</tbody></table></div>
+<div class="shots"><figure><img src="../../../assets/img/vool/v-led.png" alt="LMC lights" loading="lazy"><figcaption>LMC lights</figcaption></figure>
+</div>
+<p>The yellow light on the CAN connector means there is a connection. The green one flashes when data is exchanged.</p>
+<div class="src">Based on the manufacturer documentation. If this guide and the manual differ, follow the manual supplied with your charger.<br>Manufacturer documents: <a href="https://support.vool.com/en/articles/8259989-installation-guide-vool-charger">VOOL charger installation (EN)</a> · <a href="https://vairema.lt/wp-content/uploads/vool-charger_installation_manual-web-eng-apr24.pdf">Installation manual PDF (EN)</a> · <a href="https://support.vool.com/en/articles/10256983-lithuanian-manuals-installation-guide">VOOL manuals in Lithuanian</a> · <a href="https://support.vool.com/en/articles/8304769-vool-lmc-installation-guide">LMC installation (EN)</a> · <a href="https://ikrautas.lt/produktas/vool-lmc-basic-dinaminis-valdiklis/">LMC controller in the shop</a> · <a href="https://support.vool.com/en/articles/11374455-vool-user-roles-and-permissions">Roles and permissions (EN)</a></div>
+<div class="next"><a class="btn" href="klaidos.html">Next guide: Error codes and indicators</a><a class="btn btn-l" href="index.html">All guides for this charger</a></div>
+</article></div></div>
+</main>
+<div class="help wrap" id="pagalba"><div class="help-in">
+<div><h2>Need help?</h2><p>Call <a href="tel:+37061248105">+370 612 48105</a> or write to <a href="mailto:support@ikrautas.lt">support@ikrautas.lt</a>.</p></div>
+<div class="acts"><a class="btn" href="https://wkf.ms/3YCggw3">Report a fault</a><a class="btn btn-w" href="tel:+37061248105">Call</a></div>
+</div></div>
+<footer><div class="wrap"><span>© Įkrautas</span><a href="https://ikrautas.lt/">ikrautas.lt</a><a href="https://ikrautas.lt/parduotuve/">Shop</a><a href="https://ikrautas.lt/duk/">FAQ (LT)</a><a href="https://ikrautas.lt/kontaktai/">Contact</a><a href="https://ikrautas.lt/privatumo-politika/">Privacy policy (LT)</a></div></footer>
+</body>
+</html>

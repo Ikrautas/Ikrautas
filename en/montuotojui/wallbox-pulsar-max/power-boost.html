@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wallbox Pulsar Max: Power Boost load management | Įkrautas</title>
+<meta name="description" content="Meter position, RS485 wires, switch positions and connecting several chargers.">
+<link rel="canonical" href="https://ikrautas.github.io/Ikrautas/en/montuotojui/wallbox-pulsar-max/power-boost.html">
+<link rel="alternate" hreflang="lt" href="https://ikrautas.github.io/Ikrautas/montuotojui/wallbox-pulsar-max/power-boost.html">
+<link rel="alternate" hreflang="ru" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/wallbox-pulsar-max/power-boost.html">
+<link rel="alternate" hreflang="en" href="https://ikrautas.github.io/Ikrautas/en/montuotojui/wallbox-pulsar-max/power-boost.html">
+<meta property="og:title" content="Wallbox Pulsar Max: Power Boost load management">
+<meta property="og:description" content="Meter position, RS485 wires, switch positions and connecting several chargers.">
+<meta property="og:image" content="https://ikrautas.github.io/Ikrautas/assets/img/social.png">
+<meta name="theme-color" content="#001f49">
+<link rel="icon" href="../../../assets/img/icon.png">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#turinys">Skip to content</a>
+<header class="top"><div class="top-in">
+<a class="logo" href="../../../en/index.html"><img src="../../../assets/img/logo.png" alt="Įkrautas" width="300" height="45"></a>
+<nav><a href="../../../en/montuotojui/index.html" aria-current="page">Installer</a><a href="../../../en/naudotojui/index.html">User</a><a href="../../../en/daei/index.html">DAEI</a><a href="#pagalba">Contact</a></nav>
+<div class="lang"><a href="../../../montuotojui/wallbox-pulsar-max/power-boost.html" hreflang="lt">LT</a><a href="../../../ru/montuotojui/wallbox-pulsar-max/power-boost.html" hreflang="ru">RU</a><a href="../../../en/montuotojui/wallbox-pulsar-max/power-boost.html" hreflang="en" aria-current="true">EN</a></div>
+</div></header>
+<main id="turinys">
+<div class="wrap">
+<div class="head"><div class="crumbs"><a href="../../index.html">Guides</a> / <a href="../index.html">Installer</a> / <a href="index.html">Wallbox Pulsar Max</a></div>
+<h1>Power Boost load management</h1><p class="lead">Meter position, RS485 wires, switch positions and connecting several chargers.</p></div>
+<div class="guide">
+<aside class="toc"><b>In this guide</b><ol><li><a href="#d1">Position in the panel</a></li><li><a href="#d2">Communication cable</a></li><li><a href="#d3">Several chargers (Power Sharing)</a></li><li><a href="#d4">Setup</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Print</button></aside>
+<article class="body">
+<h2 id="d1">Position in the panel</h2>
+<div class="shots"><figure><img src="../../../assets/img/foto/wallbox-skaitiklis.jpg" alt="Wallbox meter" loading="lazy"><figcaption>Wallbox meter</figcaption></figure>
+<figure><img src="../../../assets/img/foto/wallbox-skaitiklis-rankoje.jpg" alt="The size of the meter in the hand" loading="lazy"><figcaption>The size of the meter in the hand</figcaption></figure>
+</div>
+<p>Wiring picture for each meter: <a href="https://support.wallbox.com/wp-content/uploads/ht_kb/2024/09/EN_EMS_Installation-Guide.pdf#page=38">Wallbox manual, page 38 (EN)</a></p>
+<div class="shots"><figure><img src="../../../assets/img/wallbox/g-d1.png" alt="EM340 terminals on the enclosure" loading="lazy"><figcaption>EM340 terminals on the enclosure</figcaption></figure>
+</div>
+<p>The meter is fitted directly after the main switch, before the other breakers.</p>
+<div class="note warn">Only meters supplied by Wallbox are suitable (e.g. EM340, EM112, EM330, SPM1-100-AC, N1CT, PRO2, PRO380).</div>
+<h2 id="d2">Communication cable</h2>
+<p>Use shielded Cat 5e (STP), no longer than 500 m. Use one wire from each pair.</p>
+<div class="tbl"><table><thead><tr><th scope="col">Charger</th><th scope="col">Meter</th></tr></thead><tbody>
+<tr><td>D−</td><td>A−</td></tr>
+<tr><td>D+</td><td>B+</td></tr>
+<tr><td>GND</td><td>GND</td></tr>
+</tbody></table></div>
+<p>Set the charger's RS485 switch to position <b>T</b>.</p>
+<p>EM340 example: join terminals 7 (T) and 9 (A−) and run them to D−, 8 (B+) to D+ and 10 to GND.</p>
+<div class="shots"><figure class="wide"><img src="../../../assets/img/wallbox/g-d2.png" alt="Connecting the EM340 and the charger" loading="lazy"><figcaption>Connecting the EM340 and the charger</figcaption></figure>
+<figure><img src="../../../assets/img/wallbox/g-d4.png" alt="Pulsar Plus RS485 switch and connector" loading="lazy"><figcaption>Pulsar Plus RS485 switch and connector</figcaption></figure>
+<figure class="wide"><img src="../../../assets/img/wallbox/g-d3.png" alt="Correct: one cable. Wrong: two" loading="lazy"><figcaption>Correct: one cable. Wrong: two</figcaption></figure>
+</div>
+<h2 id="d3">Several chargers (Power Sharing)</h2>
+<p>Wiring picture for several chargers: <a href="https://support.wallbox.com/wp-content/uploads/ht_kb/2024/09/EN_EMS_Installation-Guide.pdf#page=40">Wallbox manual, page 40 (EN)</a></p>
+<ol>
+<li>Connect the chargers to each other with a CAN cable: UTP Cat 5e, up to 250 m.</li>
+<li>In the first and last charger, set the switch to <b>T</b>, in those between to <b>NT</b>.</li>
+</ol>
+<h2 id="d4">Setup</h2>
+<ol>
+<li>Open the installer options in the app and turn on Power Boost.</li>
+<li>Enter the maximum current allowed for the building.</li>
+</ol>
+<div class="shots"><figure class="wide"><img src="../../../assets/img/wallbox/g-d6.png" alt="Settings through the gear icon" loading="lazy"><figcaption>Settings through the gear icon</figcaption></figure>
+<figure><img src="../../../assets/img/wallbox/g-d7.png" alt="Power Boost current" loading="lazy"><figcaption>Power Boost current</figcaption></figure>
+</div>
+<ol style="counter-reset:s 2">
+<li>Turn on a powerful appliance and check that the charging current falls.</li>
+</ol>
+<p><span class="led orange blink"></span> Flashing orange means there is no connection to the meter: check D+, D− and the switch position.</p>
+<div class="src">Based on the manufacturer documentation. If this guide and the manual differ, follow the manual supplied with your charger.<br>Manufacturer documents: <a href="https://support.wallbox.com/en/knowledge-base/pulsar-pro-tethered-socket-online-installation-guide/">Installation guide (EN)</a> · <a href="https://support.wallbox.com/wp-content/uploads/ht_kb/2024/09/EN_EMS_Installation-Guide.pdf">Power Boost installation PDF (EN)</a> · <a href="https://ikrautas.lt/produktas/wallbox-smart-meter-3-mod/">Wallbox meter in the shop</a> · <a href="https://support.wallbox.com/en/knowledge-base/ocpp-activation-and-setup-guide/">Turning OCPP on (EN)</a></div>
+<div class="next"><a class="btn btn-l" href="index.html">All guides for this charger</a></div>
+</article></div></div>
+</main>
+<div class="help wrap" id="pagalba"><div class="help-in">
+<div><h2>Need help?</h2><p>Call <a href="tel:+37061248105">+370 612 48105</a> or write to <a href="mailto:support@ikrautas.lt">support@ikrautas.lt</a>.</p></div>
+<div class="acts"><a class="btn" href="https://wkf.ms/3YCggw3">Report a fault</a><a class="btn btn-w" href="tel:+37061248105">Call</a></div>
+</div></div>
+<footer><div class="wrap"><span>© Įkrautas</span><a href="https://ikrautas.lt/">ikrautas.lt</a><a href="https://ikrautas.lt/parduotuve/">Shop</a><a href="https://ikrautas.lt/duk/">FAQ (LT)</a><a href="https://ikrautas.lt/kontaktai/">Contact</a><a href="https://ikrautas.lt/privatumo-politika/">Privacy policy (LT)</a></div></footer>
+</body>
+</html>

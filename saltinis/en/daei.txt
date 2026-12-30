@@ -1,0 +1,216 @@
+intro: Choose your charger and connect it to the Įkrautas account. We will then see the energy you charge and can calculate your DAEI benefit.
+kitos: Do you have an Elinta, Alfen, Tesla or another charger? The connection method depends on the model, so write to your account manager before changing any settings.
+bendraH: Good to know
+ampra: abb-terra-ac morek teltocharge wallbox-pulsar-max
+kviesti: vool nexblue easee-charge-up
+
+@guide g kaip-tai-veikia = How the DAEI connection works :: What DAEI is, two ways to connect, what you need and what not to do afterwards.
+## What DAEI is
+DAEI are accounting units (from the Lithuanian abbreviation) for energy from renewable sources used to charge electric vehicles. After signing a contract with Įkrautas, you receive a benefit for the kilowatt-hours charged at your charger. The terms and amount are in your contract. More at [ikrautas.lt/daei (LT)](https://ikrautas.lt/daei/).
+For us to count the energy, the charger must send data to our system.
+>> 1 = You sign the contract | 2 = You connect the charger | 3 = We confirm the connection | 4 = You charge as usual
+## Two ways to connect
+| Charger | Method | Who does it |
+| [ABB](abb-terra-ac.html), [Morek](morek.html), [TeltoCharge](teltocharge.html), [Wallbox](wallbox-pulsar-max.html) | The charger connects over OCPP to the **Ampra** system | Owner or installer. ABB: installer |
+| [VOOL](vool.html), [NexBlue](nexblue.html), [Easee](easee-charge-up.html) | You invite us to your site as the **installer** | Owner |
+## What you need
+- A signed contract and your account manager's contact.
+- A charger connected to the internet (Wi-Fi, LAN or 4G).
+- The charger's serial number. It is on the label.
+- **For Ampra:** the server address and charger ID. Your account manager will send them.
+- **For an invitation:** the e-mail address to invite. Your account manager will tell you.
+!! Do not look for the server address or e-mail online and do not use a neighbour's details. Only the ones from your account manager will work.
+## What will change
+- You will charge the same way as before. Dynamic load management keeps working.
+- For **Ampra** chargers, charging, cards and current limits may be managed by the system, and some functions will disappear from the manufacturer's app.
+- The **VOOL, NexBlue and Easee** apps work as before. You remain the owner.
+## What not to do after connecting
+- Do not disconnect the charger from the internet. If you change the router or Wi-Fi password, reconnect it straight away.
+- Do not change the OCPP address or remove us from the site while the contract is valid.
+- Do not register the same charger in another DAEI programme, including one in the manufacturer's app. The same energy can be declared only once.
+- If you replace the charger, sell the house or your ESO supply point changes, tell your account manager.
+
+@guide g neprisijungia = If you cannot connect :: The most common mistakes with the address, the charger ID or the installer invitation.
+## The charger does not connect to Ampra
+1. Check that the charger has internet: it must be online in the manufacturer's app.
+2. Compare the server address with the one from your account manager letter by letter. Check the beginning (`ws` or `wss`) and the slash at the end.
+3. Check that there is no space at the beginning or end of the address.
+4. Compare the charger ID. Upper and lower case letters are different.
+5. Switch off the charger's circuit breaker for a minute, switch it on and wait 10 minutes.
+?? It is best to copy the address from the message. When you type it, the phone often corrects `wss` or capitalises the first letter.
+## The invitation did not arrive
+1. Check that the e-mail address has no typos.
+2. Check that you chose the **installer** (or partner) role and not a regular user.
+3. Send the invitation again and ask your account manager to check.
+4. If the app allows it, send your account manager an invitation link or code instead of an e-mail.
+## What to write to your account manager
+- The name or company that signed the contract.
+- The charger model and serial number.
+- A screenshot of the settings. Do not send passwords.
+- When you tried to connect and what status is shown.
+
+@guide d abb-terra-ac = ABB Terra AC: connecting to Ampra :: The installer enters the Ampra server address in the TerraConfig app.
+!! The OCPP address of ABB chargers can be changed only in **TerraConfig**, an app for installers. If you are the owner, pass this guide to your installer or write to your account manager and we will arrange it.
+## What you need
+- The Ampra server address and charger ID from your account manager.
+- TerraConfig with an installer account.
+- The charger PIN from the label or card.
+- To be at the charger: the connection uses Bluetooth.
+## Connecting
+![The OCPP Server section in TerraConfig](abb/k11.png)
+1. Open TerraConfig, tap **Configure A Charger**, select the charger and enter the PIN.
+2. Install the latest version in the **Firmware** section.
+3. Check in **Connections** that there is internet.
+4. Open **OCPP Server** and turn on **Enable External Server**.
+5. Select **Custom server**. Name: `Ampra`, address: from your account manager.
+6. Check **Charge Point ID**: it is the charger's serial number. If your account manager gave a different one, write to them.
+7. Set **Free vending** as your account manager told you.
+8. Tap **Confirm Configuration**, then **DONE**.
+9. Switch the charger off at the circuit breaker for 10 seconds and on again.
+## Check
+1. Wait up to 10 minutes. The **Network** light must be on without flashing.
+2. Send your account manager the serial number and ask them to confirm the connection.
+3. Run a short test charge.
+?? After connecting, the ChargerSync app will no longer control the charger remotely. This is normal.
+
+@guide d morek = Morek EV: connecting to Ampra :: The server address is changed in the Morek EV Tool or Morek EV app.
+## What you need
+- The Ampra server address and charger ID from your account manager.
+- The **Morek EV Tool** or **Morek EV** app.
+- The charger's Bluetooth password. The factory password is `12345678`, unless the installer changed it.
+- To be at the charger.
+## Connecting
+![Morek EV charger](foto/morek-siena.jpg)
+1. Turn Bluetooth on, open **Morek EV Tool** and select the charger by its serial number.
+2. Enter the password and tap **OK**.
+3. Photograph the current settings. If you make a mistake, they will be easy to restore.
+4. Check that internet is turned on: WiFi, LAN or 4G.
+5. In the **Server URL** field, delete the old address and enter the one from your account manager.
+6. In **CP Name**, keep the serial number unless your account manager gave a different one.
+7. Leave **Authorization Key** empty or enter the password you received.
+8. Set **Charge Mode** to **APP** unless your account manager says otherwise.
+9. Tap **Set** and wait for the message "Set successfully".
+Do not change the current and load management fields.
+## Check
+1. Close the app. The charger will restart and beep once.
+2. Wait up to 10 minutes and ask your account manager to confirm the connection.
+3. Run a short test charge.
+?? After the server is changed, the **Morek EV** app will no longer control the charger, because it works with Morek's own server. Morek EV Tool will keep working.
+
+@guide d teltocharge = TeltoCharge: connecting to Ampra :: OCPP is turned on and the server address entered in the Teltonika Energy app.
+## What you need
+- The Ampra server address and charger ID from your account manager.
+- The **Teltonika Energy** app with the charger already added.
+- To be at the charger: the connection uses Bluetooth.
+## Connecting
+![TeltoCharge charger](foto/teltocharge-lizdas.jpg)
+For screenshots see the [Teltonika OCPP guide (EN)](https://wiki.teltonika-energy.com/view/OCPP_1.6_JSON_guide).
+1. Open the app and select the charger.
+2. If an update is offered, install it. Firmware 1.4.3 or later is required.
+3. Open **Connectivity** and check that Wi-Fi, Ethernet or mobile data is connected.
+4. In the same section, open **OCPP**.
+5. Enter the server address. It must end with a slash `/`.
+6. **Charge point identity** is the charger's serial number or the ID from your account manager.
+7. Turn on the OCPP switch and tap **Save** at the bottom.
+## Check
+1. The status on the same screen must change to "connected". This takes up to a few minutes.
+2. Ask your account manager to confirm the connection.
+3. Run a short test charge.
+?? When OCPP is on, the authorisation and time settings disappear from the app: the system manages them.
+
+@guide d wallbox-pulsar-max = Wallbox: connecting to Ampra :: OCPP is turned on in the Wallbox app or on the my.wallbox.com portal.
+## What you need
+- The Ampra server address, charger ID and, if there is one, password from your account manager.
+- The Wallbox account to which the charger has been added.
+- A charger connected to the internet. Bluetooth alone is not enough.
+## In the app
+![Setting up a Wallbox charger on a tablet](foto/wallbox-montavimas.jpg)
+For screenshots see the [Wallbox OCPP guide (EN)](https://support.wallbox.com/en/knowledge-base/ocpp-activation-and-setup-guide/).
+1. Open the **Wallbox** app and select the charger.
+2. Tap the gear icon and scroll to **External Management**.
+3. Select **OCPP** and turn it on.
+4. If Ampra is not in the list, enter the address manually.
+5. Enter the **Charge Point ID** and, if you received one, the password.
+6. Save. The charger will restart by itself.
+## On the portal
+1. Open [my.wallbox.com](https://my.wallbox.com/) in a browser and sign in with the same account.
+2. Select the charger and open the **OCPP** settings.
+3. Turn OCPP on, enter the same details and click **SAVE**.
+## Check
+| Status | What to do |
+| Connected | All good. Write to your account manager |
+| Connecting | Wait 10 minutes, then check the address and internet |
+| Connection Rejected | The charger ID is wrong or not registered yet. Write to your account manager |
+Run a short test charge.
+?? If you cannot find the OCPP section, write to us: the charger or its firmware may be older. Power Boost and updates keep working in the app.
+
+@guide d vool = VOOL: invite us as your installer :: An invitation with the Installer role is sent from the VOOL portal or app.
+## What you need
+- The e-mail address to invite. Your account manager will tell you.
+- A VOOL account in which you are the Owner or an Admin.
+!! VOOL also offers its own DAEI service. If you signed a contract with us, do not register for it: a charger can take part in only one DAEI programme.
+## On the portal
+![VOOL charger](foto/vool-siena.jpg)
+1. Open [app.vool.com](https://app.vool.com) on a computer or phone and sign in.
+2. If you have several workspaces, choose the one with the charger.
+3. Open **Access management → Members**.
+4. Click **Invite people**.
+5. Enter the e-mail address from your account manager.
+6. Choose the **Installer** role and send the invitation.
+## In the app
+1. Open the **VOOL** app and go to the account settings.
+2. Select **Invite installer**.
+3. Enter the e-mail address or share the link with your account manager.
+If you do not see this item, update the app or send the invitation from the portal.
+## Check
+1. The invited e-mail address must appear in the member list with the **Installer** role.
+2. Tell your account manager that the invitation has been sent.
+3. Once we accept, we will see the charger on the portal and confirm.
+## What we will see
+The Installer role can view and change sites, devices, users and RFID cards. It does not show your invoices or company data. You remain the owner and can cancel the invitation in the same list.
+
+@guide d nexblue = NexBlue: invite us as your installer :: The site is shared with an Įkrautas e-mail address or by invitation code.
+## What you need
+- The e-mail address to invite. Your account manager will tell you.
+- Access to the site. An owner or installer account will do.
+?? If Įkrautas installed the charger, we usually have access already. Ask your account manager first.
+## If you are the owner
+In the **myNexBlue** app, simple sharing (**Share charger**) only allows starting and stopping. That is not enough for DAEI accounting: installer access to the whole site (**Location**) is needed.
+1. Write to the installer who fitted the charger and ask them to share the site as described below.
+2. If you cannot reach the installer, send your account manager the charger's serial number and we will help.
+!! Do not use **Transfer ownership**. It hands the whole charger over to another person and you would lose access.
+## Sharing on the installer portal
+![NexBlue charger](foto/nexblue-siena.jpg)
+Manufacturer description with pictures: [NexBlue help centre (EN)](https://nexblue.com/apps/hc/partnerships/how-to-share-a-location-with-an-individualorganisation).
+1. Open [partner.nexblue.com](https://partner.nexblue.com) and sign in.
+2. In **Locations**, select the site with the charger.
+3. Open **Permissions**. It shows who already has access.
+4. Click **Invite partner**.
+5. Choose **Individual** and enter the e-mail address from your account manager. If you received an Organisation Key, choose the organisation instead.
+6. Send the invitation.
+## Sharing with a code
+1. In the **Invite partner** window, choose **Share via invitation code**.
+2. Copy the code and send it to your account manager.
+The code is valid for **7 days**. After that, create a new one.
+## Check
+Tell your account manager that you have shared the site. Once we accept, we will see the charger and charging sessions on our portal. The owner stays the same.
+
+@guide d easee-charge-up = Easee: invite us as your installer :: The installer company is set or invited on the Easee Control portal.
+## What you need
+- From your account manager: the e-mail address or the exact company name in the Easee system.
+- An Easee account in which you are the **Site Owner**.
+If you see only the charger in the app but not the site, ownership of the site has not been transferred to you yet. Write to the installer or your account manager.
+## Inviting through Easee Control
+![Easee charger](foto/easee-siena.jpg)
+1. Open [control.easee.com](https://control.easee.com) in a browser and sign in with the same account as in the app.
+2. Select your **Site**.
+3. In the left-hand menu, open **Tools → Installer**.
+4. Click **Set installer**.
+5. Find the company named by your account manager in the list and select it.
+6. If it is not there, click **Invite installer** and enter the e-mail address from your account manager.
+## Check
+1. The selected company must be shown in the **Installer** section.
+2. Send your account manager the site address and the charger's serial number.
+3. Once we see the charger, we will confirm.
+## What we will be able to do
+The installer company can manage the site settings and help remotely. You remain the owner and can change or remove the company in the same place.

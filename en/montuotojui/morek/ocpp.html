@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morek EV: OCPP and remote parameters | Įkrautas</title>
+<meta name="description" content="Connecting to a management system and the most useful OCPP keys for remote setup.">
+<link rel="canonical" href="https://ikrautas.github.io/Ikrautas/en/montuotojui/morek/ocpp.html">
+<link rel="alternate" hreflang="lt" href="https://ikrautas.github.io/Ikrautas/montuotojui/morek/ocpp.html">
+<link rel="alternate" hreflang="ru" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/morek/ocpp.html">
+<link rel="alternate" hreflang="en" href="https://ikrautas.github.io/Ikrautas/en/montuotojui/morek/ocpp.html">
+<meta property="og:title" content="Morek EV: OCPP and remote parameters">
+<meta property="og:description" content="Connecting to a management system and the most useful OCPP keys for remote setup.">
+<meta property="og:image" content="https://ikrautas.github.io/Ikrautas/assets/img/social.png">
+<meta name="theme-color" content="#001f49">
+<link rel="icon" href="../../../assets/img/icon.png">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#turinys">Skip to content</a>
+<header class="top"><div class="top-in">
+<a class="logo" href="../../../en/index.html"><img src="../../../assets/img/logo.png" alt="Įkrautas" width="300" height="45"></a>
+<nav><a href="../../../en/montuotojui/index.html" aria-current="page">Installer</a><a href="../../../en/naudotojui/index.html">User</a><a href="../../../en/daei/index.html">DAEI</a><a href="#pagalba">Contact</a></nav>
+<div class="lang"><a href="../../../montuotojui/morek/ocpp.html" hreflang="lt">LT</a><a href="../../../ru/montuotojui/morek/ocpp.html" hreflang="ru">RU</a><a href="../../../en/montuotojui/morek/ocpp.html" hreflang="en" aria-current="true">EN</a></div>
+</div></header>
+<main id="turinys">
+<div class="wrap">
+<div class="head"><div class="crumbs"><a href="../../index.html">Guides</a> / <a href="../index.html">Installer</a> / <a href="index.html">Morek EV</a></div>
+<h1>OCPP and remote parameters</h1><p class="lead">Connecting to a management system and the most useful OCPP keys for remote setup.</p></div>
+<div class="guide">
+<aside class="toc"><b>In this guide</b><ol><li><a href="#d1">Connecting</a></li><li><a href="#d2">Useful keys</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Print</button></aside>
+<article class="body">
+<h2 id="d1">Connecting</h2>
+<ol>
+<li>In the <b>Server URL</b> field of Morek EV Tool, enter the server address you received.</li>
+<li>In <b>CP Name</b>, keep the charger's serial number unless the system operator says otherwise.</li>
+<li>Leave <b>Authorization Key</b> empty or enter the password you received. If the field holds an old value, delete it.</li>
+<li>Set <b>Charge Mode</b> to <b>APP</b>.</li>
+<li>Tap <b>Set</b> and wait for the charger to restart.</li>
+</ol>
+<div class="note">The address of Morek's own system is <code>wss://ocpp.morek.eu:8888</code>. Restore it if the owner wants to use the Morek EV app again.</div>
+<p>To connect to the Įkrautas account, follow the <a href="../../daei/morek.html">DAEI connection guide</a>.</p>
+<h2 id="d2">Useful keys</h2>
+<p>The keys apply to ONE series chargers with firmware 2.1.7. After a change, restart the charger (Hard Reset).</p>
+<div class="tbl"><table><thead><tr><th scope="col">Key</th><th scope="col">Value</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><td>ChargerMode</td><td>1, 2, 3</td><td>APP, offline RFID, Plug&amp;Charge</td></tr>
+<tr><td>MaxCurrent</td><td>6–16 or 6–32</td><td>Maximum current per phase</td></tr>
+<tr><td>ExternalLimitPowerEnable</td><td>0 / 1</td><td>Load management</td></tr>
+<tr><td>ExternalLimitPower</td><td>0–120</td><td>Building current limit per phase (A)</td></tr>
+<tr><td>ExternalSamplingCurWring</td><td>0 / 1</td><td>0: transformers, 1: meter</td></tr>
+<tr><td>PowerMeterAddr</td><td>1</td><td>Modbus address of the meter</td></tr>
+<tr><td>DLBMode</td><td>0 / 1</td><td>Operation with DLM Hub</td></tr>
+<tr><td>SolarMode</td><td>0 / 1</td><td>Solar mode</td></tr>
+<tr><td>EnableOfflineDataInPnC</td><td>0 / 1</td><td>1: stores offline sessions in Plug&amp;Charge mode too</td></tr>
+<tr><td>LocalAuthListEnabled</td><td>True / False</td><td>Internal card list, up to 100 cards</td></tr>
+<tr><td>ServerURL</td><td>address</td><td>OCPP server. A mistake will cut the connection</td></tr>
+<tr><td>LowerLimitProtectionVoltage</td><td>190</td><td>Undervoltage limit (V)</td></tr>
+<tr><td>UpperLimitProtectionVoltage</td><td>260</td><td>Overvoltage limit (V)</td></tr>
+<tr><td>MaxTemperature</td><td>100</td><td>Internal temperature limit (°C)</td></tr>
+</tbody></table></div>
+<div class="note warn">Do not change the voltage and temperature protection limits unless the manufacturer tells you to.</div>
+<div class="src">Based on the manufacturer documentation. If this guide and the manual differ, follow the manual supplied with your charger.<br>Manufacturer documents: <a href="https://wiki.morek.eu/lt/support/solutions/204000006630">Morek knowledge base (LT)</a> · <a href="https://wiki.morek.eu/lt/support/solutions/articles/204000001213">Installation manual (LT)</a> · <a href="https://wiki.morek.eu/lt/support/solutions/articles/204000001210">Error list (LT)</a> · <a href="https://wiki.morek.eu/en/support/solutions/204000006630">Configuration parameters (EN)</a></div>
+<div class="next"><a class="btn" href="dlm-hub.html">Next guide: DLM Hub installation and setup</a><a class="btn btn-l" href="index.html">All guides for this charger</a></div>
+</article></div></div>
+</main>
+<div class="help wrap" id="pagalba"><div class="help-in">
+<div><h2>Need help?</h2><p>Call <a href="tel:+37061248105">+370 612 48105</a> or write to <a href="mailto:support@ikrautas.lt">support@ikrautas.lt</a>.</p></div>
+<div class="acts"><a class="btn" href="https://wkf.ms/3YCggw3">Report a fault</a><a class="btn btn-w" href="tel:+37061248105">Call</a></div>
+</div></div>
+<footer><div class="wrap"><span>© Įkrautas</span><a href="https://ikrautas.lt/">ikrautas.lt</a><a href="https://ikrautas.lt/parduotuve/">Shop</a><a href="https://ikrautas.lt/duk/">FAQ (LT)</a><a href="https://ikrautas.lt/kontaktai/">Contact</a><a href="https://ikrautas.lt/privatumo-politika/">Privacy policy (LT)</a></div></footer>
+</body>
+</html>

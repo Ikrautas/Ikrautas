@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charger with a solar system and battery | Įkrautas</title>
+<meta name="description" content="Four connection diagrams, position of the load controller and settings: grid, solar, solar with battery, solar without battery.">
+<link rel="canonical" href="https://ikrautas.github.io/Ikrautas/en/montuotojui/bendri/saule-kaupiklis.html">
+<link rel="alternate" hreflang="lt" href="https://ikrautas.github.io/Ikrautas/montuotojui/bendri/saule-kaupiklis.html">
+<link rel="alternate" hreflang="ru" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/bendri/saule-kaupiklis.html">
+<link rel="alternate" hreflang="en" href="https://ikrautas.github.io/Ikrautas/en/montuotojui/bendri/saule-kaupiklis.html">
+<meta property="og:title" content="Charger with a solar system and battery">
+<meta property="og:description" content="Four connection diagrams, position of the load controller and settings: grid, solar, solar with battery, solar without battery.">
+<meta property="og:image" content="https://ikrautas.github.io/Ikrautas/assets/img/social.png">
+<meta name="theme-color" content="#001f49">
+<link rel="icon" href="../../../assets/img/icon.png">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#turinys">Skip to content</a>
+<header class="top"><div class="top-in">
+<a class="logo" href="../../../en/index.html"><img src="../../../assets/img/logo.png" alt="Įkrautas" width="300" height="45"></a>
+<nav><a href="../../../en/montuotojui/index.html" aria-current="page">Installer</a><a href="../../../en/naudotojui/index.html">User</a><a href="../../../en/daei/index.html">DAEI</a><a href="#pagalba">Contact</a></nav>
+<div class="lang"><a href="../../../montuotojui/bendri/saule-kaupiklis.html" hreflang="lt">LT</a><a href="../../../ru/montuotojui/bendri/saule-kaupiklis.html" hreflang="ru">RU</a><a href="../../../en/montuotojui/bendri/saule-kaupiklis.html" hreflang="en" aria-current="true">EN</a></div>
+</div></header>
+<main id="turinys">
+<div class="wrap">
+<div class="head"><div class="crumbs"><a href="../../index.html">Guides</a> / <a href="../index.html">Installer</a> / For all chargers</div>
+<h1>Charger with a solar system and battery</h1><p class="lead">Four connection diagrams, position of the load controller and settings: grid, solar, solar with battery, solar without battery.</p></div>
+<div class="guide">
+<aside class="toc"><b>In this guide</b><ol><li><a href="#d1">Which diagram to choose</a></li><li><a href="#d2">Where to install the dynamic load controller</a></li><li><a href="#d3">Diagram 1: only from the house supply</a></li><li><a href="#d4">Diagram 2: from solar, no battery</a></li><li><a href="#d5">Diagram 3: from solar and battery</a></li><li><a href="#d6">Diagram 4: from solar but not from the battery</a></li><li><a href="#d7">Backup supply</a></li><li><a href="#d8">What to set in the charger</a></li><li><a href="#d9">Check</a></li><li><a href="#d10">What to leave with the customer</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Print</button></aside>
+<article class="body">
+<div class="note warn"><b>Warning.</b> The diagrams are simplified: not all protection is shown, nor are N and PE. The work is done by a qualified electrician according to the design. With the main breaker off, voltage may remain on the inverter and module wires, so also isolate the solar system and the battery according to their manuals.</div>
+<h2 id="d1">Which diagram to choose</h2>
+<div class="tbl"><table><thead><tr><th scope="col">What the customer wants</th><th scope="col">Diagram</th><th scope="col">Charger position</th><th scope="col">Charger mode</th></tr></thead><tbody>
+<tr><td>Charge only from the house supply</td><td>1</td><td>Before the inverter sensors</td><td>Normal, with load management</td></tr>
+<tr><td>Charge from solar surplus, no battery</td><td>2</td><td>In the house panel</td><td>Solar</td></tr>
+<tr><td>Charge from both solar and battery</td><td>3</td><td>In the house panel, after the inverter sensors</td><td>Normal or solar</td></tr>
+<tr><td>Charge from solar but not from the battery</td><td>4</td><td>Before the inverter sensors</td><td>Solar</td></tr>
+</tbody></table></div>
+<p>The diagrams have two measuring points. Do not mix them up:</p>
+<ul>
+<li><b>1. Load controller sensors</b> (orange) protect the main supply and show the charger the solar surplus.</li>
+<li><b>2. Inverter sensors</b> (purple) show the inverter how much energy the house uses. The battery supplies energy according to them.</li>
+</ul>
+<p>The battery covers only the load that the inverter sensors see. Their position therefore decides whether the battery will charge the car.</p>
+<h2 id="d2">Where to install the dynamic load controller</h2>
+<p>The position is the same in all four diagrams: <b>directly after the main breaker, before the first branch</b>. All the current must pass through the sensors: the house, the charger, the solar system and the battery.</p>
+<div class="shots"><figure class="wide"><a href="../../../assets/img/schemos/en-5.svg"><img src="../../../assets/img/schemos/en-5.svg" alt="The correct position of the load controller sensors and three unsuitable ones"></a><figcaption>The correct position of the load controller sensors and three unsuitable ones</figcaption></figure>
+</div>
+<div class="tbl"><table><thead><tr><th scope="col">Position</th><th scope="col">Why it is not suitable</th></tr></thead><tbody>
+<tr><td>A: charger circuit</td><td>Sees only the charger. Does not protect the supply or show the surplus</td></tr>
+<tr><td>B: house appliance circuit</td><td>Does not see the charger or the solar system</td></tr>
+<tr><td>C: inverter circuit</td><td>Sees only production, not surplus. Only an extra set of sensors goes here, if the manufacturer requires it (e.g. NexBlue Zen)</td></tr>
+</tbody></table></div>
+<ul>
+<li>The controller itself is fitted in the panel on a DIN rail, and its sensors on the supply phases. With some chargers, a meter connected by an RS485 cable does the job of the controller.</li>
+<li>The arrow points from the grid to the house. The L1, L2 and L3 sensors go on the same phases the charger is connected to.</li>
+<li>When energy flows into the grid, the current or power must be shown <b>with a minus sign</b>. The meter must therefore measure in both directions.</li>
+<li>Do not use the inverter sensors for the charger, and do not move them without the inverter manufacturer's approval. Two sets of sensors on the same wire do not disturb each other.</li>
+</ul>
+<p>For wiring, direction and RS485 in more detail, see the <a href="dlm-pagrindai.html">dynamic load management guide</a>.</p>
+<div class="note warn">The controller sees only the main supply current. The panel busbars can carry current from the grid and the inverter at the same time. Check that the busbars, switches and wires are rated for the current of both sources.</div>
+<h2 id="d3">Diagram 1: only from the house supply</h2>
+<p>The car is charged from the grid and the battery is kept for the house.</p>
+<div class="shots"><figure class="wide"><a href="../../../assets/img/schemos/en-0.svg"><img src="../../../assets/img/schemos/en-0.svg" alt="1a. House without a solar system"></a><figcaption>1a. House without a solar system</figcaption></figure>
+<figure class="wide"><a href="../../../assets/img/schemos/en-2.svg"><img src="../../../assets/img/schemos/en-2.svg" alt="1b. House with a solar system and battery"></a><figcaption>1b. House with a solar system and battery</figcaption></figure>
+</div>
+<ol>
+<li>Connect the charger circuit after the load controller sensors but <b>before</b> the inverter sensors.</li>
+<li>Give the branch its own protection: a circuit breaker and RCD according to the charger's guide.</li>
+<li>Turn on load management in the charger and leave the solar mode off.</li>
+<li>Enter the maximum current according to the main supply.</li>
+</ol>
+<div class="note"><b>Important for the customer.</b> If the solar system is exporting surplus at the time, it will still go to the charger first, because the charger is closest. Solar and grid energy cannot be physically separated in this connection. This diagram ensures that the battery is not used.</div>
+<h2 id="d4">Diagram 2: from solar, no battery</h2>
+<p>The charger uses what the house does not consume and what would otherwise go to the grid.</p>
+<div class="shots"><figure class="wide"><a href="../../../assets/img/schemos/en-1.svg"><img src="../../../assets/img/schemos/en-1.svg" alt="2. Solar system without a battery"></a><figcaption>2. Solar system without a battery</figcaption></figure>
+</div>
+<ol>
+<li>Connect the charger, house appliances and inverter after the load controller sensors.</li>
+<li>Tell the charger that there is a solar system and select the solar mode.</li>
+<li>Choose what happens when there is too little sun: stop, or take the shortfall from the grid.</li>
+</ol>
+<div class="tbl"><table><thead><tr><th scope="col">Charging</th><th scope="col">Minimum surplus (6 A)</th></tr></thead><tbody>
+<tr><td>Single-phase</td><td>about 1.4 kW</td></tr>
+<tr><td>Three-phase</td><td>about 4.1 kW, 6 A on each phase</td></tr>
+</tbody></table></div>
+<ul>
+<li>If the inverter is single-phase and the charger charges on three phases, the surplus is on one phase only. Some controllers do not add the phases together, so solar-only charging may not start. In that case, set the charger to a single phase: the one the inverter is connected to.</li>
+<li>For a small solar system, a mode that takes the shortfall from the grid works better.</li>
+<li>On a cloudy day, charging may stop and start again. If the charger has a delay setting, increase it.</li>
+</ul>
+<h2 id="d5">Diagram 3: from solar and battery</h2>
+<p>The inverter sees the charger as one more house appliance and covers its load with solar and battery energy.</p>
+<div class="shots"><figure class="wide"><a href="../../../assets/img/schemos/en-3.svg"><img src="../../../assets/img/schemos/en-3.svg" alt="3. The battery supplies both the house and the charger"></a><figcaption>3. The battery supplies both the house and the charger</figcaption></figure>
+</div>
+<ol>
+<li>Connect the charger in the house panel, <b>after both</b> sets of sensors.</li>
+<li>If the customer also wants to charge from the battery, keep the normal mode with load management.</li>
+<li>Set a minimum battery charge level in the inverter so that some energy is left for the house.</li>
+<li>Check the maximum power of the inverter and battery. If the charger needs more, the rest is taken from the grid.</li>
+</ol>
+<ul>
+<li>In solar mode, the charger waits for surplus at the main supply. Until the battery is full, it usually takes the surplus first. Change the priority in the inverter settings if they allow it.</li>
+<li>One charging session can empty the battery: an 11 kW charger would drain a 10 kWh battery in about an hour if the inverter allowed that much power.</li>
+</ul>
+<h2 id="d6">Diagram 4: from solar but not from the battery</h2>
+<p>Solar first supplies the house and charges the battery, and the rest goes to the car. The inverter does not see the charger, so it does not give it battery energy.</p>
+<div class="shots"><figure class="wide"><a href="../../../assets/img/schemos/en-4.svg"><img src="../../../assets/img/schemos/en-4.svg" alt="4. The battery supplies only the house, the car gets the solar surplus"></a><figcaption>4. The battery supplies only the house, the car gets the solar surplus</figcaption></figure>
+</div>
+<ol>
+<li>Connect the charger circuit between the load controller sensors and the inverter sensors.</li>
+<li>Select the <b>solar surplus only</b> mode in the charger.</li>
+<li>Set the battery to serve the house (often called Self-consumption). Turn off selling battery energy to the grid, otherwise it will go to the charger.</li>
+<li>Check that the inverter is able to export surplus.</li>
+</ol>
+<div class="note warn">If the inverter is set to <b>zero export</b>, diagram 4 will not work: the inverter will reduce production and the surplus will not reach the charger. A solution from the inverter manufacturer is needed in that case.</div>
+<p>If the charger circuit or the sensors cannot be moved, keep diagram 3 and look for one of these settings in the inverter:</p>
+<ul>
+<li>a block on battery discharge by time or by a signal while the car is charging;</li>
+<li>subtraction of the charger load, when the inverter measures it with a separate meter;</li>
+<li>an energy management system from the same manufacturer.</li>
+</ul>
+<p>In diagrams 1 and 4, the inverter app will not show the charger's consumption or will show it as export to the grid. Tell the customer about this. Before connecting, check that the inverter manufacturer allows this sensor position.</p>
+<h2 id="d7">Backup supply</h2>
+<ul>
+<li>Do not connect the charger to the inverter's backup output (<b>EPS</b>, <b>Backup</b>, <b>Load</b>) unless the inverter and charger manufacturers allow it. The charging power may overload it.</li>
+<li>If the whole house is supplied through the backup output, the charger circuit must stay on the grid side or disconnect automatically when the grid fails.</li>
+<li>Earthing conditions change when running without the grid. Check the protection in this mode too.</li>
+</ul>
+<h2 id="d8">What to set in the charger</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Charger</th><th scope="col">What it measures with</th><th scope="col">Solar mode</th></tr></thead><tbody>
+<tr><td>Morek</td><td><a href="../morek/dlm-hub.html">DLM Hub</a> or transformers</td><td><a href="../morek/konfiguravimas.html">Solar Mode: ECO</a>. Solar Current From Grid 0 means solar only</td></tr>
+<tr><td>VOOL</td><td><a href="../vool/lmc.html">LMC controller</a></td><td>Solar charging (Beta)</td></tr>
+<tr><td>NexBlue</td><td><a href="../nexblue/dlm-zen.html">Zen</a>. For solar, a second set of sensors on the inverter circuit</td><td>Solar surplus only or Solar surplus first</td></tr>
+<tr><td>Easee</td><td><a href="../easee-charge-up/equalizer.html">Equalizer</a></td><td>Surplus only or Limited grid usage. <a href="https://support.easee.com/hc/en-gb/articles/9057419633425-Solar-and-surplus-charging-with-Easee-chargers">Easee description (EN)</a></td></tr>
+<tr><td>Wallbox</td><td><a href="../wallbox-pulsar-max/power-boost.html">Meter, Power Boost</a></td><td>Eco-Smart: Full green (solar only) or Eco mode</td></tr>
+<tr><td>TeltoCharge</td><td><a href="../teltocharge/konfiguravimas.html">Meter</a></td><td>Solar only, ECO or ECO+</td></tr>
+<tr><td>Alfen</td><td><a href="../alfen-eve-single/konfiguravimas.html">Meter, Active Load Balancing</a></td><td>Green (solar only) or Comfort. <a href="https://aceservice.alfen.com/en-us/knowledgebase/article/KA-01197">Alfen description (EN)</a></td></tr>
+<tr><td>Elinta, ABB, Tesla</td><td><a href="../elinta-homebox/dlm.html">Elinta DLM</a>, <a href="../abb-terra-ac/dlm.html">ABB DLM</a>, <a href="../tesla-wall-connector/konfiguravimas.html">Tesla meter</a></td><td>Our guides do not include a solar mode. Load management works. Check with the manufacturer about charging from surplus</td></tr>
+</tbody></table></div>
+<p>Diagram 1 does not need a solar mode, so it suits every charger with load management. Diagram 4 requires a mode that charges <b>only</b> from surplus.</p>
+<h2 id="d9">Check</h2>
+<p>Test on a sunny day with the solar system and battery running.</p>
+<ol>
+<li>Turn the charger off. When more is produced than used, the load controller must show a minus, and its figure should roughly match the electricity meter.</li>
+<li>Turn on a powerful house appliance: the minus must shrink or turn into a plus.</li>
+<li>Start charging the car in the chosen mode and compare with the table.</li>
+</ol>
+<div class="tbl"><table><thead><tr><th scope="col">Diagram</th><th scope="col">What should happen while charging</th></tr></thead><tbody>
+<tr><td>1</td><td>Battery discharge does not increase. The charger reduces current as the supply limit approaches</td></tr>
+<tr><td>2</td><td>Power at the main supply stays around zero. When clouds come, the current falls or charging stops</td></tr>
+<tr><td>3</td><td>In normal mode, solar use or battery discharge increases</td></tr>
+<tr><td>4</td><td>Battery discharge does not increase, and the charging current follows the surplus</td></tr>
+</tbody></table></div>
+<ol style="counter-reset:s 3">
+<li>Also test load management when there is no sun: the main supply must always be protected.</li>
+</ol>
+<div class="tbl"><table><thead><tr><th scope="col">Symptom</th><th scope="col">Most common cause</th></tr></thead><tbody>
+<tr><td>The sun is shining but the charger waits</td><td>The surplus is below 6 A, the battery is charging or the sensors are fitted backwards</td></tr>
+<tr><td>The charger runs at full power without sun</td><td>The sensors are reversed: the controller takes grid consumption for surplus</td></tr>
+<tr><td>The battery drains when it should not</td><td>The charger is connected after the inverter sensors (diagram 3) or the battery is selling energy to the grid</td></tr>
+<tr><td>The current keeps jumping</td><td>The charger and battery are regulating at the same time. Increase the charger's delay or change the priority</td></tr>
+<tr><td>The main breaker trips</td><td>The sensors are not before the first branch or the limit entered is too high</td></tr>
+</tbody></table></div>
+<h2 id="d10">What to leave with the customer</h2>
+<ul>
+<li>A panel diagram with the positions of both sets of sensors marked.</li>
+<li>The number of the chosen diagram and the name of the charger mode.</li>
+<li>An explanation of when the car will charge from solar, the grid and the battery.</li>
+</ul>
+<div class="src">Based on the manufacturer documentation. If this guide and the manual differ, follow the manual supplied with your charger.</div>
+<div class="next"><a class="btn" href="internetas-ir-ocpp.html">Next guide: Internet and OCPP</a><a class="btn btn-l" href="index.html">All guides in this section</a></div>
+</article></div></div>
+</main>
+<div class="help wrap" id="pagalba"><div class="help-in">
+<div><h2>Need help?</h2><p>Call <a href="tel:+37061248105">+370 612 48105</a> or write to <a href="mailto:support@ikrautas.lt">support@ikrautas.lt</a>.</p></div>
+<div class="acts"><a class="btn" href="https://wkf.ms/3YCggw3">Report a fault</a><a class="btn btn-w" href="tel:+37061248105">Call</a></div>
+</div></div>
+<footer><div class="wrap"><span>© Įkrautas</span><a href="https://ikrautas.lt/">ikrautas.lt</a><a href="https://ikrautas.lt/parduotuve/">Shop</a><a href="https://ikrautas.lt/duk/">FAQ (LT)</a><a href="https://ikrautas.lt/kontaktai/">Contact</a><a href="https://ikrautas.lt/privatumo-politika/">Privacy policy (LT)</a></div></footer>
+</body>
+</html>

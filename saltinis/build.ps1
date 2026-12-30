@@ -1,6 +1,6 @@
-﻿# Įkrautas gidų generatorius: iš saltinis\*.txt sukuria HTML puslapius lietuvių ir rusų kalbomis.
+﻿# Įkrautas gidų generatorius: iš saltinis\*.txt sukuria HTML puslapius lietuvių, rusų ir anglų kalbomis.
 # Paleidimas:  powershell -ExecutionPolicy Bypass -File saltinis\build.ps1
-# Lietuviški šaltiniai: stoteles\*.txt, bendri.txt, daei.txt. Rusiški – tie patys failai aplanke ru\.
+# Lietuviški šaltiniai: stoteles\*.txt, bendri.txt, daei.txt. Rusiški ir angliški – tie patys failai aplankuose ru\ ir en\.
 $ErrorActionPreference = 'Stop'
 $src = $PSScriptRoot
 $out = Split-Path $src -Parent
@@ -12,7 +12,7 @@ $base = 'https://ikrautas.github.io/Ikrautas/'
 function Esc([string]$s) { $s.Replace('&', '&amp;').Replace('<', '&lt;').Replace('>', '&gt;').Replace('"', '&quot;') }
 function Inline([string]$s) {
   $s = Esc $s
-  $s = [regex]::Replace($s, '(\d) (kW|kWh|A|V|mA|mm²|mm|cm|m|Nm|val\.|min\.|кВт·ч|кВт|А|В|мА|мм²|мм|см|м|Нм|ч|мин)(?![\w])', ('$1' + [char]0xA0 + '$2'))
+  $s = [regex]::Replace($s, '(\d) (kW|kWh|A|V|mA|mm²|mm|cm|m|Nm|val\.|min\.|кВт·ч|кВт|А|В|мА|мм²|мм|см|м|Нм|ч|мин|h|min)(?![\w])', ('$1' + [char]0xA0 + '$2'))
   $s = [regex]::Replace($s, '\(\((\w+)( blink)?\)\)', '<span class="led $1$2"></span>')
   $s = [regex]::Replace($s, '`([^`]+)`', '<code>$1</code>')
   $s = [regex]::Replace($s, '\*\*(.+?)\*\*', '<b>$1</b>')
@@ -51,7 +51,7 @@ function Convert-Body([string[]]$lines, [string]$root, [string]$lang = 'lt') {
         $cls = if ($m.Groups[3].Success) { ' class="wide"' } else { '' }
         $alt = Esc $m.Groups[1].Value
         $im = "<img src=`"$($root)assets/img/$($m.Groups[2].Value)`" alt=`"$alt`" loading=`"lazy`">"
-        if ($m.Groups[2].Value -like '*.svg') { $im = "<a href=`"$($root)assets/img/$($m.Groups[2].Value)`">$im</a>" }
+        if ($m.Groups[2].Value -like '*.svg') { $im = "<a href=`"$($root)assets/img/$($m.Groups[2].Value)`">$($im.Replace(' loading="lazy"',''))</a>" }
         [void]$sb.Append("<figure$cls>$im<figcaption>$alt</figcaption></figure>`n"); break
       }
       default {
@@ -114,11 +114,23 @@ $UI = @{
     hH = 'Руководства по зарядным станциям'; hP = 'Выберите, кто вы, затем свою станцию – и увидите только нужные вам инструкции.'; iam = 'Я монтажник'; ian = 'Я пользователь'
     imP = 'Монтаж, подключение к сети, настройка, динамическое управление мощностью, коды ошибок.'; inP = 'Как заряжать, пользоваться приложением и RFID, что означают индикаторы и что делать при сбое.'; pick = 'Выбрать станцию'; every = 'Все станции'
     hT = 'Руководства по зарядным станциям для монтажников и пользователей'; hD = 'Монтаж, настройка и использование зарядных станций для электромобилей на русском языке.' }
+  en = @{ m = 'Installer'; n = 'User'; contact = 'Contact'; home = 'Guides'; toc = 'In this guide'; print = 'Print'; docs = 'Manufacturer documents'; specs = 'Key data'; docsH = 'Documents and links'
+    helpH = 'Need help?'; helpP = 'Call <a href="tel:+37061248105">+370 612 48105</a> or write to <a href="mailto:support@ikrautas.lt">support@ikrautas.lt</a>.'; form = 'Report a fault'; call = 'Call'
+    src = 'Based on the manufacturer documentation. If this guide and the manual differ, follow the manual supplied with your charger.'; next = 'Next guide'; all = 'All guides for this charger'; allg = 'All guides in this section'; shop = 'This charger in the ikrautas.lt shop'; skip = 'Skip to content'
+    fshop = 'Shop'; fduk = 'FAQ (LT)'; fpriv = 'Privacy policy (LT)'
+    mH = 'Installer guides'; mL = 'Choose the charger you are installing: mounting, wiring, configuration, load management and error codes.'
+    nH = 'User guides'; nL = 'Choose your charger: how to start and stop charging, what the lights mean and what to do if it does not charge.'
+    q = 'Search by brand or model'; qp = 'For example, Easee'; none = 'This charger is not in the list. The name is on the label on the side or bottom of the charger. If you cannot find your model, contact us and we will help.'
+    gen = 'For all chargers'; genC = 'For all chargers'; genT = 'General guides'; genD = 'Guides that apply to every EV charger.'; gd = 'guides'
+    dH = 'Signed a DAEI contract with us?'; dP = 'Choose your charger and see how to connect it to the Įkrautas account, so that the energy you charge is counted.'; dC = 'DAEI connection'; dA = 'Connects to Ampra'; dI = 'Invite us as your installer'; dDev = 'How to connect the charger to our account'; dAll = 'All DAEI connection guides'
+    hH = 'EV charger guides'; hP = 'Choose who you are, then your charger, and see only the instructions meant for you.'; iam = 'I am an installer'; ian = 'I am a user'
+    imP = 'Mounting, wiring, configuration, dynamic load management and error codes.'; inP = 'How to charge, use the app and RFID, what the lights mean and what to do if something fails.'; pick = 'Choose a charger'; every = 'All chargers'
+    hT = 'EV charger guides for installers and users'; hD = 'Installation, configuration and user guides for electric vehicle chargers in English.' }
 }
 
 # $path – kelias be kalbos priešdėlio
 function Write-Page([string]$path, [string]$title, [string]$desc, [string]$body, [string]$lang, [string]$nav = '') {
-  $t = $UI[$lang]; $pre = if ($lang -eq 'ru') { 'ru/' } else { '' }
+  $t = $UI[$lang]; $pre = if ($lang -ne 'lt') { "$lang/" } else { '' }
   $full = "$pre$path"
   $r = '../' * ($full.Split('/').Count - 1)
   $is404 = $path -eq '404.html'
@@ -126,8 +138,8 @@ function Write-Page([string]$path, [string]$title, [string]$desc, [string]$body,
   $clean = { param($x) $x -replace '(^|/)index\.html$', '$1' }
   $cur = { param($x) if ($nav -eq $x) { ' aria-current="page"' } }
   $alt = if ($is404) { 'index.html' } else { $path }
-  $lt = if ($lang -eq 'lt') { ' aria-current="true"' }; $ru = if ($lang -eq 'ru') { ' aria-current="true"' }
-  $robots = if ($is404) { '<meta name="robots" content="noindex">' } else { "<link rel=`"canonical`" href=`"$base$(& $clean $full)`">`n<link rel=`"alternate`" hreflang=`"lt`" href=`"$base$(& $clean $path)`">`n<link rel=`"alternate`" hreflang=`"ru`" href=`"$($base)ru/$(& $clean $path)`">" }
+  $lt = if ($lang -eq 'lt') { ' aria-current="true"' }; $ru = if ($lang -eq 'ru') { ' aria-current="true"' }; $en = if ($lang -eq 'en') { ' aria-current="true"' }
+  $robots = if ($is404) { '<meta name="robots" content="noindex">' } else { "<link rel=`"canonical`" href=`"$base$(& $clean $full)`">`n<link rel=`"alternate`" hreflang=`"lt`" href=`"$base$(& $clean $path)`">`n<link rel=`"alternate`" hreflang=`"ru`" href=`"$($base)ru/$(& $clean $path)`">`n<link rel=`"alternate`" hreflang=`"en`" href=`"$($base)en/$(& $clean $path)`">" }
   $html = @"
 <!DOCTYPE html>
 <html lang="$lang">
@@ -149,7 +161,7 @@ $robots
 <header class="top"><div class="top-in">
 <a class="logo" href="$r$($pre)index.html"><img src="$($r)assets/img/logo.png" alt="Įkrautas" width="300" height="45"></a>
 <nav><a href="$r$($pre)montuotojui/index.html"$(& $cur 'm')>$($t.m)</a><a href="$r$($pre)naudotojui/index.html"$(& $cur 'n')>$($t.n)</a><a href="$r$($pre)daei/index.html"$(& $cur 'd')>DAEI</a><a href="#pagalba">$($t.contact)</a></nav>
-<div class="lang"><a href="$r$alt" hreflang="lt"$lt>LT</a><a href="$($r)ru/$alt" hreflang="ru"$ru>RU</a></div>
+<div class="lang"><a href="$r$alt" hreflang="lt"$lt>LT</a><a href="$($r)ru/$alt" hreflang="ru"$ru>RU</a><a href="$($r)en/$alt" hreflang="en"$en>EN</a></div>
 </div></header>
 <main id="turinys">
 $body
@@ -172,7 +184,7 @@ $body
 
 function Write-Guide($d, $g, [string]$dir, [string]$lang, $list, [string]$crumbs, [string]$all) {
   $t = $UI[$lang]
-  $root = '../' * ($dir.Split('/').Count + $(if ($lang -eq 'ru') { 1 } else { 0 }))
+  $root = '../' * ($dir.Split('/').Count + $(if ($lang -ne 'lt') { 1 } else { 0 }))
   $b = Convert-Body $g.lines.ToArray() $root $lang
   $toc = ($b.toc | ForEach-Object { "<li><a href=`"#$($_[0])`">$(Esc $_[1])</a></li>" }) -join ''
   $list = @($list); $i = [Array]::IndexOf($list, $g)
@@ -199,10 +211,10 @@ $svgM = '<svg viewBox="0 0 24 24" fill="none" stroke="#34d4d9" stroke-width="1.6
 $svgN = '<svg viewBox="0 0 24 24" fill="none" stroke="#001f49" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v5M16 2v5M5 7h14v4a7 7 0 0 1-14 0zM12 18v4"/></svg>'
 $shape = @{}
 
-foreach ($lang in 'lt', 'ru') {
+foreach ($lang in 'lt', 'ru', 'en') {
   $t = $UI[$lang]
-  $S0 = if ($lang -eq 'ru') { Join-Path $src 'ru' } else { $src }
-  $img = if ($lang -eq 'ru') { '../' } else { '' }
+  $S0 = if ($lang -ne 'lt') { Join-Path $src $lang } else { $src }
+  $img = if ($lang -ne 'lt') { '../' } else { '' }
   $devices = @(Get-ChildItem (Join-Path $S0 'stoteles') -Filter *.txt | Sort-Object Name | ForEach-Object { Read-Source $_.FullName })
   $general = Read-Source (Join-Path $S0 'bendri.txt')
   $daei = Read-Source (Join-Path $S0 'daei.txt')
@@ -211,7 +223,7 @@ foreach ($lang in 'lt', 'ru') {
   $now = @{}
   foreach ($x in $devices + $general + $daei) { foreach ($g in $x.guides) { $now["$($x.slug)/$($g.role)/$($g.file)"] = "{0}s{1}v" -f @($g.lines -match '^## ').Count, @($g.lines -match '^!\[').Count } }
   if ($lang -eq 'lt') { $shape = $now }
-  else { foreach ($k in @($shape.Keys) + @($now.Keys) | Sort-Object -Unique) { if ($shape[$k] -ne $now[$k]) { "SKIRIASI LT/RU: $k lt=$($shape[$k]) ru=$($now[$k])" } } }
+  else { foreach ($k in @($shape.Keys) + @($now.Keys) | Sort-Object -Unique) { if ($shape[$k] -ne $now[$k]) { "SKIRIASI LT/$($lang.ToUpper()): $k lt=$($shape[$k]) $lang=$($now[$k])" } } }
 
   # DAEI kortelės
   $dCards = { param($pfx, $root)
@@ -307,7 +319,7 @@ $quick
   Write-Page 'index.html' $t.hT $t.hD $body $lang
 }
 
-Write-Page '404.html' 'Puslapis nerastas' 'Puslapis nerastas.' '<div class="wrap"><div class="head"><h1>Tokio puslapio nėra</h1><p class="lead">Gidas galėjo būti perkeltas. Pasirink savo stotelę iš naujo.</p><p style="margin-top:28px"><a class="btn" href="/Ikrautas/montuotojui/index.html">Esu montuotojas</a> <a class="btn btn-l" href="/Ikrautas/naudotojui/index.html">Esu naudotojas</a></p><p class="lead" lang="ru">Такой страницы нет. <a href="/Ikrautas/ru/index.html">Открыть руководства на русском</a></p></div></div>' 'lt'
+Write-Page '404.html' 'Puslapis nerastas' 'Puslapis nerastas.' '<div class="wrap"><div class="head"><h1>Tokio puslapio nėra</h1><p class="lead">Gidas galėjo būti perkeltas. Pasirink savo stotelę iš naujo.</p><p style="margin-top:28px"><a class="btn" href="/Ikrautas/montuotojui/index.html">Esu montuotojas</a> <a class="btn btn-l" href="/Ikrautas/naudotojui/index.html">Esu naudotojas</a></p><p class="lead" lang="ru">Такой страницы нет. <a href="/Ikrautas/ru/index.html">Открыть руководства на русском</a></p><p class="lead" lang="en">This page does not exist. <a href="/Ikrautas/en/index.html">Open the guides in English</a></p></div></div>' 'lt'
 
 # Senų adresų nukreipimai
 foreach ($l in [IO.File]::ReadAllLines((Join-Path $src 'nukreipimai.txt'), $utf8)) {

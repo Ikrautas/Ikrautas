@@ -1,0 +1,272 @@
+slug: elinta-homebox
+name: Elinta HomeBox
+brand: Elinta Charge
+models: HomeBox Slim and HomeBox Lite
+find: elinta charge home box slim lite elios
+img: elinta.png
+shop: elinta-charge-homebox-lite
+intro: Charger made in Lithuania. The guides follow the HomeBox Slim manual, and differences for the Lite are marked.
+spec: Power = 7.4 kW (1 phase), 11 or 22 kW (3 phases)
+spec: Cable (copper) = 3×6 mm² (7.4 kW), 5×4 mm² (11 kW), 5×6 mm² (22 kW)
+spec: Largest wire = 10 mm²
+spec: Terminal torque = 1.5 Nm
+spec: Residual current protection = 1 phase: built in (type A + 6 mA DC); 3 phases: external type A RCD required
+spec: Earth resistance = up to 10 Ω
+spec: Height = socket about 115 cm above ground
+spec: Protection rating = IP54 (socket) or IP55 (cable), IK10
+doc: HomeBox Slim manual (EN) = https://drive.google.com/file/d/12AR37yW3Z166ezQzPzUktRnwYNrFgtf4/view
+doc: HomeBox Lite data sheet = https://ikrautas.lt/wp-content/uploads/2024/07/Elinta-HomeBox-Lite_DATASHEET.pdf
+doc: Elinta Charge documents = https://elintacharge.com/content-library
+
+@guide m montavimas = Mounting and wiring :: Mounting, single-phase and three-phase wiring, residual current protection and first power-up.
+!! **Warning.** Switch the power off and check that there is no voltage on the cable. Only a qualified electrician may do the wiring.
+## Protection and cable
+![Elinta HomeBox chargers on a post](foto/elinta-stovas.jpg)
+![Cable connected: charger with a socket](foto/elinta-ikrauna.jpg)
+| Power | Current | Copper | Aluminium |
+| 7.4 kW | 32 A, 1 phase | 3×6 mm² | 3×10 mm² |
+| 11 kW | 16 A, 3 phases | 5×4 mm² | 5×6 mm² |
+| 22 kW | 32 A, 3 phases | 5×6 mm² | 5×10 mm² |
+- The **three-phase** charger detects only 6 mA DC residual current, so a type A RCD is required in the panel.
+- The **single-phase** charger has a type A RCD with a breaker inside.
+- Wires thicker than 10 mm² do not fit in the terminals.
+- Earth resistance: up to 10 Ω.
+## Tools
+Torque screwdriver, 5 mm flat and PH2 (at least 100 mm long) bits, 6 mm drill bit, multimeter.
+## Mounting
+1. Mark 4 holes (6 mm) using the template. The socket should be about 115 cm above the ground.
+2. Drill and insert the wall plugs.
+3. Undo the 6 cover screws with a PH2 screwdriver.
+4. Fix the charger to the wall.
+5. Feed in the supply cable and, if needed, separate LAN and DLM cables.
+![Drilling template](elinta/g-m2.png)
+![Cable gland](elinta/g-m4.png)
+![6 cover screws and the open charger](elinta/g-m1.jpg wide)
+## Wiring
+Pictures of the open charger and terminals are in the original [HomeBox Slim manual (EN)](https://drive.google.com/file/d/12AR37yW3Z166ezQzPzUktRnwYNrFgtf4/view).
+![Terminals: L1, L2, L3, N, PE](elinta/g-m5.png)
+![LAN cable route to the RJ45](elinta/g-m7.png)
+![Current selector on the board](elinta/g-m6.jpg)
+![General wiring diagram with a meter](elinta/g-m3.png wide)
+1. Crimp ferrules onto the ends of flexible wires.
+2. Connect PE to the yellow-green terminal, N to the blue one and L1 (L2, L3) to the grey ones.
+3. Tighten with a flat torque screwdriver to **1.5 Nm**.
+4. Connect the LAN cable to the board in the cover or to the 4G module, if there is one.
+5. Fix the cable clamp.
+## Switching on
+1. Clean out any bits of wire.
+2. In a single-phase charger, switch on the internal RCD breaker.
+3. Close the cover, then switch on the breaker and RCD in the panel.
+4. Wait **5–10 minutes** for the charger to start.
+?? The HomeBox Lite is different inside. It has its own [HomeBox Lite installation guide](lite.html).
+
+@guide m lite = HomeBox Lite installation :: Cover, lever terminals, LAN, DIP switches and first power-up.
+!! **Warning.** Switch the power off and check that there is no voltage on the cable. Only a qualified electrician may do the wiring.
+## Models and data
+The Lite has a socket, the Lite Plus has a fixed Type 2 cable.
+| Property | Value |
+| Dimensions, weight | 440×160×130 mm, 5.5 kg |
+| Protection | IP54, IK08 |
+| Temperature | from −30 to +50 °C |
+| Supply | TN-S, TN-C-S or TT. TN-C and IT are not suitable |
+| Earth resistance | up to 10 Ω |
+| Largest wire | 16 mm² |
+![RFID reader, status light and socket](elinta/l-dalys.jpg)
+![Inside the charger](elinta/l-vidus.jpg)
+## Cable
+| Power | Current | Copper recommended by the manufacturer |
+| 3.7 kW | 16 A, 1 phase | 3×2.5 mm² |
+| 7.4 kW | 32 A, 1 phase | 3×6 mm² |
+| 11 kW | 16 A, 3 phases | 5×2.5 mm² |
+| 22 kW | 32 A, 3 phases | 5×6 mm² |
+Calculated for runs of up to 50 m, wires in conduit and a voltage drop of as much as 7 %. [Calculate the cross-section for your own run](../bendri/pries-montuojant.html#d4): a thicker one is often needed.
+## Mounting
+1. Undo the 6 cover screws.
+2. Lift the cover with both hands and put it beside the charger. Do not let it hang on the wires.
+3. Hold the template against the wall, level it and drill 6 mm holes.
+4. Insert the wall plugs and screw the charger on.
+![6 cover screws](elinta/l-varztai.png)
+![Cover placed beside the charger](elinta/l-dangtis.jpg)
+![Drilling with the template](elinta/l-grezimas.jpg)
+## Connecting the supply
+1. Feed the cable in from below through the gland.
+2. Lift all 5 orange terminal levers.
+3. Insert the wires. Order from the left: **PE, N, L3, L2, L1**. On a single-phase supply: PE, N and L1.
+4. Lower the levers and pull each wire.
+![Gland parts](elinta/l-riebokslis.png)
+![Terminal order: PE, N, L3, L2, L1](elinta/l-gnybtai.png)
+![Levers raised](elinta/l-svirtys.jpg)
+![Wires connected](elinta/l-laidai.jpg)
+!! The phase order is the reverse of the usual one: L1 is on the right. Follow the markings on the board.
+## LAN
+1. With the power off, plug the cable into the RJ45 socket on the upper board.
+2. Set the DIP switches: 1 OFF, 2 OFF, 3 ON, 4 ON.
+3. Switch the charger on. The light flashes slowly while connecting. When it stops, the connection is up.
+![RJ45 socket](elinta/l-lan.jpg)
+![DIP positions for LAN](elinta/l-landip.png)
+## Wi-Fi
+The DIP switches are on the upper (Logic) board. The picture shows the position for Wi-Fi setup. Then follow the [Wi-Fi steps](konfiguravimas.html#d2). Only 2.4 GHz networks work.
+![Position of the DIP switches](elinta/l-dip.jpg)
+## First power-up
+1. Close the cover, switch on the breaker and the RCD.
+2. The light stays off for about 10 seconds, then briefly shows ((green)) green and ((red)) red.
+3. When it stays ((green)) green, the charger is ready.
+
+@guide m konfiguravimas = Connection and configuration :: Connecting over Wi-Fi, 4G and LAN, DIP switch positions and local settings.
+!! **Warning.** Change the DIP switches only with the power off. Photograph the current positions first.
+## DIP switch positions (HB board in the cover)
+| Purpose | 1 | 2 | 3 | 4 |
+| Wi-Fi setup | ON | ON | OFF | ON |
+| Normal operation after Wi-Fi setup | OFF | OFF | OFF | ON |
+| Operation over LAN (HomeBox Lite) | OFF | OFF | ON | ON |
+| Local access through a router (DHCP) | OFF | OFF | OFF | OFF |
+| Local access directly from a computer | ON | ON | OFF | OFF |
+## Wi-Fi
+1. Switch the charger off and set the DIP switches: ON, ON, OFF, ON.
+2. Switch the charger on and find the **CC Config XXXX** network on your phone.
+3. Connect with the password `elioscitycharge`.
+4. Open `192.168.4.1` in a browser and sign in with the same password.
+5. Select the site's Wi-Fi and enter its password.
+6. Switch the charger off, set the DIP switches to OFF, OFF, OFF, ON and switch it on.
+Once it has connected, the CC Config network disappears.
+The charger sees only 2.4 GHz networks.
+![DIP positions for Wi-Fi setup](elinta/g-d4.jpg)
+![CC Config network](elinta/g-d5.png)
+![Manage router](elinta/g-d6.png)
+![Signing in to ELIOS](elinta/g-d7.jpg)
+![Entering the Wi-Fi details](elinta/g-k1.png)
+![Saved successfully](elinta/g-k2.png)
+![DIP for normal operation](elinta/g-k3.png)
+## LAN
+Use a Cat 5e or better cable. DHCP must be running on the router. For a fixed IP, contact Elinta Charge.
+## 4G
+Switch the charger off and insert the SIM card into the router at the bottom of the enclosure.
+![SIM card in the RUT240 router](elinta/g-k4.png)
+![RUT240 connections and lights](elinta/g-k5.png wide)
+## Local configuration
+For chargers without the cloud: to change the current limit, DLM or network parameters. The manufacturer asks you to consult Elinta Charge support first.
+1. Switch the charger off and set the DIP switches according to the table.
+2. If you connect directly, set the computer's IP to `192.168.0.2`, mask `255.255.255.0`, gateway `192.168.0.1`.
+3. Open the charger's IP address in a browser. You will find it in Elios Cloud: **Stations → Hardware**.
+4. Sign in: user `admin`, password `admin123`.
+5. When finished, return the DIP switches to their previous positions, otherwise the charger will not work.
+![Position of the DIP switches on the boards: CC, HB and Lite Logic](elinta/v-dip.jpg wide)
+![Sign-in window](elinta/v-login.png)
+![Main menu](elinta/v-meniu.jpg)
+Changes take effect only after the charger is restarted.
+### Current and DLM (Standalone → Power & DLM)
+![Power configuration](elinta/v-galia.png)
+| Setting | Value |
+| Charger current total | Maximum current of the whole charger |
+| Socket current min | At least 6 A |
+| Socket current max | Maximum current of one socket |
+| DLM max input | Main breaker rating |
+| DLM max reserve | Reserve for the building, about 10 % of the main supply |
+| DLM max capacity | Maximum current of all chargers together |
+| Local balancing | Sharing current between two sockets. Must be off when DLM is on |
+| DLM balancing | Turn on when there is a meter or several chargers |
+| DLM master | Turn on only in the charger the meter is connected to |
+### Starting and stopping (Standalone → Activation)
+| Setting | Options |
+| Session activation mode | "Without RFID": no approval. "With any RFID": only with cards supplied by Elinta Charge for offline use |
+| Session start mode | "When cable plugged in": when the cable is plugged into the charger (socket only). "When car connected": when a car is connected |
+| Session stop mode | When it ends: when the cable is removed from the charger or the car, when time runs out, after any interruption (Always) or never (Never) |
+![Activation configuration](elinta/v-akt.png)
+### Connection (Network → Adapters)
+| Field | Value |
+| Adapter | How it connects: Ethernet, WiFi or Offline |
+| Mode | "Cloud": through Elios Cloud, "Standalone": without the cloud |
+!! Do not turn off the **Ethernet** field: this menu would no longer be accessible.
+![Adapter settings](elinta/v-rysys.png)
+### Another OCPP system (Standalone → OCPP)
+1. In **Version**, select your model, e.g. 1.6J (HomeBox Slim).
+2. **WebSocket host** is the server address without `ws://`.
+3. **WebSocket path** must start with `/` and end with the charger ID.
+4. Fill in **SSL** and the sign-in details only if the system operator asks for them.
+![OCPP configuration](elinta/v-ocpp.png)
+### Restart
+When finished, click **Reboot → Standard**. **Factory Reset** erases the settings, so do not use it without a reason.
+![Reboot](elinta/v-restart.png)
+
+@guide m dlm = Dynamic load management (DLM) :: Connecting the meter, data wires, the master charger and Elios Cloud settings.
+## Meter
+![Elinta meter for load management](foto/elinta-skaitiklis.jpg)
+The meter is fitted in the panel and connected to the master charger with a Cat 5 or Cat 6 twisted pair of up to 100 m.
+| Version | How it measures |
+| DLM H | Current flows directly through the meter (L1, L2, L3 in and out) |
+| DLM B | Through current transformers |
+## Fitting the meter
+1. Switch the power off and fit the meter in the panel.
+2. **DLM H:** connect the L1, L2, L3 and N inputs and outputs.
+3. **DLM B:** connect the voltage to terminals 10 (L1), 12 (L2), 14 (L3) and UN. Fit the transformers on the main supply with the arrow towards the load.
+4. **DLM B:** check that there is a 120 Ω resistor on the meter side.
+![DLM H wiring diagram](elinta/g-d1.png wide)
+![DLM B: voltage terminals and transformers](elinta/g-d8.jpg wide)
+## Connection
+1. Run a twisted pair from meter terminals 22 and 23 to the charger.
+2. Connect it to the red and black terminals at the bottom of the charger. The colours must match at both ends.
+![Meter terminals 22 and 23, 120 Ω resistor](elinta/g-d2.jpg wide)
+![DLM connections at the bottom of the charger](elinta/g-k6.jpg)
+3. This charger is the **Master**. Turn on DIP switch 3 (ON) in its CP-Box.
+4. Connect the other chargers (Slave) to the master with LAN cables through a network switch. DLM will then work even if the internet goes down.
+## Elios Cloud
+1. Sign in to [elios.cloud](https://elios.cloud) with the details provided by Elinta Charge.
+2. In **Stations**, select the charger, then open **Balancing**.
+3. Choose **Local Dynamic Master** for the master charger and **Local Dynamic Slave** for the others.
+| Parameter | What to enter |
+| Dynamic input | Main breaker rating |
+| Dynamic reserve | Reserve for the building, 10 % of the main supply is recommended |
+| Dynamic capacity | Total current of all chargers |
+| Minimum current | At least 6 A |
+![Example of balancing settings](elinta/g-d3.png wide)
+
+@guide m klaidos = Faults and maintenance :: The most common problems, what to check and the maintenance schedule.
+## Faults
+| Symptom | What to check |
+| No light and does not turn on | Internal RCD breaker (1 phase), protection in the panel, supply |
+| Activates but does not charge | Cable connection, the car's lock |
+| Cannot be stopped | It must be the same RFID card that started the session |
+| Loses connection to the server | Wi-Fi or 4G signal strength |
+| Trips when charging starts | Charging cable and car |
+| Charges slowly | Current limit in the settings, DLM, another car |
+When the power fails and returns, the charger resumes charging after 120–720 seconds. This protects the grid and is not a fault.
+## Maintenance
+| Work | How often |
+| RCD breaker Test button | Every 6 months |
+| Inspection and cleaning, outside and inside | Once a year |
+| Tightening the terminals | Once a year |
+| Functional test with special equipment | Every 24 months |
+| CR2032 battery on the board | Every 36 months |
+!! The manufacturer says to change the battery with the charger **powered on**, so this is live work. Only a specialist qualified for it may do it.
+
+@guide n naudojimas = How to charge :: Charging without approval, with an RFID card or with the app.
+![Car connected to an Elinta HomeBox](foto/elinta-naudojimas.jpg)
+## Before you start
+The charger must show a ((green)) green light. After power-up it takes 5–10 minutes to start.
+## How to start
+1. Connect the cable to the charger and the car.
+2. If you use RFID, hold the card against the marked spot. The charger will lock the cable.
+3. If you use the app, start charging there. The app for the HomeBox Lite is called **Elinta Charge Home**.
+4. A ((blue)) blue light means the car is charging.
+## How to stop
+1. Unlock the car.
+2. Hold up **the same** RFID card or stop in the app. If there is no authorisation, simply pull the cable out.
+3. When the light is green again, disconnect the cable.
+?? If the cable does not come out, push it all the way in and hold up the card again.
+## Power cut
+The cable unlocks. When the power returns, charging resumes by itself after 2–12 minutes.
+
+@guide n indikatoriai = What the lights mean :: Green, blue, red and what to do in case of a fault.
+## Colours
+| Light | Meaning |
+| ((green)) Green | Ready |
+| ((green blink)) Flashing green | Waiting for approval or charging finished |
+| ((blue)) Blue | Charging |
+| ((red blink)) Flashing red | Error |
+The person managing the charger can change the colours in Elios Cloud, so they may differ in public places.
+## If it does not work
+| Symptom | What to do |
+| No light | Check the protection in the panel |
+| Does not start charging | Push the cable all the way in, lock the car |
+| Does not stop | Use the same card |
+| Flashes red | Disconnect the car, switch the charger off for a minute. If it repeats, call us |

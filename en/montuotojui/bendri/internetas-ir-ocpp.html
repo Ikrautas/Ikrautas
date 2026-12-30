@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Internet and OCPP | Įkrautas</title>
+<meta name="description" content="Choosing the connection, what to open in a company firewall, what OCPP is and which details you need.">
+<link rel="canonical" href="https://ikrautas.github.io/Ikrautas/en/montuotojui/bendri/internetas-ir-ocpp.html">
+<link rel="alternate" hreflang="lt" href="https://ikrautas.github.io/Ikrautas/montuotojui/bendri/internetas-ir-ocpp.html">
+<link rel="alternate" hreflang="ru" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/bendri/internetas-ir-ocpp.html">
+<link rel="alternate" hreflang="en" href="https://ikrautas.github.io/Ikrautas/en/montuotojui/bendri/internetas-ir-ocpp.html">
+<meta property="og:title" content="Internet and OCPP">
+<meta property="og:description" content="Choosing the connection, what to open in a company firewall, what OCPP is and which details you need.">
+<meta property="og:image" content="https://ikrautas.github.io/Ikrautas/assets/img/social.png">
+<meta name="theme-color" content="#001f49">
+<link rel="icon" href="../../../assets/img/icon.png">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#turinys">Skip to content</a>
+<header class="top"><div class="top-in">
+<a class="logo" href="../../../en/index.html"><img src="../../../assets/img/logo.png" alt="Įkrautas" width="300" height="45"></a>
+<nav><a href="../../../en/montuotojui/index.html" aria-current="page">Installer</a><a href="../../../en/naudotojui/index.html">User</a><a href="../../../en/daei/index.html">DAEI</a><a href="#pagalba">Contact</a></nav>
+<div class="lang"><a href="../../../montuotojui/bendri/internetas-ir-ocpp.html" hreflang="lt">LT</a><a href="../../../ru/montuotojui/bendri/internetas-ir-ocpp.html" hreflang="ru">RU</a><a href="../../../en/montuotojui/bendri/internetas-ir-ocpp.html" hreflang="en" aria-current="true">EN</a></div>
+</div></header>
+<main id="turinys">
+<div class="wrap">
+<div class="head"><div class="crumbs"><a href="../../index.html">Guides</a> / <a href="../index.html">Installer</a> / For all chargers</div>
+<h1>Internet and OCPP</h1><p class="lead">Choosing the connection, what to open in a company firewall, what OCPP is and which details you need.</p></div>
+<div class="guide">
+<aside class="toc"><b>In this guide</b><ol><li><a href="#d1">Which connection to choose</a></li><li><a href="#d2">Company network</a></li><li><a href="#d3">What OCPP is</a></li><li><a href="#d4">Details you need</a></li><li><a href="#d5">Most common mistakes</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Print</button></aside>
+<article class="body">
+<h2 id="d1">Which connection to choose</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Connection</th><th scope="col">When it suits</th><th scope="col">What to watch for</th></tr></thead><tbody>
+<tr><td>Network cable (LAN)</td><td>The most reliable. Choose it if a cable can be run</td><td>Separate cable from the router, DHCP on</td></tr>
+<tr><td>Wi-Fi</td><td>Homes with a good signal at the charger</td><td>2.4 GHz, name and password without typos</td></tr>
+<tr><td>4G</td><td>Garages and car parks without internet</td><td>SIM without a PIN, correct APN, antenna outside a metal cabinet</td></tr>
+</tbody></table></div>
+<p>If the home router shows 2.4 and 5 GHz under one name and the charger does not connect, turn off 5 GHz during setup or create a separate 2.4 GHz network.</p>
+<h2 id="d2">Company network</h2>
+<p>The charger connects outwards by itself, so no incoming ports need to be opened. Pass this on to the IT department:</p>
+<ul>
+<li>allow outgoing traffic: TCP 443 (HTTPS, WSS), UDP 53 (DNS), UDP 123 (time);</li>
+<li>if the OCPP server address contains another port, allow that too;</li>
+<li>do not inspect or replace TLS certificates (SSL inspection);</li>
+<li>do not use a network with a sign-in page (captive portal): the charger cannot fill it in.</li>
+</ul>
+<p>For NexBlue chargers, the manufacturer also lists TCP 8883 and ICMP (ping).</p>
+<h2 id="d3">What OCPP is</h2>
+<p>OCPP is the common language a charger uses to talk to a management system. It carries charged energy, status and commands. The chargers in these guides use OCPP 1.6 JSON.</p>
+<div class="note warn">A charger connects to <b>one</b> OCPP server at a time. After the address is changed, the previous system will no longer see the charger, and some functions of the manufacturer's app may stop working.</div>
+<h2 id="d4">Details you need</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Field</th><th scope="col">Also called</th><th scope="col">What it is</th></tr></thead><tbody>
+<tr><td>Server address</td><td>Server URL, OCPP URL, CSMS URL</td><td>Starts with <code>ws://</code> or <code>wss://</code> (encrypted)</td></tr>
+<tr><td>Charger ID</td><td>Charge Point ID, CP Name, Charge Point Identity</td><td>Usually the charger's serial number</td></tr>
+<tr><td>Password</td><td>Authorization Key, Password</td><td>Only if the system operator gave you one</td></tr>
+</tbody></table></div>
+<h2 id="d5">Most common mistakes</h2>
+<ul>
+<li>A space at the beginning or end of the address.</li>
+<li>The phone changes <code>wss</code> into another word or capitalises the first letter.</li>
+<li>A missing or extra slash <code>/</code> at the end of the address. Some servers need it and others do not: enter it exactly as you received it.</li>
+<li>The charger ID differs from the one in the management system. Upper and lower case matter.</li>
+<li>The charger was not restarted after the change.</li>
+</ul>
+<p>To connect a charger to our account, use the <a href="../../daei/index.html">DAEI connection guides</a>.</p>
+<div class="src">Based on the manufacturer documentation. If this guide and the manual differ, follow the manual supplied with your charger.</div>
+<div class="next"><a class="btn" href="gedimu-paieska.html">Next guide: Troubleshooting on site</a><a class="btn btn-l" href="index.html">All guides in this section</a></div>
+</article></div></div>
+</main>
+<div class="help wrap" id="pagalba"><div class="help-in">
+<div><h2>Need help?</h2><p>Call <a href="tel:+37061248105">+370 612 48105</a> or write to <a href="mailto:support@ikrautas.lt">support@ikrautas.lt</a>.</p></div>
+<div class="acts"><a class="btn" href="https://wkf.ms/3YCggw3">Report a fault</a><a class="btn btn-w" href="tel:+37061248105">Call</a></div>
+</div></div>
+<footer><div class="wrap"><span>© Įkrautas</span><a href="https://ikrautas.lt/">ikrautas.lt</a><a href="https://ikrautas.lt/parduotuve/">Shop</a><a href="https://ikrautas.lt/duk/">FAQ (LT)</a><a href="https://ikrautas.lt/kontaktai/">Contact</a><a href="https://ikrautas.lt/privatumo-politika/">Privacy policy (LT)</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troubleshooting on site | Įkrautas</title>
+<meta name="description" content="Where to start when the charger does not turn on, does not charge, trips the protection or loses its connection.">
+<link rel="canonical" href="https://ikrautas.github.io/Ikrautas/en/montuotojui/bendri/gedimu-paieska.html">
+<link rel="alternate" hreflang="lt" href="https://ikrautas.github.io/Ikrautas/montuotojui/bendri/gedimu-paieska.html">
+<link rel="alternate" hreflang="ru" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/bendri/gedimu-paieska.html">
+<link rel="alternate" hreflang="en" href="https://ikrautas.github.io/Ikrautas/en/montuotojui/bendri/gedimu-paieska.html">
+<meta property="og:title" content="Troubleshooting on site">
+<meta property="og:description" content="Where to start when the charger does not turn on, does not charge, trips the protection or loses its connection.">
+<meta property="og:image" content="https://ikrautas.github.io/Ikrautas/assets/img/social.png">
+<meta name="theme-color" content="#001f49">
+<link rel="icon" href="../../../assets/img/icon.png">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#turinys">Skip to content</a>
+<header class="top"><div class="top-in">
+<a class="logo" href="../../../en/index.html"><img src="../../../assets/img/logo.png" alt="Įkrautas" width="300" height="45"></a>
+<nav><a href="../../../en/montuotojui/index.html" aria-current="page">Installer</a><a href="../../../en/naudotojui/index.html">User</a><a href="../../../en/daei/index.html">DAEI</a><a href="#pagalba">Contact</a></nav>
+<div class="lang"><a href="../../../montuotojui/bendri/gedimu-paieska.html" hreflang="lt">LT</a><a href="../../../ru/montuotojui/bendri/gedimu-paieska.html" hreflang="ru">RU</a><a href="../../../en/montuotojui/bendri/gedimu-paieska.html" hreflang="en" aria-current="true">EN</a></div>
+</div></header>
+<main id="turinys">
+<div class="wrap">
+<div class="head"><div class="crumbs"><a href="../../index.html">Guides</a> / <a href="../index.html">Installer</a> / For all chargers</div>
+<h1>Troubleshooting on site</h1><p class="lead">Where to start when the charger does not turn on, does not charge, trips the protection or loses its connection.</p></div>
+<div class="guide">
+<aside class="toc"><b>In this guide</b><ol><li><a href="#d1">The charger does not turn on</a></li><li><a href="#d2">The protection trips</a></li><li><a href="#d3">Turns on but does not charge</a></li><li><a href="#d4">Charges too slowly</a></li><li><a href="#d5">No connection</a></li><li><a href="#d6">What to send to support</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Print</button></aside>
+<article class="body">
+<div class="note warn"><b>Warning.</b> Only a qualified electrician may take measurements in an open charger. Before touching the terminals, switch the power off and check that no voltage is present.</div>
+<h2 id="d1">The charger does not turn on</h2>
+<ol>
+<li>Check the circuit breaker and the RCD.</li>
+<li>Measure the voltage at the charger's supply terminals: L–N must be about 230 V and L–L about 400 V.</li>
+<li>Check the internal switches and ribbon cables, if the charger has them.</li>
+<li>Wait a few minutes: some chargers take 5–10 minutes to start.</li>
+</ol>
+<h2 id="d2">The protection trips</h2>
+<div class="tbl"><table><thead><tr><th scope="col">When</th><th scope="col">What to check</th></tr></thead><tbody>
+<tr><td>Immediately on power-up, without a car</td><td>Cable insulation, moisture in junction boxes, N and PE swapped</td></tr>
+<tr><td>When the car is connected</td><td>Charging cable, plug. Try another car</td></tr>
+<tr><td>After a few minutes of charging</td><td>Tightness of terminals, breaker rating, cable cross-section</td></tr>
+<tr><td>At irregular times</td><td>Moisture, an RCD shared with other appliances</td></tr>
+</tbody></table></div>
+<div class="note warn">If the RCD trips repeatedly, do not use the charger until the cause is found.</div>
+<h2 id="d3">Turns on but does not charge</h2>
+<ol>
+<li>Look at the indicator and the error code in the app.</li>
+<li>Check whether it is waiting for an RFID card, the app or a schedule.</li>
+<li>Check PE: most chargers will not charge without earth.</li>
+<li>Check the CP wire if you connected the charging cable yourself.</li>
+<li>Try another car or a tester.</li>
+</ol>
+<h2 id="d4">Charges too slowly</h2>
+<ul>
+<li>A current limit in the app or inside the charger. For example, the TeltoCharge factory value is 10 A.</li>
+<li>Load management is reducing the current. Raise the limit temporarily or turn off large appliances and compare.</li>
+<li>The car is single-phase or its on-board charger accepts less.</li>
+<li>A phase is missing: measure all three.</li>
+</ul>
+<h2 id="d5">No connection</h2>
+<ol>
+<li>Check the signal of the same Wi-Fi with a phone at the charger.</li>
+<li>Make sure the network is 2.4 GHz and the password is correct.</li>
+<li>Try a phone hotspot: if that works, the problem is in the site network.</li>
+<li>If it does not connect to OCPP, check the <a href="internetas-ir-ocpp.html">address and charger ID</a>.</li>
+</ol>
+<h2 id="d6">What to send to support</h2>
+<p>The charger model, serial number, firmware version, error code, a photo of the indicator and terminals, the measured voltages and a short description of when the fault repeats.</p>
+<div class="src">Based on the manufacturer documentation. If this guide and the manual differ, follow the manual supplied with your charger.</div>
+<div class="next"><a class="btn" href="patikra-ir-perdavimas.html">Next guide: Testing and handover to the customer</a><a class="btn btn-l" href="index.html">All guides in this section</a></div>
+</article></div></div>
+</main>
+<div class="help wrap" id="pagalba"><div class="help-in">
+<div><h2>Need help?</h2><p>Call <a href="tel:+37061248105">+370 612 48105</a> or write to <a href="mailto:support@ikrautas.lt">support@ikrautas.lt</a>.</p></div>
+<div class="acts"><a class="btn" href="https://wkf.ms/3YCggw3">Report a fault</a><a class="btn btn-w" href="tel:+37061248105">Call</a></div>
+</div></div>
+<footer><div class="wrap"><span>© Įkrautas</span><a href="https://ikrautas.lt/">ikrautas.lt</a><a href="https://ikrautas.lt/parduotuve/">Shop</a><a href="https://ikrautas.lt/duk/">FAQ (LT)</a><a href="https://ikrautas.lt/kontaktai/">Contact</a><a href="https://ikrautas.lt/privatumo-politika/">Privacy policy (LT)</a></div></footer>
+</body>
+</html>

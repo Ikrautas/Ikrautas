@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configuration with Morek EV Tool | Įkrautas</title>
+<meta name="description" content="All app parameters: connection, current, charging mode, load management, solar energy and updates.">
+<link rel="canonical" href="https://ikrautas.github.io/Ikrautas/en/montuotojui/morek/konfiguravimas.html">
+<link rel="alternate" hreflang="lt" href="https://ikrautas.github.io/Ikrautas/montuotojui/morek/konfiguravimas.html">
+<link rel="alternate" hreflang="ru" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/morek/konfiguravimas.html">
+<link rel="alternate" hreflang="en" href="https://ikrautas.github.io/Ikrautas/en/montuotojui/morek/konfiguravimas.html">
+<meta property="og:title" content="Configuration with Morek EV Tool">
+<meta property="og:description" content="All app parameters: connection, current, charging mode, load management, solar energy and updates.">
+<meta property="og:image" content="https://ikrautas.github.io/Ikrautas/assets/img/social.png">
+<meta name="theme-color" content="#001f49">
+<link rel="icon" href="../../../assets/img/icon.png">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#turinys">Skip to content</a>
+<header class="top"><div class="top-in">
+<a class="logo" href="../../../en/index.html"><img src="../../../assets/img/logo.png" alt="Įkrautas" width="300" height="45"></a>
+<nav><a href="../../../en/montuotojui/index.html" aria-current="page">Installer</a><a href="../../../en/naudotojui/index.html">User</a><a href="../../../en/daei/index.html">DAEI</a><a href="#pagalba">Contact</a></nav>
+<div class="lang"><a href="../../../montuotojui/morek/konfiguravimas.html" hreflang="lt">LT</a><a href="../../../ru/montuotojui/morek/konfiguravimas.html" hreflang="ru">RU</a><a href="../../../en/montuotojui/morek/konfiguravimas.html" hreflang="en" aria-current="true">EN</a></div>
+</div></header>
+<main id="turinys">
+<div class="wrap">
+<div class="head"><div class="crumbs"><a href="../../index.html">Guides</a> / <a href="../index.html">Installer</a> / <a href="index.html">Morek EV</a></div>
+<h1>Configuration with Morek EV Tool</h1><p class="lead">All app parameters: connection, current, charging mode, load management, solar energy and updates.</p></div>
+<div class="guide">
+<aside class="toc"><b>In this guide</b><ol><li><a href="#d1">Connecting</a></li><li><a href="#d2">Internet</a></li><li><a href="#d3">Charging</a></li><li><a href="#d4">Load management without DLM Hub</a></li><li><a href="#d5">Solar energy</a></li><li><a href="#d6">Saving</a></li><li><a href="#d7">Firmware update</a></li><li><a href="#d8">Handover to the owner</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Print</button></aside>
+<article class="body">
+<h2 id="d1">Connecting</h2>
+<ol>
+<li>Power up the charger. Install the <b>Morek EV Tool</b> app and turn Bluetooth on.</li>
+<li>On an Android phone, also allow location access: without it, the Bluetooth search does not work.</li>
+<li>Select the charger in the list. Its name matches the serial number.</li>
+<li>Enter the password and tap <b>OK</b>. The factory password is <code>12345678</code>.</li>
+</ol>
+<div class="note warn">Change the factory password straight away. Otherwise anyone nearby can connect to the charger.</div>
+<h2 id="d2">Internet</h2>
+<p>At the top of the app, turn on the connection you will use: WiFi, 4G or LAN. Then fill in its fields.</p>
+<div class="tbl"><table><thead><tr><th scope="col">Parameter</th><th scope="col">What to set</th></tr></thead><tbody>
+<tr><td>WiFi SSID, WiFi Password</td><td>The site's 2.4 GHz network and its password</td></tr>
+<tr><td>4G APN, 4G Account, 4G Password</td><td>Operator data, if a 4G module is used</td></tr>
+<tr><td>LAN DHCP</td><td>On. Turn off only if you need a fixed IP</td></tr>
+<tr><td>IP Address, Subnet Mask, Default Gateway, DNS</td><td>Fill in only with DHCP turned off</td></tr>
+</tbody></table></div>
+<h2 id="d3">Charging</h2>
+<p>Example: 22 kW charger, 25 A supply, current transformers: <b>Output Current</b> 32, <b>Home Power Current</b> 25, <b>Sampling Method</b> CT.</p>
+<div class="tbl"><table><thead><tr><th scope="col">Parameter</th><th scope="col">What to set</th></tr></thead><tbody>
+<tr><td>Output Current</td><td>Maximum current per phase: 16 A = 11 kW, 32 A = 22 kW. No higher than the circuit breaker</td></tr>
+<tr><td>Charge Mode: <b>Plug&amp;Charge</b></td><td>Charges as soon as the car is connected, no approval needed</td></tr>
+<tr><td>Charge Mode: <b>RFID</b></td><td>Approved with a card from the charger's internal list</td></tr>
+<tr><td>Charge Mode: <b>APP</b></td><td>Controlled by the Morek EV app or an OCPP system</td></tr>
+<tr><td>Phase Rotation</td><td>According to the actual phase order. Active only with DLB Mode on</td></tr>
+<tr><td>Power Supply Mode</td><td>Earthing system, e.g. TN</td></tr>
+<tr><td>Diode Detection</td><td>Check of the diode in the car. Keep the factory value</td></tr>
+</tbody></table></div>
+<div class="shots"><figure><img src="../../../assets/img/morek/ek1.png" alt="Connection, server and charging fields" loading="lazy"><figcaption>Connection, server and charging fields</figcaption></figure>
+</div>
+<h2 id="d4">Load management without DLM Hub</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Parameter</th><th scope="col">What to set</th></tr></thead><tbody>
+<tr><td>Power Distribution Enable</td><td>On</td></tr>
+<tr><td>Sampling Method</td><td>CT for current transformers, Meter for a meter</td></tr>
+<tr><td>Home Power Current</td><td>Maximum current per phase allowed for the building</td></tr>
+<tr><td>Power Meter Address</td><td>Modbus address of the meter. Not used with CT</td></tr>
+<tr><td>DLB Mode</td><td>Only when a <a href="dlm-hub.html">DLM Hub</a> is used</td></tr>
+</tbody></table></div>
+<h2 id="d5">Solar energy</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Parameter</th><th scope="col">What to set</th></tr></thead><tbody>
+<tr><td>Solar Mode</td><td>Turn on if there is a solar system and measurement at the supply</td></tr>
+<tr><td>Solar Current From Grid</td><td>How many amps per phase may be taken from the grid. 0 means charging from surplus only</td></tr>
+<tr><td>Solar Stable Time</td><td>How many seconds to wait before resuming when the sun is unsteady</td></tr>
+</tbody></table></div>
+<div class="shots"><figure><img src="../../../assets/img/morek/ek2.png" alt="Load management and solar fields, measured currents and voltages" loading="lazy"><figcaption>Load management and solar fields, measured currents and voltages</figcaption></figure>
+</div>
+<p>For the solar mode to work, set the following:</p>
+<ol>
+<li><b>Power Distribution Enable</b>: on, <b>Sampling Method</b>: CT.</li>
+<li><b>Home Power Current</b>: rating of the main breaker.</li>
+<li><b>Solar Mode</b>: ECO.</li>
+<li><b>Solar Current From Grid</b>: 0 (solar surplus only) or 6–32 A.</li>
+<li><b>Solar Stable Time</b>: 10–3600 s.</li>
+<li>Check: when the solar system produces more than is used, the transformer currents in the app must be negative.</li>
+</ol>
+<div class="shots"><figure class="wide"><img src="../../../assets/img/morek/w-saule1.png" alt="Transformer position with a solar system" loading="lazy"><figcaption>Transformer position with a solar system</figcaption></figure>
+<figure><img src="../../../assets/img/morek/w-saule2.png" alt="Solar mode fields" loading="lazy"><figcaption>Solar mode fields</figcaption></figure>
+</div>
+<h2 id="d6">Saving</h2>
+<ol>
+<li>Tap <b>Set</b> and wait for the message &quot;Set successfully&quot;.</li>
+<li>Close the app. Depending on the changes, the charger restarts.</li>
+<li>One beep means the charger is ready again.</li>
+</ol>
+<div class="shots"><figure><img src="../../../assets/img/morek/w-set.png" alt="The Set button at the bottom of the app" loading="lazy"><figcaption>The Set button at the bottom of the app</figcaption></figure>
+</div>
+<h2 id="d7">Firmware update</h2>
+<ol>
+<li>Connect the charger to the internet.</li>
+<li>Scroll to the bottom and tap <b>Update Firmware</b>.</li>
+<li>Wait about 5 minutes and do not close the app.</li>
+<li>After the update, check the load management settings again.</li>
+</ol>
+<div class="shots"><figure><img src="../../../assets/img/morek/w-atn1.png" alt="Update button" loading="lazy"><figcaption>Update button</figcaption></figure>
+<figure><img src="../../../assets/img/morek/w-atn2.png" alt="Update progress" loading="lazy"><figcaption>Update progress</figcaption></figure>
+</div>
+<p>If there is no internet on site, update with an <a href="dip-sd.html">SD card</a>.</p>
+<h2 id="d8">Handover to the owner</h2>
+<p>The owner adds the charger in the <b>Morek EV</b> app using the serial number and PIN. For the app to work, set Server URL to <b>MOREK WSS</b>, CP Name to the serial number and Charge Mode to <b>APP</b>. Leave the manual with the PIN with the owner.</p>
+<div class="src">Based on the manufacturer documentation. If this guide and the manual differ, follow the manual supplied with your charger.<br>Manufacturer documents: <a href="https://wiki.morek.eu/lt/support/solutions/204000006630">Morek knowledge base (LT)</a> · <a href="https://wiki.morek.eu/lt/support/solutions/articles/204000001213">Installation manual (LT)</a> · <a href="https://wiki.morek.eu/lt/support/solutions/articles/204000001210">Error list (LT)</a> · <a href="https://wiki.morek.eu/en/support/solutions/204000006630">Configuration parameters (EN)</a></div>
+<div class="next"><a class="btn" href="ocpp.html">Next guide: OCPP and remote parameters</a><a class="btn btn-l" href="index.html">All guides for this charger</a></div>
+</article></div></div>
+</main>
+<div class="help wrap" id="pagalba"><div class="help-in">
+<div><h2>Need help?</h2><p>Call <a href="tel:+37061248105">+370 612 48105</a> or write to <a href="mailto:support@ikrautas.lt">support@ikrautas.lt</a>.</p></div>
+<div class="acts"><a class="btn" href="https://wkf.ms/3YCggw3">Report a fault</a><a class="btn btn-w" href="tel:+37061248105">Call</a></div>
+</div></div>
+<footer><div class="wrap"><span>© Įkrautas</span><a href="https://ikrautas.lt/">ikrautas.lt</a><a href="https://ikrautas.lt/parduotuve/">Shop</a><a href="https://ikrautas.lt/duk/">FAQ (LT)</a><a href="https://ikrautas.lt/kontaktai/">Contact</a><a href="https://ikrautas.lt/privatumo-politika/">Privacy policy (LT)</a></div></footer>
+</body>
+</html>

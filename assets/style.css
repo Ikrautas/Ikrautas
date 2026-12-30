@@ -219,6 +219,9 @@ footer span:first-child { margin-right: auto; }
   .toc ol { margin-bottom: 14px; }
   .device { grid-template-columns: 1fr; }
   .device-img { max-width: 300px; }
+  .top-in { padding: 18px 22px; column-gap: 22px; }
+  .top .logo img { width: 160px; }
+  .top nav { column-gap: 18px; }
 }
 @media (max-width: 640px) {
   .top { padding: 10px 10px 0; }
@@ -250,6 +253,10 @@ footer span:first-child { margin-right: auto; }
   .help-in { padding: 28px 24px; }
   .help .acts { margin-left: 0; }
   th, td { padding: 10px 12px; }
+}
+@media (max-width: 360px) {
+  .quick li { grid-template-columns: 48px 1fr; }
+  .quick b, .quick a { grid-column: 2; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .role { transition: none; } }
 @media print {

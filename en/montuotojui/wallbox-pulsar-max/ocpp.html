@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wallbox Pulsar Max: Connecting to OCPP | Įkrautas</title>
+<meta name="description" content="Management system address, charger ID, status meanings and what is then managed elsewhere.">
+<link rel="canonical" href="https://ikrautas.github.io/Ikrautas/en/montuotojui/wallbox-pulsar-max/ocpp.html">
+<link rel="alternate" hreflang="lt" href="https://ikrautas.github.io/Ikrautas/montuotojui/wallbox-pulsar-max/ocpp.html">
+<link rel="alternate" hreflang="ru" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/wallbox-pulsar-max/ocpp.html">
+<link rel="alternate" hreflang="en" href="https://ikrautas.github.io/Ikrautas/en/montuotojui/wallbox-pulsar-max/ocpp.html">
+<meta property="og:title" content="Wallbox Pulsar Max: Connecting to OCPP">
+<meta property="og:description" content="Management system address, charger ID, status meanings and what is then managed elsewhere.">
+<meta property="og:image" content="https://ikrautas.github.io/Ikrautas/assets/img/social.png">
+<meta name="theme-color" content="#001f49">
+<link rel="icon" href="../../../assets/img/icon.png">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#turinys">Skip to content</a>
+<header class="top"><div class="top-in">
+<a class="logo" href="../../../en/index.html"><img src="../../../assets/img/logo.png" alt="Įkrautas" width="300" height="45"></a>
+<nav><a href="../../../en/montuotojui/index.html" aria-current="page">Installer</a><a href="../../../en/naudotojui/index.html">User</a><a href="../../../en/daei/index.html">DAEI</a><a href="#pagalba">Contact</a></nav>
+<div class="lang"><a href="../../../montuotojui/wallbox-pulsar-max/ocpp.html" hreflang="lt">LT</a><a href="../../../ru/montuotojui/wallbox-pulsar-max/ocpp.html" hreflang="ru">RU</a><a href="../../../en/montuotojui/wallbox-pulsar-max/ocpp.html" hreflang="en" aria-current="true">EN</a></div>
+</div></header>
+<main id="turinys">
+<div class="wrap">
+<div class="head"><div class="crumbs"><a href="../../index.html">Guides</a> / <a href="../index.html">Installer</a> / <a href="index.html">Wallbox Pulsar Max</a></div>
+<h1>Connecting to OCPP</h1><p class="lead">Management system address, charger ID, status meanings and what is then managed elsewhere.</p></div>
+<div class="guide">
+<aside class="toc"><b>In this guide</b><ol><li><a href="#d1">Before you start</a></li><li><a href="#d2">Connecting</a></li><li><a href="#d3">Statuses</a></li><li><a href="#d4">What changes</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Print</button></aside>
+<article class="body">
+<h2 id="d1">Before you start</h2>
+<ul>
+<li>The charger must be added in the app and connected to the internet.</li>
+<li>Get the address (<b>URL</b>), charger ID (<b>Charge Point ID</b>) and, if needed, password from the system operator.</li>
+<li>New Wallbox chargers support OCPP 1.6J. If the menu item is missing, contact Wallbox.</li>
+</ul>
+<h2 id="d2">Connecting</h2>
+<p>For app screenshots see the <a href="https://support.wallbox.com/en/knowledge-base/ocpp-activation-and-setup-guide/">Wallbox OCPP guide (EN)</a>.</p>
+<ol>
+<li>Open the charger in the app and tap the gear icon.</li>
+<li>Scroll to <b>External Management</b> and select <b>OCPP</b>.</li>
+<li>Select the provider from the list or enter the address manually.</li>
+<li>Enter the charger ID and, if you were given one, the password. Save.</li>
+<li>The charger will restart by itself. An OCPP icon appears in its window.</li>
+</ol>
+<p>You can do the same on the <a href="https://my.wallbox.com/">my.wallbox.com</a> portal, in the charger settings.</p>
+<p>To connect to the Įkrautas account, follow the <a href="../../daei/wallbox-pulsar-max.html">DAEI connection guide</a>.</p>
+<h2 id="d3">Statuses</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Status</th><th scope="col">Meaning</th><th scope="col">What to do</th></tr></thead><tbody>
+<tr><td>Connected</td><td>Working</td><td>–</td></tr>
+<tr><td>Connecting</td><td>Trying to connect</td><td>If it does not change, check the internet and address</td></tr>
+<tr><td>Connection Rejected</td><td>The system does not accept the charger</td><td>Check the charger ID, contact the operator</td></tr>
+<tr><td>Certificate Validation Failed</td><td>The certificate is not suitable</td><td>Contact the operator</td></tr>
+</tbody></table></div>
+<h2 id="d4">What changes</h2>
+<p>From then on, users and current limits are managed in the OCPP system. Updates, network, restart, Power Boost and the solar mode stay in the Wallbox app. If both limits are active, the lower current applies.</p>
+<div class="src">Based on the manufacturer documentation. If this guide and the manual differ, follow the manual supplied with your charger.<br>Manufacturer documents: <a href="https://support.wallbox.com/en/knowledge-base/pulsar-pro-tethered-socket-online-installation-guide/">Installation guide (EN)</a> · <a href="https://support.wallbox.com/wp-content/uploads/ht_kb/2024/09/EN_EMS_Installation-Guide.pdf">Power Boost installation PDF (EN)</a> · <a href="https://ikrautas.lt/produktas/wallbox-smart-meter-3-mod/">Wallbox meter in the shop</a> · <a href="https://support.wallbox.com/en/knowledge-base/ocpp-activation-and-setup-guide/">Turning OCPP on (EN)</a></div>
+<div class="next"><a class="btn" href="power-boost.html">Next guide: Power Boost load management</a><a class="btn btn-l" href="index.html">All guides for this charger</a></div>
+</article></div></div>
+</main>
+<div class="help wrap" id="pagalba"><div class="help-in">
+<div><h2>Need help?</h2><p>Call <a href="tel:+37061248105">+370 612 48105</a> or write to <a href="mailto:support@ikrautas.lt">support@ikrautas.lt</a>.</p></div>
+<div class="acts"><a class="btn" href="https://wkf.ms/3YCggw3">Report a fault</a><a class="btn btn-w" href="tel:+37061248105">Call</a></div>
+</div></div>
+<footer><div class="wrap"><span>© Įkrautas</span><a href="https://ikrautas.lt/">ikrautas.lt</a><a href="https://ikrautas.lt/parduotuve/">Shop</a><a href="https://ikrautas.lt/duk/">FAQ (LT)</a><a href="https://ikrautas.lt/kontaktai/">Contact</a><a href="https://ikrautas.lt/privatumo-politika/">Privacy policy (LT)</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABB Terra AC: Dynamic load management | Įkrautas</title>
+<meta name="description" content="Connecting the meter over RS485, supported models and TerraConfig settings.">
+<link rel="canonical" href="https://ikrautas.github.io/Ikrautas/en/montuotojui/abb-terra-ac/dlm.html">
+<link rel="alternate" hreflang="lt" href="https://ikrautas.github.io/Ikrautas/montuotojui/abb-terra-ac/dlm.html">
+<link rel="alternate" hreflang="ru" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/abb-terra-ac/dlm.html">
+<link rel="alternate" hreflang="en" href="https://ikrautas.github.io/Ikrautas/en/montuotojui/abb-terra-ac/dlm.html">
+<meta property="og:title" content="ABB Terra AC: Dynamic load management">
+<meta property="og:description" content="Connecting the meter over RS485, supported models and TerraConfig settings.">
+<meta property="og:image" content="https://ikrautas.github.io/Ikrautas/assets/img/social.png">
+<meta name="theme-color" content="#001f49">
+<link rel="icon" href="../../../assets/img/icon.png">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#turinys">Skip to content</a>
+<header class="top"><div class="top-in">
+<a class="logo" href="../../../en/index.html"><img src="../../../assets/img/logo.png" alt="Įkrautas" width="300" height="45"></a>
+<nav><a href="../../../en/montuotojui/index.html" aria-current="page">Installer</a><a href="../../../en/naudotojui/index.html">User</a><a href="../../../en/daei/index.html">DAEI</a><a href="#pagalba">Contact</a></nav>
+<div class="lang"><a href="../../../montuotojui/abb-terra-ac/dlm.html" hreflang="lt">LT</a><a href="../../../ru/montuotojui/abb-terra-ac/dlm.html" hreflang="ru">RU</a><a href="../../../en/montuotojui/abb-terra-ac/dlm.html" hreflang="en" aria-current="true">EN</a></div>
+</div></header>
+<main id="turinys">
+<div class="wrap">
+<div class="head"><div class="crumbs"><a href="../../index.html">Guides</a> / <a href="../index.html">Installer</a> / <a href="index.html">ABB Terra AC</a></div>
+<h1>Dynamic load management</h1><p class="lead">Connecting the meter over RS485, supported models and TerraConfig settings.</p></div>
+<div class="guide">
+<aside class="toc"><b>In this guide</b><ol><li><a href="#d1">How it works</a></li><li><a href="#d2">Supported meters</a></li><li><a href="#d3">Wiring</a></li><li><a href="#d4">TerraConfig settings</a></li><li><a href="#d5">Several chargers</a></li><li><a href="#d6">Check</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Print</button></aside>
+<article class="body">
+<h2 id="d1">How it works</h2>
+<p>The meter measures the building's current, and the charger lowers or raises the charging current accordingly.</p>
+<div class="shots"><figure><img src="../../../assets/img/foto/abb-skaitiklis.jpg" alt="ABB meter for load management" loading="lazy"><figcaption>ABB meter for load management</figcaption></figure>
+<figure class="wide"><img src="../../../assets/img/abb/g-d1.png" alt="B23 wiring, 3 phases" loading="lazy"><figcaption>B23 wiring, 3 phases</figcaption></figure>
+<figure class="wide"><img src="../../../assets/img/abb/g-d2.png" alt="B21 wiring, 1 phase" loading="lazy"><figcaption>B21 wiring, 1 phase</figcaption></figure>
+</div>
+<h2 id="d2">Supported meters</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Manufacturer</th><th scope="col">Models</th></tr></thead><tbody>
+<tr><td>ABB</td><td>B21, B23, B24, EV1, EV3, A41–A44</td></tr>
+<tr><td>Siemens</td><td>PAC3100</td></tr>
+<tr><td>Schneider</td><td>iEM3000, PM5300</td></tr>
+</tbody></table></div>
+<h2 id="d3">Wiring</h2>
+<ol>
+<li>Switch the power off and fit the meter in the panel after the building's main supply.</li>
+<li>Use a shielded twisted pair, 0.5–2.5 mm². Strip 5 mm of insulation.</li>
+<li>Connect and tighten to <b>0.5 Nm</b>.</li>
+</ol>
+<div class="tbl"><table><thead><tr><th scope="col">Charger terminal</th><th scope="col">Meter</th></tr></thead><tbody>
+<tr><td>485A</td><td>+ / A / D0</td></tr>
+<tr><td>485B</td><td>− / B / D1</td></tr>
+</tbody></table></div>
+<ol style="counter-reset:s 3">
+<li>Set the meter to 9600 bps, parity none.</li>
+</ol>
+<div class="shots"><figure class="wide"><img src="../../../assets/img/abb/g-d3.jpg" alt="ABB meter terminals 35, 36, 37 and the charger connector" loading="lazy"><figcaption>ABB meter terminals 35, 36, 37 and the charger connector</figcaption></figure>
+<figure class="wide"><img src="../../../assets/img/abb/g-d4.jpg" alt="Meter and charger connected" loading="lazy"><figcaption>Meter and charger connected</figcaption></figure>
+<figure class="wide"><img src="../../../assets/img/abb/g-d9.png" alt="120 Ω resistors at the ends of the line" loading="lazy"><figcaption>120 Ω resistors at the ends of the line</figcaption></figure>
+</div>
+<div class="note">Manufacturers label A and B differently. If there is no communication, swap these two wires first.</div>
+<h2 id="d4">TerraConfig settings</h2>
+<ol>
+<li>In <b>Energy Management</b>, turn on <b>Modbus</b>.</li>
+<li>Select <b>Local Load Management</b>.</li>
+<li>Select the meter model and enter the <b>Grid Limit</b>, usually the main breaker rating.</li>
+<li>Tap <b>SAVE</b> and confirm the configuration.</li>
+</ol>
+<div class="shots"><figure><img src="../../../assets/img/abb/k13.png" alt="Modbus and Local Load Management" loading="lazy"><figcaption>Modbus and Local Load Management</figcaption></figure>
+<figure class="wide"><img src="../../../assets/img/abb/g-d5.jpg" alt="Turning on Load Balancing and Modbus" loading="lazy"><figcaption>Turning on Load Balancing and Modbus</figcaption></figure>
+<figure class="wide"><img src="../../../assets/img/abb/g-d6.png" alt="Modbus RTU and power limits" loading="lazy"><figcaption>Modbus RTU and power limits</figcaption></figure>
+<figure><img src="../../../assets/img/abb/g-d7.png" alt="Success" loading="lazy"><figcaption>Success</figcaption></figure>
+<figure><img src="../../../assets/img/abb/g-d8.png" alt="Failed: what to check" loading="lazy"><figcaption>Failed: what to check</figcaption></figure>
+</div>
+<h2 id="d5">Several chargers</h2>
+<p>Up to 10 chargers can be connected in series with Ethernet cables.</p>
+<p>This shares only the internet, and the chargers do not communicate with each other. It needs the model with two Ethernet sockets.</p>
+<h2 id="d6">Check</h2>
+<p>Start charging and turn on a powerful appliance. The charging current must fall. Error 0x4000 means the connection to the meter is lost.</p>
+<div class="src">Based on the manufacturer documentation. If this guide and the manual differ, follow the manual supplied with your charger.<br>Manufacturer documents: <a href="https://library.e.abb.com/public/fa9fb3e42f284679a03ea4727c88c2e6/DE_Terra%20AC_CEPTB_Installationsanleitung_REV_C.pdf">Installation manual PDF (DE)</a> · <a href="https://search.abb.com/library/Download.aspx?DocumentID=9AKK108468A6910">Installation manual PDF (EN)</a> · <a href="https://ikrautas.lt/wp-content/uploads/2024/09/ChargerSync_gidas_LT.pdf">ChargerSync user guide PDF (LT)</a> · <a href="https://ikrautas.lt/produktas/abb-smart-meter-4-mod/">ABB meter in the shop</a></div>
+<div class="next"><a class="btn" href="klaidos.html">Next guide: Error codes and indicators</a><a class="btn btn-l" href="index.html">All guides for this charger</a></div>
+</article></div></div>
+</main>
+<div class="help wrap" id="pagalba"><div class="help-in">
+<div><h2>Need help?</h2><p>Call <a href="tel:+37061248105">+370 612 48105</a> or write to <a href="mailto:support@ikrautas.lt">support@ikrautas.lt</a>.</p></div>
+<div class="acts"><a class="btn" href="https://wkf.ms/3YCggw3">Report a fault</a><a class="btn btn-w" href="tel:+37061248105">Call</a></div>
+</div></div>
+<footer><div class="wrap"><span>© Įkrautas</span><a href="https://ikrautas.lt/">ikrautas.lt</a><a href="https://ikrautas.lt/parduotuve/">Shop</a><a href="https://ikrautas.lt/duk/">FAQ (LT)</a><a href="https://ikrautas.lt/kontaktai/">Contact</a><a href="https://ikrautas.lt/privatumo-politika/">Privacy policy (LT)</a></div></footer>
+</body>
+</html>

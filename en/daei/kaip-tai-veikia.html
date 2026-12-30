@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the DAEI connection works | Įkrautas</title>
+<meta name="description" content="What DAEI is, two ways to connect, what you need and what not to do afterwards.">
+<link rel="canonical" href="https://ikrautas.github.io/Ikrautas/en/daei/kaip-tai-veikia.html">
+<link rel="alternate" hreflang="lt" href="https://ikrautas.github.io/Ikrautas/daei/kaip-tai-veikia.html">
+<link rel="alternate" hreflang="ru" href="https://ikrautas.github.io/Ikrautas/ru/daei/kaip-tai-veikia.html">
+<link rel="alternate" hreflang="en" href="https://ikrautas.github.io/Ikrautas/en/daei/kaip-tai-veikia.html">
+<meta property="og:title" content="How the DAEI connection works">
+<meta property="og:description" content="What DAEI is, two ways to connect, what you need and what not to do afterwards.">
+<meta property="og:image" content="https://ikrautas.github.io/Ikrautas/assets/img/social.png">
+<meta name="theme-color" content="#001f49">
+<link rel="icon" href="../../assets/img/icon.png">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#turinys">Skip to content</a>
+<header class="top"><div class="top-in">
+<a class="logo" href="../../en/index.html"><img src="../../assets/img/logo.png" alt="Įkrautas" width="300" height="45"></a>
+<nav><a href="../../en/montuotojui/index.html">Installer</a><a href="../../en/naudotojui/index.html">User</a><a href="../../en/daei/index.html">DAEI</a><a href="#pagalba">Contact</a></nav>
+<div class="lang"><a href="../../daei/kaip-tai-veikia.html" hreflang="lt">LT</a><a href="../../ru/daei/kaip-tai-veikia.html" hreflang="ru">RU</a><a href="../../en/daei/kaip-tai-veikia.html" hreflang="en" aria-current="true">EN</a></div>
+</div></header>
+<main id="turinys">
+<div class="wrap">
+<div class="head"><div class="crumbs"><a href="../index.html">Guides</a> / <a href="index.html">DAEI connection</a></div>
+<h1>How the DAEI connection works</h1><p class="lead">What DAEI is, two ways to connect, what you need and what not to do afterwards.</p></div>
+<div class="guide">
+<aside class="toc"><b>In this guide</b><ol><li><a href="#d1">What DAEI is</a></li><li><a href="#d2">Two ways to connect</a></li><li><a href="#d3">What you need</a></li><li><a href="#d4">What will change</a></li><li><a href="#d5">What not to do after connecting</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Print</button></aside>
+<article class="body">
+<h2 id="d1">What DAEI is</h2>
+<p>DAEI are accounting units (from the Lithuanian abbreviation) for energy from renewable sources used to charge electric vehicles. After signing a contract with Įkrautas, you receive a benefit for the kilowatt-hours charged at your charger. The terms and amount are in your contract. More at <a href="https://ikrautas.lt/daei/">ikrautas.lt/daei (LT)</a>.</p>
+<p>For us to count the energy, the charger must send data to our system.</p>
+<ul class="chain"><li><b>1</b>You sign the contract</li><li><b>2</b>You connect the charger</li><li><b>3</b>We confirm the connection</li><li><b>4</b>You charge as usual</li></ul>
+<h2 id="d2">Two ways to connect</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Charger</th><th scope="col">Method</th><th scope="col">Who does it</th></tr></thead><tbody>
+<tr><td><a href="abb-terra-ac.html">ABB</a>, <a href="morek.html">Morek</a>, <a href="teltocharge.html">TeltoCharge</a>, <a href="wallbox-pulsar-max.html">Wallbox</a></td><td>The charger connects over OCPP to the <b>Ampra</b> system</td><td>Owner or installer. ABB: installer</td></tr>
+<tr><td><a href="vool.html">VOOL</a>, <a href="nexblue.html">NexBlue</a>, <a href="easee-charge-up.html">Easee</a></td><td>You invite us to your site as the <b>installer</b></td><td>Owner</td></tr>
+</tbody></table></div>
+<h2 id="d3">What you need</h2>
+<ul>
+<li>A signed contract and your account manager's contact.</li>
+<li>A charger connected to the internet (Wi-Fi, LAN or 4G).</li>
+<li>The charger's serial number. It is on the label.</li>
+<li><b>For Ampra:</b> the server address and charger ID. Your account manager will send them.</li>
+<li><b>For an invitation:</b> the e-mail address to invite. Your account manager will tell you.</li>
+</ul>
+<div class="note warn">Do not look for the server address or e-mail online and do not use a neighbour's details. Only the ones from your account manager will work.</div>
+<h2 id="d4">What will change</h2>
+<ul>
+<li>You will charge the same way as before. Dynamic load management keeps working.</li>
+<li>For <b>Ampra</b> chargers, charging, cards and current limits may be managed by the system, and some functions will disappear from the manufacturer's app.</li>
+<li>The <b>VOOL, NexBlue and Easee</b> apps work as before. You remain the owner.</li>
+</ul>
+<h2 id="d5">What not to do after connecting</h2>
+<ul>
+<li>Do not disconnect the charger from the internet. If you change the router or Wi-Fi password, reconnect it straight away.</li>
+<li>Do not change the OCPP address or remove us from the site while the contract is valid.</li>
+<li>Do not register the same charger in another DAEI programme, including one in the manufacturer's app. The same energy can be declared only once.</li>
+<li>If you replace the charger, sell the house or your ESO supply point changes, tell your account manager.</li>
+</ul>
+<div class="src">Based on the manufacturer documentation. If this guide and the manual differ, follow the manual supplied with your charger.</div>
+<div class="next"><a class="btn" href="neprisijungia.html">Next guide: If you cannot connect</a><a class="btn btn-l" href="index.html">All DAEI connection guides</a></div>
+</article></div></div>
+</main>
+<div class="help wrap" id="pagalba"><div class="help-in">
+<div><h2>Need help?</h2><p>Call <a href="tel:+37061248105">+370 612 48105</a> or write to <a href="mailto:support@ikrautas.lt">support@ikrautas.lt</a>.</p></div>
+<div class="acts"><a class="btn" href="https://wkf.ms/3YCggw3">Report a fault</a><a class="btn btn-w" href="tel:+37061248105">Call</a></div>
+</div></div>
+<footer><div class="wrap"><span>© Įkrautas</span><a href="https://ikrautas.lt/">ikrautas.lt</a><a href="https://ikrautas.lt/parduotuve/">Shop</a><a href="https://ikrautas.lt/duk/">FAQ (LT)</a><a href="https://ikrautas.lt/kontaktai/">Contact</a><a href="https://ikrautas.lt/privatumo-politika/">Privacy policy (LT)</a></div></footer>
+</body>
+</html>

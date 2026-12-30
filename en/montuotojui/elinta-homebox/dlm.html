@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elinta HomeBox: Dynamic load management (DLM) | Įkrautas</title>
+<meta name="description" content="Connecting the meter, data wires, the master charger and Elios Cloud settings.">
+<link rel="canonical" href="https://ikrautas.github.io/Ikrautas/en/montuotojui/elinta-homebox/dlm.html">
+<link rel="alternate" hreflang="lt" href="https://ikrautas.github.io/Ikrautas/montuotojui/elinta-homebox/dlm.html">
+<link rel="alternate" hreflang="ru" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/elinta-homebox/dlm.html">
+<link rel="alternate" hreflang="en" href="https://ikrautas.github.io/Ikrautas/en/montuotojui/elinta-homebox/dlm.html">
+<meta property="og:title" content="Elinta HomeBox: Dynamic load management (DLM)">
+<meta property="og:description" content="Connecting the meter, data wires, the master charger and Elios Cloud settings.">
+<meta property="og:image" content="https://ikrautas.github.io/Ikrautas/assets/img/social.png">
+<meta name="theme-color" content="#001f49">
+<link rel="icon" href="../../../assets/img/icon.png">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#turinys">Skip to content</a>
+<header class="top"><div class="top-in">
+<a class="logo" href="../../../en/index.html"><img src="../../../assets/img/logo.png" alt="Įkrautas" width="300" height="45"></a>
+<nav><a href="../../../en/montuotojui/index.html" aria-current="page">Installer</a><a href="../../../en/naudotojui/index.html">User</a><a href="../../../en/daei/index.html">DAEI</a><a href="#pagalba">Contact</a></nav>
+<div class="lang"><a href="../../../montuotojui/elinta-homebox/dlm.html" hreflang="lt">LT</a><a href="../../../ru/montuotojui/elinta-homebox/dlm.html" hreflang="ru">RU</a><a href="../../../en/montuotojui/elinta-homebox/dlm.html" hreflang="en" aria-current="true">EN</a></div>
+</div></header>
+<main id="turinys">
+<div class="wrap">
+<div class="head"><div class="crumbs"><a href="../../index.html">Guides</a> / <a href="../index.html">Installer</a> / <a href="index.html">Elinta HomeBox</a></div>
+<h1>Dynamic load management (DLM)</h1><p class="lead">Connecting the meter, data wires, the master charger and Elios Cloud settings.</p></div>
+<div class="guide">
+<aside class="toc"><b>In this guide</b><ol><li><a href="#d1">Meter</a></li><li><a href="#d2">Fitting the meter</a></li><li><a href="#d3">Connection</a></li><li><a href="#d4">Elios Cloud</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Print</button></aside>
+<article class="body">
+<h2 id="d1">Meter</h2>
+<div class="shots"><figure><img src="../../../assets/img/foto/elinta-skaitiklis.jpg" alt="Elinta meter for load management" loading="lazy"><figcaption>Elinta meter for load management</figcaption></figure>
+</div>
+<p>The meter is fitted in the panel and connected to the master charger with a Cat 5 or Cat 6 twisted pair of up to 100 m.</p>
+<div class="tbl"><table><thead><tr><th scope="col">Version</th><th scope="col">How it measures</th></tr></thead><tbody>
+<tr><td>DLM H</td><td>Current flows directly through the meter (L1, L2, L3 in and out)</td></tr>
+<tr><td>DLM B</td><td>Through current transformers</td></tr>
+</tbody></table></div>
+<h2 id="d2">Fitting the meter</h2>
+<ol>
+<li>Switch the power off and fit the meter in the panel.</li>
+<li><b>DLM H:</b> connect the L1, L2, L3 and N inputs and outputs.</li>
+<li><b>DLM B:</b> connect the voltage to terminals 10 (L1), 12 (L2), 14 (L3) and UN. Fit the transformers on the main supply with the arrow towards the load.</li>
+<li><b>DLM B:</b> check that there is a 120 Ω resistor on the meter side.</li>
+</ol>
+<div class="shots"><figure class="wide"><img src="../../../assets/img/elinta/g-d1.png" alt="DLM H wiring diagram" loading="lazy"><figcaption>DLM H wiring diagram</figcaption></figure>
+<figure class="wide"><img src="../../../assets/img/elinta/g-d8.jpg" alt="DLM B: voltage terminals and transformers" loading="lazy"><figcaption>DLM B: voltage terminals and transformers</figcaption></figure>
+</div>
+<h2 id="d3">Connection</h2>
+<ol>
+<li>Run a twisted pair from meter terminals 22 and 23 to the charger.</li>
+<li>Connect it to the red and black terminals at the bottom of the charger. The colours must match at both ends.</li>
+</ol>
+<div class="shots"><figure class="wide"><img src="../../../assets/img/elinta/g-d2.jpg" alt="Meter terminals 22 and 23, 120 Ω resistor" loading="lazy"><figcaption>Meter terminals 22 and 23, 120 Ω resistor</figcaption></figure>
+<figure><img src="../../../assets/img/elinta/g-k6.jpg" alt="DLM connections at the bottom of the charger" loading="lazy"><figcaption>DLM connections at the bottom of the charger</figcaption></figure>
+</div>
+<ol style="counter-reset:s 2">
+<li>This charger is the <b>Master</b>. Turn on DIP switch 3 (ON) in its CP-Box.</li>
+<li>Connect the other chargers (Slave) to the master with LAN cables through a network switch. DLM will then work even if the internet goes down.</li>
+</ol>
+<h2 id="d4">Elios Cloud</h2>
+<ol>
+<li>Sign in to <a href="https://elios.cloud">elios.cloud</a> with the details provided by Elinta Charge.</li>
+<li>In <b>Stations</b>, select the charger, then open <b>Balancing</b>.</li>
+<li>Choose <b>Local Dynamic Master</b> for the master charger and <b>Local Dynamic Slave</b> for the others.</li>
+</ol>
+<div class="tbl"><table><thead><tr><th scope="col">Parameter</th><th scope="col">What to enter</th></tr></thead><tbody>
+<tr><td>Dynamic input</td><td>Main breaker rating</td></tr>
+<tr><td>Dynamic reserve</td><td>Reserve for the building, 10 % of the main supply is recommended</td></tr>
+<tr><td>Dynamic capacity</td><td>Total current of all chargers</td></tr>
+<tr><td>Minimum current</td><td>At least 6 A</td></tr>
+</tbody></table></div>
+<div class="shots"><figure class="wide"><img src="../../../assets/img/elinta/g-d3.png" alt="Example of balancing settings" loading="lazy"><figcaption>Example of balancing settings</figcaption></figure>
+</div>
+<div class="src">Based on the manufacturer documentation. If this guide and the manual differ, follow the manual supplied with your charger.<br>Manufacturer documents: <a href="https://drive.google.com/file/d/12AR37yW3Z166ezQzPzUktRnwYNrFgtf4/view">HomeBox Slim manual (EN)</a> · <a href="https://ikrautas.lt/wp-content/uploads/2024/07/Elinta-HomeBox-Lite_DATASHEET.pdf">HomeBox Lite data sheet</a> · <a href="https://elintacharge.com/content-library">Elinta Charge documents</a></div>
+<div class="next"><a class="btn" href="klaidos.html">Next guide: Faults and maintenance</a><a class="btn btn-l" href="index.html">All guides for this charger</a></div>
+</article></div></div>
+</main>
+<div class="help wrap" id="pagalba"><div class="help-in">
+<div><h2>Need help?</h2><p>Call <a href="tel:+37061248105">+370 612 48105</a> or write to <a href="mailto:support@ikrautas.lt">support@ikrautas.lt</a>.</p></div>
+<div class="acts"><a class="btn" href="https://wkf.ms/3YCggw3">Report a fault</a><a class="btn btn-w" href="tel:+37061248105">Call</a></div>
+</div></div>
+<footer><div class="wrap"><span>© Įkrautas</span><a href="https://ikrautas.lt/">ikrautas.lt</a><a href="https://ikrautas.lt/parduotuve/">Shop</a><a href="https://ikrautas.lt/duk/">FAQ (LT)</a><a href="https://ikrautas.lt/kontaktai/">Contact</a><a href="https://ikrautas.lt/privatumo-politika/">Privacy policy (LT)</a></div></footer>
+</body>
+</html>

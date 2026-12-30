@@ -1,0 +1,173 @@
+slug: easee-charge-up
+name: Easee Charge Up
+brand: Easee
+models: Charge Up, Equalizer controller
+find: easy equalizer charge
+img: easee.webp
+shop: easee-charge
+intro: Light charger with a socket and built-in residual current protection. The Equalizer adjusts the power to what the house is using.
+spec: Power = 1.4–22 kW, 6–32 A, 1 or 3 phases
+spec: Supply = TN, TT, IT (detected automatically)
+spec: Circuit breaker = up to 40 A
+spec: Built-in residual current protection = type A 30 mA + 6 mA DC
+spec: Wires = 2.5–16 mm² or 2× 2.5–10 mm²
+spec: Cable diameter = 8–22 mm
+spec: Terminal torque = 5 Nm
+spec: Mounting height = 130–140 cm
+doc: Installation manual (EN) = https://download.easee.com/asset/662f12f6-46e7-48e5-ada1-877a13150afd/EN_ChargeUp_InstallationGuide.pdf
+doc: User manual (EN) = https://download.easee.com/asset/be686fe8-4f19-42d3-8e11-c66ac882e6f5/EN_ChargeUp_UserGuide.pdf
+doc: Easee support = https://support.easee.com
+doc: Equalizer in the shop = https://ikrautas.lt/produktas/easee-equalizer-amp/
+doc: Installation planning (EN) = https://support.easee.com/hc/en-gb/articles/9076837273745
+
+@guide m montavimas = Mounting and wiring :: Backplate, terminals by supply type, insulation measurement and fitting the electronics module.
+!! **Warning.** Switch the power off and check that no voltage is present. Only a qualified electrician may do the wiring.
+## Protection and cable
+![Installed Easee charger](foto/easee-siena.jpg)
+Circuit breaker: up to 40 A. Wires: 2.5–16 mm². Residual current protection is inside the charger: type A 30 mA and 6 mA DC.
+An external RCD is needed if the circuit includes class I parts (e.g. a metal post) or other loads. Local rules may require more. The short-circuit current at the connection point must not exceed 10 kA.
+## Mounting
+![Charger parts and contents](easee/c-dalys.png)
+![Removing the cover and pulling out the module](easee/c-atid.png)
+![Fixing the backplate](easee/c-tvirt.png)
+![Cable entry and clamp](easee/c-kab.png)
+1. Remove the front cover with the special tool supplied.
+2. Push the Type 2 socket upwards and take out the electronics module (**Chargeberry**).
+3. Mark 4 holes: 160×125 mm between centres, height 130–140 cm. For people with disabilities: 80–95 cm.
+4. Fix the backplate. The permitted deviation from vertical is 3°. The wall must cover the whole backplate.
+5. Fit the sealing plug and feed the cable in. At least 5 mm of the outer sheath must remain beyond the clamp.
+6. Close unused entries with blind plugs.
+## Wiring
+![Terminals by supply type](easee/c-gnyb.png wide)
+Strip 12 mm of insulation and tighten to **5 Nm**.
+| Supply | Wires |
+| TN / TT, 1 phase | PE, N, L1 |
+| TN / TT, 3 phases | PE, N, L1, L2, L3 |
+| IT, 1 phase | PE, L1, L2 |
+1. Connect the wires and pull each one. Crimp ferrules onto flexible wires.
+2. The wires must not cross the terminal screws or module sockets, otherwise the Chargeberry will not fit.
+3. Measure the insulation resistance **now**.
+!! Measure the insulation resistance only with the Chargeberry module removed. The test voltage can damage it.
+## Finishing
+1. Create a site in the Easee Installer app: see [configuration](konfiguravimas.html).
+2. Switch the power on.
+3. Peel off the label with the PIN and serial number and keep it, e.g. in the panel.
+4. Push the Chargeberry in until it clicks.
+5. Fit the cover, screw in the locking screw (T25) and fit the rubber cap.
+![Configuring with the app before fitting the module](easee/c-konf.png)
+![Fitting the Chargeberry module](easee/c-modul.png)
+![Fitting the cover and screw](easee/c-dang.png)
+
+@guide m konfiguravimas = Configuration with the Installer App :: Site, circuit, scanning the backplate, several chargers, installer company and handover to the owner.
+## What you need
+- The **Easee Installer** app and a phone with NFC or Bluetooth.
+- An installer account. The same one works on the [control.easee.com](https://control.easee.com) portal, which has more functions.
+- The PIN from the front of the Chargeberry module.
+## New site
+1. Choose **Create new site** and enter the address. If the site already exists, choose **Update existing site**.
+2. Create a **circuit** and enter the breaker rating of the line.
+3. Tap **Add another backplate** and hold the phone against the backplate (NFC) or connect over Bluetooth.
+4. Enter the Wi-Fi (2.4 GHz) details. Without Wi-Fi, the charger will use its built-in mobile connection.
+5. In the site settings, enter the installer company. Otherwise you will lose access after handing over the site.
+6. Run a test charge.
+![Creating a site, its type and details](easee/g-2.jpg wide)
+![Main and circuit breakers](easee/g-3.jpg wide)
+![Wi-Fi, NFC scan and the tag on the backplate](easee/g-4.jpg wide)
+![Another backplate or finish](easee/g-5.jpg wide)
+![Upload to Cloud](easee/g-6.png)
+?? If you later change the circuit, breaker or Wi-Fi, the backplates must be scanned again.
+## Several chargers
+| Models | Chargers on one circuit | Largest breaker |
+| Charge Up, Charge Max, Easee One | up to 3 | 40 A |
+| Charge Core, Charge Pro | up to 101 | 80 A |
+- Chargers from these two groups cannot be mixed on one circuit.
+- The backplate configured first becomes the primary. With more than two chargers, place the primary in the middle.
+- The chargers share the power themselves over radio, even without internet.
+- The phase order must be the same in all backplates.
+## Handover to the owner
+1. On the portal, open the site and choose **Site users → Invite user**.
+2. Enter the customer's e-mail address or choose an invitation link.
+3. Role: **Owner**. Click **Invite**.
+4. The owner confirms the invitation in the Easee app. Until then, ownership has not been transferred.
+After the handover you are no longer a user of the site, but your company remains its installer if you entered it.
+If you created the site in the Easee Installer app, you can also transfer ownership there: **Upload to Cloud → Transfer ownership**.
+![Upload and ownership transfer](easee/g-10.jpg wide)
+
+@guide m equalizer = Equalizer Amp installation :: Load management with current transformers: position in the panel, direction, connections and pairing in the app.
+!! **Warning.** Switch the power off. Only a qualified electrician may work in the panel.
+## How it works
+The Equalizer measures the main supply and tells the primary charger over Wi-Fi how much to reduce the current.
+## Installation
+1. Fit the Equalizer Amp on a DIN rail. If there is no space, use the bracket supplied.
+2. Fit the current sensors on L1, L2 and L3 at the main fuse, before or after it. Arrows towards the load.
+3. Plug the L1 sensor into socket 1, L2 into 2 and L3 into 3.
+4. Connect the supply. A separate breaker of no more than 16 A is recommended.
+5. Plug the RJ12 cable from the Equalizer into the **upper** RJ12 socket. The lower one is for linking several Equalizer Amps.
+6. Switch the power on. The heart-shaped light at the bottom right must flash.
+![Sensor, RJ12 and supply connections](easee/g-8.png wide)
+## Pairing
+1. Switch the Equalizer **off**: it must be without power for the scan.
+2. In the Easee Installer app, open the site and tap **Add Equalizer**.
+3. Enter **the same** Wi-Fi the primary charger is connected to.
+4. Tap **Scan Equalizer** and hold the phone against it.
+5. Meter type: **Easee Amp**.
+6. Switch the Equalizer on and update the firmware if the app suggests it.
+![Add Equalizer, Wi-Fi, scan, meter type](easee/g-7.jpg wide)
+## Check
+- The main fuse rating in the site settings is correct.
+- When a powerful appliance is turned on, the current of the same phase rises in the app and the charging current falls.
+- The phase order matches in the chargers and the Equalizer.
+
+@guide m klaidos = Lights and faults :: What the light strip shows and what to check on site.
+## Light strip
+| Light | Meaning | What to do |
+| ((yellow blink)) Flashing yellow at the bottom | Not configured | Finish the setup in the app |
+| ((white blink)) Flashing white at the bottom | Looking for the primary charger | Check that the other charger is on |
+| ((green blink)) Flashing green | Updating (up to 30 min) | Disconnect the car and wait |
+| ((red)) Steady red | General error | Pull the cable out and plug it in again |
+| ((red)) Steady red with sound | Wrong wiring | Check the wires and supply type |
+| ((red blink)) Pulsing red | Unusual temperature | Check the tightness of terminals and the surroundings |
+| ((red blink)) Flashing red with sound | Critical error | Switch the power off, contact Easee |
+While waiting for a car, 2 LEDs are lit at the bottom of the strip if the charger is the primary, and 1 if it is a secondary.
+!! If red flashes, even without sound, it is a critical error: the charger is locked and must be replaced.
+
+@guide n naudojimas = How to charge :: Charging on connection, the RFID key, the app and the cable lock.
+![Cable connected, charging visible on the phone](foto/easee-naudojimas.jpg)
+## How to start
+1. Plug the cable into the charger, then into the car.
+2. If the strip flashes white, hold up the **Easee Key** or approve in the app.
+3. A pulsing light means the car is charging.
+![1: touch button, 2: light strip, 3: RFID spot, 4: socket](easee/c-dalys2.png)
+## How to stop
+1. Stop in the car or in the Easee app.
+2. Unlock the car and pull out the cable.
+## Good to know
+- In the app you can lock the cable in the charger permanently.
+- A schedule lets you charge when electricity is cheaper. The strip is then blue.
+- The manufacturer forbids the use of adapters.
+- The touch-sensitive spot on the enclosure turns Bluetooth on.
+- The socket can be locked with a padlock.
+## Charging power
+| Current | 1 phase | 3 phases |
+| 6 A | 1.4 kW | 4.1 kW |
+| 16 A | 3.7 kW | 11 kW |
+| 32 A | 7.4 kW | 22 kW |
+The power also depends on how much the car can accept.
+## Care
+Clean the charger with a damp cloth. Do not use high-pressure washers.
+
+@guide n indikatoriai = What the lights mean :: The white, blue, green and red strip in simple terms.
+## Colours
+| Light | Meaning |
+| ((white)) White at the bottom only | Waiting for a car |
+| ((white)) Whole strip white | Car connected |
+| ((white blink)) Pulsing white | Charging |
+| ((white blink)) Flashing white | Waiting for an RFID key |
+| ((blue)) Blue | Smart charging is on, waiting for its time |
+| ((blue blink)) Pulsing blue | Smart charging in progress |
+| ((green blink)) Flashing green | Updating, may take up to 30 min |
+| ((red)) Red | Error |
+## If the light is red
+1. Pull the cable out and plug it in again.
+2. If that does not help, switch off the charger's circuit breaker for a minute.
+!! If red flashes and there is a sound, switch off the charger's circuit breaker, do not use the charger and call us.

@@ -1,0 +1,317 @@
+slug: abb-terra-ac
+name: ABB Terra AC
+brand: ABB
+models: 7.4, 11 and 22 kW, with socket or cable
+find: terra ac terraconfig chargersync dlm
+img: abb.png
+intro: Wall-mounted ABB charger. The installer configures it with TerraConfig, the owner controls it with ChargerSync.
+spec: Power = 3.7 / 7.4 kW (1 phase), 11 kW (16 A), 22 kW (32 A)
+spec: Supply = TN-S, TN-C-S, TT, IT
+spec: Circuit breaker = type C, ABB recommendation: 20 A (16 A charger), 40 A (32 A charger)
+spec: RCD = type A, up to 30 mA (the charger detects 6 mA DC)
+spec: Wires = 2.5–10 mm²; 6 mm² recommended for 32 A
+spec: Supply terminal torque = 1.2 Nm
+spec: Height to the bottom = 450–1200 mm indoors, 600–1200 mm outdoors
+spec: Free space = more than 200 mm
+doc: Installation manual PDF (DE) = https://library.e.abb.com/public/fa9fb3e42f284679a03ea4727c88c2e6/DE_Terra%20AC_CEPTB_Installationsanleitung_REV_C.pdf
+doc: Installation manual PDF (EN) = https://search.abb.com/library/Download.aspx?DocumentID=9AKK108468A6910
+doc: ChargerSync user guide PDF (LT) = https://ikrautas.lt/wp-content/uploads/2024/09/ChargerSync_gidas_LT.pdf
+doc: ABB meter in the shop = https://ikrautas.lt/produktas/abb-smart-meter-4-mod/
+
+@guide m montavimas = Mounting and wiring :: Protection, mounting, supply terminals (1.2 Nm), communication cables and first power-up.
+!! **Warning.** Switch the power off, wait at least 1 minute and check that no voltage is present. Only a qualified electrician may do the wiring.
+## Protection and cable
+![Terra AC in an underground garage](foto/abb-garaze.jpg)
+| Power | RCD (ABB example) | Circuit breaker (ABB example) | Smallest wire |
+| 11 kW | F204 A-25/0.03 | S203-C20 | 2.5 mm² |
+| 22 kW | F204 A-40/0.03 | S203-C32 | 6 mm² |
+A type A RCBO is also suitable. The charger detects 6 mA DC residual current itself.
+The table shows ABB's example with C32. The newer manual gives C40 for the 32 A charger and C20 for the 16 A one. The electrician chooses the rating according to the cable cross-section and length: the breaker must protect the cable.
+## Mounting
+The bottom of the charger must be 0.45–1.2 m high indoors and 0.6–1.2 m outdoors. Dimensions: 195×320×110 mm, with a socket another 33 mm deep. Weight: 3 kg with a socket, 7 kg with a cable.
+![Z1: more than 200 mm, Z2: height to the bottom](abb/i-atstumai.png)
+![Dimensions](abb/i-matmenys.png)
+1. Hold the template against the wall and level it. The wall must be at least 89 mm thick.
+2. Leave more than 200 mm around the charger.
+3. Drill the holes and insert the wall plugs (8×60 at the top, 10×60 at the bottom).
+4. Screw in the upper M6×60 screws, leaving 6 mm.
+5. Hang the charger, screw in the lower M6×120 screws and tighten to **4.4 Nm**.
+6. Remove the front and service covers.
+![Wall plugs: different at the top and bottom](abb/g-m1.png)
+![Upper screws, leave 6 mm](abb/g-m2.png)
+![Hanging and the lower screws](abb/g-m4.png)
+![Front cover](abb/g-m3.png)
+![Service cover](abb/g-m5.png)
+## Connecting the supply
+Terminal order of the three-phase charger from the left: **L1, PE, N, L2, L3**. Single-phase: L1, PE, N.
+![Single-phase: E is L1, C is PE, D is N](abb/i-gn1.png)
+![Three-phase: E is L1, C is PE, D is N, F is L2, G is L3](abb/i-gn3.png)
+![Terminal order on TN and TT supplies](abb/i-tvarka.png)
+1. Cut a hole in the seal to fit the cable and feed it in.
+2. Strip 10 mm of insulation and crimp ferrules onto stranded cores.
+3. Connect PE, N, L1 (for 22 and 11 kW also L2 and L3).
+4. Tighten to **1.2 Nm** and pull each wire.
+5. Fix the cable clamp.
+![Feeding the cable through the seal](abb/g-m6.png)
+![Supply terminals](abb/g-m7.png)
+![Cable clamp](abb/g-m8.png)
+![Open Terra AC: supply terminals, Ethernet and meter connector](abb/g-foto.jpg)
+![Inside the charger](abb/i-vidus.jpg)
+| Letter | Part |
+| A | Service cover |
+| B | Ethernet |
+| C | SIM card slot |
+| D | Meter connector (Modbus RTU, RS485) |
+| E | Potential-free contacts |
+| F | Supply terminals |
+| G | Charging cable or socket terminals |
+!! An earlier version of this guide gave a torque of 5–8 Nm. That is wrong and can damage the terminals. The correct value is **1.2 Nm**.
+## Communication
+- Ethernet: Cat 5 or better, with RJ45.
+- 4G: insert a nano SIM.
+- Meter: see the [load management guide](dlm.html). Torque of the communication terminals: 0.5 Nm.
+- ABB's newer manual does not provide for using the potential-free contacts, so consult ABB before connecting anything to them.
+![Ethernet connections](abb/g-m9.png)
+![Feeding in the meter cable](abb/g-m10.png)
+![Meter communication terminals](abb/g-m11.png)
+![SIM card](abb/g-m12.png)
+## First power-up
+1. Fit both covers.
+2. Switch the power on. The charger runs a self-test.
+3. If "Error" is lit, switch the power off and check the wiring. See the [errors](klaidos.html).
+4. If all is well, [configure with TerraConfig](konfiguravimas.html).
+
+@guide m konfiguravimas = Configuration with TerraConfig :: Steps with screenshots: PIN, firmware, internet, access and current.
+## What you need
+- A phone with the **TerraConfig** app. The installer account must have been activated by ABB.
+- The charger's PIN. It is on the label or the card in the box.
+- A few minutes: after power-up, the charger takes about a minute to start.
+## Connecting
+1. Open TerraConfig, allow Bluetooth and sign in.
+2. Tap **Configure A Charger**.
+3. Select the charger in the list. Compare the serial number with the one on the right side of the charger.
+4. Enter the PIN and tap **OK**.
+5. Tap **Edit current configuration**. The charger beeps twice when connected.
+![Configure A Charger](abb/k04.png)
+![Entering the PIN](abb/k06.png)
+![Edit current configuration](abb/k07.png)
+## Firmware first
+1. In **Firmware**, tap **Download**, then **Install on charger**.
+2. Wait about 5 minutes. Keep the phone near the charger and do not close the app.
+3. Repeat until there are no newer versions.
+![Firmware: a newer version is available](abb/k08.png)
+## Internet and access
+| Section | What to set |
+| Connections | Wi-Fi, Ethernet or 4G. Enter the Wi-Fi name exactly |
+| Free vending | **On**: charges as soon as it is connected (private garage). **Off**: RFID or the app is needed (shared car park) |
+| OCPP Server | Do not change unless the charger is being connected to another management system |
+![Connections: Wi-Fi](abb/k09.jpg)
+![Free vending](abb/k10.png)
+![OCPP Server](abb/k11.png)
+## Current (Energy Management)
+1. On the upper slider, set the rating of the circuit breaker.
+2. On the lower one, set the charger's maximum current. It cannot exceed the breaker.
+3. Select the supply type: **TT, TN** or **IT**.
+4. If there is a meter, turn on **Modbus** and continue with the [load management guide](dlm.html).
+![Energy Management](abb/k12.png)
+## Other sections
+- **Input/Output:** usually left as is.
+- **External cards:** turn on if the owner will use their own RFID cards. The supplied cards will then have to be added again too.
+- **Schedule:** set only if the owner asks. Enter the time, days and current, tap **ADD**, then **Save**.
+![Input/Output](abb/k14.png)
+![External cards](abb/k15.png)
+![Schedule](abb/k16.png)
+## Saving
+1. Tap **CONFIRM CONFIGURATION** and wait about a minute.
+2. If an error is shown, tap **RETRY**. If it repeats at Energy Management, check the meter wiring.
+3. Tap **DONE**.
+4. Switch the charger off at the circuit breaker for 10 seconds and on again.
+![Confirm configuration](abb/k17.png)
+![Configuration finished](abb/k19.png)
+
+@guide m ocpp = OCPP, internet and cards :: Management system address, charger ID, preparation, RFID card types and syncing with ABB.
+## Installer account
+ABB provides the TerraConfig account. Once it is active, you can use the portal to create accounts for other installers in your company and prepare OCPP server settings in advance, so that they do not have to be typed on site.
+## Internet first
+1. Connect to the charger over Bluetooth and update the firmware.
+2. In **Connections**, set up Wi-Fi (2.4 GHz only), Ethernet or 4G. For 4G, enter the operator's APN.
+3. Confirm the configuration and wait until the network light stays on without flashing.
+?? Leave the external server off the first time: this checks whether the charger can reach ABB's own server. If it can, the internet is fine and you can change the OCPP address.
+## OCPP server
+![The OCPP Server section in TerraConfig](abb/k11.png)
+1. Open **OCPP Server** and turn on **Enable External Server**.
+2. If the system is in the **Available Servers** list, download it. If not, select **Custom server**.
+3. Enter a name and the address you received (`ws://` or `wss://`).
+4. **Charge Point ID** is the charger's serial number. Upper and lower case matter.
+5. Tap **Confirm Configuration**, save and restart the charger.
+6. Set **Free vending** to suit the management system: if the system must approve charging, turn it off.
+A server entered manually is saved only on your phone, so another installer will not see it in their list.
+To connect to the Įkrautas account, follow the [DAEI connection guide](../../daei/abb-terra-ac.html).
+## What changes
+Once another OCPP server is connected, ABB's **ChargerSync** app and portal no longer control the charger remotely. This is normal.
+## RFID cards
+- ISO 14443 A and B and MIFARE Classic cards are suitable.
+- Turn on **External cards** if non-ABB cards will be used.
+- After connecting to OCPP, the management system handles the cards.
+## When finished
+1. Tap **Device Sync** if it is shown: the charger's data will sync with the ABB system.
+2. In **Device Info**, note the serial number and version. The error log is there too.
+3. Restart the charger and check the network light after a few minutes.
+
+@guide m dlm = Dynamic load management :: Connecting the meter over RS485, supported models and TerraConfig settings.
+## How it works
+The meter measures the building's current, and the charger lowers or raises the charging current accordingly.
+![ABB meter for load management](foto/abb-skaitiklis.jpg)
+![B23 wiring, 3 phases](abb/g-d1.png wide)
+![B21 wiring, 1 phase](abb/g-d2.png wide)
+## Supported meters
+| Manufacturer | Models |
+| ABB | B21, B23, B24, EV1, EV3, A41–A44 |
+| Siemens | PAC3100 |
+| Schneider | iEM3000, PM5300 |
+## Wiring
+1. Switch the power off and fit the meter in the panel after the building's main supply.
+2. Use a shielded twisted pair, 0.5–2.5 mm². Strip 5 mm of insulation.
+3. Connect and tighten to **0.5 Nm**.
+| Charger terminal | Meter |
+| 485A | + / A / D0 |
+| 485B | − / B / D1 |
+4. Set the meter to 9600 bps, parity none.
+![ABB meter terminals 35, 36, 37 and the charger connector](abb/g-d3.jpg wide)
+![Meter and charger connected](abb/g-d4.jpg wide)
+![120 Ω resistors at the ends of the line](abb/g-d9.png wide)
+?? Manufacturers label A and B differently. If there is no communication, swap these two wires first.
+## TerraConfig settings
+1. In **Energy Management**, turn on **Modbus**.
+2. Select **Local Load Management**.
+3. Select the meter model and enter the **Grid Limit**, usually the main breaker rating.
+4. Tap **SAVE** and confirm the configuration.
+![Modbus and Local Load Management](abb/k13.png)
+![Turning on Load Balancing and Modbus](abb/g-d5.jpg wide)
+![Modbus RTU and power limits](abb/g-d6.png wide)
+![Success](abb/g-d7.png)
+![Failed: what to check](abb/g-d8.png)
+## Several chargers
+Up to 10 chargers can be connected in series with Ethernet cables.
+This shares only the internet, and the chargers do not communicate with each other. It needs the model with two Ethernet sockets.
+## Check
+Start charging and turn on a powerful appliance. The charging current must fall. Error 0x4000 means the connection to the meter is lost.
+
+@guide m klaidos = Error codes and indicators :: The status lights, codes from 0x0002 to 0x4000 and what to check.
+## Error codes
+| Code | Meaning | What to check |
+| 0x0002 | Residual current | Switch the power off, check the insulation |
+| 0x0004 | No PE, or L and N swapped | Wiring |
+| 0x0008 | Voltage too high | Supply, N |
+| 0x0010 | Voltage too low | Supply, wire cross-section |
+| 0x0020, 0x0040 | Overcurrent | Charging cable, car |
+| 0x0080 | Temperature too high | Surroundings, terminals |
+| 0x0400 | Relay fault | Service |
+| 0x0800 | Internal communication | Restart, update the firmware |
+| 0x1000 | Lock fault | Socket and plug |
+| 0x2000 | A phase is missing | L1, L2, L3 |
+| 0x4000 | No Modbus communication | RS485 wires, 9600 bps, address |
+## Lights
+| Light | On | Flashing | Off |
+| Error | Error | – | No error |
+| Charging | Finished | Charging | Not charging |
+| Cable / EV | Connected and approved | Waiting for approval | No car |
+| Network | Internet is on | Connecting | No connection |
+| Power | On | Being configured | No power |
+![A: Error, B: Charging, C: Cable / EV, D: Network, E: Power](abb/i-led.png)
+## Replacing the charging cable
+1. Switch the circuit breaker off and wait at least 1 minute.
+2. Remove the front and inner covers and disconnect the 2-contact CP/PP connector (A).
+3. Loosen the terminals (B) and pull out the old cable.
+4. Connect the new one in the same order and tighten to **1.2 Nm**. Order of the three-phase cable from the left: N, L2, PE, L3, L1.
+5. Connect the CP/PP connector and fit the covers.
+![Three-phase cable: D is N, E is L2, F is PE, G is L3, H is L1](abb/i-kab.png)
+
+@guide n pradzia = First connection with ChargerSync :: PIN, account, adding the charger and internet.
+## What you need
+- The charger's **PIN**. It is on the label on the A4 sheet or on a separate card supplied with the charger. After installation you also receive the serial number and PIN by e-mail.
+- The **ChargerSync** app ([Android](https://play.google.com/store/apps/details?id=com.abbemobility.chargersync), [iOS](https://apps.apple.com/us/app/chargersync/id6443737188)).
+- Bluetooth turned on in the phone. Stand next to the charger the first time you connect.
+The screens are from the Lithuanian version of the app. Menu names here are translated, so the wording in your app may differ slightly.
+## Adding the charger
+1. Create an account in the app. If you already have an account from the old ChargerSync, sign in with it.
+2. Select the charger from the list or scan its **SN** barcode. It usually starts with the letters TAC.
+3. Enter the PIN.
+4. If you like, change the name. Select the country.
+![Selecting the charger](abb/cs1-prijungti.png)
+![Entering the PIN](abb/cs2-pin.png)
+![Selecting the country](abb/cs3-salis.jpg)
+Add another charger here: **My chargers → Add charger**. One account can hold up to 5 chargers.
+## Internet
+Internet is not essential: when you are nearby, you control the charger over Bluetooth. To control it from further away:
+1. Open **My chargers → Charger settings → Connections**.
+2. Select Wi-Fi, 4G or Ethernet. Wi-Fi must be 2.4 GHz.
+3. Enter the Wi-Fi details. A green mark means the connection is set up.
+![Connecting to Wi-Fi](abb/cs4-wifi.png)
+
+@guide n naudojimas = How to charge :: Charging with an RFID card, the ChargerSync app or automatically.
+![Terra AC chargers on posts](foto/abb-stovai.jpg)
+## How to start
+1. Connect the cable to the charger and the car. If the cable is fixed to the charger, only to the car.
+2. If the **Cable / EV** light flashes, hold up an RFID card or approve in the **ChargerSync** app.
+3. A flashing **Charging** light means the car is charging.
+If the installer turned on Free vending, no approval is needed.
+With the app: connect the cable and tap the start button, which then becomes active. The power and charged energy are shown on the screen.
+![Button for starting and stopping](abb/cs5-pradeti.jpg)
+![Power and charged energy](abb/cs6-galia.jpg)
+## How to stop
+1. Stop with the card, the app or in the car.
+2. Unlock the car and pull out the cable.
+## Care
+About every 4 months, clean the charger with a damp cloth and inspect the cable.
+
+@guide n chargersync = ChargerSync settings :: RFID cards, free access, schedules, current, reports and changing the PIN.
+Menu names here are translated from the Lithuanian version of the app, so the wording in your app may differ slightly.
+## RFID cards
+1. Open **My chargers → RFID** and tap **Add**.
+2. If you have several chargers, add the card to each one separately.
+ISO/IEC 14443A and MIFARE Classic (1K, 4K) cards are suitable.
+![Adding an RFID card](abb/cs7-rfid.png)
+## Who can charge and when
+| Setting | What it does |
+| Free vending | Charges as soon as the cable is connected, without a card or app |
+| Free vending schedule | Free access works only at the set time. One schedule can be active at a time |
+| Load management schedule | Limits the maximum charging current at the set time |
+![Free vending and its schedule](abb/cs8-laisvas.png)
+![Load management schedule](abb/cs10-tvarkarastis.png)
+## Price and reports
+1. Enter the price here: **My chargers → Charger settings → Energy plan**. The phone needs internet. The app uses it to calculate the charging cost.
+2. You can filter the charging history by card, day or month and mark a company car.
+3. Before sending a report by e-mail, tap the refresh button.
+![Energy plan](abb/cs9-kaina.png)
+## Firmware update
+The app tells you about a new version. Update while standing at the charger with Bluetooth on.
+![Firmware update](abb/cs11-naujinimas.jpg)
+## Changing the PIN and unlinking
+Open **My chargers → Charger list** and select the charger. Here you can change the PIN (**Reset PIN**) or unlink the charger from the account.
+## Language and notifications
+**App settings**: language, currency, notifications and account details.
+All screens are shown in the [ChargerSync user guide (PDF, LT)](https://ikrautas.lt/wp-content/uploads/2024/09/ChargerSync_gidas_LT.pdf).
+
+@guide n indikatoriai = What the lights and errors mean :: The Power, Network, Cable, Charging and Error lights in simple terms.
+## Lights
+| Light | On | Flashing |
+| Power | The charger is on | Being configured |
+| Network | Internet is on | Connecting |
+| Cable / EV | The car is approved | Waiting for a card or the app |
+| Charging | Finished | Charging |
+| Error | Error | – |
+## If the charger has a screen
+![Hold up a card or approve in the app](abb/i-kortele.png)
+![Approved, connect the car](abb/i-prijunk.png)
+![Charging: power, energy and time](abb/i-ikrauna.png)
+![Error: disconnect and reconnect the cable](abb/i-kl1.png)
+![Fault: call us](abb/i-kl2.png)
+## If "Error" is lit
+You can see the error code in the ChargerSync app.
+| Code | What to do |
+| 0x0020, 0x0040 | Disconnect and inspect the cable, connect again |
+| 0x0080 | Let the charger cool down |
+| 0x1000 | Push the plug all the way in |
+| Others | Switch the charger off for a minute. If it repeats, call us |
+!! If 0x0002 or 0x0004 appears, disconnect the car, switch off the charger's circuit breaker and do not use the charger.

@@ -11,10 +11,11 @@ Lankytojas pasirenka **Esu montuotojas** arba **Esu naudotojas**, tada stotelę,
 | `saltinis/stoteles/` | Kiekvienos stotelės gidai (vienas failas – viena stotelė) |
 | `saltinis/bendri.txt` | Gidai, tinkantys visoms stotelėms |
 | `saltinis/ru/` | Gidai rusų kalba |
+| `saltinis/en/` | Gidai anglų kalba |
 | `saltinis/nukreipimai.txt` | Senų adresų nukreipimai |
 | `saltinis/build.ps1` | Iš šių failų sukuria HTML puslapius |
 | `assets/` | Stilius, šriftai, vaizdai |
-| `montuotojui/`, `naudotojui/`, `ru/`, `index.html` | **Sugeneruoti puslapiai – ranka netaisyti** |
+| `montuotojui/`, `naudotojui/`, `ru/`, `en/`, `index.html` | **Sugeneruoti puslapiai – ranka netaisyti** |
 
 ## Kaip pakeisti gidą
 

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morek EV: DLM Hub installation and setup | Įkrautas</title>
+<meta name="description" content="Load management for several chargers: terminals, RS485 line, transformers and parameters.">
+<link rel="canonical" href="https://ikrautas.github.io/Ikrautas/en/montuotojui/morek/dlm-hub.html">
+<link rel="alternate" hreflang="lt" href="https://ikrautas.github.io/Ikrautas/montuotojui/morek/dlm-hub.html">
+<link rel="alternate" hreflang="ru" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/morek/dlm-hub.html">
+<link rel="alternate" hreflang="en" href="https://ikrautas.github.io/Ikrautas/en/montuotojui/morek/dlm-hub.html">
+<meta property="og:title" content="Morek EV: DLM Hub installation and setup">
+<meta property="og:description" content="Load management for several chargers: terminals, RS485 line, transformers and parameters.">
+<meta property="og:image" content="https://ikrautas.github.io/Ikrautas/assets/img/social.png">
+<meta name="theme-color" content="#001f49">
+<link rel="icon" href="../../../assets/img/icon.png">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#turinys">Skip to content</a>
+<header class="top"><div class="top-in">
+<a class="logo" href="../../../en/index.html"><img src="../../../assets/img/logo.png" alt="Įkrautas" width="300" height="45"></a>
+<nav><a href="../../../en/montuotojui/index.html" aria-current="page">Installer</a><a href="../../../en/naudotojui/index.html">User</a><a href="../../../en/daei/index.html">DAEI</a><a href="#pagalba">Contact</a></nav>
+<div class="lang"><a href="../../../montuotojui/morek/dlm-hub.html" hreflang="lt">LT</a><a href="../../../ru/montuotojui/morek/dlm-hub.html" hreflang="ru">RU</a><a href="../../../en/montuotojui/morek/dlm-hub.html" hreflang="en" aria-current="true">EN</a></div>
+</div></header>
+<main id="turinys">
+<div class="wrap">
+<div class="head"><div class="crumbs"><a href="../../index.html">Guides</a> / <a href="../index.html">Installer</a> / <a href="index.html">Morek EV</a></div>
+<h1>DLM Hub installation and setup</h1><p class="lead">Load management for several chargers: terminals, RS485 line, transformers and parameters.</p></div>
+<div class="guide">
+<aside class="toc"><b>In this guide</b><ol><li><a href="#d1">When it is needed</a></li><li><a href="#d2">Terminals</a></li><li><a href="#d3">Installation</a></li><li><a href="#d4">Hub settings</a></li><li><a href="#d5">Charger settings</a></li><li><a href="#d6">Indicators</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Print</button></aside>
+<article class="body">
+<h2 id="d1">When it is needed</h2>
+<p>The Hub is needed when several chargers (up to 100) work on one line and must share the building's power. For a single charger, current transformers or a meter are enough.</p>
+<div class="tbl"><table><thead><tr><th scope="col">Property</th><th scope="col">Value</th></tr></thead><tbody>
+<tr><td>Supply</td><td>100–277 V</td></tr>
+<tr><td>Measured current</td><td>0–300 A</td></tr>
+<tr><td>Communication</td><td>RS485, twisted pair, up to 200 m</td></tr>
+<tr><td>End of line</td><td>120 Ω resistor at the last charger</td></tr>
+</tbody></table></div>
+<h2 id="d2">Terminals</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Terminal</th><th scope="col">Purpose</th></tr></thead><tbody>
+<tr><td>1, 2, 3</td><td>Charger RS485: B, A, PG</td></tr>
+<tr><td>4, 5, 6</td><td>Meter RS485: B, A, PG</td></tr>
+<tr><td>7, 8, 9</td><td>Supply: PE, N, L</td></tr>
+<tr><td>10–18</td><td>Current transformers (PV, L3, L2, L1)</td></tr>
+</tbody></table></div>
+<div class="shots"><figure class="wide"><img src="../../../assets/img/morek/m6.jpg" alt="Hub and chargers connected in series, with 120 Ω at the last charger" loading="lazy"><figcaption>Hub and chargers connected in series, with 120 Ω at the last charger</figcaption></figure>
+<figure><img src="../../../assets/img/morek/w-hub.jpg" alt="The Hub and its connections" loading="lazy"><figcaption>The Hub and its connections</figcaption></figure>
+<figure><img src="../../../assets/img/morek/w-hubgn.png" alt="Hub terminals" loading="lazy"><figcaption>Hub terminals</figcaption></figure>
+</div>
+<h2 id="d3">Installation</h2>
+<ol>
+<li>Switch the power off and fit the Hub on the DIN rail.</li>
+<li>Fit the transformers on L1, L2 and L3 of the building supply.</li>
+<li>Run the RS485 cable from the Hub to the first charger, from there to the second, and so on. Do not wire it as a star.</li>
+<li>At the last charger, connect a 120 Ω resistor between A and B.</li>
+<li>Connect the Hub supply and switch it on.</li>
+</ol>
+<div class="shots"><figure><img src="../../../assets/img/morek/w-rs.jpg" alt="RS485 A and B terminals in the charger" loading="lazy"><figcaption>RS485 A and B terminals in the charger</figcaption></figure>
+<figure><img src="../../../assets/img/morek/w-r120.jpg" alt="120 Ω resistor in the last charger" loading="lazy"><figcaption>120 Ω resistor in the last charger</figcaption></figure>
+</div>
+<h2 id="d4">Hub settings</h2>
+<ol>
+<li>Select the number of phases.</li>
+<li>Set the maximum grid current (max grid current).</li>
+<li>Select the measuring method: CT and its ratio, or METER and its baud rate.</li>
+</ol>
+<p>Values are changed with the Hub buttons: one switches the page, the others change and confirm the value. The CT ratio can be 0–3000. With a meter, set its baud rate.</p>
+<div class="shots"><figure><img src="../../../assets/img/morek/w-hsrove.png" alt="Set current: maximum grid current" loading="lazy"><figcaption>Set current: maximum grid current</figcaption></figure>
+<figure><img src="../../../assets/img/morek/w-hfaze.png" alt="Set phase: number of phases" loading="lazy"><figcaption>Set phase: number of phases</figcaption></figure>
+<figure><img src="../../../assets/img/morek/w-hct.png" alt="Set method: transformers (CT)" loading="lazy"><figcaption>Set method: transformers (CT)</figcaption></figure>
+<figure><img src="../../../assets/img/morek/w-hmet.png" alt="Set method: meter (METER)" loading="lazy"><figcaption>Set method: meter (METER)</figcaption></figure>
+</div>
+<h2 id="d5">Charger settings</h2>
+<ol>
+<li>Turn on <b>DLB Mode</b> in every charger.</li>
+<li>Set <b>Phase Rotation</b> to match how the phases are actually connected.</li>
+</ol>
+<div class="tbl"><table><thead><tr><th scope="col">Charger connected to</th><th scope="col">Phase Rotation</th></tr></thead><tbody>
+<tr><td>Three phases</td><td>RST (or the actual order)</td></tr>
+<tr><td>Single phase L1</td><td>RST or RTS</td></tr>
+<tr><td>Single phase L2</td><td>SRT or STR</td></tr>
+<tr><td>Single phase L3</td><td>TRS or TSR</td></tr>
+</tbody></table></div>
+<div class="shots"><figure class="wide"><img src="../../../assets/img/morek/w-fazes.png" alt="Rotating phases between several chargers" loading="lazy"><figcaption>Rotating phases between several chargers</figcaption></figure>
+</div>
+<h2 id="d6">Indicators</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Light</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td><span class="led green"></span> Green</td><td>Power is on</td></tr>
+<tr><td><span class="led blue"></span> Blue</td><td>Communicating</td></tr>
+<tr><td><span class="led red"></span> Red</td><td>Fault</td></tr>
+</tbody></table></div>
+<p>Count the red flashes: 1 is a problem on L1, 2 on L2, 3 on L3, and 4 is a communication error. When an error occurs, the chargers are limited to 6 A.</p>
+<div class="shots"><figure><img src="../../../assets/img/morek/w-hled.png" alt="Hub indicators" loading="lazy"><figcaption>Hub indicators</figcaption></figure>
+</div>
+<p>If the connection to the Hub is lost, after 1 minute the charger shows error 13 and beeps three times.</p>
+<div class="src">Based on the manufacturer documentation. If this guide and the manual differ, follow the manual supplied with your charger.<br>Manufacturer documents: <a href="https://wiki.morek.eu/lt/support/solutions/204000006630">Morek knowledge base (LT)</a> · <a href="https://wiki.morek.eu/lt/support/solutions/articles/204000001213">Installation manual (LT)</a> · <a href="https://wiki.morek.eu/lt/support/solutions/articles/204000001210">Error list (LT)</a> · <a href="https://wiki.morek.eu/en/support/solutions/204000006630">Configuration parameters (EN)</a></div>
+<div class="next"><a class="btn" href="4g-modulis.html">Next guide: Fitting the 4G module</a><a class="btn btn-l" href="index.html">All guides for this charger</a></div>
+</article></div></div>
+</main>
+<div class="help wrap" id="pagalba"><div class="help-in">
+<div><h2>Need help?</h2><p>Call <a href="tel:+37061248105">+370 612 48105</a> or write to <a href="mailto:support@ikrautas.lt">support@ikrautas.lt</a>.</p></div>
+<div class="acts"><a class="btn" href="https://wkf.ms/3YCggw3">Report a fault</a><a class="btn btn-w" href="tel:+37061248105">Call</a></div>
+</div></div>
+<footer><div class="wrap"><span>© Įkrautas</span><a href="https://ikrautas.lt/">ikrautas.lt</a><a href="https://ikrautas.lt/parduotuve/">Shop</a><a href="https://ikrautas.lt/duk/">FAQ (LT)</a><a href="https://ikrautas.lt/kontaktai/">Contact</a><a href="https://ikrautas.lt/privatumo-politika/">Privacy policy (LT)</a></div></footer>
+</body>
+</html>

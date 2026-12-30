@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NexBlue Edge 2 / Delta: Configuration with the Partner App | Įkrautas</title>
+<meta name="description" content="Location, circuit limit, PIN, Wi-Fi or 4G, phase order, residual current test and handover to the owner.">
+<link rel="canonical" href="https://ikrautas.github.io/Ikrautas/en/montuotojui/nexblue/konfiguravimas.html">
+<link rel="alternate" hreflang="lt" href="https://ikrautas.github.io/Ikrautas/montuotojui/nexblue/konfiguravimas.html">
+<link rel="alternate" hreflang="ru" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/nexblue/konfiguravimas.html">
+<link rel="alternate" hreflang="en" href="https://ikrautas.github.io/Ikrautas/en/montuotojui/nexblue/konfiguravimas.html">
+<meta property="og:title" content="NexBlue Edge 2 / Delta: Configuration with the Partner App">
+<meta property="og:description" content="Location, circuit limit, PIN, Wi-Fi or 4G, phase order, residual current test and handover to the owner.">
+<meta property="og:image" content="https://ikrautas.github.io/Ikrautas/assets/img/social.png">
+<meta name="theme-color" content="#001f49">
+<link rel="icon" href="../../../assets/img/icon.png">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#turinys">Skip to content</a>
+<header class="top"><div class="top-in">
+<a class="logo" href="../../../en/index.html"><img src="../../../assets/img/logo.png" alt="Įkrautas" width="300" height="45"></a>
+<nav><a href="../../../en/montuotojui/index.html" aria-current="page">Installer</a><a href="../../../en/naudotojui/index.html">User</a><a href="../../../en/daei/index.html">DAEI</a><a href="#pagalba">Contact</a></nav>
+<div class="lang"><a href="../../../montuotojui/nexblue/konfiguravimas.html" hreflang="lt">LT</a><a href="../../../ru/montuotojui/nexblue/konfiguravimas.html" hreflang="ru">RU</a><a href="../../../en/montuotojui/nexblue/konfiguravimas.html" hreflang="en" aria-current="true">EN</a></div>
+</div></header>
+<main id="turinys">
+<div class="wrap">
+<div class="head"><div class="crumbs"><a href="../../index.html">Guides</a> / <a href="../index.html">Installer</a> / <a href="index.html">NexBlue Edge 2 / Delta</a></div>
+<h1>Configuration with the Partner App</h1><p class="lead">Location, circuit limit, PIN, Wi-Fi or 4G, phase order, residual current test and handover to the owner.</p></div>
+<div class="guide">
+<aside class="toc"><b>In this guide</b><ol><li><a href="#d1">What you need</a></li><li><a href="#d2">1. Location and circuit</a></li><li><a href="#d3">2. Charger and internet</a></li><li><a href="#d4">3. Phase order and checklist</a></li><li><a href="#d5">4. Residual current protection test</a></li><li><a href="#d6">5. Handover to the owner</a></li><li><a href="#d7">6. Transferring a location to another owner</a></li><li><a href="#d8">Remote maintenance</a></li><li><a href="#d9">Company network</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Print</button></aside>
+<article class="body">
+<h2 id="d1">What you need</h2>
+<ul>
+<li>The <b>NexBlue Partner</b> app and an installer account. The same account works on the <a href="https://partner.nexblue.com">partner.nexblue.com</a> portal.</li>
+<li>The QR code from the side of the charger or the manual, and the PIN from the manual.</li>
+<li>The customer's Wi-Fi name and password.</li>
+</ul>
+<div class="note warn">The QR code on the charger is only for the installer. The owner receives the charger through an ownership transfer, not by scanning this code.</div>
+<h2 id="d2">1. Location and circuit</h2>
+<ol>
+<li>Create a new <b>Location</b> or select an existing one.</li>
+<li>Enter the <b>main fuse</b>. This limit applies to all chargers at the location together.</li>
+<li>Create a circuit and enter the breaker rating of the charger circuit.</li>
+<li><b>Main fuse limit</b> is the percentage of the main supply that all chargers together may use. <b>Fallback current</b> is the current at which chargers charge if they cannot reach the NexBlue cloud.</li>
+</ol>
+<div class="shots"><figure><img src="../../../assets/img/nexblue/p-loc1.png" alt="Location: address, category, country" loading="lazy"><figcaption>Location: address, category, country</figcaption></figure>
+<figure><img src="../../../assets/img/nexblue/p-loc2.png" alt="Main fuse and its limit" loading="lazy"><figcaption>Main fuse and its limit</figcaption></figure>
+<figure><img src="../../../assets/img/nexblue/p-circ.png" alt="Circuit breaker and maximum current" loading="lazy"><figcaption>Circuit breaker and maximum current</figcaption></figure>
+</div>
+<h2 id="d3">2. Charger and internet</h2>
+<ol>
+<li>Tap add and scan the QR code, or choose <b>Add Manually</b>.</li>
+<li>Enter the PIN.</li>
+<li>Select the Wi-Fi (2.4 GHz) and enter the password.</li>
+<li>If the Wi-Fi is weak or missing, skip this step (<b>configure Wi-Fi later</b>). The charger will then use its built-in 4G eSIM.</li>
+</ol>
+<div class="note">If Wi-Fi is set up, the charger keeps using it even when the signal is weak. You can switch to 4G later on the portal: the charger's <b>General</b> section, network priority.</div>
+<div class="shots"><figure class="wide"><img src="../../../assets/img/nexblue/p-add1.png" alt="Locations, a location and Add new product" loading="lazy"><figcaption>Locations, a location and Add new product</figcaption></figure>
+<figure class="wide"><img src="../../../assets/img/nexblue/p-add2.jpg" alt="Product, QR code or serial number and PIN" loading="lazy"><figcaption>Product, QR code or serial number and PIN</figcaption></figure>
+<figure><img src="../../../assets/img/nexblue/p-4g1.png" alt="Configure Wi-Fi later: 4G will be used" loading="lazy"><figcaption>Configure Wi-Fi later: 4G will be used</figcaption></figure>
+<figure class="wide"><img src="../../../assets/img/nexblue/p-4g2.png" alt="On the portal: Network priority, Wi-Fi or 4G" loading="lazy"><figcaption>On the portal: Network priority, Wi-Fi or 4G</figcaption></figure>
+</div>
+<h2 id="d4">3. Phase order and checklist</h2>
+<ol>
+<li>Set the phase order to match how the wires are actually connected.</li>
+<li>If you like, fill in the installation checklist in the app: panel, backplate, charger. A photo can be added to each part.</li>
+<li>If you are installing a Zen meter, add it to the same location. See the <a href="dlm-zen.html">load management guide</a>.</li>
+</ol>
+<div class="shots"><figure class="wide"><img src="../../../assets/img/nexblue/p-phase.png" alt="Phase order: choose what is actually wired" loading="lazy"><figcaption>Phase order: choose what is actually wired</figcaption></figure>
+</div>
+<p>The <a href="https://nexblue.com/apps/hc/nexblue-partner-app/installation-checklist">Installation Checklist</a> is optional. You will find it after adding the charger, under <b>Review installation checklist</b>.</p>
+<div class="tbl"><table><thead><tr><th scope="col">Part</th><th scope="col">What to tick</th></tr></thead><tbody>
+<tr><td><b>Distribution box</b></td><td>Suitable breaker and type A RCD, earthing according to local rules, circuit rating entered in the app</td></tr>
+<tr><td><b>Backplate</b></td><td>Fixed with four screws to a vertical wall, unused cable entries plugged</td></tr>
+<tr><td><b>Charger</b></td><td>Front part closed without gaps, both security screws at the bottom tightened, sticker removed</td></tr>
+</tbody></table></div>
+<div class="shots"><figure><img src="../../../assets/img/nexblue/p-ch1.png" alt="Distribution box" loading="lazy"><figcaption>Distribution box</figcaption></figure>
+<figure><img src="../../../assets/img/nexblue/p-ch2.png" alt="Backplate" loading="lazy"><figcaption>Backplate</figcaption></figure>
+<figure><img src="../../../assets/img/nexblue/p-ch3.png" alt="Charger" loading="lazy"><figcaption>Charger</figcaption></figure>
+</div>
+<h2 id="d5">4. Residual current protection test</h2>
+<ol>
+<li>At the bottom of the charger settings, select <b>RCD test</b>.</li>
+<li>When the app asks, press the button at the bottom of the charger.</li>
+<li>Wait 3–10 seconds for the result.</li>
+</ol>
+<div class="shots"><figure><img src="../../../assets/img/nexblue/p-rcd1.png" alt="RCD test in the settings" loading="lazy"><figcaption>RCD test in the settings</figcaption></figure>
+<figure><img src="../../../assets/img/nexblue/p-rcd2.jpg" alt="Button at the bottom of the charger" loading="lazy"><figcaption>Button at the bottom of the charger</figcaption></figure>
+<figure><img src="../../../assets/img/nexblue/p-rcd3.png" alt="Test passed" loading="lazy"><figcaption>Test passed</figcaption></figure>
+</div>
+<h2 id="d6">5. Handover to the owner</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Method</th><th scope="col">How</th></tr></thead><tbody>
+<tr><td>QR code on site</td><td><b>Finish and transfer ownership → Transfer by QR code</b>. The owner scans it with the <b>myNexBlue</b> app</td></tr>
+<tr><td>By e-mail</td><td><b>Transfer by email</b>. The owner receives the QR code by e-mail</td></tr>
+<tr><td>Later</td><td>In <b>Locations</b>, tap <b>Transfer</b> next to the location</td></tr>
+</tbody></table></div>
+<p>Run a test charge before the handover. Leave the PIN with the owner.</p>
+<div class="shots"><figure><img src="../../../assets/img/nexblue/p-own1.png" alt="By QR code or e-mail" loading="lazy"><figcaption>By QR code or e-mail</figcaption></figure>
+<figure><img src="../../../assets/img/nexblue/p-own2.png" alt="QR code for the owner" loading="lazy"><figcaption>QR code for the owner</figcaption></figure>
+<figure><img src="../../../assets/img/nexblue/p-own3.png" alt="Later: Locations → Transfer" loading="lazy"><figcaption>Later: Locations → Transfer</figcaption></figure>
+</div>
+<h2 id="d7">6. Transferring a location to another owner</h2>
+<p>You need this when a house is sold or the person in charge changes at a company. The charger does not have to be configured again.</p>
+<ol>
+<li>In <b>Locations</b>, open the location and tap the three dots at the top right.</li>
+<li>Select <b>Manage ownership</b>.</li>
+<li>Choose what happens to the charging history: <b>Transfer and delete data</b> or <b>Transfer and keep data</b>.</li>
+<li>Enter the new owner's e-mail address and tap <b>Continue</b>.</li>
+<li>The new owner accepts the location in the <b>myNexBlue</b> app.</li>
+</ol>
+<div class="shots"><figure class="wide"><img src="../../../assets/img/nexblue/p-xf1.jpg" alt="Location and Manage ownership" loading="lazy"><figcaption>Location and Manage ownership</figcaption></figure>
+<figure class="wide"><img src="../../../assets/img/nexblue/p-xf2.jpg" alt="Data, e-mail address and confirmation" loading="lazy"><figcaption>Data, e-mail address and confirmation</figcaption></figure>
+</div>
+<div class="note warn">Deleted history cannot be restored. For a private home it usually makes sense to delete it, for a company to keep it.</div>
+<p>Until the new owner accepts the location, the previous owner still sees it. After that, the previous owner loses access. Source: <a href="https://nexblue.com/apps/hc/nexblue-partner-app/how-to-transfer-a-location-between-end-users">NexBlue help centre (EN)</a>.</p>
+<h2 id="d8">Remote maintenance</h2>
+<p>Chargers, their status, errors and a forgotten PIN are visible on the <a href="https://partner.nexblue.com">partner.nexblue.com</a> portal. Share a location with a colleague through <b>Permissions → Invite partner</b>.</p>
+<div class="tbl"><table><thead><tr><th scope="col">What to do</th><th scope="col">Where on the portal</th></tr></thead><tbody>
+<tr><td>Change the main fuse</td><td><b>Locations → Details → Circuits → Main fuse</b>. All chargers at the location must be online</td></tr>
+<tr><td>Find a forgotten PIN</td><td><b>Products → Chargers</b>, search by serial number, <b>General</b> section</td></tr>
+<tr><td>Restore factory settings</td><td>The charger's <b>General → Operations → Delete</b></td></tr>
+</tbody></table></div>
+<div class="shots"><figure class="wide"><img src="../../../assets/img/nexblue/p-fuse.png" alt="Changing the main fuse" loading="lazy"><figcaption>Changing the main fuse</figcaption></figure>
+<figure class="wide"><img src="../../../assets/img/nexblue/p-pin.png" alt="Where the PIN is, hidden here" loading="lazy"><figcaption>Where the PIN is, hidden here</figcaption></figure>
+</div>
+<div class="note warn"><b>Delete</b> cannot be undone, and the charger will have to be configured again afterwards.</div>
+<h2 id="d9">Company network</h2>
+<p>If the charger does not show as online on a company network, the IT department must allow outgoing traffic: TCP 443, TCP 8883, TCP 8888, UDP 53 and ICMP (ping). No incoming ports are needed.</p>
+<div class="src">Based on the manufacturer documentation. If this guide and the manual differ, follow the manual supplied with your charger.<br>Manufacturer documents: <a href="https://drive.google.com/file/d/14b_6vH6Hz8y19gpx9ypEIzjiepvJ1x-t/view">Installation and user manual V2.0</a> · <a href="https://nexblue.com/pages/document-and-manuals">All NexBlue documents</a> · <a href="https://nexblue.com/pages/rcd-technical-guide">Residual current protection guide (EN)</a> · <a href="https://cdn.shopify.com/s/files/1/0686/5276/1363/files/Manual_NexBlue_Zen_Smart_meter.pdf">Zen meter manual (EN)</a> · <a href="https://youtu.be/teCiGitxnjg">Video guide for installers</a> · <a href="https://nexblue.com/apps/hc">NexBlue help centre (EN)</a></div>
+<div class="next"><a class="btn" href="dlm-zen.html">Next guide: Load management with Zen</a><a class="btn btn-l" href="index.html">All guides for this charger</a></div>
+</article></div></div>
+</main>
+<div class="help wrap" id="pagalba"><div class="help-in">
+<div><h2>Need help?</h2><p>Call <a href="tel:+37061248105">+370 612 48105</a> or write to <a href="mailto:support@ikrautas.lt">support@ikrautas.lt</a>.</p></div>
+<div class="acts"><a class="btn" href="https://wkf.ms/3YCggw3">Report a fault</a><a class="btn btn-w" href="tel:+37061248105">Call</a></div>
+</div></div>
+<footer><div class="wrap"><span>© Įkrautas</span><a href="https://ikrautas.lt/">ikrautas.lt</a><a href="https://ikrautas.lt/parduotuve/">Shop</a><a href="https://ikrautas.lt/duk/">FAQ (LT)</a><a href="https://ikrautas.lt/kontaktai/">Contact</a><a href="https://ikrautas.lt/privatumo-politika/">Privacy policy (LT)</a></div></footer>
+</body>
+</html>

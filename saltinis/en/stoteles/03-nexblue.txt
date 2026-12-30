@@ -1,0 +1,321 @@
+slug: nexblue
+name: NexBlue Edge 2 / Delta
+brand: NexBlue
+models: Edge 2, Delta, Edge Max, Delta Max
+find: edge2 delta max zen dlm
+img: nexblue.webp
+shop: nexblue-edge-2-ismani-elektromobiliu-ikrovimo-stotele
+intro: Compact charger with a socket, Wi-Fi, built-in 4G and LAN. Power is managed by the wireless Zen meter.
+spec: Power = 1.4–22 kW, 6–32 A
+spec: Supply = TN, TT, IT (1 or 3 phases)
+spec: Upstream breaker = Edge 2: up to 40 A; Delta: up to 63 A
+spec: Built-in residual current protection = 6 mA DC and 30 mA AC (see the note in the installation guide)
+spec: Wires = 2.5–16 mm² (single) or 2.5–10 mm² (parallel)
+spec: Terminal torque = 5 Nm
+spec: Mounting height = 120–170 cm
+spec: Enclosure = 235×230×107 mm, IP54, IK10
+spec: Warranty = 5 years
+doc: Installation and user manual V2.0 = https://drive.google.com/file/d/14b_6vH6Hz8y19gpx9ypEIzjiepvJ1x-t/view
+doc: All NexBlue documents = https://nexblue.com/pages/document-and-manuals
+doc: Residual current protection guide (EN) = https://nexblue.com/pages/rcd-technical-guide
+doc: Zen meter manual (EN) = https://cdn.shopify.com/s/files/1/0686/5276/1363/files/Manual_NexBlue_Zen_Smart_meter.pdf
+doc: Video guide for installers = https://youtu.be/teCiGitxnjg
+doc: NexBlue help centre (EN) = https://nexblue.com/apps/hc
+
+@guide m montavimas = Mounting and wiring :: Fixing the backplate, terminals by supply type, communication cables and closing the enclosure.
+!! **Warning.** Switch the power off and check that no voltage is present. When the circuit is on, the backplate terminals are live even with the front part removed.
+## Protection
+The Edge 2 can be fed from a circuit breaker of up to 40 A and the Delta up to 63 A. Wires: 2.5–16 mm².
+![NexBlue Edge 2 on a post by a house](foto/nexblue-stovas.jpg)
+?? **RCD.** The V2.0 manual lists built-in 6 mA DC and 30 mA AC protection, but the installer decides whether an external RCD is needed for the site. For the Delta, the manufacturer calls for an external type A RCD. Before installing, check the [NexBlue residual current protection guide](https://nexblue.com/pages/rcd-technical-guide).
+## In the box
+5×50 mm screws (T20) and 8×40 mm wall plugs, 4 of each, cable clamps, sealing plug, security screws, RFID card.
+![Box contents](nexblue/9.png wide)
+## Mounting
+![NexBlue charger on a wooden wall](foto/nexblue-siena.jpg)
+1. Slide the front part (NexCore) **to the left** following the blue stickers and take it off the backplate.
+2. Choose one of the 6 cable entries. Entry 1 at the bottom left is recommended.
+3. Cut the sealing plug to the cable diameter.
+4. Fix the backplate with 4 screws at a height of 120–170 cm.
+5. Feed the cable through the plug and clamp it.
+![Cable entries: 1 is recommended](nexblue/2.jpg)
+![Fixing the backplate](nexblue/3.jpg)
+![Cable through the plug and the clamp](nexblue/4.jpg)
+![Removing the front part](nexblue/1.png wide)
+## Connecting the supply
+Wiring pictures are in the original [NexBlue V2.0 manual](https://drive.google.com/file/d/14b_6vH6Hz8y19gpx9ypEIzjiepvJ1x-t/view), and the whole process is shown in the [NexBlue video](https://youtu.be/teCiGitxnjg).
+Strip no more than 12 mm of insulation. Use ferrules on flexible wire. Tighten to **5 Nm**.
+| Supply | Terminals from top to bottom |
+| TN / TT, 3 phases | PE, L3, L2, L1, N |
+| TN / TT, 1 phase | PE, –, –, L1, N |
+| IT, 3 phases | PE, –, L2, L1, L3 |
+| IT, 1 phase | PE, –, –, L1, L3 |
+![Terminals: TN/TT 3 and 1 phase, IT 3 and 1 phase](nexblue/5.jpg wide)
+!! With several chargers, the phase order in every backplate must match the order in the panel. Otherwise load management will not work correctly.
+## Communication cables (if needed)
+- Feed the LAN cable through the separate lower plug and into the RJ45 socket.
+- The multi-function plug is for wired transformers, load shedding and RS-485. Wires 0.2–0.5 mm², with ferrules. The plug is not included in every market.
+![Communication cable route and connections](nexblue/6.png wide)
+![Contacts of the multi-function plug](nexblue/7.jpg wide)
+## Closing
+1. Check the wires once more.
+2. Fit the front part and slide it **to the right** until there are no gaps.
+3. Screw in the two security screws at the bottom.
+4. Remove the blue stickers and switch the power on.
+![Fitting and the security screws](nexblue/8.png wide)
+A pulsing orange light means the charger is not configured yet: [continue here](konfiguravimas.html).
+
+@guide m konfiguravimas = Configuration with the Partner App :: Location, circuit limit, PIN, Wi-Fi or 4G, phase order, residual current test and handover to the owner.
+## What you need
+- The **NexBlue Partner** app and an installer account. The same account works on the [partner.nexblue.com](https://partner.nexblue.com) portal.
+- The QR code from the side of the charger or the manual, and the PIN from the manual.
+- The customer's Wi-Fi name and password.
+!! The QR code on the charger is only for the installer. The owner receives the charger through an ownership transfer, not by scanning this code.
+## 1. Location and circuit
+1. Create a new **Location** or select an existing one.
+2. Enter the **main fuse**. This limit applies to all chargers at the location together.
+3. Create a circuit and enter the breaker rating of the charger circuit.
+4. **Main fuse limit** is the percentage of the main supply that all chargers together may use. **Fallback current** is the current at which chargers charge if they cannot reach the NexBlue cloud.
+![Location: address, category, country](nexblue/p-loc1.png)
+![Main fuse and its limit](nexblue/p-loc2.png)
+![Circuit breaker and maximum current](nexblue/p-circ.png)
+## 2. Charger and internet
+1. Tap add and scan the QR code, or choose **Add Manually**.
+2. Enter the PIN.
+3. Select the Wi-Fi (2.4 GHz) and enter the password.
+4. If the Wi-Fi is weak or missing, skip this step (**configure Wi-Fi later**). The charger will then use its built-in 4G eSIM.
+?? If Wi-Fi is set up, the charger keeps using it even when the signal is weak. You can switch to 4G later on the portal: the charger's **General** section, network priority.
+![Locations, a location and Add new product](nexblue/p-add1.png wide)
+![Product, QR code or serial number and PIN](nexblue/p-add2.jpg wide)
+![Configure Wi-Fi later: 4G will be used](nexblue/p-4g1.png)
+![On the portal: Network priority, Wi-Fi or 4G](nexblue/p-4g2.png wide)
+## 3. Phase order and checklist
+1. Set the phase order to match how the wires are actually connected.
+2. If you like, fill in the installation checklist in the app: panel, backplate, charger. A photo can be added to each part.
+3. If you are installing a Zen meter, add it to the same location. See the [load management guide](dlm-zen.html).
+![Phase order: choose what is actually wired](nexblue/p-phase.png wide)
+The [Installation Checklist](https://nexblue.com/apps/hc/nexblue-partner-app/installation-checklist) is optional. You will find it after adding the charger, under **Review installation checklist**.
+| Part | What to tick |
+| **Distribution box** | Suitable breaker and type A RCD, earthing according to local rules, circuit rating entered in the app |
+| **Backplate** | Fixed with four screws to a vertical wall, unused cable entries plugged |
+| **Charger** | Front part closed without gaps, both security screws at the bottom tightened, sticker removed |
+![Distribution box](nexblue/p-ch1.png)
+![Backplate](nexblue/p-ch2.png)
+![Charger](nexblue/p-ch3.png)
+## 4. Residual current protection test
+1. At the bottom of the charger settings, select **RCD test**.
+2. When the app asks, press the button at the bottom of the charger.
+3. Wait 3–10 seconds for the result.
+![RCD test in the settings](nexblue/p-rcd1.png)
+![Button at the bottom of the charger](nexblue/p-rcd2.jpg)
+![Test passed](nexblue/p-rcd3.png)
+## 5. Handover to the owner
+| Method | How |
+| QR code on site | **Finish and transfer ownership → Transfer by QR code**. The owner scans it with the **myNexBlue** app |
+| By e-mail | **Transfer by email**. The owner receives the QR code by e-mail |
+| Later | In **Locations**, tap **Transfer** next to the location |
+Run a test charge before the handover. Leave the PIN with the owner.
+![By QR code or e-mail](nexblue/p-own1.png)
+![QR code for the owner](nexblue/p-own2.png)
+![Later: Locations → Transfer](nexblue/p-own3.png)
+## 6. Transferring a location to another owner
+You need this when a house is sold or the person in charge changes at a company. The charger does not have to be configured again.
+1. In **Locations**, open the location and tap the three dots at the top right.
+2. Select **Manage ownership**.
+3. Choose what happens to the charging history: **Transfer and delete data** or **Transfer and keep data**.
+4. Enter the new owner's e-mail address and tap **Continue**.
+5. The new owner accepts the location in the **myNexBlue** app.
+![Location and Manage ownership](nexblue/p-xf1.jpg wide)
+![Data, e-mail address and confirmation](nexblue/p-xf2.jpg wide)
+!! Deleted history cannot be restored. For a private home it usually makes sense to delete it, for a company to keep it.
+Until the new owner accepts the location, the previous owner still sees it. After that, the previous owner loses access. Source: [NexBlue help centre (EN)](https://nexblue.com/apps/hc/nexblue-partner-app/how-to-transfer-a-location-between-end-users).
+## Remote maintenance
+Chargers, their status, errors and a forgotten PIN are visible on the [partner.nexblue.com](https://partner.nexblue.com) portal. Share a location with a colleague through **Permissions → Invite partner**.
+| What to do | Where on the portal |
+| Change the main fuse | **Locations → Details → Circuits → Main fuse**. All chargers at the location must be online |
+| Find a forgotten PIN | **Products → Chargers**, search by serial number, **General** section |
+| Restore factory settings | The charger's **General → Operations → Delete** |
+![Changing the main fuse](nexblue/p-fuse.png wide)
+![Where the PIN is, hidden here](nexblue/p-pin.png wide)
+!! **Delete** cannot be undone, and the charger will have to be configured again afterwards.
+## Company network
+If the charger does not show as online on a company network, the IT department must allow outgoing traffic: TCP 443, TCP 8883, TCP 8888, UDP 53 and ICMP (ping). No incoming ports are needed.
+
+@guide m dlm-zen = Load management with Zen :: Connecting the Zen meter, position, lights, pairing and the "Fallback waiting" error.
+## Which measuring method to choose
+Pictures of the Zen meter in the original manual: [connection to the utility meter, page 8](https://cdn.shopify.com/s/files/1/0686/5276/1363/files/Manual_NexBlue_Zen_Smart_meter.pdf#page=8), [position in the panel, page 9](https://cdn.shopify.com/s/files/1/0686/5276/1363/files/Manual_NexBlue_Zen_Smart_meter.pdf#page=9)
+| Method | When it suits |
+| Zen with current transformers | Everywhere |
+| Zen on a smart utility meter | If the meter has a P1, HAN or Kamstrup port |
+| Wired transformers to the charger | Only in some markets |
+Check with the distribution system operator whether the meter's port is active.
+## Cable length
+| Port | Maximum length |
+| P1 | 20 m |
+| HAN | 200 m |
+| Kamstrup | 5 m |
+## Installation
+1. Fit the Zen indoors. It holds with a magnet.
+2. Connect the supplied cable to the meter port. Extend it with a network cable if needed.
+3. Bring the antenna outside a metal cabinet.
+4. Wait about 90 seconds for the device to start.
+5. When the violet light flashes, scan the QR code in the NexBlue Partner app.
+6. Set the main breaker rating.
+![Connecting the Zen to P1, HAN or Kamstrup](nexblue/s1.png wide)
+![Position in the panel, antenna outside](nexblue/s2.png wide)
+![Extra power supply](nexblue/s3.png)
+If the light does not come on after 120 seconds, the power from the meter is not enough: connect an extra power supply.
+## Zen 2 and Zen Pro with current sensors
+![Zen 2 / Zen Pro connections](nexblue/z8.png)
+![Current sensors (up to 300 A) or Rogowski coils (up to 1500 A)](nexblue/z9.png)
+1. Switch the power off. Fit the Zen on a DIN rail, directly after the building's main switch.
+2. Feed it from its own breaker, C10 1P is recommended. Connect L to **L1** and N to N.
+3. Fit the sensors on the matching phases. The K→L arrow must point from the grid to the house.
+4. Plug the sensor connector into the **Grid** socket, not **Solar panel**.
+5. If there is a solar system, fit a second set of sensors between the inverter and the house panel and plug it into the **Solar panel** socket.
+6. Check the wires, switch the power on and add the Zen in the NexBlue Partner app.
+![Mounting and supply](nexblue/z1.png)
+![Sensor direction](nexblue/z2.png)
+![Grid and Solar panel sockets](nexblue/z3.png)
+![LAN sockets](nexblue/z7.png)
+![TN/TT, three-phase](nexblue/z4.png wide)
+![Single-phase](nexblue/z5.png wide)
+![With a solar system](nexblue/z6.png wide)
+!! On a single-phase supply, the L2 and L3 sensors are not used.
+### Zen setup in the app
+![Network: Wi-Fi or Ethernet](nexblue/p-zen1.jpg wide)
+![Phases, sensor type and solar system](nexblue/p-zen2.jpg wide)
+## Zen lights
+| Light | Meaning |
+| ((blue)) Blue | Working |
+| ((purple blink)) Flashing violet | Waiting for configuration |
+| ((purple)) Steady violet | No internet |
+| ((red)) Red | Error |
+## Check
+Turn on a powerful appliance and see whether the house current rises and the charging current falls in the app. Up to 5 Edge 2 chargers can be managed at one location. For the Delta there is no limit.
+## Charging modes with a solar system
+| Mode | How it works |
+| **Dynamic load balance** | Charges as fast as the main supply allows |
+| **Solar surplus only** | Charges only from solar surplus. Below 6 A it stops and resumes later |
+| **Solar surplus first** | Charges from solar surplus and, below 6 A, takes the shortfall from the grid |
+![Choosing the mode in the app](nexblue/p-sol.jpg)
+## "Fallback waiting" error
+The charger is not receiving data from the Zen, so for safety it does not charge.
+- One charger with one Zen can work without internet if the devices are close together (up to 50 m in the open).
+- With several chargers, the Zen must have internet. Restore the Wi-Fi or LAN connection.
+- If the connection cannot be restored quickly: lower the charger current so that the main supply copes in the worst case, then in the location's **Operator** section choose **NexBlue** instead of **NexBlue Zen**. Restore the settings once the Zen is fixed.
+!! With the Zen off, nothing limits the building's current. Choose the current taking all the house appliances into account.
+![Operator: NexBlue and Activate the operator](nexblue/p-fb.jpg wide)
+
+@guide m klaidos = Statuses and faults :: What the charger's lights mean and the first things to check.
+## Charger light
+| Light | Meaning | What to do |
+| ((orange blink)) Pulsing orange | Not configured | Finish setup in the NexBlue Partner app |
+| ((orange)) Steady orange | Disabled in the settings | Enable it in the app |
+| ((white blink)) Pulsing white | Standby, no internet | Check the Wi-Fi or LAN |
+| ((white)) Steady white | Standby, internet is on | – |
+| ((lblue)) Steady light blue | Ready to charge | – |
+| ((lblue blink)) Pulsing light blue | Charging | – |
+| ((green blink)) Pulsing green | Updating | Do not switch the power off |
+| ((red)) Steady red | General error | See the description in the app |
+| ((red blink)) Flashing red | Critical error | Switch the power off and check the wiring |
+## What to check
+- Whether PE is connected: the charger checks the earth.
+- Whether the terminals are tightened to 5 Nm.
+- Whether the front part is pushed all the way with no gaps.
+- Whether the phase order matches the panel.
+The charger tests its residual current protection itself before every charge or at least every 24 hours. For a manual test, use the button at the bottom right together with the app.
+
+@guide n naudojimas = How to charge :: Charging with the app, a card or simply by plugging in, and the cable lock.
+![NexBlue Edge 2 on a post by a house](foto/nexblue-stovas.jpg)
+## First time
+1. Install the **myNexBlue** app and create an account.
+2. Accept the charger ownership transferred by the installer.
+3. In the app, tap **Add new product → Accept from installer** and scan the QR code from the installer's phone or the e-mail.
+![Add new product](nexblue/u-acc1.png)
+![Accept from installer](nexblue/u-acc2.png)
+![Location code and confirmation](nexblue/u-acc3.png)
+The QR label on the charger itself is for the installer, so you do not need to scan it. Other functions are in the [app guide](programele.html).
+## How to start
+1. Plug the cable into the charger and the car.
+2. Start the way you prefer: with the app, the supplied RFID card, or automatically if set up that way.
+3. A pulsing light blue light means the car is charging.
+## How to stop
+1. Stop with the app, the card or in the car.
+2. Unlock the car and pull out the cable.
+?? In the app you can set the cable to stay locked in the charger permanently. You then do not have to carry it, and nobody can take it.
+## If the internet goes down
+The charger has built-in 4G, so it usually stays connected without Wi-Fi.
+## Care
+Clean with a damp microfibre cloth and a mild cleaner. Do not use alcohol, solvents or a water jet.
+
+@guide n programele = The myNexBlue app :: Wi-Fi, schedule, cards, sharing, current, cable lock and transfer to a new owner.
+## Wi-Fi
+In **Dashboard**, tap the gear icon, then **Network**, select the network and enter the password.
+![Settings, Network, network choice](nexblue/u-wifi.png wide)
+## Schedule
+1. Tap **Schedule → Create a schedule**.
+2. Set the start, end and days of the week.
+3. Tap **Save schedule**. To delete an entry, swipe it left.
+?? If the charger is offline, move closer: the app will connect over Bluetooth.
+![Schedule](nexblue/u-sch1.png)
+![Create a schedule](nexblue/u-sch2.png)
+![Time and days](nexblue/u-sch3.png)
+## Charging current and phases
+Current: gear icon → **Max charging current** → **Save**. Single-phase: gear icon → **Phase charging → Single-phase**.
+![Max charging current](nexblue/u-cur1.png)
+![Choosing the current](nexblue/u-cur2.png)
+![Three phases or one](nexblue/u-one.png)
+## Cable lock
+Gear icon → **Cable lock mode**. **Always locked** keeps the cable in the charger permanently, **Lock while charging** only during charging. Unlock once with the padlock icon.
+![Cable lock mode](nexblue/u-lock1.jpg wide)
+![Unlock once](nexblue/u-lock2.png)
+## RFID cards
+1. Gear icon → **RFID card → Add card**.
+2. Choose the type: **Admin** controls all sessions, **Guest** only its own.
+3. Hold the card against the top left corner of the charger and tap **Save**.
+A card is assigned to one charger, but you can add the same card to several. Other ISO 14443 cards also work.
+![RFID card, Add card, card type](nexblue/u-rf1.jpg wide)
+![Scanning and saving](nexblue/u-rf2.png wide)
+## Sharing with another person
+1. The other person creates a **myNexBlue** account.
+2. Tap the share icon at the top right, then **Share charger**.
+3. Enter that person's e-mail address and tap **Continue**.
+Remove access in the same window: swipe the entry left and tap delete.
+![Share icon](nexblue/u-sh1.png)
+![Share charger](nexblue/u-sh2.png)
+![E-mail address](nexblue/u-sh3.png)
+## Light brightness
+Gear icon → **LED brightness**.
+![LED brightness](nexblue/u-led.jpg wide)
+## Report
+1. Tap the chart icon at the top left.
+2. Choose **Custom** and set the dates.
+3. Tap **Export to file**.
+You can get PDF and Excel reports on the [my.nexblue.com](https://my.nexblue.com) portal, in the location's **Consumption** section.
+![Chart, Custom, Export to file](nexblue/u-exp1.jpg wide)
+## Moving house? Transfer the charger
+1. In **Locations**, open the location and tap the three dots at the top.
+2. Select **Manage ownership**.
+3. Choose **Transfer and delete data** (the history is deleted) or **Transfer and keep data** (the history stays with the new owner).
+4. Enter the new owner's e-mail address and tap **Continue**.
+![Location and Manage ownership](nexblue/u-xf1.jpg wide)
+![Data, e-mail address and confirmation](nexblue/u-xf2.jpg wide)
+!! Deleted history cannot be restored. Once the new owner accepts the location, you will no longer see the charger in your app.
+
+@guide n indikatoriai = What the lights mean :: Colours, flashing and what to do if the light is red.
+## Colours
+| Light | Meaning |
+| ((white)) Steady white | Waiting for a car |
+| ((white blink)) Pulsing white | Waiting for a car, no internet |
+| ((lblue)) Steady light blue | Ready to charge |
+| ((lblue blink)) Pulsing light blue | Charging |
+| ((green blink)) Pulsing green | Updating, do not switch off |
+| ((orange)) Orange | The charger is disabled or not configured |
+| ((red)) Steady red | Error, see the description in the app |
+| ((red blink)) Flashing red | Serious error |
+## If the light is red
+1. Disconnect the car.
+2. Read the error description in the myNexBlue app.
+3. Switch off the charger's circuit breaker for a minute and on again.
+4. If red keeps flashing, do not use the charger and contact us.

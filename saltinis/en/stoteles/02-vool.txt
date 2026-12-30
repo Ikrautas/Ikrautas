@@ -1,0 +1,303 @@
+slug: vool
+name: VOOL
+brand: VOOL
+models: Charger and LMC controller
+find: vool lmc basic dynamic controller
+img: vool.webp
+shop: vool
+intro: Charger with a 6.5 m cable. Together with the LMC controller, the power adapts to what the house is using.
+spec: Power = up to 22 kW, 6–32 A
+spec: Circuit breaker = B 32 A 3P (22 kW) or 16 A 3P (11 kW)
+spec: RCD = type A, 4P, 30 mA: 40 A (22 kW) or 25 A (11 kW)
+spec: Built-in detection = 6 mA DC and 30 mA AC
+spec: Cable = 5×6 mm² (22 kW)
+spec: Protection rating = IP55, IK10
+spec: Communication = 2.4 GHz Wi-Fi, LAN, 4G through the LMC or the charger
+doc: VOOL charger installation (EN) = https://support.vool.com/en/articles/8259989-installation-guide-vool-charger
+doc: Installation manual PDF (EN) = https://vairema.lt/wp-content/uploads/vool-charger_installation_manual-web-eng-apr24.pdf
+doc: VOOL manuals in Lithuanian = https://support.vool.com/en/articles/10256983-lithuanian-manuals-installation-guide
+doc: LMC installation (EN) = https://support.vool.com/en/articles/8304769-vool-lmc-installation-guide
+doc: LMC controller in the shop = https://ikrautas.lt/produktas/vool-lmc-basic-dinaminis-valdiklis/
+doc: Roles and permissions (EN) = https://support.vool.com/en/articles/11374455-vool-user-roles-and-permissions
+
+@guide m montavimas = Mounting and wiring :: Protection, cable preparation, terminals, controller and first power-up.
+!! **Warning.** Switch the power off and check that no voltage is present. Only a qualified electrician may do the wiring.
+## Protection and cable
+![Installed VOOL charger with cable holder](foto/vool-siena.jpg)
+| Power | Circuit breaker | RCD |
+| 11 kW | 16 A 3P, at least type B | Type A, 4P, 25 A, 30 mA |
+| 22 kW | 32 A 3P, at least type B | Type A, 4P, 40 A, 30 mA |
+Minimum copper wire cross-section for a run of up to 15 m:
+| Current | Wire |
+| 10 A | 2.5 mm² |
+| 16 A (11 kW) | 2.5 mm² |
+| 20 A | 4 mm² |
+| 25 A | 6 mm² |
+| 32 A (22 kW) | 6 mm² |
+A single-phase charger needs a 1P type B circuit breaker: 16 A (3.7 kW) or 32 A (7.4 kW).
+## Mounting and cable entry
+![What is in the box](vool/v-dez.jpg)
+![Between holes: 138 mm wide and 234 mm high](vool/v-korp.jpg)
+![Cable from below or from above](vool/v-kab.jpg)
+1. Hold the enclosure against the wall as a template, level it and mark the holes.
+2. Drill and insert the wall plugs.
+3. Choose the entry: from below or from above. From above, the cable runs in a channel behind the enclosure, so break out the marked part at the top.
+4. Strip about 400 mm of the outer sheath. When bending the cable, keep an inner diameter of at least 60 mm.
+5. Cut a hole in the larger seal to fit the cable and insert the seal into the enclosure.
+6. Feed the cable in **before** fixing the enclosure to the wall, then fix it.
+7. Tighten the cable clamp with two screws. Leave 5–10 mm of the outer sheath above it.
+![Break-out part at the top](vool/v-lauz.jpg)
+![Stripping lengths and bending](vool/v-ilg.png)
+## Connecting the supply
+![VOOL enclosure without the cover: orange controller inside](foto/vool-viduje.jpg)
+On a single-phase supply, connect PE, N and L1.
+![Single-phase](vool/v-gn1.jpg)
+![Three-phase](vool/v-gn3.jpg)
+![Left: supply connector. Right: charging cable connector](vool/v-vald.jpg)
+1. Undo the terminal screws. Insert solid wires directly and stranded wires with ferrules.
+2. Connect in this order: **PE, N, L1, L2, L3**. Tighten and pull each wire.
+3. Plug the terminal block into the controller's **left** socket and the charging cable into the **right** one.
+4. Push the controller into the enclosure until it clicks.
+?? The manufacturer's manual does not state the terminal tightening torque. Look for it on the terminal block or ask VOOL support.
+!! If the charger will work with an LMC, the phase order in the charger and the LMC must match. Otherwise load management will measure the wrong phase.
+## Communication cable and cover
+1. Run the network cable through the smaller hole with the smaller seal.
+2. The **left** socket is for LAN and CAN, the **right** one for CAN only.
+3. With a CAN cable, chargers can be connected one after another. LAN cannot be connected this way: each charger needs its own cable to the router.
+4. Connect the cover wire to the board under the controller cap and fit the front panel.
+5. Under the controller cap, plug the thin **CP** wire of the charging cable into its socket. If it is not connected, the charger will not notice the car.
+![LAN and CAN connections](vool/v-lan.jpg)
+![CP wire socket](vool/v-cp.jpg)
+![Fitting the cover](vool/v-dang.jpg)
+## First power-up
+| Logo | Meaning |
+| ((green)) Green | Everything is fine |
+| ((off)) Off | No power |
+| ((red blink)) Flashing red | Wrong wiring |
+Next: [charger configuration](konfiguravimas.html).
+
+@guide m konfiguravimas = Configuring the charger :: Installer mode, adding the charger, Bluetooth, connection, autostart and handover to the owner.
+## What you need
+- The serial number and PIN. The label is under the orange controller and in the manual.
+- The latest **VOOL** app or the [app.vool.com](https://app.vool.com) portal.
+- Installer mode turned on.
+## Installer mode
+Since November 2026 you can turn it on yourself, with no need to write to the manufacturer.
+1. Open your profile in the app and tap **Installer mode**.
+2. Read the terms and tick that you agree. Among other things, you commit to answering customers within 2 working days.
+3. Enter your phone number with the country code and tap **Enable installer mode**.
+## Adding the charger
+1. In installer mode, start a new installation and enter the site address.
+2. Scan the charger's QR code or enter the serial number and PIN.
+3. On the portal, do the same through **Sites → Add a device**.
+![Start new installation](vool/g-7.png)
+![Address and site name](vool/g-8.jpg)
+![Serial number and PIN](vool/g-9.png)
+## Settings over Bluetooth
+1. While standing at the charger, open **Device settings → Basic settings**. In older app versions the button is called **Bluetooth**.
+2. Set the connection: Wi-Fi (2.4 GHz only), LAN, 4G or through the LMC.
+3. Set the maximum current. It must not exceed the circuit breaker rating.
+4. Choose whether to turn on **Autostart**. Charging then starts as soon as a car is connected.
+![Configure via Bluetooth](vool/g-10.png)
+![Connecting to the charger](vool/g-11.jpg)
+![Wi-Fi setup](vool/g-13.png)
+![Setup device and the settings sections](vool/g-12.jpg wide)
+![Basic and advanced settings](vool/g-14.jpg wide)
+!! From firmware 2.12, Bluetooth pairing works only for **1 hour** after the first power-up. To enable it again, switch the power off and on three times in a row. Keep it off for less than 10 seconds each time.
+## Check and handover
+1. The logo is green or blue.
+2. Run a test charge.
+3. Hand the site over to the owner: **Handover ownership**, enter their e-mail address.
+![Handover ownership](vool/g-16.png)
+![Owner's e-mail address](vool/g-17.png)
+?? With Autostart on, the charger still charges without internet.
+## Access to an existing customer's site
+If the customer already has a charger, they invite you: on the portal, **Access management → Members → Invite people**, role **Installer**. You must have installer mode turned on first. This role can change sites, devices and OCPP parameters but does not show invoices.
+
+@guide m lmc = LMC controller installation and setup :: Dynamic load management: transformers, CAN connection to the charger, wiring options and autoconfiguration.
+## What you need
+| Part | Requirement |
+| Space | 3.5 modules on a DIN rail |
+| Supply protection | B 6 A 3P |
+| Transformers | 50, 100, 250, 600 or 1000 A (diameter 10, 16, 24, 35, 45 mm) |
+| Communication cable | CAT6 to the charger |
+Choose transformers according to the supply current and the cable thickness **including insulation**.
+## Installation
+![LMC controller and its parts](vool/v-lmc.jpg)
+![LMC on a DIN rail](vool/v-din.png)
+![Three-phase](vool/v-lgn3.png)
+![Single-phase](vool/v-lgn1.png)
+Order of the LMC supply terminals: PE, N, L3, L2, L1. On a single-phase supply: PE, N and L1.
+1. Switch the power off and fit the LMC on the DIN rail.
+2. Connect L1, L2, L3, N and PE through a 6 A circuit breaker.
+3. Plug the transformer connector into the LMC **first** and **only then** fit the transformers on the wires.
+4. Fit the transformers on L1, L2 and L3 of the main supply. The arrow must point from the grid to the building.
+5. Bring the antennas outside a metal cabinet, stand them upright and leave at least 20 cm between them.
+![Transformers on the supply wires](vool/v-ct.png)
+!! Never disconnect a transformer from the LMC while it is on a wire carrying current.
+## Connection to the charger (CAN)
+1. Use wires 4 and 5 of the CAT6 cable.
+2. Connect several chargers in series.
+3. Turn on the line termination resistor in the last charger.
+![Line termination resistor in the charger socket](vool/g-5.jpg wide)
+## Which wiring option to choose
+| Option | When it suits |
+| Chargers to the LMC over CAN, only the LMC on the internet | **Recommended.** The chargers need no internet of their own |
+| LMC with LTE, chargers over CAN | Garages, new buildings, places without a network |
+| Chargers and LMC on the same wired network | When CAN cannot be run |
+| Chargers and LMC on the same Wi-Fi | Only if the signal is very good |
+| Over CAN, but chargers have their own Wi-Fi or 4G | Autoconfiguration does not work, you set everything manually |
+In the recommended option, the OCPP source in the charger settings is "LMC". A charger that loses its connection to the LMC no longer takes part in load management.
+![Over CAN, internet only on the LMC](vool/g-3.png wide)
+![Over CAN, chargers with their own Wi-Fi or 4G](vool/g-4.jpg wide)
+![Everything wired through a router](vool/g-1.png wide)
+![Everything over Wi-Fi](vool/g-2.png wide)
+## Meter over Modbus
+Instead of transformers, you can use an existing meter with Modbus RTU or Modbus TCP (on the same network). Check compatibility with VOOL.
+| Contact | Purpose |
+| 1 | B |
+| 2 | A |
+| 3, 4 | GND |
+| 5 | DI1 |
+![Connecting a meter over Modbus](vool/v-skait.png)
+## Connecting to the LMC
+- **Made after August 2025:** hold the Bluetooth button for at least 1 second until the connection light turns blue, then connect with the app.
+- **Older:** connect to the Wi-Fi "LMC ID…" with the password `Vool1234` and open `http://172.20.0.10` (not https).
+![LMC Wi-Fi setup](vool/g-6.png)
+Internet priority: Ethernet, then Wi-Fi, then LTE.
+## Site settings
+1. On the portal, add the LMC using its serial number and PIN.
+2. Enter the main fuse rating (**main fuse**).
+3. Select the transformer set.
+4. Assign an LMC group to each charger.
+5. Restart the LMC and run **autoconfiguration**.
+6. Turn on a powerful appliance and check that the portal shows the right currents on all phases.
+![LMC settings in the app](vool/g-15.png)
+Load management also works without internet.
+After connecting the LMC to the internet, leave it on for at least 15 minutes: it updates during that time.
+## LMC lights
+| Light | How it flashes | Meaning |
+| LED1 | On | Power is on |
+| LED2 | Slow pulse | Everything is fine |
+| LED2 | Slow flash | Warning |
+| LED2 | Fast flash | Fault |
+| LED3 | Two short flashes every 2 s | No chargers found |
+| LED3 | Slow, once a second | Waiting |
+| LED3 | Fast | Controlling charging |
+![LMC lights](vool/v-led.png)
+The yellow light on the CAN connector means there is a connection. The green one flashes when data is exchanged.
+
+@guide m klaidos = Error codes and indicators :: Errors 01–08, logo colours and what to check.
+## Error codes
+| Code | Meaning | What to do |
+| 01 | Vehicle information | Check the car and its schedule |
+| 02, 03 | Internal error | Switch the power off for 30 s. If it repeats, contact VOOL support |
+| 04 | Residual current | Disconnect the car, check the cable and insulation |
+| 05 | Vehicle fault | Try another car or a tester |
+| 06 | Overcurrent | Check the car and the current setting |
+| 07 | Cable short circuit | Inspect the cable and plug |
+| 08 | Temperature too high | Check the surroundings and terminals |
+## Special signals
+| Light | Meaning |
+| ((red)) Red bottom strip | No connection to the front panel, check the cover wire |
+| ((white)) White bottom strip | The charger is disabled in the settings |
+| ((yellow blink)) Running yellow | Firmware is updating |
+## Controller lights (cover removed)
+| Light | Meaning |
+| ((green blink)) Slow flashing green | Ready |
+| ((blue blink)) Pulsing blue | Car connected |
+| ((green blink)) Fast flashing green | Charging is starting |
+| ((green blink)) Pulsing green | Charging |
+| ((blue blink)) Slow flashing blue | Paused by the car |
+| ((red)) Steady red | Paused by the charger or no connection to the front panel |
+| ((white blink)) White | Warning |
+| ((red blink)) Slow flashing red | Fault |
+| ((red blink)) Fast flashing red | Critical fault |
+| ((yellow blink)) Fast flashing yellow | Updating |
+One beep means the charger has turned on, two mean charging has started.
+## What to check on site
+| Symptom | What to check |
+| The controller shows no light at all | Supply and wires. On a single-phase supply, whether L1 is connected |
+| Nothing happens when a car is connected | The CP wire under the controller cap |
+| "Paused EVSE" status | LMC settings and whether at least 6 A is left |
+| Voltage too low or too high | Wire cross-section and connections |
+| The connection drops | Signal: it must be stronger than 30 % |
+| Not found over Bluetooth | Restart the phone, allow Bluetooth. Some Android phones also need GPS turned on |
+
+@guide n naudojimas = How to charge :: Starting and stopping, and when you need the app or a card.
+![Car charging at a VOOL charger](foto/vool-ikrauna.jpg)
+## How to start
+1. Connect the charger's cable to the car.
+2. If Autostart is on, charging starts by itself. This is the factory setting.
+3. If Autostart is off, hold up an RFID card or tap start in the VOOL app.
+## How to stop
+1. Tap **Stop Charging** in the app or stop charging in the car.
+2. Unlock the car and pull out the plug.
+3. Hang the cable up.
+## RFID card
+The card is in the charger's box. It must be linked to an account before use.
+1. On the [app.vool.com](https://app.vool.com) portal, add the card to your account. You can assign it to a person or a car.
+2. In the charger settings, turn off **Autostart** so that charging starts only with a card.
+3. Connect the car and hold the card for a second against the **lower part** of the front panel.
+4. A white flash means the card has been read.
+Other Mifare Classic cards also work (ISO 14443, 13.56 MHz). More on the [VOOL page (EN)](https://support.vool.com/en/articles/9470897-rfid-card-management).
+## If there is no internet
+With Autostart on, the charger works without a connection too. The app will show the data once the connection returns.
+## If charging does not start
+1. Pull the cable out and connect it again.
+2. Check the charging schedule in the car and in any other apps that control it.
+3. Switch off the charger's circuit breaker for at least 30 seconds and on again.
+
+@guide n rezimai = Charging modes in the app :: Charge now, on a schedule, in the cheapest hours or with solar energy.
+## How to choose a mode
+1. Tap **Start** in the VOOL app.
+2. Choose one-time or automatic charging. Automatic repeats every time a car is connected.
+3. Choose a mode and leave the car connected.
+## Modes
+| Mode | What it does | What to set |
+| Charge now | Charges straight away | Nothing |
+| Schedule | Charges in the hours you choose, the same every day | Time periods |
+| Price-based | Charges while the price is within your limit | Maximum price per kWh |
+| Cheapest time | Picks the cheapest hours by itself | Duration and end time |
+| Cheapest energy (Beta) | Charges the amount you want at the lowest cost | How many percent to add and by when |
+| Solar charging (Beta) | Uses surplus solar energy | An LMC controller is needed |
+## Which one to choose
+- On a spot-price plan: **Cheapest time**. Set the duration to what the car really needs, not the whole night.
+- On a fixed day and night tariff: **Schedule** with the night hours.
+- **Price-based** may not charge at all if the price stays above your limit.
+?? While waiting for the scheduled time, the app shows 0.0 kW. This is normal, do not disconnect the cable.
+## Linking a car
+All modes also work without a linked car. For **Cheapest energy**, add the car in the app and enter its battery capacity.
+VOOL has temporarily turned off showing the battery level through the car manufacturer's account and promises to bring it back in early 2027. Supported brands are in the [Enode list (EN)](https://platform.enode.com/brands).
+More about the modes on the [VOOL page (EN)](https://support.vool.com/en/articles/9910153-charging-modes-on-vool-mobile-app).
+
+@guide n indikatoriai = What the lights and errors mean :: Logo colours and error codes in brief.
+## Newer chargers (after January 2025)
+The colours can be changed in the settings, so your charger may look different.
+| Light | Meaning |
+| ((green)) Green | Ready |
+| ((blue)) Steady blue | Car connected |
+| ((blue blink)) Flashing blue | Charging is starting |
+| ((blue blink)) Pulsing blue | Charging |
+| ((blue blink)) Slow pulsing blue | Paused |
+| ((yellow blink)) Slow pulsing yellow | Finished |
+| ((white)) White flash | Card read |
+| ((yellow blink)) Running yellow | Updating, do not switch off |
+| ((red)) Red | Fault |
+## Older chargers (before January 2025)
+| Light | Sound | Meaning |
+| ((white)) White | 1 beep | On and ready |
+| ((blue)) Blue | 2 beeps | Cable connected |
+| ((green blink)) Fast pulsing green | – | Charging is starting |
+| ((green blink)) Slow pulsing green | – | Charging |
+| ((green)) Steady green | – | Finished |
+| ((red)) Red | – | Fault |
+| ((blue blink)) Pulsing blue | – | Updating, do not switch off |
+## Error codes
+| Code | What to do |
+| 01, 05 | Check the car and reconnect |
+| 02, 03 | Switch the charger off for 30 seconds and on again |
+| 04 | Disconnect the car and call us |
+| 06 | Lower the current in the car and reconnect |
+| 07 | Do not use the cable, call us |
+| 08 | Let the charger cool down |

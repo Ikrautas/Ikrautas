@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morek EV: DIP switches, SD card and RFID list | Įkrautas</title>
+<meta name="description" content="Switch positions, offline updates and adding many cards at once.">
+<link rel="canonical" href="https://ikrautas.github.io/Ikrautas/en/montuotojui/morek/dip-sd.html">
+<link rel="alternate" hreflang="lt" href="https://ikrautas.github.io/Ikrautas/montuotojui/morek/dip-sd.html">
+<link rel="alternate" hreflang="ru" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/morek/dip-sd.html">
+<link rel="alternate" hreflang="en" href="https://ikrautas.github.io/Ikrautas/en/montuotojui/morek/dip-sd.html">
+<meta property="og:title" content="Morek EV: DIP switches, SD card and RFID list">
+<meta property="og:description" content="Switch positions, offline updates and adding many cards at once.">
+<meta property="og:image" content="https://ikrautas.github.io/Ikrautas/assets/img/social.png">
+<meta name="theme-color" content="#001f49">
+<link rel="icon" href="../../../assets/img/icon.png">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#turinys">Skip to content</a>
+<header class="top"><div class="top-in">
+<a class="logo" href="../../../en/index.html"><img src="../../../assets/img/logo.png" alt="Įkrautas" width="300" height="45"></a>
+<nav><a href="../../../en/montuotojui/index.html" aria-current="page">Installer</a><a href="../../../en/naudotojui/index.html">User</a><a href="../../../en/daei/index.html">DAEI</a><a href="#pagalba">Contact</a></nav>
+<div class="lang"><a href="../../../montuotojui/morek/dip-sd.html" hreflang="lt">LT</a><a href="../../../ru/montuotojui/morek/dip-sd.html" hreflang="ru">RU</a><a href="../../../en/montuotojui/morek/dip-sd.html" hreflang="en" aria-current="true">EN</a></div>
+</div></header>
+<main id="turinys">
+<div class="wrap">
+<div class="head"><div class="crumbs"><a href="../../index.html">Guides</a> / <a href="../index.html">Installer</a> / <a href="index.html">Morek EV</a></div>
+<h1>DIP switches, SD card and RFID list</h1><p class="lead">Switch positions, offline updates and adding many cards at once.</p></div>
+<div class="guide">
+<aside class="toc"><b>In this guide</b><ol><li><a href="#d1">DIP switches</a></li><li><a href="#d2">Update with an SD card</a></li><li><a href="#d3">Many RFID cards at once</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Print</button></aside>
+<article class="body">
+<div class="note warn"><b>Warning.</b> Before opening the enclosure, switch the power off and wait at least 5 minutes.</div>
+<h2 id="d1">DIP switches</h2>
+<p>The switches are on the main board: under the screen, above the LAN connector. In Plug&amp;Go models they are above the supply terminals. The upper position means ON.</p>
+<div class="tbl"><table><thead><tr><th scope="col">Switch</th><th scope="col">OFF</th><th scope="col">ON</th></tr></thead><tbody>
+<tr><td>DIP1</td><td>Charger with socket</td><td>Charger with cable</td></tr>
+<tr><td>DIP2</td><td>16 A (11 kW)</td><td>32 A (22 kW)</td></tr>
+<tr><td>DIP3 (Smart)</td><td>Without MID meter</td><td>With MID meter, readings are sent over OCPP</td></tr>
+<tr><td>DIP3 (Plug&amp;Go)</td><td>Plug&amp;Charge</td><td>RFID</td></tr>
+</tbody></table></div>
+<div class="shots"><figure><img src="../../../assets/img/morek/w-dip.jpg" alt="Position of the switches on the board" loading="lazy"><figcaption>Position of the switches on the board</figcaption></figure>
+<figure><img src="../../../assets/img/morek/w-dipjung.png" alt="Switch positions" loading="lazy"><figcaption>Switch positions</figcaption></figure>
+</div>
+<div class="note warn">DIP1 and DIP2 must match the charger type and the circuit. Change them only with the power off.</div>
+<h2 id="d2">Update with an SD card</h2>
+<ol>
+<li>Take a Micro SD card: 8 GB, Class 10. Format it as <b>FAT32</b>.</li>
+<li>Unpack the firmware package you received directly onto the card, not into a folder.</li>
+<li>Switch the power off. The slot is under the LAN connector. Insert the card with the contacts down.</li>
+<li>Switch the power on. The screen flashes during the update and the charger beeps when it is done.</li>
+<li>Switch the power off and <b>remove the card</b>. Otherwise the charger will update every time it is powered up.</li>
+</ol>
+<div class="shots"><figure><img src="../../../assets/img/morek/w-fat32.png" alt="FAT32 formatting" loading="lazy"><figcaption>FAT32 formatting</figcaption></figure>
+<figure><img src="../../../assets/img/morek/w-sdfailai.png" alt="Files on the card" loading="lazy"><figcaption>Files on the card</figcaption></figure>
+<figure><img src="../../../assets/img/morek/w-sdpries.jpg" alt="Slot under the LAN connector" loading="lazy"><figcaption>Slot under the LAN connector</figcaption></figure>
+<figure><img src="../../../assets/img/morek/w-sdideta.jpg" alt="Card inserted" loading="lazy"><figcaption>Card inserted</figcaption></figure>
+</div>
+<h2 id="d3">Many RFID cards at once</h2>
+<ol>
+<li>Prepare a CSV file: one card UID per line, no header. UIDs of 4 or 7 bytes work, up to 50 at a time.</li>
+<li>In Morek EV Tool, open <b>Enter RFID Whitelist</b>.</li>
+<li>Tap <b>Add From File</b>, choose the file and confirm with <b>Add</b>.</li>
+</ol>
+<div class="shots"><figure><img src="../../../assets/img/morek/w-rfid1.png" alt="Enter RFID Whitelist" loading="lazy"><figcaption>Enter RFID Whitelist</figcaption></figure>
+<figure><img src="../../../assets/img/morek/w-rfid2.png" alt="Add From File" loading="lazy"><figcaption>Add From File</figcaption></figure>
+</div>
+<div class="src">Based on the manufacturer documentation. If this guide and the manual differ, follow the manual supplied with your charger.<br>Manufacturer documents: <a href="https://wiki.morek.eu/lt/support/solutions/204000006630">Morek knowledge base (LT)</a> · <a href="https://wiki.morek.eu/lt/support/solutions/articles/204000001213">Installation manual (LT)</a> · <a href="https://wiki.morek.eu/lt/support/solutions/articles/204000001210">Error list (LT)</a> · <a href="https://wiki.morek.eu/en/support/solutions/204000006630">Configuration parameters (EN)</a></div>
+<div class="next"><a class="btn" href="keitimas.html">Next guide: Replacing the board and the lock</a><a class="btn btn-l" href="index.html">All guides for this charger</a></div>
+</article></div></div>
+</main>
+<div class="help wrap" id="pagalba"><div class="help-in">
+<div><h2>Need help?</h2><p>Call <a href="tel:+37061248105">+370 612 48105</a> or write to <a href="mailto:support@ikrautas.lt">support@ikrautas.lt</a>.</p></div>
+<div class="acts"><a class="btn" href="https://wkf.ms/3YCggw3">Report a fault</a><a class="btn btn-w" href="tel:+37061248105">Call</a></div>
+</div></div>
+<footer><div class="wrap"><span>© Įkrautas</span><a href="https://ikrautas.lt/">ikrautas.lt</a><a href="https://ikrautas.lt/parduotuve/">Shop</a><a href="https://ikrautas.lt/duk/">FAQ (LT)</a><a href="https://ikrautas.lt/kontaktai/">Contact</a><a href="https://ikrautas.lt/privatumo-politika/">Privacy policy (LT)</a></div></footer>
+</body>
+</html>

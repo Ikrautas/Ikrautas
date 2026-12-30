@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABB Terra AC: Error codes and indicators | Įkrautas</title>
+<meta name="description" content="The status lights, codes from 0x0002 to 0x4000 and what to check.">
+<link rel="canonical" href="https://ikrautas.github.io/Ikrautas/en/montuotojui/abb-terra-ac/klaidos.html">
+<link rel="alternate" hreflang="lt" href="https://ikrautas.github.io/Ikrautas/montuotojui/abb-terra-ac/klaidos.html">
+<link rel="alternate" hreflang="ru" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/abb-terra-ac/klaidos.html">
+<link rel="alternate" hreflang="en" href="https://ikrautas.github.io/Ikrautas/en/montuotojui/abb-terra-ac/klaidos.html">
+<meta property="og:title" content="ABB Terra AC: Error codes and indicators">
+<meta property="og:description" content="The status lights, codes from 0x0002 to 0x4000 and what to check.">
+<meta property="og:image" content="https://ikrautas.github.io/Ikrautas/assets/img/social.png">
+<meta name="theme-color" content="#001f49">
+<link rel="icon" href="../../../assets/img/icon.png">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#turinys">Skip to content</a>
+<header class="top"><div class="top-in">
+<a class="logo" href="../../../en/index.html"><img src="../../../assets/img/logo.png" alt="Įkrautas" width="300" height="45"></a>
+<nav><a href="../../../en/montuotojui/index.html" aria-current="page">Installer</a><a href="../../../en/naudotojui/index.html">User</a><a href="../../../en/daei/index.html">DAEI</a><a href="#pagalba">Contact</a></nav>
+<div class="lang"><a href="../../../montuotojui/abb-terra-ac/klaidos.html" hreflang="lt">LT</a><a href="../../../ru/montuotojui/abb-terra-ac/klaidos.html" hreflang="ru">RU</a><a href="../../../en/montuotojui/abb-terra-ac/klaidos.html" hreflang="en" aria-current="true">EN</a></div>
+</div></header>
+<main id="turinys">
+<div class="wrap">
+<div class="head"><div class="crumbs"><a href="../../index.html">Guides</a> / <a href="../index.html">Installer</a> / <a href="index.html">ABB Terra AC</a></div>
+<h1>Error codes and indicators</h1><p class="lead">The status lights, codes from 0x0002 to 0x4000 and what to check.</p></div>
+<div class="guide">
+<aside class="toc"><b>In this guide</b><ol><li><a href="#d1">Error codes</a></li><li><a href="#d2">Lights</a></li><li><a href="#d3">Replacing the charging cable</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Print</button></aside>
+<article class="body">
+<h2 id="d1">Error codes</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Code</th><th scope="col">Meaning</th><th scope="col">What to check</th></tr></thead><tbody>
+<tr><td>0x0002</td><td>Residual current</td><td>Switch the power off, check the insulation</td></tr>
+<tr><td>0x0004</td><td>No PE, or L and N swapped</td><td>Wiring</td></tr>
+<tr><td>0x0008</td><td>Voltage too high</td><td>Supply, N</td></tr>
+<tr><td>0x0010</td><td>Voltage too low</td><td>Supply, wire cross-section</td></tr>
+<tr><td>0x0020, 0x0040</td><td>Overcurrent</td><td>Charging cable, car</td></tr>
+<tr><td>0x0080</td><td>Temperature too high</td><td>Surroundings, terminals</td></tr>
+<tr><td>0x0400</td><td>Relay fault</td><td>Service</td></tr>
+<tr><td>0x0800</td><td>Internal communication</td><td>Restart, update the firmware</td></tr>
+<tr><td>0x1000</td><td>Lock fault</td><td>Socket and plug</td></tr>
+<tr><td>0x2000</td><td>A phase is missing</td><td>L1, L2, L3</td></tr>
+<tr><td>0x4000</td><td>No Modbus communication</td><td>RS485 wires, 9600 bps, address</td></tr>
+</tbody></table></div>
+<h2 id="d2">Lights</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Light</th><th scope="col">On</th><th scope="col">Flashing</th><th scope="col">Off</th></tr></thead><tbody>
+<tr><td>Error</td><td>Error</td><td>–</td><td>No error</td></tr>
+<tr><td>Charging</td><td>Finished</td><td>Charging</td><td>Not charging</td></tr>
+<tr><td>Cable / EV</td><td>Connected and approved</td><td>Waiting for approval</td><td>No car</td></tr>
+<tr><td>Network</td><td>Internet is on</td><td>Connecting</td><td>No connection</td></tr>
+<tr><td>Power</td><td>On</td><td>Being configured</td><td>No power</td></tr>
+</tbody></table></div>
+<div class="shots"><figure><img src="../../../assets/img/abb/i-led.png" alt="A: Error, B: Charging, C: Cable / EV, D: Network, E: Power" loading="lazy"><figcaption>A: Error, B: Charging, C: Cable / EV, D: Network, E: Power</figcaption></figure>
+</div>
+<h2 id="d3">Replacing the charging cable</h2>
+<ol>
+<li>Switch the circuit breaker off and wait at least 1 minute.</li>
+<li>Remove the front and inner covers and disconnect the 2-contact CP/PP connector (A).</li>
+<li>Loosen the terminals (B) and pull out the old cable.</li>
+<li>Connect the new one in the same order and tighten to <b>1.2 Nm</b>. Order of the three-phase cable from the left: N, L2, PE, L3, L1.</li>
+<li>Connect the CP/PP connector and fit the covers.</li>
+</ol>
+<div class="shots"><figure><img src="../../../assets/img/abb/i-kab.png" alt="Three-phase cable: D is N, E is L2, F is PE, G is L3, H is L1" loading="lazy"><figcaption>Three-phase cable: D is N, E is L2, F is PE, G is L3, H is L1</figcaption></figure>
+</div>
+<div class="src">Based on the manufacturer documentation. If this guide and the manual differ, follow the manual supplied with your charger.<br>Manufacturer documents: <a href="https://library.e.abb.com/public/fa9fb3e42f284679a03ea4727c88c2e6/DE_Terra%20AC_CEPTB_Installationsanleitung_REV_C.pdf">Installation manual PDF (DE)</a> · <a href="https://search.abb.com/library/Download.aspx?DocumentID=9AKK108468A6910">Installation manual PDF (EN)</a> · <a href="https://ikrautas.lt/wp-content/uploads/2024/09/ChargerSync_gidas_LT.pdf">ChargerSync user guide PDF (LT)</a> · <a href="https://ikrautas.lt/produktas/abb-smart-meter-4-mod/">ABB meter in the shop</a></div>
+<div class="next"><a class="btn btn-l" href="index.html">All guides for this charger</a></div>
+</article></div></div>
+</main>
+<div class="help wrap" id="pagalba"><div class="help-in">
+<div><h2>Need help?</h2><p>Call <a href="tel:+37061248105">+370 612 48105</a> or write to <a href="mailto:support@ikrautas.lt">support@ikrautas.lt</a>.</p></div>
+<div class="acts"><a class="btn" href="https://wkf.ms/3YCggw3">Report a fault</a><a class="btn btn-w" href="tel:+37061248105">Call</a></div>
+</div></div>
+<footer><div class="wrap"><span>© Įkrautas</span><a href="https://ikrautas.lt/">ikrautas.lt</a><a href="https://ikrautas.lt/parduotuve/">Shop</a><a href="https://ikrautas.lt/duk/">FAQ (LT)</a><a href="https://ikrautas.lt/kontaktai/">Contact</a><a href="https://ikrautas.lt/privatumo-politika/">Privacy policy (LT)</a></div></footer>
+</body>
+</html>

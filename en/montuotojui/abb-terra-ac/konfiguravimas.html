@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABB Terra AC: Configuration with TerraConfig | Įkrautas</title>
+<meta name="description" content="Steps with screenshots: PIN, firmware, internet, access and current.">
+<link rel="canonical" href="https://ikrautas.github.io/Ikrautas/en/montuotojui/abb-terra-ac/konfiguravimas.html">
+<link rel="alternate" hreflang="lt" href="https://ikrautas.github.io/Ikrautas/montuotojui/abb-terra-ac/konfiguravimas.html">
+<link rel="alternate" hreflang="ru" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/abb-terra-ac/konfiguravimas.html">
+<link rel="alternate" hreflang="en" href="https://ikrautas.github.io/Ikrautas/en/montuotojui/abb-terra-ac/konfiguravimas.html">
+<meta property="og:title" content="ABB Terra AC: Configuration with TerraConfig">
+<meta property="og:description" content="Steps with screenshots: PIN, firmware, internet, access and current.">
+<meta property="og:image" content="https://ikrautas.github.io/Ikrautas/assets/img/social.png">
+<meta name="theme-color" content="#001f49">
+<link rel="icon" href="../../../assets/img/icon.png">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#turinys">Skip to content</a>
+<header class="top"><div class="top-in">
+<a class="logo" href="../../../en/index.html"><img src="../../../assets/img/logo.png" alt="Įkrautas" width="300" height="45"></a>
+<nav><a href="../../../en/montuotojui/index.html" aria-current="page">Installer</a><a href="../../../en/naudotojui/index.html">User</a><a href="../../../en/daei/index.html">DAEI</a><a href="#pagalba">Contact</a></nav>
+<div class="lang"><a href="../../../montuotojui/abb-terra-ac/konfiguravimas.html" hreflang="lt">LT</a><a href="../../../ru/montuotojui/abb-terra-ac/konfiguravimas.html" hreflang="ru">RU</a><a href="../../../en/montuotojui/abb-terra-ac/konfiguravimas.html" hreflang="en" aria-current="true">EN</a></div>
+</div></header>
+<main id="turinys">
+<div class="wrap">
+<div class="head"><div class="crumbs"><a href="../../index.html">Guides</a> / <a href="../index.html">Installer</a> / <a href="index.html">ABB Terra AC</a></div>
+<h1>Configuration with TerraConfig</h1><p class="lead">Steps with screenshots: PIN, firmware, internet, access and current.</p></div>
+<div class="guide">
+<aside class="toc"><b>In this guide</b><ol><li><a href="#d1">What you need</a></li><li><a href="#d2">Connecting</a></li><li><a href="#d3">Firmware first</a></li><li><a href="#d4">Internet and access</a></li><li><a href="#d5">Current (Energy Management)</a></li><li><a href="#d6">Other sections</a></li><li><a href="#d7">Saving</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Print</button></aside>
+<article class="body">
+<h2 id="d1">What you need</h2>
+<ul>
+<li>A phone with the <b>TerraConfig</b> app. The installer account must have been activated by ABB.</li>
+<li>The charger's PIN. It is on the label or the card in the box.</li>
+<li>A few minutes: after power-up, the charger takes about a minute to start.</li>
+</ul>
+<h2 id="d2">Connecting</h2>
+<ol>
+<li>Open TerraConfig, allow Bluetooth and sign in.</li>
+<li>Tap <b>Configure A Charger</b>.</li>
+<li>Select the charger in the list. Compare the serial number with the one on the right side of the charger.</li>
+<li>Enter the PIN and tap <b>OK</b>.</li>
+<li>Tap <b>Edit current configuration</b>. The charger beeps twice when connected.</li>
+</ol>
+<div class="shots"><figure><img src="../../../assets/img/abb/k04.png" alt="Configure A Charger" loading="lazy"><figcaption>Configure A Charger</figcaption></figure>
+<figure><img src="../../../assets/img/abb/k06.png" alt="Entering the PIN" loading="lazy"><figcaption>Entering the PIN</figcaption></figure>
+<figure><img src="../../../assets/img/abb/k07.png" alt="Edit current configuration" loading="lazy"><figcaption>Edit current configuration</figcaption></figure>
+</div>
+<h2 id="d3">Firmware first</h2>
+<ol>
+<li>In <b>Firmware</b>, tap <b>Download</b>, then <b>Install on charger</b>.</li>
+<li>Wait about 5 minutes. Keep the phone near the charger and do not close the app.</li>
+<li>Repeat until there are no newer versions.</li>
+</ol>
+<div class="shots"><figure><img src="../../../assets/img/abb/k08.png" alt="Firmware: a newer version is available" loading="lazy"><figcaption>Firmware: a newer version is available</figcaption></figure>
+</div>
+<h2 id="d4">Internet and access</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Section</th><th scope="col">What to set</th></tr></thead><tbody>
+<tr><td>Connections</td><td>Wi-Fi, Ethernet or 4G. Enter the Wi-Fi name exactly</td></tr>
+<tr><td>Free vending</td><td><b>On</b>: charges as soon as it is connected (private garage). <b>Off</b>: RFID or the app is needed (shared car park)</td></tr>
+<tr><td>OCPP Server</td><td>Do not change unless the charger is being connected to another management system</td></tr>
+</tbody></table></div>
+<div class="shots"><figure><img src="../../../assets/img/abb/k09.jpg" alt="Connections: Wi-Fi" loading="lazy"><figcaption>Connections: Wi-Fi</figcaption></figure>
+<figure><img src="../../../assets/img/abb/k10.png" alt="Free vending" loading="lazy"><figcaption>Free vending</figcaption></figure>
+<figure><img src="../../../assets/img/abb/k11.png" alt="OCPP Server" loading="lazy"><figcaption>OCPP Server</figcaption></figure>
+</div>
+<h2 id="d5">Current (Energy Management)</h2>
+<ol>
+<li>On the upper slider, set the rating of the circuit breaker.</li>
+<li>On the lower one, set the charger's maximum current. It cannot exceed the breaker.</li>
+<li>Select the supply type: <b>TT, TN</b> or <b>IT</b>.</li>
+<li>If there is a meter, turn on <b>Modbus</b> and continue with the <a href="dlm.html">load management guide</a>.</li>
+</ol>
+<div class="shots"><figure><img src="../../../assets/img/abb/k12.png" alt="Energy Management" loading="lazy"><figcaption>Energy Management</figcaption></figure>
+</div>
+<h2 id="d6">Other sections</h2>
+<ul>
+<li><b>Input/Output:</b> usually left as is.</li>
+<li><b>External cards:</b> turn on if the owner will use their own RFID cards. The supplied cards will then have to be added again too.</li>
+<li><b>Schedule:</b> set only if the owner asks. Enter the time, days and current, tap <b>ADD</b>, then <b>Save</b>.</li>
+</ul>
+<div class="shots"><figure><img src="../../../assets/img/abb/k14.png" alt="Input/Output" loading="lazy"><figcaption>Input/Output</figcaption></figure>
+<figure><img src="../../../assets/img/abb/k15.png" alt="External cards" loading="lazy"><figcaption>External cards</figcaption></figure>
+<figure><img src="../../../assets/img/abb/k16.png" alt="Schedule" loading="lazy"><figcaption>Schedule</figcaption></figure>
+</div>
+<h2 id="d7">Saving</h2>
+<ol>
+<li>Tap <b>CONFIRM CONFIGURATION</b> and wait about a minute.</li>
+<li>If an error is shown, tap <b>RETRY</b>. If it repeats at Energy Management, check the meter wiring.</li>
+<li>Tap <b>DONE</b>.</li>
+<li>Switch the charger off at the circuit breaker for 10 seconds and on again.</li>
+</ol>
+<div class="shots"><figure><img src="../../../assets/img/abb/k17.png" alt="Confirm configuration" loading="lazy"><figcaption>Confirm configuration</figcaption></figure>
+<figure><img src="../../../assets/img/abb/k19.png" alt="Configuration finished" loading="lazy"><figcaption>Configuration finished</figcaption></figure>
+</div>
+<div class="src">Based on the manufacturer documentation. If this guide and the manual differ, follow the manual supplied with your charger.<br>Manufacturer documents: <a href="https://library.e.abb.com/public/fa9fb3e42f284679a03ea4727c88c2e6/DE_Terra%20AC_CEPTB_Installationsanleitung_REV_C.pdf">Installation manual PDF (DE)</a> · <a href="https://search.abb.com/library/Download.aspx?DocumentID=9AKK108468A6910">Installation manual PDF (EN)</a> · <a href="https://ikrautas.lt/wp-content/uploads/2024/09/ChargerSync_gidas_LT.pdf">ChargerSync user guide PDF (LT)</a> · <a href="https://ikrautas.lt/produktas/abb-smart-meter-4-mod/">ABB meter in the shop</a></div>
+<div class="next"><a class="btn" href="ocpp.html">Next guide: OCPP, internet and cards</a><a class="btn btn-l" href="index.html">All guides for this charger</a></div>
+</article></div></div>
+</main>
+<div class="help wrap" id="pagalba"><div class="help-in">
+<div><h2>Need help?</h2><p>Call <a href="tel:+37061248105">+370 612 48105</a> or write to <a href="mailto:support@ikrautas.lt">support@ikrautas.lt</a>.</p></div>
+<div class="acts"><a class="btn" href="https://wkf.ms/3YCggw3">Report a fault</a><a class="btn btn-w" href="tel:+37061248105">Call</a></div>
+</div></div>
+<footer><div class="wrap"><span>© Įkrautas</span><a href="https://ikrautas.lt/">ikrautas.lt</a><a href="https://ikrautas.lt/parduotuve/">Shop</a><a href="https://ikrautas.lt/duk/">FAQ (LT)</a><a href="https://ikrautas.lt/kontaktai/">Contact</a><a href="https://ikrautas.lt/privatumo-politika/">Privacy policy (LT)</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABB Terra AC: OCPP, internet and cards | Įkrautas</title>
+<meta name="description" content="Management system address, charger ID, preparation, RFID card types and syncing with ABB.">
+<link rel="canonical" href="https://ikrautas.github.io/Ikrautas/en/montuotojui/abb-terra-ac/ocpp.html">
+<link rel="alternate" hreflang="lt" href="https://ikrautas.github.io/Ikrautas/montuotojui/abb-terra-ac/ocpp.html">
+<link rel="alternate" hreflang="ru" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/abb-terra-ac/ocpp.html">
+<link rel="alternate" hreflang="en" href="https://ikrautas.github.io/Ikrautas/en/montuotojui/abb-terra-ac/ocpp.html">
+<meta property="og:title" content="ABB Terra AC: OCPP, internet and cards">
+<meta property="og:description" content="Management system address, charger ID, preparation, RFID card types and syncing with ABB.">
+<meta property="og:image" content="https://ikrautas.github.io/Ikrautas/assets/img/social.png">
+<meta name="theme-color" content="#001f49">
+<link rel="icon" href="../../../assets/img/icon.png">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#turinys">Skip to content</a>
+<header class="top"><div class="top-in">
+<a class="logo" href="../../../en/index.html"><img src="../../../assets/img/logo.png" alt="Įkrautas" width="300" height="45"></a>
+<nav><a href="../../../en/montuotojui/index.html" aria-current="page">Installer</a><a href="../../../en/naudotojui/index.html">User</a><a href="../../../en/daei/index.html">DAEI</a><a href="#pagalba">Contact</a></nav>
+<div class="lang"><a href="../../../montuotojui/abb-terra-ac/ocpp.html" hreflang="lt">LT</a><a href="../../../ru/montuotojui/abb-terra-ac/ocpp.html" hreflang="ru">RU</a><a href="../../../en/montuotojui/abb-terra-ac/ocpp.html" hreflang="en" aria-current="true">EN</a></div>
+</div></header>
+<main id="turinys">
+<div class="wrap">
+<div class="head"><div class="crumbs"><a href="../../index.html">Guides</a> / <a href="../index.html">Installer</a> / <a href="index.html">ABB Terra AC</a></div>
+<h1>OCPP, internet and cards</h1><p class="lead">Management system address, charger ID, preparation, RFID card types and syncing with ABB.</p></div>
+<div class="guide">
+<aside class="toc"><b>In this guide</b><ol><li><a href="#d1">Installer account</a></li><li><a href="#d2">Internet first</a></li><li><a href="#d3">OCPP server</a></li><li><a href="#d4">What changes</a></li><li><a href="#d5">RFID cards</a></li><li><a href="#d6">When finished</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Print</button></aside>
+<article class="body">
+<h2 id="d1">Installer account</h2>
+<p>ABB provides the TerraConfig account. Once it is active, you can use the portal to create accounts for other installers in your company and prepare OCPP server settings in advance, so that they do not have to be typed on site.</p>
+<h2 id="d2">Internet first</h2>
+<ol>
+<li>Connect to the charger over Bluetooth and update the firmware.</li>
+<li>In <b>Connections</b>, set up Wi-Fi (2.4 GHz only), Ethernet or 4G. For 4G, enter the operator's APN.</li>
+<li>Confirm the configuration and wait until the network light stays on without flashing.</li>
+</ol>
+<div class="note">Leave the external server off the first time: this checks whether the charger can reach ABB's own server. If it can, the internet is fine and you can change the OCPP address.</div>
+<h2 id="d3">OCPP server</h2>
+<div class="shots"><figure><img src="../../../assets/img/abb/k11.png" alt="The OCPP Server section in TerraConfig" loading="lazy"><figcaption>The OCPP Server section in TerraConfig</figcaption></figure>
+</div>
+<ol>
+<li>Open <b>OCPP Server</b> and turn on <b>Enable External Server</b>.</li>
+<li>If the system is in the <b>Available Servers</b> list, download it. If not, select <b>Custom server</b>.</li>
+<li>Enter a name and the address you received (<code>ws://</code> or <code>wss://</code>).</li>
+<li><b>Charge Point ID</b> is the charger's serial number. Upper and lower case matter.</li>
+<li>Tap <b>Confirm Configuration</b>, save and restart the charger.</li>
+<li>Set <b>Free vending</b> to suit the management system: if the system must approve charging, turn it off.</li>
+</ol>
+<p>A server entered manually is saved only on your phone, so another installer will not see it in their list.</p>
+<p>To connect to the Įkrautas account, follow the <a href="../../daei/abb-terra-ac.html">DAEI connection guide</a>.</p>
+<h2 id="d4">What changes</h2>
+<p>Once another OCPP server is connected, ABB's <b>ChargerSync</b> app and portal no longer control the charger remotely. This is normal.</p>
+<h2 id="d5">RFID cards</h2>
+<ul>
+<li>ISO 14443 A and B and MIFARE Classic cards are suitable.</li>
+<li>Turn on <b>External cards</b> if non-ABB cards will be used.</li>
+<li>After connecting to OCPP, the management system handles the cards.</li>
+</ul>
+<h2 id="d6">When finished</h2>
+<ol>
+<li>Tap <b>Device Sync</b> if it is shown: the charger's data will sync with the ABB system.</li>
+<li>In <b>Device Info</b>, note the serial number and version. The error log is there too.</li>
+<li>Restart the charger and check the network light after a few minutes.</li>
+</ol>
+<div class="src">Based on the manufacturer documentation. If this guide and the manual differ, follow the manual supplied with your charger.<br>Manufacturer documents: <a href="https://library.e.abb.com/public/fa9fb3e42f284679a03ea4727c88c2e6/DE_Terra%20AC_CEPTB_Installationsanleitung_REV_C.pdf">Installation manual PDF (DE)</a> · <a href="https://search.abb.com/library/Download.aspx?DocumentID=9AKK108468A6910">Installation manual PDF (EN)</a> · <a href="https://ikrautas.lt/wp-content/uploads/2024/09/ChargerSync_gidas_LT.pdf">ChargerSync user guide PDF (LT)</a> · <a href="https://ikrautas.lt/produktas/abb-smart-meter-4-mod/">ABB meter in the shop</a></div>
+<div class="next"><a class="btn" href="dlm.html">Next guide: Dynamic load management</a><a class="btn btn-l" href="index.html">All guides for this charger</a></div>
+</article></div></div>
+</main>
+<div class="help wrap" id="pagalba"><div class="help-in">
+<div><h2>Need help?</h2><p>Call <a href="tel:+37061248105">+370 612 48105</a> or write to <a href="mailto:support@ikrautas.lt">support@ikrautas.lt</a>.</p></div>
+<div class="acts"><a class="btn" href="https://wkf.ms/3YCggw3">Report a fault</a><a class="btn btn-w" href="tel:+37061248105">Call</a></div>
+</div></div>
+<footer><div class="wrap"><span>© Įkrautas</span><a href="https://ikrautas.lt/">ikrautas.lt</a><a href="https://ikrautas.lt/parduotuve/">Shop</a><a href="https://ikrautas.lt/duk/">FAQ (LT)</a><a href="https://ikrautas.lt/kontaktai/">Contact</a><a href="https://ikrautas.lt/privatumo-politika/">Privacy policy (LT)</a></div></footer>
+</body>
+</html>

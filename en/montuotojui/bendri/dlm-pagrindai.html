@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dynamic load management: how it works and how to connect it | Įkrautas</title>
+<meta name="description" content="Meter or transformers, position, arrow direction, phase order and the RS485 line.">
+<link rel="canonical" href="https://ikrautas.github.io/Ikrautas/en/montuotojui/bendri/dlm-pagrindai.html">
+<link rel="alternate" hreflang="lt" href="https://ikrautas.github.io/Ikrautas/montuotojui/bendri/dlm-pagrindai.html">
+<link rel="alternate" hreflang="ru" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/bendri/dlm-pagrindai.html">
+<link rel="alternate" hreflang="en" href="https://ikrautas.github.io/Ikrautas/en/montuotojui/bendri/dlm-pagrindai.html">
+<meta property="og:title" content="Dynamic load management: how it works and how to connect it">
+<meta property="og:description" content="Meter or transformers, position, arrow direction, phase order and the RS485 line.">
+<meta property="og:image" content="https://ikrautas.github.io/Ikrautas/assets/img/social.png">
+<meta name="theme-color" content="#001f49">
+<link rel="icon" href="../../../assets/img/icon.png">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#turinys">Skip to content</a>
+<header class="top"><div class="top-in">
+<a class="logo" href="../../../en/index.html"><img src="../../../assets/img/logo.png" alt="Įkrautas" width="300" height="45"></a>
+<nav><a href="../../../en/montuotojui/index.html" aria-current="page">Installer</a><a href="../../../en/naudotojui/index.html">User</a><a href="../../../en/daei/index.html">DAEI</a><a href="#pagalba">Contact</a></nav>
+<div class="lang"><a href="../../../montuotojui/bendri/dlm-pagrindai.html" hreflang="lt">LT</a><a href="../../../ru/montuotojui/bendri/dlm-pagrindai.html" hreflang="ru">RU</a><a href="../../../en/montuotojui/bendri/dlm-pagrindai.html" hreflang="en" aria-current="true">EN</a></div>
+</div></header>
+<main id="turinys">
+<div class="wrap">
+<div class="head"><div class="crumbs"><a href="../../index.html">Guides</a> / <a href="../index.html">Installer</a> / For all chargers</div>
+<h1>Dynamic load management: how it works and how to connect it</h1><p class="lead">Meter or transformers, position, arrow direction, phase order and the RS485 line.</p></div>
+<div class="guide">
+<aside class="toc"><b>In this guide</b><ol><li><a href="#d1">What it is for</a></li><li><a href="#d2">Where to measure</a></li><li><a href="#d3">Transformer direction and phases</a></li><li><a href="#d4">RS485 line</a></li><li><a href="#d5">Which limit to enter</a></li><li><a href="#d6">Check</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Print</button></aside>
+<article class="body">
+<h2 id="d1">What it is for</h2>
+<p>Dynamic load management (DLM) constantly measures the building's current. When a cooker or heat pump turns on, the charger reduces charging so that the main breaker does not trip. When appliances turn off, the current goes up again.</p>
+<div class="shots"><figure><img src="../../../assets/img/foto/abb-skaitiklis.jpg" alt="Meter measuring the building's current" loading="lazy"><figcaption>Meter measuring the building's current</figcaption></figure>
+<figure><img src="../../../assets/img/foto/wallbox-skaitiklis-rankoje.jpg" alt="Another example of a meter: Wallbox" loading="lazy"><figcaption>Another example of a meter: Wallbox</figcaption></figure>
+</div>
+<h2 id="d2">Where to measure</h2>
+<ul>
+<li>Directly after the main breaker, <b>before</b> all the other breakers. The whole building must be measured together with the charger.</li>
+<li>If you measure only part of the house, the charger will not know about the other appliances and the main breaker may trip.</li>
+<li>With a solar system or battery, the position is the same. For all connection diagrams see the <a href="saule-kaupiklis.html">guide to chargers with solar and a battery</a>.</li>
+</ul>
+<h2 id="d3">Transformer direction and phases</h2>
+<ol>
+<li>Switch the power off.</li>
+<li>Plug the transformer into the controller <b>first</b>, and only then fit the ring on the wire.</li>
+<li>Fit the L1 transformer on L1, L2 on L2 and L3 on L3.</li>
+<li>Point the arrow from the grid to the building (towards the load).</li>
+<li>Close the ring until it clicks. There must be no gap between the halves of the core.</li>
+</ol>
+<div class="note warn">Do not disconnect a transformer from the controller while it is on a wire carrying current: dangerous voltage can appear on the open terminals.</div>
+<h2 id="d4">RS485 line</h2>
+<ul>
+<li>Use a shielded twisted pair. Connect A to A and B to B. Connect GND if both devices have that terminal.</li>
+<li>Manufacturers label A and B differently. If there is no communication, swap these two wires first.</li>
+<li>Connect the devices in series, not as a star.</li>
+<li>Add 120 Ω resistors at the ends of the line if the manufacturer requires them.</li>
+<li>Check the meter's address and baud rate. Address 1 and 9600 bps usually work.</li>
+</ul>
+<h2 id="d5">Which limit to enter</h2>
+<p>The maximum building current must not exceed the main breaker rating. If the permitted power is lower, enter a lower number. For example, for an 11 kW three-phase supply that is about 16 A.</p>
+<h2 id="d6">Check</h2>
+<ol>
+<li>Start charging a car and look at the current in the app.</li>
+<li>Turn on a powerful appliance: a cooker, kettle or water heater.</li>
+<li>Check that the current of each phase changes in the app and that the charger reduces charging.</li>
+<li>Disconnect the communication cable and see what the charger does without it. It is safe if it stops or reduces the current.</li>
+</ol>
+<div class="tbl"><table><thead><tr><th scope="col">Symptom</th><th scope="col">Most common cause</th></tr></thead><tbody>
+<tr><td>Shows 0 A</td><td>A transformer is not connected or the wrong meter model is selected</td></tr>
+<tr><td>Shows negative current</td><td>The transformer is fitted backwards</td></tr>
+<tr><td>The charger reduces current when another phase is loaded</td><td>The phase order is mixed up</td></tr>
+<tr><td>The charger does not charge at all</td><td>Appliances already use all the permitted current or the connection to the meter is lost</td></tr>
+</tbody></table></div>
+<div class="src">Based on the manufacturer documentation. If this guide and the manual differ, follow the manual supplied with your charger.</div>
+<div class="next"><a class="btn" href="saule-kaupiklis.html">Next guide: Charger with a solar system and battery</a><a class="btn btn-l" href="index.html">All guides in this section</a></div>
+</article></div></div>
+</main>
+<div class="help wrap" id="pagalba"><div class="help-in">
+<div><h2>Need help?</h2><p>Call <a href="tel:+37061248105">+370 612 48105</a> or write to <a href="mailto:support@ikrautas.lt">support@ikrautas.lt</a>.</p></div>
+<div class="acts"><a class="btn" href="https://wkf.ms/3YCggw3">Report a fault</a><a class="btn btn-w" href="tel:+37061248105">Call</a></div>
+</div></div>
+<footer><div class="wrap"><span>© Įkrautas</span><a href="https://ikrautas.lt/">ikrautas.lt</a><a href="https://ikrautas.lt/parduotuve/">Shop</a><a href="https://ikrautas.lt/duk/">FAQ (LT)</a><a href="https://ikrautas.lt/kontaktai/">Contact</a><a href="https://ikrautas.lt/privatumo-politika/">Privacy policy (LT)</a></div></footer>
+</body>
+</html>

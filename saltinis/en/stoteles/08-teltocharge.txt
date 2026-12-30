@@ -1,0 +1,242 @@
+slug: teltocharge
+name: TeltoCharge
+brand: Teltonika Energy
+models: 7.4, 11 and 22 kW
+find: teltonika telto
+img: teltocharge.webp
+shop: teltocharge
+intro: Lithuanian charger by Teltonika. Controlled with the Teltonika Energy app and able to charge with solar energy.
+spec: Power = 7.4 kW (1 phase), 11 or 22 kW (3 phases)
+spec: Current = 6–32 A
+spec: RCD = type B, 30 mA (required by the manufacturer)
+spec: Circuit breaker = 32 A
+spec: Surge protection (SPD) = Required by the manual
+spec: Wires = 6–7.5 mm²
+spec: Fixing = 3 points, 6 mm holes, 6×35 mm wall plugs
+doc: Installation manual PDF (EN) = https://wiki.teltonika-energy.com/images/a/ae/TeltoCharge_InstallationManual.pdf
+doc: Teltonika Energy Wiki (EN) = https://wiki.teltonika-energy.com/view/Installation_process
+doc: All functions (EN) = https://wiki.teltonika-energy.com/view/Functionalities
+doc: OCPP guide (EN) = https://wiki.teltonika-energy.com/view/OCPP_1.6_JSON_guide
+
+@guide m montavimas = Mounting and wiring :: Protection, mounting, supply, SIM card and assembly.
+!! **Warning.** Switch the power off and check that no voltage is present. Only a qualified electrician may do the wiring.
+## Protection and cable
+![TeltoCharge with a socket, lid open](foto/teltocharge-lizdas.jpg)
+!! **Type B RCD.** The charger detects 6 mA DC residual current itself, but the manufacturer's manual still requires a type B RCD (or type B RCBO) and surge protection.
+| Option | What the panel needs |
+| 1 | Type B RCBO, 30 mA, 32 A |
+| 2 | Type B RCD, 30 mA + separate 32 A circuit breaker |
+## Mounting
+![Charger parts: with socket and with cable](teltocharge/g-12.jpg wide)
+1. Mark 3 holes using the template and check with a spirit level.
+2. Drill 6 mm holes and insert 6×35 mm wall plugs.
+3. Remove the front and middle panels. The middle one carries the label with the **installer code**: photograph it.
+4. Fix the enclosure. Mount the plug holder at a height of 0.5–1.5 m.
+![Marking with the template](teltocharge/g-1.png)
+![Fixing the enclosure](teltocharge/g-3.png)
+![Drilling and wall plugs](teltocharge/g-2.png wide)
+![Mounting the plug holder](teltocharge/g-9.png wide)
+## Wiring
+On a single-phase supply, connect L1, N and PE.
+![Terminals: A is 1 phase, B is 3 phases](teltocharge/g-4.jpg wide)
+![RJ45 socket for the network cable](teltocharge/g-5.png)
+![SIM card slot](teltocharge/t-sim.jpg)
+1. Feed the supply cable through the gland.
+2. Connect L1 (L2, L3), N and PE. Wire cross-section: 6–7.5 mm².
+3. If there will be load management, connect the meter's RS485 cable.
+4. If you will use mobile data, insert a nano SIM.
+5. Fit the panels and screw in the M3×8 screws.
+![Fixing the middle panel](teltocharge/g-7.jpg wide)
+![Fitting the front panel](teltocharge/g-8.jpg wide)
+?? The manual does not state the terminal tightening torque. Ask Teltonika Energy support.
+
+@guide m konfiguravimas = Configuration and load management :: Adding the charger, the installer menu, permitted power, DLB and connecting a meter.
+## Adding the charger
+1. Install the **Teltonika Energy** app and turn Bluetooth on.
+2. Tap **Add new device** and select the charger.
+3. Enter the last 6 digits of the code.
+4. Enter a name, currency and electricity price.
+5. Choose whether authorisation is required.
+## Installer menu
+1. In the charger settings, open **Installer menu** and enter the full installer code from the label under the front panel.
+2. Set **Max power from grid**. Without load management: no higher than the circuit breaker (16 A for the 11 kW charger, 32 A for 7.4 and 22 kW). With load management: the main breaker rating.
+3. On a three-phase supply, turn on **Three phase charging**. It is **off** from the factory.
+4. In the main menu, check **Load balancing**: 6–32 A. The factory value is 10 A.
+![The way to the Installer menu](teltocharge/g-11.jpg wide)
+![Installer menu settings](teltocharge/g-10.jpg wide)
+![Label: all 9 digits for the installer, the last 6 for pairing](teltocharge/t-kod.png)
+!! If the charger charges slowly, check these three values first: the factory settings are only 10 A and one phase.
+## All installer parameters
+| Parameter | Factory value | When to change |
+| Max power from grid | 10 A | Always |
+| Three phase charging | Off | Turn on with a three-phase supply |
+| Phase priority | L1 | With single-phase charging and several chargers, spread them over different phases |
+| Dynamic load balancing | Off | When there is a meter |
+| Energy meter type | – | 1-phase or 3-phase meter |
+| Use data from energy meter | – | To count energy from an external meter. Load management then does not work |
+| Use preferred phase | Off | Only together with load management |
+| Supply voltage | 230 V | Usually left as is |
+| Upper / Lower voltage tolerance | 10 % | Only if the grid voltage fluctuates and measurements confirm it |
+| Use neutral as phase | Off | For a supply without neutral: L1 is connected to the N terminal |
+| Allow simplified charging sequence | Off | If an older car does not start charging |
+| Charging location is ventilated | No | Outdoors: yes |
+| Temperature warning | 60 °C | Power is reduced at this limit. At 80 °C the charger stops |
+| Factory default settings | – | Also resets the installer settings |
+A reset in the **Device info** section does not erase the installer settings.
+## Dynamic load management (DLB)
+Meter wiring picture: [Teltonika manual, page 20](https://wiki.teltonika-energy.com/images/a/ae/TeltoCharge_InstallationManual.pdf#page=20)
+![Example of meter RS485 wiring](teltocharge/g-6.jpg)
+1. Connect a supported meter over RS485. Match the terminals by name, because their positions differ between meters. The list of models is on the Teltonika Energy Wiki.
+2. In the app, select the meter model and type and turn on **Dynamic load balancing**.
+3. Turn on a powerful appliance and check that the charging current falls.
+With a meter, the solar modes also work: Solar only, ECO, ECO+.
+![Load management settings](teltocharge/t-lb.jpg)
+
+@guide m rysys-ocpp = Connection and OCPP :: Wi-Fi, Ethernet, SIM card, OCPP address, statuses and what turns off afterwards.
+## Internet
+| Connection | From the factory | How to turn it on |
+| Ethernet | On | Plug in an RJ45 cable. For a fixed IP, turn DHCP off first |
+| Wi-Fi | Off | **Connectivity → Wi-Fi**, 2.4 GHz network and password |
+| Mobile | Off | Insert a nano SIM, **Connectivity → Mobile**, then APN, user name and PIN if needed |
+| Bluetooth | On | – |
+Not every model has mobile data.
+![Wi-Fi, mobile data and Ethernet in the app](teltocharge/t-rys.jpg wide)
+## OCPP
+![The OCPP section in the app](teltocharge/t-ocpp.png)
+1. Open **Connectivity → OCPP**.
+2. Enter the server address. It **must end** with a slash `/`.
+3. Enter the **Charge point identity**, usually the serial number.
+4. Turn OCPP on and tap **Save** at the bottom.
+5. Wait for the status to change to "connected".
+To connect to the Įkrautas account, follow the [DAEI connection guide](../../daei/teltocharge.html).
+!! With OCPP on, the management system controls charging: some settings (authorisation, time) disappear from the app, and the random charging delay no longer works.
+## What the charger supports
+- OCPP 1.6 JSON: core functions, internal card list (up to 50 cards), smart charging, reservation, remote update and diagnostics.
+- Measurements: energy, power, current, voltage, temperature. The shortest interval is 5 seconds.
+- WSS without a separate certificate works from firmware 1.4.3. Update the charger before connecting.
+## If it does not connect
+1. Check that the charger is connected to the internet.
+2. Check the beginning of the address (`ws` or `wss`) and the slash at the end.
+3. Compare the charger ID with the one in the management system.
+4. Turn OCPP off, save, turn it on again.
+5. For the manufacturer's support, download the diagnostics file in the **Diagnostics** section.
+
+@guide m klaidos = What the errors mean :: Red LED combinations, groups A–G, and what to check.
+## Error groups
+| Group | Meaning | What to check |
+| A | Input voltage or wrong wiring | Voltage on all phases, N and PE |
+| B | Output voltage or current | Car, cable |
+| C | Residual current | Disconnect the car. Check the cable, whether the socket is clean and the boards free of dust and moisture |
+| D | Cable lock or the diode in the car | Whether the lock clicks. Connect again |
+| E | Temperature has reached the limit | Ventilation, terminals. The temperature is shown in **Device info** |
+| F | Internal power supply | Restart. If it repeats, service is needed |
+| G | CP signal | The plug, connect again |
+Red LEDs also show the group:
+![A: input voltage](teltocharge/t-eA.jpg)
+![B: output](teltocharge/t-eB.jpg)
+![C: residual current](teltocharge/t-eC.jpg)
+![D: cable](teltocharge/t-eD.jpg)
+![E: temperature](teltocharge/t-eE.jpg)
+![F: internal error](teltocharge/t-eF.jpg)
+![G: CP signal](teltocharge/t-eG.jpg)
+## Other lights
+| Light | Meaning |
+| ((white blink)) White running upwards | The charger is starting |
+| ((green blink)) All green pulsing | Preparing to charge |
+| ((white blink)) Pulsing white | Waiting for a car |
+| ((yellow blink)) Pulsing yellow | Waiting for a car, settings are still factory ones |
+| ((yellow)) All yellow on | The car needs the simplified charging sequence |
+| ((purple)) All violet on | The car requires ventilation |
+| ((red)) Four middle LEDs red | The system did not approve charging |
+| ((green)) Four middle LEDs green | The system approved charging |
+If the light is yellow, turn on **Allow simplified charging sequence** in the installer menu. If violet, turn on **Charging location is ventilated**, but only if the place really is ventilated.
+![Red in the middle, white and yellow pulsing](teltocharge/t-led1.jpg)
+![Adding a card, waiting, simplified sequence](teltocharge/t-led2.jpg)
+![Preparing, waiting for approval, finished](teltocharge/t-led3.jpg)
+![Ventilation, start-up, approved](teltocharge/t-led4.jpg)
+
+@guide n pradzia = Connecting to the charger for the first time :: The Teltonika Energy app, pairing code, authorisation, card and update.
+## What you need
+- The **Teltonika Energy** app and Bluetooth turned on in the phone.
+- The **Pairing code**. On a new charger the label is under the cover, and the installer moves it to the user manual.
+## Adding the charger
+1. Open the app and tap **Add new device**.
+2. Wait a few seconds for the charger to appear and select it.
+3. Enter the **Pairing code** and tap **Pair**. It is the last 6 digits of the code on the label. The full code is for the installer.
+4. If you like, change the name, enter the electricity price and tap **Continue**.
+![Add new device](teltocharge/tel02.jpg)
+![Selecting the charger](teltocharge/tel03.jpg)
+![Pairing code](teltocharge/tel04.jpg)
+## Settings
+| Setting | What it is for |
+| Peak hours | Does not charge when electricity is usually the most expensive. Useful with a market-price plan |
+| Requires authorization | Charges only after approval in the app or with a card. Turn it on if others can reach the charger |
+| Add new card | Adds an RFID (NFC) card |
+![Peak hours, authorisation and cards](teltocharge/tel06.jpg)
+## Adding a card
+1. Tap **Add new card**. Later you will find this button in the charger settings.
+2. Enter a name for the card and tap **Continue**.
+3. When the charger's lights flash blue, hold the card against the **left side of the charger**. The charger beeps once the card is read.
+4. Add other cards the same way.
+5. Finish by tapping **Confirm** or **Continue**.
+![Hold the card against the side of the charger](teltocharge/tel08.jpg)
+## Firmware update
+1. If a message about a new version appears at the top, tap **Click to update**.
+2. Tap **Update Firmware**. The phone must have internet.
+3. Wait a few minutes. Keep the phone near the charger and do not close the app.
+4. After the update, close the app, wait a minute and open it again.
+![Update Firmware](teltocharge/tel11.jpg)
+
+@guide n naudojimas = How to charge :: App, NFC card, schedules and solar energy.
+![TeltoCharge with a socket, lid open](foto/teltocharge-lizdas.jpg)
+## How to start
+1. Connect the cable to the car.
+2. If authorisation is off, charging starts by itself after a few seconds, sometimes after a minute.
+3. If authorisation is on, swipe the switch to the right in the app or hold the card against the left side of the charger.
+Card not accepted? Check in the charger settings whether it is in the list and, if not, [add it](pradzia.html#d4).
+## How to stop
+1. Swipe the switch to the left in the app or hold up the card.
+2. Unlock the car and pull out the cable.
+## Schedules
+| Mode | When it suits |
+| Regular | To charge at a set time |
+| Peak hours | To avoid expensive hours |
+| Solar only | Solar energy only |
+| ECO, ECO+ | In-between solar modes. The app describes how they differ |
+Solar modes need a meter.
+?? Scheduled charging may start up to 10 minutes later. This protects the grid. If you do not want to wait, tap **Charge now**.
+## What the lights show
+| Light | Meaning |
+| ((white blink)) Pulsing white | Waiting for a car |
+| ((blue blink)) All blue pulsing | Approve with a card or the app |
+| ((blue)) Blue spreading from the middle | Waiting for the car to start |
+| ((green blink)) Green running upwards | Charging |
+| ((green)) All green on | Finished |
+| ((red)) Red | [Error](klaidos.html) |
+![Green running upwards: charging](teltocharge/t-led5.png)
+![Statuses in the app](teltocharge/t-bus.png)
+
+@guide n nepavyksta-prisijungti = Cannot connect to the charger :: Unlinking, Bluetooth, restarting and adding again.
+## Have the code ready
+You will need the **Pairing code**. The label is on the user manual or under the charger's cover.
+!! If you cannot find the code, do not unlink the charger. Contact us first.
+## What to do
+1. In the **Teltonika Energy** app, tap **X** next to the charger and confirm **Remove**.
+2. In the phone's Bluetooth settings, select **TeltoCharge-xxxxxx** and tap **Forget This Device**.
+3. Switch off the charger's circuit breaker in the panel, wait a minute and switch it on again.
+4. Add the charger again: [connecting for the first time](pradzia.html#d2). If the settings have been kept, skip those steps.
+## If the charger is paired with another phone
+1. Switch the charger's circuit breaker off and on. You then have 5 minutes to pair a new phone.
+2. Add the charger with the pairing code.
+3. Choose what to do with the data: **Pair this device and keep all history** keeps the history, **Restore to default settings** erases everything.
+![Restore options](teltocharge/t-rec.jpg)
+
+@guide n klaidos = If the light is red :: What to do for each error group in the app.
+## What to do
+| Error group | What to do |
+| D or G (connection, cable) | Pull the cable out, inspect it, connect again |
+| E (temperature) | Let the charger cool down |
+| A, B, C, F | Restart the charger with its circuit breaker |
+If error A, B, C or F repeats, do not use the charger and call us. Tell us the error group and attach a photo.
+## Update
+The app will offer new firmware. Update when no car is connected and do not switch the charger off.

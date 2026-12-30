@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TeltoCharge: Configuration and load management | Įkrautas</title>
+<meta name="description" content="Adding the charger, the installer menu, permitted power, DLB and connecting a meter.">
+<link rel="canonical" href="https://ikrautas.github.io/Ikrautas/en/montuotojui/teltocharge/konfiguravimas.html">
+<link rel="alternate" hreflang="lt" href="https://ikrautas.github.io/Ikrautas/montuotojui/teltocharge/konfiguravimas.html">
+<link rel="alternate" hreflang="ru" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/teltocharge/konfiguravimas.html">
+<link rel="alternate" hreflang="en" href="https://ikrautas.github.io/Ikrautas/en/montuotojui/teltocharge/konfiguravimas.html">
+<meta property="og:title" content="TeltoCharge: Configuration and load management">
+<meta property="og:description" content="Adding the charger, the installer menu, permitted power, DLB and connecting a meter.">
+<meta property="og:image" content="https://ikrautas.github.io/Ikrautas/assets/img/social.png">
+<meta name="theme-color" content="#001f49">
+<link rel="icon" href="../../../assets/img/icon.png">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#turinys">Skip to content</a>
+<header class="top"><div class="top-in">
+<a class="logo" href="../../../en/index.html"><img src="../../../assets/img/logo.png" alt="Įkrautas" width="300" height="45"></a>
+<nav><a href="../../../en/montuotojui/index.html" aria-current="page">Installer</a><a href="../../../en/naudotojui/index.html">User</a><a href="../../../en/daei/index.html">DAEI</a><a href="#pagalba">Contact</a></nav>
+<div class="lang"><a href="../../../montuotojui/teltocharge/konfiguravimas.html" hreflang="lt">LT</a><a href="../../../ru/montuotojui/teltocharge/konfiguravimas.html" hreflang="ru">RU</a><a href="../../../en/montuotojui/teltocharge/konfiguravimas.html" hreflang="en" aria-current="true">EN</a></div>
+</div></header>
+<main id="turinys">
+<div class="wrap">
+<div class="head"><div class="crumbs"><a href="../../index.html">Guides</a> / <a href="../index.html">Installer</a> / <a href="index.html">TeltoCharge</a></div>
+<h1>Configuration and load management</h1><p class="lead">Adding the charger, the installer menu, permitted power, DLB and connecting a meter.</p></div>
+<div class="guide">
+<aside class="toc"><b>In this guide</b><ol><li><a href="#d1">Adding the charger</a></li><li><a href="#d2">Installer menu</a></li><li><a href="#d3">All installer parameters</a></li><li><a href="#d4">Dynamic load management (DLB)</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Print</button></aside>
+<article class="body">
+<h2 id="d1">Adding the charger</h2>
+<ol>
+<li>Install the <b>Teltonika Energy</b> app and turn Bluetooth on.</li>
+<li>Tap <b>Add new device</b> and select the charger.</li>
+<li>Enter the last 6 digits of the code.</li>
+<li>Enter a name, currency and electricity price.</li>
+<li>Choose whether authorisation is required.</li>
+</ol>
+<h2 id="d2">Installer menu</h2>
+<ol>
+<li>In the charger settings, open <b>Installer menu</b> and enter the full installer code from the label under the front panel.</li>
+<li>Set <b>Max power from grid</b>. Without load management: no higher than the circuit breaker (16 A for the 11 kW charger, 32 A for 7.4 and 22 kW). With load management: the main breaker rating.</li>
+<li>On a three-phase supply, turn on <b>Three phase charging</b>. It is <b>off</b> from the factory.</li>
+<li>In the main menu, check <b>Load balancing</b>: 6–32 A. The factory value is 10 A.</li>
+</ol>
+<div class="shots"><figure class="wide"><img src="../../../assets/img/teltocharge/g-11.jpg" alt="The way to the Installer menu" loading="lazy"><figcaption>The way to the Installer menu</figcaption></figure>
+<figure class="wide"><img src="../../../assets/img/teltocharge/g-10.jpg" alt="Installer menu settings" loading="lazy"><figcaption>Installer menu settings</figcaption></figure>
+<figure><img src="../../../assets/img/teltocharge/t-kod.png" alt="Label: all 9 digits for the installer, the last 6 for pairing" loading="lazy"><figcaption>Label: all 9 digits for the installer, the last 6 for pairing</figcaption></figure>
+</div>
+<div class="note warn">If the charger charges slowly, check these three values first: the factory settings are only 10 A and one phase.</div>
+<h2 id="d3">All installer parameters</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Parameter</th><th scope="col">Factory value</th><th scope="col">When to change</th></tr></thead><tbody>
+<tr><td>Max power from grid</td><td>10 A</td><td>Always</td></tr>
+<tr><td>Three phase charging</td><td>Off</td><td>Turn on with a three-phase supply</td></tr>
+<tr><td>Phase priority</td><td>L1</td><td>With single-phase charging and several chargers, spread them over different phases</td></tr>
+<tr><td>Dynamic load balancing</td><td>Off</td><td>When there is a meter</td></tr>
+<tr><td>Energy meter type</td><td>–</td><td>1-phase or 3-phase meter</td></tr>
+<tr><td>Use data from energy meter</td><td>–</td><td>To count energy from an external meter. Load management then does not work</td></tr>
+<tr><td>Use preferred phase</td><td>Off</td><td>Only together with load management</td></tr>
+<tr><td>Supply voltage</td><td>230 V</td><td>Usually left as is</td></tr>
+<tr><td>Upper / Lower voltage tolerance</td><td>10 %</td><td>Only if the grid voltage fluctuates and measurements confirm it</td></tr>
+<tr><td>Use neutral as phase</td><td>Off</td><td>For a supply without neutral: L1 is connected to the N terminal</td></tr>
+<tr><td>Allow simplified charging sequence</td><td>Off</td><td>If an older car does not start charging</td></tr>
+<tr><td>Charging location is ventilated</td><td>No</td><td>Outdoors: yes</td></tr>
+<tr><td>Temperature warning</td><td>60 °C</td><td>Power is reduced at this limit. At 80 °C the charger stops</td></tr>
+<tr><td>Factory default settings</td><td>–</td><td>Also resets the installer settings</td></tr>
+</tbody></table></div>
+<p>A reset in the <b>Device info</b> section does not erase the installer settings.</p>
+<h2 id="d4">Dynamic load management (DLB)</h2>
+<p>Meter wiring picture: <a href="https://wiki.teltonika-energy.com/images/a/ae/TeltoCharge_InstallationManual.pdf#page=20">Teltonika manual, page 20</a></p>
+<div class="shots"><figure><img src="../../../assets/img/teltocharge/g-6.jpg" alt="Example of meter RS485 wiring" loading="lazy"><figcaption>Example of meter RS485 wiring</figcaption></figure>
+</div>
+<ol>
+<li>Connect a supported meter over RS485. Match the terminals by name, because their positions differ between meters. The list of models is on the Teltonika Energy Wiki.</li>
+<li>In the app, select the meter model and type and turn on <b>Dynamic load balancing</b>.</li>
+<li>Turn on a powerful appliance and check that the charging current falls.</li>
+</ol>
+<p>With a meter, the solar modes also work: Solar only, ECO, ECO+.</p>
+<div class="shots"><figure><img src="../../../assets/img/teltocharge/t-lb.jpg" alt="Load management settings" loading="lazy"><figcaption>Load management settings</figcaption></figure>
+</div>
+<div class="src">Based on the manufacturer documentation. If this guide and the manual differ, follow the manual supplied with your charger.<br>Manufacturer documents: <a href="https://wiki.teltonika-energy.com/images/a/ae/TeltoCharge_InstallationManual.pdf">Installation manual PDF (EN)</a> · <a href="https://wiki.teltonika-energy.com/view/Installation_process">Teltonika Energy Wiki (EN)</a> · <a href="https://wiki.teltonika-energy.com/view/Functionalities">All functions (EN)</a> · <a href="https://wiki.teltonika-energy.com/view/OCPP_1.6_JSON_guide">OCPP guide (EN)</a></div>
+<div class="next"><a class="btn" href="rysys-ocpp.html">Next guide: Connection and OCPP</a><a class="btn btn-l" href="index.html">All guides for this charger</a></div>
+</article></div></div>
+</main>
+<div class="help wrap" id="pagalba"><div class="help-in">
+<div><h2>Need help?</h2><p>Call <a href="tel:+37061248105">+370 612 48105</a> or write to <a href="mailto:support@ikrautas.lt">support@ikrautas.lt</a>.</p></div>
+<div class="acts"><a class="btn" href="https://wkf.ms/3YCggw3">Report a fault</a><a class="btn btn-w" href="tel:+37061248105">Call</a></div>
+</div></div>
+<footer><div class="wrap"><span>© Įkrautas</span><a href="https://ikrautas.lt/">ikrautas.lt</a><a href="https://ikrautas.lt/parduotuve/">Shop</a><a href="https://ikrautas.lt/duk/">FAQ (LT)</a><a href="https://ikrautas.lt/kontaktai/">Contact</a><a href="https://ikrautas.lt/privatumo-politika/">Privacy policy (LT)</a></div></footer>
+</body>
+</html>

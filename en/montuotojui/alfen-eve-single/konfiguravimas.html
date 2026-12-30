@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alfen Eve Single: Commissioning and configuration | Įkrautas</title>
+<meta name="description" content="ACE Service Installer, current, Plug &amp; Charge, RFID, OCPP system and meter.">
+<link rel="canonical" href="https://ikrautas.github.io/Ikrautas/en/montuotojui/alfen-eve-single/konfiguravimas.html">
+<link rel="alternate" hreflang="lt" href="https://ikrautas.github.io/Ikrautas/montuotojui/alfen-eve-single/konfiguravimas.html">
+<link rel="alternate" hreflang="ru" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/alfen-eve-single/konfiguravimas.html">
+<link rel="alternate" hreflang="en" href="https://ikrautas.github.io/Ikrautas/en/montuotojui/alfen-eve-single/konfiguravimas.html">
+<meta property="og:title" content="Alfen Eve Single: Commissioning and configuration">
+<meta property="og:description" content="ACE Service Installer, current, Plug &amp; Charge, RFID, OCPP system and meter.">
+<meta property="og:image" content="https://ikrautas.github.io/Ikrautas/assets/img/social.png">
+<meta name="theme-color" content="#001f49">
+<link rel="icon" href="../../../assets/img/icon.png">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#turinys">Skip to content</a>
+<header class="top"><div class="top-in">
+<a class="logo" href="../../../en/index.html"><img src="../../../assets/img/logo.png" alt="Įkrautas" width="300" height="45"></a>
+<nav><a href="../../../en/montuotojui/index.html" aria-current="page">Installer</a><a href="../../../en/naudotojui/index.html">User</a><a href="../../../en/daei/index.html">DAEI</a><a href="#pagalba">Contact</a></nav>
+<div class="lang"><a href="../../../montuotojui/alfen-eve-single/konfiguravimas.html" hreflang="lt">LT</a><a href="../../../ru/montuotojui/alfen-eve-single/konfiguravimas.html" hreflang="ru">RU</a><a href="../../../en/montuotojui/alfen-eve-single/konfiguravimas.html" hreflang="en" aria-current="true">EN</a></div>
+</div></header>
+<main id="turinys">
+<div class="wrap">
+<div class="head"><div class="crumbs"><a href="../../index.html">Guides</a> / <a href="../index.html">Installer</a> / <a href="index.html">Alfen Eve Single</a></div>
+<h1>Commissioning and configuration</h1><p class="lead">ACE Service Installer, current, Plug &amp; Charge, RFID, OCPP system and meter.</p></div>
+<div class="guide">
+<aside class="toc"><b>In this guide</b><ol><li><a href="#d1">How the charger is controlled</a></li><li><a href="#d2">First start</a></li><li><a href="#d3">Connecting</a></li><li><a href="#d4">Current</a></li><li><a href="#d5">Plug &amp; Charge</a></li><li><a href="#d6">RFID card list</a></li><li><a href="#d7">Third-party OCPP system</a></li><li><a href="#d8">Load management with a meter</a></li><li><a href="#d9">Update</a></li><li><a href="#d10">RFID cards with a Master Key</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Print</button></aside>
+<article class="body">
+<h2 id="d1">How the charger is controlled</h2>
+<p>Alfen no longer has its own app for users. Choose one of three ways:</p>
+<div class="tbl"><table><thead><tr><th scope="col">Method</th><th scope="col">Who it suits</th></tr></thead><tbody>
+<tr><td>RFID card</td><td>Only card holders can charge</td></tr>
+<tr><td>Plug &amp; Charge</td><td>Charges as soon as it is connected, for a private place</td></tr>
+<tr><td>Third-party OCPP system</td><td>When an app, reports or remote control are needed</td></tr>
+</tbody></table></div>
+<p>The installer sets up all three with the <b>ACE Service Installer</b> software.</p>
+<h2 id="d2">First start</h2>
+<p>When powered up, the S-line flashes red three times. This is a self-test, not an error.</p>
+<h2 id="d3">Connecting</h2>
+<ol>
+<li>Download <b>ACE Service Installer</b> from the Alfen website. It runs only on a Windows computer and needs an Alfen account.</li>
+<li>Connect the computer directly to the charger with a network cable, or connect both to the same network. With a direct connection, the computer must obtain its IP address automatically.</li>
+<li>Select the charger in the software and sign in with the password from the enclosed card.</li>
+<li>Save a copy before changing the settings: <b>Device → Save Settings As</b>.</li>
+</ol>
+<div class="shots"><figure><img src="../../../assets/img/alfen/ace-kopija.png" alt="Save Settings As" loading="lazy"><figcaption>Save Settings As</figcaption></figure>
+</div>
+<div class="note warn">Hand the password card over to the owner. Without it, the settings cannot be changed later.</div>
+<h2 id="d4">Current</h2>
+<ol>
+<li>Open <b>Power settings → Installation</b> and enter <b>Station maximum current</b>. The factory value is 16 A.</li>
+<li>In <b>Connector 1</b>, enter <b>Max current</b>.</li>
+<li>Neither value may exceed the circuit breaker.</li>
+<li>On a single-phase supply, set <b>Maximum Allowed Phases</b> to 1-Phase.</li>
+</ol>
+<div class="shots"><figure><img src="../../../assets/img/alfen/ace-srove.png" alt="Station maximum current" loading="lazy"><figcaption>Station maximum current</figcaption></figure>
+</div>
+<div class="note">32 A requires a licence. It is best to order it together with the charger.</div>
+<h2 id="d5">Plug &amp; Charge</h2>
+<ol>
+<li>Open <b>Authorization → Authorization</b>.</li>
+<li>Set <b>Authorization mode</b> to <b>Plug &amp; Charge</b>.</li>
+<li>In <b>Plug &amp; charge ID</b>, enter a unique code of your own made of digits 0–9 and letters A–F.</li>
+</ol>
+<div class="shots"><figure><img src="../../../assets/img/alfen/ace-pc.png" alt="Plug &amp; Charge setting" loading="lazy"><figcaption>Plug &amp; Charge setting</figcaption></figure>
+</div>
+<h2 id="d6">RFID card list</h2>
+<ol>
+<li>Set <b>Authorization mode</b> to <b>RFID</b>.</li>
+<li>Open <b>Whitelist</b> and add cards with the <b>+</b> button, or click <b>Auto add</b> and scan them at the charger.</li>
+</ol>
+<div class="shots"><figure><img src="../../../assets/img/alfen/ace-sarasas.png" alt="Card list (codes hidden)" loading="lazy"><figcaption>Card list (codes hidden)</figcaption></figure>
+</div>
+<h2 id="d7">Third-party OCPP system</h2>
+<ol>
+<li>Connect the charger to the internet with a network cable or SIM card.</li>
+<li>Open <b>Connectivity</b> and select your system in the <b>Backoffice preset</b> list. If it is not there, get the server details from the system operator.</li>
+<li>Check the connection here: <b>Live monitoring → Connectivity</b>, field <b>OCPP Boot notification state</b>.</li>
+</ol>
+<div class="tbl"><table><thead><tr><th scope="col">Status</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td>ACCEPTED, COMPLETED</td><td>Connected</td></tr>
+<tr><td>NOT_SENT</td><td>No internet</td></tr>
+<tr><td>PENDING, REJECTED</td><td>Contact the system operator</td></tr>
+</tbody></table></div>
+<p>If you will not use a system, leave <b>Standalone</b>.</p>
+<div class="shots"><figure><img src="../../../assets/img/alfen/ace-ocpp.png" alt="Backoffice preset" loading="lazy"><figcaption>Backoffice preset</figcaption></figure>
+<figure><img src="../../../assets/img/alfen/ace-rysys.png" alt="Connection status" loading="lazy"><figcaption>Connection status</figcaption></figure>
+<figure><img src="../../../assets/img/alfen/ace-sim.jpg" alt="SIM card slot on the board" loading="lazy"><figcaption>SIM card slot on the board</figcaption></figure>
+</div>
+<h2 id="d8">Load management with a meter</h2>
+<ol>
+<li>You need the <b>Active Load Balancing</b> licence and a Modbus meter: RTU over RS485 or TCP/IP on the network.</li>
+<li>Open <b>Load balancing</b> and turn on <b>Active Load Balancing</b>. Set <b>Data Source</b> to Meter and <b>Protocol Selection</b> to match the meter.</li>
+<li><b>Maximum smart meter current</b> is the main supply rating. <b>Safe current</b> is the current used if the connection to the meter is lost.</li>
+<li><b>Received Measurements:</b> &quot;Include charging EV&quot;, if the meter also measures the charger.</li>
+<li>A TCP/IP meter needs a fixed IP on the same network, port 502. Error 210 means there is no connection.</li>
+<li>Click <b>Test smart meter</b> and compare the currents with the meter's display.</li>
+</ol>
+<div class="shots"><figure><img src="../../../assets/img/alfen/ace-alb.png" alt="Active Load Balancing" loading="lazy"><figcaption>Active Load Balancing</figcaption></figure>
+<figure><img src="../../../assets/img/alfen/ace-testas.png" alt="Example of a meter test" loading="lazy"><figcaption>Example of a meter test</figcaption></figure>
+</div>
+<h2 id="d9">Update</h2>
+<ol>
+<li>In <b>General</b>, click <b>Upload Firmware</b>.</li>
+<li>Select the version and click <b>Start upload</b>. The charger will restart.</li>
+</ol>
+<div class="shots"><figure><img src="../../../assets/img/alfen/ace-atnaujinti.png" alt="Start upload" loading="lazy"><figcaption>Start upload</figcaption></figure>
+</div>
+<h2 id="d10">RFID cards with a Master Key</h2>
+<ol>
+<li>Hold a new RFID card against the reader for 10 seconds: it becomes the Master.</li>
+<li>To add or remove a card, scan the Master, then that card.</li>
+</ol>
+<p>The Master card cannot be used for charging.</p>
+<div class="src">Based on the manufacturer documentation. If this guide and the manual differ, follow the manual supplied with your charger.<br>Manufacturer documents: <a href="https://alfen.com/media/1376/download">Installation manual PDF (EN)</a> · <a href="https://alfen.com/media/1375/download">User manual PDF (EN)</a> · <a href="https://knowledge.alfen.com/products/eve-single-pro-line">Alfen knowledge base (EN)</a> · <a href="https://ikrautas.lt/produktas/alfen-eve-single-s-line/">Eve Single S-line in the shop</a></div>
+<div class="next"><a class="btn" href="klaidos.html">Next guide: Error codes</a><a class="btn btn-l" href="index.html">All guides for this charger</a></div>
+</article></div></div>
+</main>
+<div class="help wrap" id="pagalba"><div class="help-in">
+<div><h2>Need help?</h2><p>Call <a href="tel:+37061248105">+370 612 48105</a> or write to <a href="mailto:support@ikrautas.lt">support@ikrautas.lt</a>.</p></div>
+<div class="acts"><a class="btn" href="https://wkf.ms/3YCggw3">Report a fault</a><a class="btn btn-w" href="tel:+37061248105">Call</a></div>
+</div></div>
+<footer><div class="wrap"><span>© Įkrautas</span><a href="https://ikrautas.lt/">ikrautas.lt</a><a href="https://ikrautas.lt/parduotuve/">Shop</a><a href="https://ikrautas.lt/duk/">FAQ (LT)</a><a href="https://ikrautas.lt/kontaktai/">Contact</a><a href="https://ikrautas.lt/privatumo-politika/">Privacy policy (LT)</a></div></footer>
+</body>
+</html>

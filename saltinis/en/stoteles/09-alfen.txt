@@ -1,0 +1,222 @@
+slug: alfen-eve-single
+name: Alfen Eve Single
+brand: Alfen
+models: S-line and Pro-line
+find: s-line pro-line ace service installer ocpp rfid
+img: alfen.webp
+shop: alfen-eve-single-pro-line
+intro: Durable charger for businesses and homes. The Pro-line has a screen, the S-line shows its status with lights.
+spec: Current = 16 or 32 A, 1 or 3 phases
+spec: Circuit breaker = B or C: 20 A (for 16 A charging), 40 A (for 32 A charging)
+spec: RCD = type A or B, 4P, 30 mA, at least 20 / 40 A
+spec: Cable (up to 50 m) = 1 phase: 3×4 (16 A), 3×6 mm² (32 A); 3 phases: 5×4 (16 A), 5×6 mm² (32 A)
+spec: Supply = TN-S, TT (up to 100 Ω); N is required
+spec: Mounting height = 800–1200 mm
+spec: Free space = 300 mm on all sides
+spec: Fixing to the frame = 10 Nm
+doc: Installation manual PDF (EN) = https://alfen.com/media/1376/download
+doc: User manual PDF (EN) = https://alfen.com/media/1375/download
+doc: Alfen knowledge base (EN) = https://knowledge.alfen.com/products/eve-single-pro-line
+doc: Eve Single S-line in the shop = https://ikrautas.lt/produktas/alfen-eve-single-s-line/
+
+@guide m montavimas = Mounting and wiring :: Frame, cable preparation, terminals, meter and network connections.
+!! **Warning.** Switch the power off and check that no voltage is present. Only a qualified electrician may do the wiring.
+## Protection and cable
+![Alfen Eve Single Pro-line on a garage wall](foto/alfen-garaze.jpg)
+![Alfen Eve Single Pro-line on a post](foto/alfen-stovas.jpg)
+32 A charging needs a 40 A circuit breaker (B or C) and a type A or B 4P 40 A 30 mA RCD.
+| Charging current | Breaker | 1 phase | 3 phases |
+| 16 A | 20 A | 3×4 mm² | 5×4 mm² |
+| 32 A | 40 A | 3×6 mm² | 5×6 mm² |
+The cross-sections suit runs of up to 50 m. The neutral is also required for a three-phase connection.
+## Fixing the frame
+1. Choose a place at a height of 800–1200 mm and leave 300 mm on all sides.
+2. Fix the frame with the supplied screws and 5×50 mm wall plugs (8 mm drill bit).
+3. If the cables come out of the wall, mark the holes below the frame: 50 mm for the data cable, 100 mm for the supply.
+![Free space and height](alfen/m-vieta.jpg)
+![Marking the holes](alfen/m-zymejimas.png)
+![Fixing the frame](alfen/m-remas.png)
+![Cables from the wall: 50 and 100 mm below the frame](alfen/m-iskirpimas.png)
+## Preparing the cables
+1. Leave about 500 mm of cable and strip about 250 mm of the outer sheath from the supply cable.
+2. Screw the gland to the bottom of the charger. Cut the data cable gland to the cable diameter.
+3. Feed the cables 300 mm into the charger. No gaps may remain at the entry.
+4. Hang the charger on the frame and tighten to **10 Nm**.
+5. Connect the earth wire to the frame at the bottom right (M8 nut and washer).
+![Cable length: 500 mm](alfen/m-kabeliai.png)
+![Feeding in the cables](alfen/m-ivedimas.jpg)
+![Hanging and earthing](alfen/m-pakabinimas.jpg)
+## Wiring
+![Inside the charger](alfen/m-vidus.jpg)
+![Supply terminals: single-phase and three-phase](alfen/m-gnybtai.jpg)
+| No. | What it is |
+| 3 | RJ-45, internet |
+| 4 | RJ-11, meter P1 |
+| 5 | Supply terminals |
+| 6 | Charging cable terminals |
+| 7 | RS-485, Modbus meter |
+| 8 | SIM card slot |
+Strip 11 mm of insulation from the wires. Solid wires up to 10 mm² or stranded wires up to 6 mm² with ferrules are suitable.
+!! When connecting a three-phase charger to a single phase, use only L1. Do not link the phase terminals together.
+1. Crimp ferrules onto the cores.
+2. Connect PE, N, L1 (L2, L3) according to the diagram for your version at the terminals. Use a torque screwdriver.
+3. If data cables are used:
+| Connection | Purpose |
+| RJ-45 | Internet |
+| RJ-11 | Meter P1 port |
+| RS-485 | External Modbus RTU meter |
+The P1 port is used in the Netherlands and Belgium. In Lithuania, a separate Modbus meter is connected.
+![Data connections](alfen/m-duomenys.jpg)
+4. Tighten the gland and check the seals.
+5. Pro-line: connect the screen connector.
+6. Close the enclosure (T20) and switch the power on.
+![Fixing the inner frame with 3 screws](alfen/m-surinkimas.jpg)
+![Cover, 6 screws and seal](alfen/m-dangtis.jpg)
+?? The terminal tightening torque in the manual depends on the model: look for it in the technical data table.
+## Fixed charging cable
+1. Remove the blind plug, fit the cable gland and feed the cable in.
+2. Connect PE, N, L1 (L2, L3) to the charging cable terminals.
+3. Connect the **CP** wire connector. Without it, the charger does not see the car.
+4. Tighten the gland and pull the cable.
+![Feeding in the cable](alfen/m-kabelis1.jpg)
+![Cable wires and the CP connector](alfen/m-kabelis2.jpg)
+
+@guide m konfiguravimas = Commissioning and configuration :: ACE Service Installer, current, Plug & Charge, RFID, OCPP system and meter.
+## How the charger is controlled
+Alfen no longer has its own app for users. Choose one of three ways:
+| Method | Who it suits |
+| RFID card | Only card holders can charge |
+| Plug & Charge | Charges as soon as it is connected, for a private place |
+| Third-party OCPP system | When an app, reports or remote control are needed |
+The installer sets up all three with the **ACE Service Installer** software.
+## First start
+When powered up, the S-line flashes red three times. This is a self-test, not an error.
+## Connecting
+1. Download **ACE Service Installer** from the Alfen website. It runs only on a Windows computer and needs an Alfen account.
+2. Connect the computer directly to the charger with a network cable, or connect both to the same network. With a direct connection, the computer must obtain its IP address automatically.
+3. Select the charger in the software and sign in with the password from the enclosed card.
+4. Save a copy before changing the settings: **Device → Save Settings As**.
+![Save Settings As](alfen/ace-kopija.png)
+!! Hand the password card over to the owner. Without it, the settings cannot be changed later.
+## Current
+1. Open **Power settings → Installation** and enter **Station maximum current**. The factory value is 16 A.
+2. In **Connector 1**, enter **Max current**.
+3. Neither value may exceed the circuit breaker.
+4. On a single-phase supply, set **Maximum Allowed Phases** to 1-Phase.
+![Station maximum current](alfen/ace-srove.png)
+?? 32 A requires a licence. It is best to order it together with the charger.
+## Plug & Charge
+1. Open **Authorization → Authorization**.
+2. Set **Authorization mode** to **Plug & Charge**.
+3. In **Plug & charge ID**, enter a unique code of your own made of digits 0–9 and letters A–F.
+![Plug & Charge setting](alfen/ace-pc.png)
+## RFID card list
+1. Set **Authorization mode** to **RFID**.
+2. Open **Whitelist** and add cards with the **+** button, or click **Auto add** and scan them at the charger.
+![Card list (codes hidden)](alfen/ace-sarasas.png)
+## Third-party OCPP system
+1. Connect the charger to the internet with a network cable or SIM card.
+2. Open **Connectivity** and select your system in the **Backoffice preset** list. If it is not there, get the server details from the system operator.
+3. Check the connection here: **Live monitoring → Connectivity**, field **OCPP Boot notification state**.
+| Status | Meaning |
+| ACCEPTED, COMPLETED | Connected |
+| NOT_SENT | No internet |
+| PENDING, REJECTED | Contact the system operator |
+If you will not use a system, leave **Standalone**.
+![Backoffice preset](alfen/ace-ocpp.png)
+![Connection status](alfen/ace-rysys.png)
+![SIM card slot on the board](alfen/ace-sim.jpg)
+## Load management with a meter
+1. You need the **Active Load Balancing** licence and a Modbus meter: RTU over RS485 or TCP/IP on the network.
+2. Open **Load balancing** and turn on **Active Load Balancing**. Set **Data Source** to Meter and **Protocol Selection** to match the meter.
+3. **Maximum smart meter current** is the main supply rating. **Safe current** is the current used if the connection to the meter is lost.
+4. **Received Measurements:** "Include charging EV", if the meter also measures the charger.
+5. A TCP/IP meter needs a fixed IP on the same network, port 502. Error 210 means there is no connection.
+6. Click **Test smart meter** and compare the currents with the meter's display.
+![Active Load Balancing](alfen/ace-alb.png)
+![Example of a meter test](alfen/ace-testas.png)
+## Update
+1. In **General**, click **Upload Firmware**.
+2. Select the version and click **Start upload**. The charger will restart.
+![Start upload](alfen/ace-atnaujinti.png)
+## RFID cards with a Master Key
+1. Hold a new RFID card against the reader for 10 seconds: it becomes the Master.
+2. To add or remove a card, scan the Master, then that card.
+The Master card cannot be used for charging.
+
+@guide m klaidos = Error codes :: Pro-line screen codes, S-line lights and checks.
+## Pro-line codes
+| Code | Meaning | What to check |
+| 001 | Unrecognised general error | Contact service |
+| 101 | DC residual current (over 6 mA) | If only with one car, the car. If with all, service |
+| 102 | Wrong voltage at the power board output | Power board, service |
+| 104 | Internal 12 V supply voltage too low | Power board, service |
+| 105 | No connection to the internal meter | Meter wiring and settings |
+| 106 | The internal RCD has tripped (type A, 30 mA) | Insulation, then switch the RCD on again |
+| 108 | Plug & Charge ID not set (not shown on screen) | Enter the Plug & Charge ID |
+| 109 | No connection to the RFID reader (not shown on screen) | Reader wiring |
+| 201 | PE not connected or unstable | Earthing, up to 100 Ω recommended |
+| 202 | Voltage below 210 V | Supply voltage and connections |
+| 206 | The operator disabled the charger or it is updating | Wait or contact the operator |
+| 208 | Voltage above 275 V (not shown on screen) | Supply voltage |
+| 209, 213 | Lost connection to the meter (P1 or TIC), current limited to 6 A | Meter cable |
+| 210 | Lost connection to the Modbus TCP/IP meter, current limited to 6 A | Network and meter address |
+| 211 | The cable lock motor does not move during the self-test | Motor wiring, whether anything is jammed |
+| 212 | A phase is missing | Voltage on all phases |
+| 214 | Tariffs not set (German Eichrecht only) | Contact the operator |
+| 301 | Unknown error communicating with the car | Car and cable |
+| 302 | The car draws more current than allowed | The car. If it happens with all, service |
+| 303 | The car starts and stops charging too often | Car and cable |
+| 304 | Cable connected for more than 2 min without starting | Connect again and start within 2 min |
+| 401 | Temperature above 70 °C | Sun, ventilation, terminals |
+| 402 | Temperature below −40 °C | Ambient temperature. If it is normal, service |
+| 404 | The plug does not lock | Socket and plug |
+| 405 | Cable | Another charging cable |
+| 406 | No connection to the car | Cable, car |
+## S-line lights
+| Light | Meaning |
+| ((off)) Off | Waiting |
+| ((green)) Green | Card accepted, cable connected |
+| ((blue)) Light blue | Communicating with the car |
+| ((blue)) Dark blue | Charging |
+| ((blue blink)) Flashing dark blue | Charging at lower power because of load management |
+| ((blue blink)) Flashing dark and light blue | Load management has paused charging |
+| ((red)) Red | Error |
+| ((red blink)) Flashing red | Card not allowed, or cable connected without starting a charge |
+
+@guide n naudojimas = How to charge :: Charging with an RFID card, Plug & Charge or through another management system.
+![Alfen Eve Single Pro-line in a garage](foto/alfen-garaze.jpg)
+## With an RFID card
+1. Scan the card.
+2. Plug the cable into the charger, then into the car.
+3. To stop, scan the same card again and pull out the cable.
+## Plug & Charge
+1. Connect the cable to the charger and the car. Charging starts by itself.
+2. To stop, unlock the car and pull out the cable.
+## Managing cards
+With a Master card you can add family or staff cards yourself: scan the Master, then the new card. Remove cards the same way. The Master card itself cannot be used for charging.
+## Is there an app?
+Alfen no longer has its own app. If you want to see and control charging on your phone, the charger must be connected to a third-party OCPP system. The installer sets this up, and you use that system's app.
+## Care
+Clean the enclosure once a year with mild soap and a damp cloth.
+
+@guide n indikatoriai = What the screen and lights show :: S-line colours and Pro-line error codes in simple terms.
+## S-line lights
+| Light | Meaning |
+| ((off)) Off | Waiting |
+| ((green)) Green | Card accepted or cable connected |
+| ((blue)) Light blue | Communicating with the car |
+| ((blue)) Dark blue | Charging |
+| ((blue blink)) Flashing blue | Power reduced or charging paused because the house is short of power |
+| ((red)) Red | Error |
+| ((red blink)) Flashing red | The card is not valid or charging must be started |
+## Pro-line codes
+| Code | What to do |
+| 401 | The charger has overheated. Wait for it to cool down |
+| 404 | Push the plug all the way in |
+| 405 | Try another cable |
+| 406 | Pull the cable out and connect again |
+| 304 | Connect the cable again and start charging within 2 minutes |
+| 303 | Check the cable and the car, try again |
+| 302 | If it repeats, contact the car's service centre |
+| 402 | Too cold. Charging will continue when the charger warms up |

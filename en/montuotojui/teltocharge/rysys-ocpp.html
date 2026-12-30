@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TeltoCharge: Connection and OCPP | Įkrautas</title>
+<meta name="description" content="Wi-Fi, Ethernet, SIM card, OCPP address, statuses and what turns off afterwards.">
+<link rel="canonical" href="https://ikrautas.github.io/Ikrautas/en/montuotojui/teltocharge/rysys-ocpp.html">
+<link rel="alternate" hreflang="lt" href="https://ikrautas.github.io/Ikrautas/montuotojui/teltocharge/rysys-ocpp.html">
+<link rel="alternate" hreflang="ru" href="https://ikrautas.github.io/Ikrautas/ru/montuotojui/teltocharge/rysys-ocpp.html">
+<link rel="alternate" hreflang="en" href="https://ikrautas.github.io/Ikrautas/en/montuotojui/teltocharge/rysys-ocpp.html">
+<meta property="og:title" content="TeltoCharge: Connection and OCPP">
+<meta property="og:description" content="Wi-Fi, Ethernet, SIM card, OCPP address, statuses and what turns off afterwards.">
+<meta property="og:image" content="https://ikrautas.github.io/Ikrautas/assets/img/social.png">
+<meta name="theme-color" content="#001f49">
+<link rel="icon" href="../../../assets/img/icon.png">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#turinys">Skip to content</a>
+<header class="top"><div class="top-in">
+<a class="logo" href="../../../en/index.html"><img src="../../../assets/img/logo.png" alt="Įkrautas" width="300" height="45"></a>
+<nav><a href="../../../en/montuotojui/index.html" aria-current="page">Installer</a><a href="../../../en/naudotojui/index.html">User</a><a href="../../../en/daei/index.html">DAEI</a><a href="#pagalba">Contact</a></nav>
+<div class="lang"><a href="../../../montuotojui/teltocharge/rysys-ocpp.html" hreflang="lt">LT</a><a href="../../../ru/montuotojui/teltocharge/rysys-ocpp.html" hreflang="ru">RU</a><a href="../../../en/montuotojui/teltocharge/rysys-ocpp.html" hreflang="en" aria-current="true">EN</a></div>
+</div></header>
+<main id="turinys">
+<div class="wrap">
+<div class="head"><div class="crumbs"><a href="../../index.html">Guides</a> / <a href="../index.html">Installer</a> / <a href="index.html">TeltoCharge</a></div>
+<h1>Connection and OCPP</h1><p class="lead">Wi-Fi, Ethernet, SIM card, OCPP address, statuses and what turns off afterwards.</p></div>
+<div class="guide">
+<aside class="toc"><b>In this guide</b><ol><li><a href="#d1">Internet</a></li><li><a href="#d2">OCPP</a></li><li><a href="#d3">What the charger supports</a></li><li><a href="#d4">If it does not connect</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Print</button></aside>
+<article class="body">
+<h2 id="d1">Internet</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Connection</th><th scope="col">From the factory</th><th scope="col">How to turn it on</th></tr></thead><tbody>
+<tr><td>Ethernet</td><td>On</td><td>Plug in an RJ45 cable. For a fixed IP, turn DHCP off first</td></tr>
+<tr><td>Wi-Fi</td><td>Off</td><td><b>Connectivity → Wi-Fi</b>, 2.4 GHz network and password</td></tr>
+<tr><td>Mobile</td><td>Off</td><td>Insert a nano SIM, <b>Connectivity → Mobile</b>, then APN, user name and PIN if needed</td></tr>
+<tr><td>Bluetooth</td><td>On</td><td>–</td></tr>
+</tbody></table></div>
+<p>Not every model has mobile data.</p>
+<div class="shots"><figure class="wide"><img src="../../../assets/img/teltocharge/t-rys.jpg" alt="Wi-Fi, mobile data and Ethernet in the app" loading="lazy"><figcaption>Wi-Fi, mobile data and Ethernet in the app</figcaption></figure>
+</div>
+<h2 id="d2">OCPP</h2>
+<div class="shots"><figure><img src="../../../assets/img/teltocharge/t-ocpp.png" alt="The OCPP section in the app" loading="lazy"><figcaption>The OCPP section in the app</figcaption></figure>
+</div>
+<ol>
+<li>Open <b>Connectivity → OCPP</b>.</li>
+<li>Enter the server address. It <b>must end</b> with a slash <code>/</code>.</li>
+<li>Enter the <b>Charge point identity</b>, usually the serial number.</li>
+<li>Turn OCPP on and tap <b>Save</b> at the bottom.</li>
+<li>Wait for the status to change to &quot;connected&quot;.</li>
+</ol>
+<p>To connect to the Įkrautas account, follow the <a href="../../daei/teltocharge.html">DAEI connection guide</a>.</p>
+<div class="note warn">With OCPP on, the management system controls charging: some settings (authorisation, time) disappear from the app, and the random charging delay no longer works.</div>
+<h2 id="d3">What the charger supports</h2>
+<ul>
+<li>OCPP 1.6 JSON: core functions, internal card list (up to 50 cards), smart charging, reservation, remote update and diagnostics.</li>
+<li>Measurements: energy, power, current, voltage, temperature. The shortest interval is 5 seconds.</li>
+<li>WSS without a separate certificate works from firmware 1.4.3. Update the charger before connecting.</li>
+</ul>
+<h2 id="d4">If it does not connect</h2>
+<ol>
+<li>Check that the charger is connected to the internet.</li>
+<li>Check the beginning of the address (<code>ws</code> or <code>wss</code>) and the slash at the end.</li>
+<li>Compare the charger ID with the one in the management system.</li>
+<li>Turn OCPP off, save, turn it on again.</li>
+<li>For the manufacturer's support, download the diagnostics file in the <b>Diagnostics</b> section.</li>
+</ol>
+<div class="src">Based on the manufacturer documentation. If this guide and the manual differ, follow the manual supplied with your charger.<br>Manufacturer documents: <a href="https://wiki.teltonika-energy.com/images/a/ae/TeltoCharge_InstallationManual.pdf">Installation manual PDF (EN)</a> · <a href="https://wiki.teltonika-energy.com/view/Installation_process">Teltonika Energy Wiki (EN)</a> · <a href="https://wiki.teltonika-energy.com/view/Functionalities">All functions (EN)</a> · <a href="https://wiki.teltonika-energy.com/view/OCPP_1.6_JSON_guide">OCPP guide (EN)</a></div>
+<div class="next"><a class="btn" href="klaidos.html">Next guide: What the errors mean</a><a class="btn btn-l" href="index.html">All guides for this charger</a></div>
+</article></div></div>
+</main>
+<div class="help wrap" id="pagalba"><div class="help-in">
+<div><h2>Need help?</h2><p>Call <a href="tel:+37061248105">+370 612 48105</a> or write to <a href="mailto:support@ikrautas.lt">support@ikrautas.lt</a>.</p></div>
+<div class="acts"><a class="btn" href="https://wkf.ms/3YCggw3">Report a fault</a><a class="btn btn-w" href="tel:+37061248105">Call</a></div>
+</div></div>
+<footer><div class="wrap"><span>© Įkrautas</span><a href="https://ikrautas.lt/">ikrautas.lt</a><a href="https://ikrautas.lt/parduotuve/">Shop</a><a href="https://ikrautas.lt/duk/">FAQ (LT)</a><a href="https://ikrautas.lt/kontaktai/">Contact</a><a href="https://ikrautas.lt/privatumo-politika/">Privacy policy (LT)</a></div></footer>
+</body>
+</html>

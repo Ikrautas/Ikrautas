@@ -1,0 +1,403 @@
+name: General guides
+
+@guide m pries-montuojant = Before you install a charger :: What to check on site: supply, power, protection, cable cross-section, location and tools.
+!! **Warning.** Only a qualified electrician may install and connect an EV charger. Before working, switch the power off, lock the switch and check that no voltage is present.
+## The work in brief
+1. Assess the supply, spare capacity and location.
+2. Choose the circuit breaker, RCD and cable according to the charger's guide.
+3. Run the supply and communication cables.
+4. Mount and connect the charger.
+5. Take measurements, switch on and configure with the app.
+6. Test charging and hand the charger over to the owner.
+## Supply and power
+- Find out the earthing system (TN-S, TN-C-S, TT). Some chargers do not support every system, so check the charger's guide.
+- Check the rating of the main breaker and the permitted power.
+- Work out how much current is left for the charger when the biggest appliances in the house are running. If it is too little, you will need a lower charging current or [dynamic load management](dlm-pagrindai.html).
+| Current | Single-phase (230 V) | Three-phase (400 V) |
+| 6 A | 1.4 kW | 4.1 kW |
+| 10 A | 2.3 kW | 6.9 kW |
+| 13 A | 3 kW | 9 kW |
+| 16 A | 3.7 kW | 11 kW |
+| 20 A | 4.6 kW | 13.8 kW |
+| 25 A | 5.8 kW | 17.3 kW |
+| 32 A | 7.4 kW | 22 kW |
+## Dedicated circuit and protection
+- Give every charger its own circuit from the panel.
+- The breaker rating must match the charger current and the cable cross-section.
+- The RCD type depends on the charger. If the charger detects a 6 mA DC residual current itself, a type A 30 mA RCD is usually enough. If the manufacturer requires type B, choose B.
+- Assess the need for surge protection according to the site and the manufacturer's manual.
+| Charger | External RCD according to the manufacturer |
+| ABB Terra AC, Morek, VOOL | Type A, 30 mA |
+| Elinta HomeBox, three-phase | Type A, 30 mA |
+| Alfen Eve Single | Type A or B, 30 mA |
+| TeltoCharge | **Type B**, 30 mA |
+| Easee, NexBlue Edge 2, Tesla, Elinta (single-phase) | Protection is built in. Decide on an external one according to the site |
+| Wallbox Pulsar Max | See the printed manual in the box |
+## Cable cross-section and voltage drop
+The table shows the calculated voltage drop for a copper cable heated to 70 °C. The longer the run, the thicker the cable needs to be.
+| Cable and current | 20 m | 30 m | 50 m |
+| 3×4 mm², 16 A, 1 phase | 1.6 % | 2.3 % | 3.9 % |
+| 3×6 mm², 32 A, 1 phase | 2.1 % | 3.1 % | 5.2 % |
+| 3×10 mm², 32 A, 1 phase | 1.3 % | 1.9 % | 3.1 % |
+| 5×2.5 mm², 16 A, 3 phases | 1.2 % | 1.9 % | 3.1 % |
+| 5×4 mm², 16 A, 3 phases | 0.8 % | 1.2 % | 1.9 % |
+| 5×6 mm², 32 A, 3 phases | 1.0 % | 1.6 % | 2.6 % |
+| 5×10 mm², 32 A, 3 phases | 0.6 % | 0.9 % | 1.6 % |
+?? **Note.** These figures are a guide. Choose the final cross-section and protection according to the design, installation method, short-circuit currents and the electrical regulations in force.
+## Location
+- The car's inlet must be reachable without stretching the cable or running it across a path.
+- Leave free space around the enclosure so that the charger can cool and be opened.
+- Avoid direct sun: an overheated charger reduces its own power.
+- Check the Wi-Fi or mobile signal **where the charger will hang**, not next to the router.
+- Most chargers connect only to 2.4 GHz Wi-Fi.
+![Charger on a column in an underground garage: impact protection and a clearly visible cable](foto/abb-garaze.jpg)
+![Chargers on posts in an outdoor car park](foto/abb-stovai.jpg)
+## Cables worth running straight away
+- Supply cable: 3 cores for single-phase, 5 cores for three-phase.
+- Shielded twisted pair (Cat 5e or better) from the panel to the charger. It is needed for a meter or controller, even if load management will be added later.
+- A separate network cable if the Wi-Fi signal is weak.
+- Run the low-voltage cable in its own conduit, apart from the supply cable.
+## Tools and materials
+| For | What you need |
+| Mounting | Drill, 6, 8 and 10 mm bits, spirit level, tape measure |
+| Wiring | **Torque screwdriver**, wire stripper, ferrules and crimping tool, T20 and T25 bits |
+| Measurements | Voltage tester, multimeter, insulation and RCD tester |
+| Configuration | Phone with Bluetooth and internet, manufacturer's app, installer account |
+| Testing | An electric car or an EV charger tester |
+
+@guide m dlm-pagrindai = Dynamic load management: how it works and how to connect it :: Meter or transformers, position, arrow direction, phase order and the RS485 line.
+## What it is for
+Dynamic load management (DLM) constantly measures the building's current. When a cooker or heat pump turns on, the charger reduces charging so that the main breaker does not trip. When appliances turn off, the current goes up again.
+![Meter measuring the building's current](foto/abb-skaitiklis.jpg)
+![Another example of a meter: Wallbox](foto/wallbox-skaitiklis-rankoje.jpg)
+## Where to measure
+- Directly after the main breaker, **before** all the other breakers. The whole building must be measured together with the charger.
+- If you measure only part of the house, the charger will not know about the other appliances and the main breaker may trip.
+- With a solar system or battery, the position is the same. For all connection diagrams see the [guide to chargers with solar and a battery](saule-kaupiklis.html).
+## Transformer direction and phases
+1. Switch the power off.
+2. Plug the transformer into the controller **first**, and only then fit the ring on the wire.
+3. Fit the L1 transformer on L1, L2 on L2 and L3 on L3.
+4. Point the arrow from the grid to the building (towards the load).
+5. Close the ring until it clicks. There must be no gap between the halves of the core.
+!! Do not disconnect a transformer from the controller while it is on a wire carrying current: dangerous voltage can appear on the open terminals.
+## RS485 line
+- Use a shielded twisted pair. Connect A to A and B to B. Connect GND if both devices have that terminal.
+- Manufacturers label A and B differently. If there is no communication, swap these two wires first.
+- Connect the devices in series, not as a star.
+- Add 120 Ω resistors at the ends of the line if the manufacturer requires them.
+- Check the meter's address and baud rate. Address 1 and 9600 bps usually work.
+## Which limit to enter
+The maximum building current must not exceed the main breaker rating. If the permitted power is lower, enter a lower number. For example, for an 11 kW three-phase supply that is about 16 A.
+## Check
+1. Start charging a car and look at the current in the app.
+2. Turn on a powerful appliance: a cooker, kettle or water heater.
+3. Check that the current of each phase changes in the app and that the charger reduces charging.
+4. Disconnect the communication cable and see what the charger does without it. It is safe if it stops or reduces the current.
+| Symptom | Most common cause |
+| Shows 0 A | A transformer is not connected or the wrong meter model is selected |
+| Shows negative current | The transformer is fitted backwards |
+| The charger reduces current when another phase is loaded | The phase order is mixed up |
+| The charger does not charge at all | Appliances already use all the permitted current or the connection to the meter is lost |
+
+@guide m saule-kaupiklis = Charger with a solar system and battery :: Four connection diagrams, position of the load controller and settings: grid, solar, solar with battery, solar without battery.
+!! **Warning.** The diagrams are simplified: not all protection is shown, nor are N and PE. The work is done by a qualified electrician according to the design. With the main breaker off, voltage may remain on the inverter and module wires, so also isolate the solar system and the battery according to their manuals.
+## Which diagram to choose
+| What the customer wants | Diagram | Charger position | Charger mode |
+| Charge only from the house supply | 1 | Before the inverter sensors | Normal, with load management |
+| Charge from solar surplus, no battery | 2 | In the house panel | Solar |
+| Charge from both solar and battery | 3 | In the house panel, after the inverter sensors | Normal or solar |
+| Charge from solar but not from the battery | 4 | Before the inverter sensors | Solar |
+The diagrams have two measuring points. Do not mix them up:
+- **1. Load controller sensors** (orange) protect the main supply and show the charger the solar surplus.
+- **2. Inverter sensors** (purple) show the inverter how much energy the house uses. The battery supplies energy according to them.
+The battery covers only the load that the inverter sensors see. Their position therefore decides whether the battery will charge the car.
+## Where to install the dynamic load controller
+The position is the same in all four diagrams: **directly after the main breaker, before the first branch**. All the current must pass through the sensors: the house, the charger, the solar system and the battery.
+![The correct position of the load controller sensors and three unsuitable ones](schemos/en-5.svg wide)
+| Position | Why it is not suitable |
+| A: charger circuit | Sees only the charger. Does not protect the supply or show the surplus |
+| B: house appliance circuit | Does not see the charger or the solar system |
+| C: inverter circuit | Sees only production, not surplus. Only an extra set of sensors goes here, if the manufacturer requires it (e.g. NexBlue Zen) |
+- The controller itself is fitted in the panel on a DIN rail, and its sensors on the supply phases. With some chargers, a meter connected by an RS485 cable does the job of the controller.
+- The arrow points from the grid to the house. The L1, L2 and L3 sensors go on the same phases the charger is connected to.
+- When energy flows into the grid, the current or power must be shown **with a minus sign**. The meter must therefore measure in both directions.
+- Do not use the inverter sensors for the charger, and do not move them without the inverter manufacturer's approval. Two sets of sensors on the same wire do not disturb each other.
+For wiring, direction and RS485 in more detail, see the [dynamic load management guide](dlm-pagrindai.html).
+!! The controller sees only the main supply current. The panel busbars can carry current from the grid and the inverter at the same time. Check that the busbars, switches and wires are rated for the current of both sources.
+## Diagram 1: only from the house supply
+The car is charged from the grid and the battery is kept for the house.
+![1a. House without a solar system](schemos/en-0.svg wide)
+![1b. House with a solar system and battery](schemos/en-2.svg wide)
+1. Connect the charger circuit after the load controller sensors but **before** the inverter sensors.
+2. Give the branch its own protection: a circuit breaker and RCD according to the charger's guide.
+3. Turn on load management in the charger and leave the solar mode off.
+4. Enter the maximum current according to the main supply.
+?? **Important for the customer.** If the solar system is exporting surplus at the time, it will still go to the charger first, because the charger is closest. Solar and grid energy cannot be physically separated in this connection. This diagram ensures that the battery is not used.
+## Diagram 2: from solar, no battery
+The charger uses what the house does not consume and what would otherwise go to the grid.
+![2. Solar system without a battery](schemos/en-1.svg wide)
+1. Connect the charger, house appliances and inverter after the load controller sensors.
+2. Tell the charger that there is a solar system and select the solar mode.
+3. Choose what happens when there is too little sun: stop, or take the shortfall from the grid.
+| Charging | Minimum surplus (6 A) |
+| Single-phase | about 1.4 kW |
+| Three-phase | about 4.1 kW, 6 A on each phase |
+- If the inverter is single-phase and the charger charges on three phases, the surplus is on one phase only. Some controllers do not add the phases together, so solar-only charging may not start. In that case, set the charger to a single phase: the one the inverter is connected to.
+- For a small solar system, a mode that takes the shortfall from the grid works better.
+- On a cloudy day, charging may stop and start again. If the charger has a delay setting, increase it.
+## Diagram 3: from solar and battery
+The inverter sees the charger as one more house appliance and covers its load with solar and battery energy.
+![3. The battery supplies both the house and the charger](schemos/en-3.svg wide)
+1. Connect the charger in the house panel, **after both** sets of sensors.
+2. If the customer also wants to charge from the battery, keep the normal mode with load management.
+3. Set a minimum battery charge level in the inverter so that some energy is left for the house.
+4. Check the maximum power of the inverter and battery. If the charger needs more, the rest is taken from the grid.
+- In solar mode, the charger waits for surplus at the main supply. Until the battery is full, it usually takes the surplus first. Change the priority in the inverter settings if they allow it.
+- One charging session can empty the battery: an 11 kW charger would drain a 10 kWh battery in about an hour if the inverter allowed that much power.
+## Diagram 4: from solar but not from the battery
+Solar first supplies the house and charges the battery, and the rest goes to the car. The inverter does not see the charger, so it does not give it battery energy.
+![4. The battery supplies only the house, the car gets the solar surplus](schemos/en-4.svg wide)
+1. Connect the charger circuit between the load controller sensors and the inverter sensors.
+2. Select the **solar surplus only** mode in the charger.
+3. Set the battery to serve the house (often called Self-consumption). Turn off selling battery energy to the grid, otherwise it will go to the charger.
+4. Check that the inverter is able to export surplus.
+!! If the inverter is set to **zero export**, diagram 4 will not work: the inverter will reduce production and the surplus will not reach the charger. A solution from the inverter manufacturer is needed in that case.
+If the charger circuit or the sensors cannot be moved, keep diagram 3 and look for one of these settings in the inverter:
+- a block on battery discharge by time or by a signal while the car is charging;
+- subtraction of the charger load, when the inverter measures it with a separate meter;
+- an energy management system from the same manufacturer.
+In diagrams 1 and 4, the inverter app will not show the charger's consumption or will show it as export to the grid. Tell the customer about this. Before connecting, check that the inverter manufacturer allows this sensor position.
+## Backup supply
+- Do not connect the charger to the inverter's backup output (**EPS**, **Backup**, **Load**) unless the inverter and charger manufacturers allow it. The charging power may overload it.
+- If the whole house is supplied through the backup output, the charger circuit must stay on the grid side or disconnect automatically when the grid fails.
+- Earthing conditions change when running without the grid. Check the protection in this mode too.
+## What to set in the charger
+| Charger | What it measures with | Solar mode |
+| Morek | [DLM Hub](../morek/dlm-hub.html) or transformers | [Solar Mode: ECO](../morek/konfiguravimas.html). Solar Current From Grid 0 means solar only |
+| VOOL | [LMC controller](../vool/lmc.html) | Solar charging (Beta) |
+| NexBlue | [Zen](../nexblue/dlm-zen.html). For solar, a second set of sensors on the inverter circuit | Solar surplus only or Solar surplus first |
+| Easee | [Equalizer](../easee-charge-up/equalizer.html) | Surplus only or Limited grid usage. [Easee description (EN)](https://support.easee.com/hc/en-gb/articles/9057419633425-Solar-and-surplus-charging-with-Easee-chargers) |
+| Wallbox | [Meter, Power Boost](../wallbox-pulsar-max/power-boost.html) | Eco-Smart: Full green (solar only) or Eco mode |
+| TeltoCharge | [Meter](../teltocharge/konfiguravimas.html) | Solar only, ECO or ECO+ |
+| Alfen | [Meter, Active Load Balancing](../alfen-eve-single/konfiguravimas.html) | Green (solar only) or Comfort. [Alfen description (EN)](https://aceservice.alfen.com/en-us/knowledgebase/article/KA-01197) |
+| Elinta, ABB, Tesla | [Elinta DLM](../elinta-homebox/dlm.html), [ABB DLM](../abb-terra-ac/dlm.html), [Tesla meter](../tesla-wall-connector/konfiguravimas.html) | Our guides do not include a solar mode. Load management works. Check with the manufacturer about charging from surplus |
+Diagram 1 does not need a solar mode, so it suits every charger with load management. Diagram 4 requires a mode that charges **only** from surplus.
+## Check
+Test on a sunny day with the solar system and battery running.
+1. Turn the charger off. When more is produced than used, the load controller must show a minus, and its figure should roughly match the electricity meter.
+2. Turn on a powerful house appliance: the minus must shrink or turn into a plus.
+3. Start charging the car in the chosen mode and compare with the table.
+| Diagram | What should happen while charging |
+| 1 | Battery discharge does not increase. The charger reduces current as the supply limit approaches |
+| 2 | Power at the main supply stays around zero. When clouds come, the current falls or charging stops |
+| 3 | In normal mode, solar use or battery discharge increases |
+| 4 | Battery discharge does not increase, and the charging current follows the surplus |
+4. Also test load management when there is no sun: the main supply must always be protected.
+| Symptom | Most common cause |
+| The sun is shining but the charger waits | The surplus is below 6 A, the battery is charging or the sensors are fitted backwards |
+| The charger runs at full power without sun | The sensors are reversed: the controller takes grid consumption for surplus |
+| The battery drains when it should not | The charger is connected after the inverter sensors (diagram 3) or the battery is selling energy to the grid |
+| The current keeps jumping | The charger and battery are regulating at the same time. Increase the charger's delay or change the priority |
+| The main breaker trips | The sensors are not before the first branch or the limit entered is too high |
+## What to leave with the customer
+- A panel diagram with the positions of both sets of sensors marked.
+- The number of the chosen diagram and the name of the charger mode.
+- An explanation of when the car will charge from solar, the grid and the battery.
+
+@guide m internetas-ir-ocpp = Internet and OCPP :: Choosing the connection, what to open in a company firewall, what OCPP is and which details you need.
+## Which connection to choose
+| Connection | When it suits | What to watch for |
+| Network cable (LAN) | The most reliable. Choose it if a cable can be run | Separate cable from the router, DHCP on |
+| Wi-Fi | Homes with a good signal at the charger | 2.4 GHz, name and password without typos |
+| 4G | Garages and car parks without internet | SIM without a PIN, correct APN, antenna outside a metal cabinet |
+If the home router shows 2.4 and 5 GHz under one name and the charger does not connect, turn off 5 GHz during setup or create a separate 2.4 GHz network.
+## Company network
+The charger connects outwards by itself, so no incoming ports need to be opened. Pass this on to the IT department:
+- allow outgoing traffic: TCP 443 (HTTPS, WSS), UDP 53 (DNS), UDP 123 (time);
+- if the OCPP server address contains another port, allow that too;
+- do not inspect or replace TLS certificates (SSL inspection);
+- do not use a network with a sign-in page (captive portal): the charger cannot fill it in.
+For NexBlue chargers, the manufacturer also lists TCP 8883 and ICMP (ping).
+## What OCPP is
+OCPP is the common language a charger uses to talk to a management system. It carries charged energy, status and commands. The chargers in these guides use OCPP 1.6 JSON.
+!! A charger connects to **one** OCPP server at a time. After the address is changed, the previous system will no longer see the charger, and some functions of the manufacturer's app may stop working.
+## Details you need
+| Field | Also called | What it is |
+| Server address | Server URL, OCPP URL, CSMS URL | Starts with `ws://` or `wss://` (encrypted) |
+| Charger ID | Charge Point ID, CP Name, Charge Point Identity | Usually the charger's serial number |
+| Password | Authorization Key, Password | Only if the system operator gave you one |
+## Most common mistakes
+- A space at the beginning or end of the address.
+- The phone changes `wss` into another word or capitalises the first letter.
+- A missing or extra slash `/` at the end of the address. Some servers need it and others do not: enter it exactly as you received it.
+- The charger ID differs from the one in the management system. Upper and lower case matter.
+- The charger was not restarted after the change.
+To connect a charger to our account, use the [DAEI connection guides](../../daei/index.html).
+
+@guide m gedimu-paieska = Troubleshooting on site :: Where to start when the charger does not turn on, does not charge, trips the protection or loses its connection.
+!! **Warning.** Only a qualified electrician may take measurements in an open charger. Before touching the terminals, switch the power off and check that no voltage is present.
+## The charger does not turn on
+1. Check the circuit breaker and the RCD.
+2. Measure the voltage at the charger's supply terminals: L–N must be about 230 V and L–L about 400 V.
+3. Check the internal switches and ribbon cables, if the charger has them.
+4. Wait a few minutes: some chargers take 5–10 minutes to start.
+## The protection trips
+| When | What to check |
+| Immediately on power-up, without a car | Cable insulation, moisture in junction boxes, N and PE swapped |
+| When the car is connected | Charging cable, plug. Try another car |
+| After a few minutes of charging | Tightness of terminals, breaker rating, cable cross-section |
+| At irregular times | Moisture, an RCD shared with other appliances |
+!! If the RCD trips repeatedly, do not use the charger until the cause is found.
+## Turns on but does not charge
+1. Look at the indicator and the error code in the app.
+2. Check whether it is waiting for an RFID card, the app or a schedule.
+3. Check PE: most chargers will not charge without earth.
+4. Check the CP wire if you connected the charging cable yourself.
+5. Try another car or a tester.
+## Charges too slowly
+- A current limit in the app or inside the charger. For example, the TeltoCharge factory value is 10 A.
+- Load management is reducing the current. Raise the limit temporarily or turn off large appliances and compare.
+- The car is single-phase or its on-board charger accepts less.
+- A phase is missing: measure all three.
+## No connection
+1. Check the signal of the same Wi-Fi with a phone at the charger.
+2. Make sure the network is 2.4 GHz and the password is correct.
+3. Try a phone hotspot: if that works, the problem is in the site network.
+4. If it does not connect to OCPP, check the [address and charger ID](internetas-ir-ocpp.html).
+## What to send to support
+The charger model, serial number, firmware version, error code, a photo of the indicator and terminals, the measured voltages and a short description of when the fault repeats.
+
+@guide m patikra-ir-perdavimas = Testing and handover to the customer :: A checklist after installation: measurements, test charge and what to leave with the owner.
+## Before switching on
+- All terminals are tightened with a torque screwdriver to the manufacturer's value.
+- The ends of stranded wires are crimped with ferrules.
+- No bits of wire, tools or screws are left in the enclosure.
+- The cable gland and the enclosure seal are tight.
+## Measurements
+1. Check the continuity of the protective conductor (PE).
+2. Measure the insulation resistance. The electronics of some chargers must be disconnected first: see the charger's guide.
+3. Switch the power on and measure the voltage and phase order.
+4. Check that the RCD trips.
+5. Record the results in the test report.
+## Test charge
+1. Wait for the charger to start and the indicator to show that it is ready.
+2. Connect a car or tester and start charging the way the owner will: automatically, with RFID or with the app.
+3. Check that the current does not exceed the set limit on any phase.
+4. If DLM is installed, turn on a powerful appliance and see whether the charger reduces the current.
+5. Stop charging and disconnect the cable.
+## What to hand over to the owner
+- The charger's serial number and PIN or security code. Leave the label where the owner will find it.
+- RFID cards or tags.
+- Access in the app: transfer the ownership, not your own account details.
+- Changed passwords. Do not leave the factory ones.
+- A link to the [user guides](../../naudotojui/index.html) on this site.
+
+@guide n ikrovimo-pagrindai = Charging basics :: How long charging takes, which cable you need and how to use the charger safely.
+## How long charging takes
+The time depends on the charger's power, but often the car itself sets the limit. If the car's on-board charger accepts 11 kW, a 22 kW charger will not charge it any faster.
+| Charging power | 40 kWh of energy takes about |
+| 3.7 kW | 11 h |
+| 7.4 kW | 5.5 h |
+| 11 kW | 3.5–4 h |
+| 22 kW | 2 h |
+The figures are approximate: some energy is lost, and charging is slower when the battery is nearly full or cold.
+## How to connect
+1. If the charger has a socket, plug the cable into the charger first, then into the car. If the cable is fixed to the charger, plug it only into the car.
+2. Push the plug all the way in.
+3. If the charger asks, approve with an RFID card or the app.
+4. Make sure the car shows that it is charging.
+## How to disconnect
+1. Stop charging the same way you started: with the card, the app or in the car.
+2. Unlock the car: while it is locked, the plug usually does not come out.
+3. Pull the plug by the handle, not by the cable.
+4. Coil the cable and fit the cap so that no dirt gets into the connector.
+## Safety
+!! **Do not use** the charger if the enclosure is cracked, the cable is damaged, the plug is scorched or there is a burning smell. Switch off the charger's circuit breaker and contact us.
+- Do not use extension leads.
+- Do not open the charger's enclosure. There is dangerous voltage inside.
+- Do not wash the charger with a high-pressure jet. Clean it with a soft damp cloth and mild soap.
+- Press the Test button on the RCD in the panel regularly, as often as the RCD manufacturer states. Stop charging first.
+
+@guide n ikrautas-programele = The Įkrautas app: public charging :: Charging by QR code, payment card, RFID key and invoice for a company.
+Install the Įkrautas app ([Android](https://play.google.com/store/apps/details?id=lt.ikrautas.cp.app), [iOS](https://apps.apple.com/lt/app/ikrautas-mb/id1579030515)) and create an account.
+## How to start charging
+1. Tap the **QR** icon at the bottom.
+2. Scan the QR code on the charger's label or screen. If that does not work, tap **Enter ID Manually** and enter the charger ID.
+3. If the charger is paid, [add a payment card](#d2) first.
+4. Tap **Start Charging**.
+![The QR icon at the bottom](ikrautas/start1.jpg)
+![Scanning the QR code](ikrautas/start2.jpg)
+![Start Charging](ikrautas/start3.jpg)
+## Payment card
+1. Open the side menu (three lines at the top left).
+2. Tap the payment method line (**Pay via**).
+3. Tap **Add**, enter the card details and tap **Add** again.
+4. Confirm if your bank asks you to.
+![Payment methods](ikrautas/pay3.jpg)
+![Card details](ikrautas/pay4.jpg)
+## RFID key
+Handy if you charge often: you no longer need the app. Stand next to an Įkrautas network charger when adding it. The names in brackets are the ones shown in the Lithuanian app.
+1. In the side menu, choose RFID cards (**RFID kortelės**) and tap add RFID tag (**Pridėti RFID žymą**).
+2. Tap scan QR code (**Nuskaityti QR kodą**) and scan the charger's code.
+3. Within 30 seconds, hold the card against the charger's reader.
+![Side menu](ikrautas/home09.jpg)
+![Add an RFID tag](ikrautas/home10.jpg)
+![Scan the QR code](ikrautas/home11.jpg)
+## Invoice for a company
+| Situation | What to do |
+| You have already charged | Reply to the e-mail with the receipt. We will issue a VAT invoice to the company |
+| The company pays | Write to [info@ikrautas.lt](mailto:info@ikrautas.lt). After a contract is signed, we will send one combined invoice each month. It is free and the number of employees is unlimited |
+| You pay but need an invoice | Enter the company details in the app as described below |
+1. In the side menu, tap the payment method line.
+2. In **Invoice Details**, tap **Edit**.
+3. Next to **Require invoice**, choose **Yes**.
+4. Enter the company details and tap **Save changes**.
+![Require invoice: Yes](ikrautas/inv4.jpg)
+
+@guide n namu-stotele-programeleje = The Įkrautas app: home charger :: How to add your home charger and an RFID key to your account.
+This applies if your charger is connected to the Įkrautas system. If you are not sure, ask your account manager. The names in brackets are the ones shown in the Lithuanian app.
+## Adding the charger
+1. Install the Įkrautas app ([Android](https://play.google.com/store/apps/details?id=lt.ikrautas.cp.app), [iOS](https://apps.apple.com/lt/app/ikrautas-mb/id1579030515)) and sign in or create an account.
+2. Tap the **house** icon at the bottom left.
+3. Tap scan QR code (**Nuskaityti QR kodą**), then enter ID manually (**Įvesti ID rankiniu būdu**).
+4. Enter the charger ID and tap enter (**Įvesti**). If you do not have the ID, contact your account manager.
+5. Enter the charger's PIN.
+![House icon](ikrautas/home03.jpg)
+![Add a home charger](ikrautas/home04.jpg)
+![Enter the ID manually](ikrautas/home05.jpg)
+![Charger ID](ikrautas/home06.jpg)
+![PIN](ikrautas/home07.jpg)
+## Adding an RFID key
+1. Open the side menu, choose RFID cards (**RFID kortelės**) and tap add RFID tag (**Pridėti RFID žymą**).
+2. Tap scan QR code (**Nuskaityti QR kodą**), then enter ID manually (**Įvesti ID rankiniu būdu**).
+3. Enter the charger ID and tap enter (**Įvesti**).
+4. Within 30 seconds, hold the card against the charger.
+5. If you like, enter a name for the card.
+![Side menu](ikrautas/home08.jpg)
+![RFID cards](ikrautas/home09.jpg)
+![Add an RFID tag](ikrautas/home10.jpg)
+?? If the key cannot be added because of a weak mobile signal, send the key's ID code to your account manager and we will add it for you.
+
+@guide n neikrauna = The charger does not charge: what to check :: Five checks that solve most cases before you call a technician.
+## 1. Is the cable fully connected
+Pull the plug out of the car and the charger, check the connectors for dirt or ice and connect again.
+## 2. Has the car postponed charging
+Many cars have a charging schedule or a battery limit (e.g. 80 %). Check the car's menu and its app. Also check the schedule in the charger's app.
+## 3. Is the charger waiting for approval
+If authorisation is on, hold up an RFID card or start charging with the app.
+## 4. Is there power
+If no light is on at the charger, look at its circuit breaker and RCD in the panel. If one has tripped, **switch it on once**.
+!! If the protection trips again straight away, do not switch it on any more. Call us or your electrician.
+## 5. Restart the charger
+1. Disconnect the car.
+2. Switch off the charger's circuit breaker.
+3. Wait 1 minute.
+4. Switch it on and wait for the charger to start. Some need up to 10 minutes.
+## Charges, but slowly
+- Dynamic load management reduces the current when the house is using a lot of electricity. This is normal.
+- The car charges a cold battery more slowly.
+- When the battery is almost full, the car itself reduces the power.
+- Check whether a lower current is set in the app or the car.
+## If this did not help
+Before contacting us, note the charger's model and serial number, the indicator colour and the error code. Take a photo if you can. The meanings of errors and colours are in [your charger's guide](../index.html).

@@ -1,0 +1,379 @@
+slug: morek
+name: Morek EV
+brand: Morek
+models: 11 and 22 kW, with socket or cable
+find: ac hub dlm 4g type2
+img: morek.webp
+shop: morek
+intro: Wall-mounted charger with Wi-Fi, LAN or 4G. Configured with an app over Bluetooth.
+spec: Power = 7.4 kW (1 phase), 11 or 22 kW (3 phases)
+spec: Protection = Type C circuit breaker + type A residual current device (RCD)
+spec: Cable = 3×4 mm² (7.4 kW), 5×4 mm² (11 kW), 5×6 mm² (22 kW)
+spec: Mounting height = 1.2–1.6 m
+spec: Terminals = Push-in spring terminals, wires with insulated ferrules
+spec: App = Morek EV Tool (installer), Morek EV (user)
+doc: Morek knowledge base (LT) = https://wiki.morek.eu/lt/support/solutions/204000006630
+doc: Installation manual (LT) = https://wiki.morek.eu/lt/support/solutions/articles/204000001213
+doc: Error list (LT) = https://wiki.morek.eu/lt/support/solutions/articles/204000001210
+doc: Configuration parameters (EN) = https://wiki.morek.eu/en/support/solutions/204000006630
+
+@guide m montavimas = Mounting and wiring :: Wall mounting, choosing the cable, supply terminals and first power-up.
+!! **Warning.** Work only with the power off and after checking that no voltage is present. Only a qualified electrician may do the wiring.
+## Protection and cable
+The panel needs a type C circuit breaker and a type A 30 mA RCD.
+![Morek EV in an underground garage](foto/morek-garaze.jpg)
+![Morek EV on a house wall](foto/morek-namas.jpg)
+| Power | Current | Cable |
+| 7.4 kW, single-phase | 32 A | 3×4 mm² |
+| 11 kW, three-phase | 16 A | 5×4 mm² |
+| 22 kW, three-phase | 32 A | 5×6 mm² |
+These are the cross-sections recommended by the manufacturer. For a longer run, check the [voltage drop](../bendri/pries-montuojant.html#d4).
+## Mounting
+![Mounting template and fixing points](morek/m2.png wide)
+![Front cover and its screws](morek/q1.png)
+1. Take the mounting template out of the box and hold it against the wall at a height of 1.2–1.6 m.
+2. Level it and mark the three fixing points.
+3. Drill the holes and insert the wall plugs.
+4. Fix the charger and check that it does not move.
+## Connecting the supply
+![Right: supply (input) terminals. Left: Type 2 cable (output) terminals](morek/m4.png wide)
+![Real view: terminals in an open charger](morek/w-gnybtai.jpg)
+![Cable gland and bracket screws](morek/w-ivadas.jpg)
+1. Feed the supply cable through the gland and strip the outer sheath.
+2. Crimp insulated ferrules onto the cores.
+3. Push the wires into the **input** terminals: L1, L2, L3, N, PE. On a single-phase supply: L1, N, PE.
+4. Pull each wire: it must not slip out.
+5. Close the enclosure and switch the power on.
+!! Do not mix up the groups: the supply goes to the **input** terminals and the charging cable to the **output** terminals.
+## Current transformers (if used)
+A single-phase supply needs one transformer on the phase wire. A three-phase supply needs three, one each on L1, L2 and L3. They are fitted on the building supply. For direction and checks see the [load management basics](../bendri/dlm-pagrindai.html#d3).
+![Load management diagrams: three-phase, single-phase, several chargers](morek/m3.png wide)
+Transformer wires: white is S1 (+), black is S2 (−). After connecting, check the current in the Morek EV Tool app: when the building draws from the grid, it must be positive.
+![L1, L2, L3 transformer and meter RS485 connections](morek/q2.jpg)
+## Check
+- The screen or indicator turns on and there is no error code.
+- With error 3, check PE first. With error 4, check the voltage and N.
+- Next: [configuration](konfiguravimas.html).
+
+@guide m type2-kabelis = Connecting a Type 2 cable :: How to fit a fixed charging cable and which colour goes where.
+!! **Warning.** Switch off the charger's circuit breaker and check that there is no voltage on the terminals.
+## Wire colours
+| Wire | Colour | Terminal |
+| L1 | Brown | L1 |
+| L2 | Black | L2 |
+| L3 | Grey | L3 |
+| N | Blue | N |
+| PE | Green / yellow | PE |
+| CP | White (0.5 mm²) | CP |
+The PP wire is not connected separately.
+![Type 2 cable terminal group (output)](morek/m9.png wide)
+![Output terminals without a cable](morek/w-isvestas.jpg)
+## Steps
+1. Open the enclosure and feed the cable through the charging cable gland.
+2. Crimp insulated ferrules onto all cores.
+3. Push the wires into the **output** terminals as shown in the table.
+4. Pull each wire, then tighten the gland so that the cable cannot move.
+5. Close the enclosure, switch the power on and run a test charge.
+?? If charging does not start and the charger shows the CP error (6), check the white CP wire first.
+
+@guide m konfiguravimas = Configuration with Morek EV Tool :: All app parameters: connection, current, charging mode, load management, solar energy and updates.
+## Connecting
+1. Power up the charger. Install the **Morek EV Tool** app and turn Bluetooth on.
+2. On an Android phone, also allow location access: without it, the Bluetooth search does not work.
+3. Select the charger in the list. Its name matches the serial number.
+4. Enter the password and tap **OK**. The factory password is `12345678`.
+!! Change the factory password straight away. Otherwise anyone nearby can connect to the charger.
+## Internet
+At the top of the app, turn on the connection you will use: WiFi, 4G or LAN. Then fill in its fields.
+| Parameter | What to set |
+| WiFi SSID, WiFi Password | The site's 2.4 GHz network and its password |
+| 4G APN, 4G Account, 4G Password | Operator data, if a 4G module is used |
+| LAN DHCP | On. Turn off only if you need a fixed IP |
+| IP Address, Subnet Mask, Default Gateway, DNS | Fill in only with DHCP turned off |
+## Charging
+Example: 22 kW charger, 25 A supply, current transformers: **Output Current** 32, **Home Power Current** 25, **Sampling Method** CT.
+| Parameter | What to set |
+| Output Current | Maximum current per phase: 16 A = 11 kW, 32 A = 22 kW. No higher than the circuit breaker |
+| Charge Mode: **Plug&Charge** | Charges as soon as the car is connected, no approval needed |
+| Charge Mode: **RFID** | Approved with a card from the charger's internal list |
+| Charge Mode: **APP** | Controlled by the Morek EV app or an OCPP system |
+| Phase Rotation | According to the actual phase order. Active only with DLB Mode on |
+| Power Supply Mode | Earthing system, e.g. TN |
+| Diode Detection | Check of the diode in the car. Keep the factory value |
+![Connection, server and charging fields](morek/ek1.png)
+## Load management without DLM Hub
+| Parameter | What to set |
+| Power Distribution Enable | On |
+| Sampling Method | CT for current transformers, Meter for a meter |
+| Home Power Current | Maximum current per phase allowed for the building |
+| Power Meter Address | Modbus address of the meter. Not used with CT |
+| DLB Mode | Only when a [DLM Hub](dlm-hub.html) is used |
+## Solar energy
+| Parameter | What to set |
+| Solar Mode | Turn on if there is a solar system and measurement at the supply |
+| Solar Current From Grid | How many amps per phase may be taken from the grid. 0 means charging from surplus only |
+| Solar Stable Time | How many seconds to wait before resuming when the sun is unsteady |
+![Load management and solar fields, measured currents and voltages](morek/ek2.png)
+For the solar mode to work, set the following:
+1. **Power Distribution Enable**: on, **Sampling Method**: CT.
+2. **Home Power Current**: rating of the main breaker.
+3. **Solar Mode**: ECO.
+4. **Solar Current From Grid**: 0 (solar surplus only) or 6–32 A.
+5. **Solar Stable Time**: 10–3600 s.
+6. Check: when the solar system produces more than is used, the transformer currents in the app must be negative.
+![Transformer position with a solar system](morek/w-saule1.png wide)
+![Solar mode fields](morek/w-saule2.png)
+## Saving
+1. Tap **Set** and wait for the message "Set successfully".
+2. Close the app. Depending on the changes, the charger restarts.
+3. One beep means the charger is ready again.
+![The Set button at the bottom of the app](morek/w-set.png)
+## Firmware update
+1. Connect the charger to the internet.
+2. Scroll to the bottom and tap **Update Firmware**.
+3. Wait about 5 minutes and do not close the app.
+4. After the update, check the load management settings again.
+![Update button](morek/w-atn1.png)
+![Update progress](morek/w-atn2.png)
+If there is no internet on site, update with an [SD card](dip-sd.html).
+## Handover to the owner
+The owner adds the charger in the **Morek EV** app using the serial number and PIN. For the app to work, set Server URL to **MOREK WSS**, CP Name to the serial number and Charge Mode to **APP**. Leave the manual with the PIN with the owner.
+
+@guide m ocpp = OCPP and remote parameters :: Connecting to a management system and the most useful OCPP keys for remote setup.
+## Connecting
+1. In the **Server URL** field of Morek EV Tool, enter the server address you received.
+2. In **CP Name**, keep the charger's serial number unless the system operator says otherwise.
+3. Leave **Authorization Key** empty or enter the password you received. If the field holds an old value, delete it.
+4. Set **Charge Mode** to **APP**.
+5. Tap **Set** and wait for the charger to restart.
+?? The address of Morek's own system is `wss://ocpp.morek.eu:8888`. Restore it if the owner wants to use the Morek EV app again.
+To connect to the Įkrautas account, follow the [DAEI connection guide](../../daei/morek.html).
+## Useful keys
+The keys apply to ONE series chargers with firmware 2.1.7. After a change, restart the charger (Hard Reset).
+| Key | Value | What it does |
+| ChargerMode | 1, 2, 3 | APP, offline RFID, Plug&Charge |
+| MaxCurrent | 6–16 or 6–32 | Maximum current per phase |
+| ExternalLimitPowerEnable | 0 / 1 | Load management |
+| ExternalLimitPower | 0–120 | Building current limit per phase (A) |
+| ExternalSamplingCurWring | 0 / 1 | 0: transformers, 1: meter |
+| PowerMeterAddr | 1 | Modbus address of the meter |
+| DLBMode | 0 / 1 | Operation with DLM Hub |
+| SolarMode | 0 / 1 | Solar mode |
+| EnableOfflineDataInPnC | 0 / 1 | 1: stores offline sessions in Plug&Charge mode too |
+| LocalAuthListEnabled | True / False | Internal card list, up to 100 cards |
+| ServerURL | address | OCPP server. A mistake will cut the connection |
+| LowerLimitProtectionVoltage | 190 | Undervoltage limit (V) |
+| UpperLimitProtectionVoltage | 260 | Overvoltage limit (V) |
+| MaxTemperature | 100 | Internal temperature limit (°C) |
+!! Do not change the voltage and temperature protection limits unless the manufacturer tells you to.
+
+@guide m dlm-hub = DLM Hub installation and setup :: Load management for several chargers: terminals, RS485 line, transformers and parameters.
+## When it is needed
+The Hub is needed when several chargers (up to 100) work on one line and must share the building's power. For a single charger, current transformers or a meter are enough.
+| Property | Value |
+| Supply | 100–277 V |
+| Measured current | 0–300 A |
+| Communication | RS485, twisted pair, up to 200 m |
+| End of line | 120 Ω resistor at the last charger |
+## Terminals
+| Terminal | Purpose |
+| 1, 2, 3 | Charger RS485: B, A, PG |
+| 4, 5, 6 | Meter RS485: B, A, PG |
+| 7, 8, 9 | Supply: PE, N, L |
+| 10–18 | Current transformers (PV, L3, L2, L1) |
+![Hub and chargers connected in series, with 120 Ω at the last charger](morek/m6.jpg wide)
+![The Hub and its connections](morek/w-hub.jpg)
+![Hub terminals](morek/w-hubgn.png)
+## Installation
+1. Switch the power off and fit the Hub on the DIN rail.
+2. Fit the transformers on L1, L2 and L3 of the building supply.
+3. Run the RS485 cable from the Hub to the first charger, from there to the second, and so on. Do not wire it as a star.
+4. At the last charger, connect a 120 Ω resistor between A and B.
+5. Connect the Hub supply and switch it on.
+![RS485 A and B terminals in the charger](morek/w-rs.jpg)
+![120 Ω resistor in the last charger](morek/w-r120.jpg)
+## Hub settings
+1. Select the number of phases.
+2. Set the maximum grid current (max grid current).
+3. Select the measuring method: CT and its ratio, or METER and its baud rate.
+Values are changed with the Hub buttons: one switches the page, the others change and confirm the value. The CT ratio can be 0–3000. With a meter, set its baud rate.
+![Set current: maximum grid current](morek/w-hsrove.png)
+![Set phase: number of phases](morek/w-hfaze.png)
+![Set method: transformers (CT)](morek/w-hct.png)
+![Set method: meter (METER)](morek/w-hmet.png)
+## Charger settings
+1. Turn on **DLB Mode** in every charger.
+2. Set **Phase Rotation** to match how the phases are actually connected.
+| Charger connected to | Phase Rotation |
+| Three phases | RST (or the actual order) |
+| Single phase L1 | RST or RTS |
+| Single phase L2 | SRT or STR |
+| Single phase L3 | TRS or TSR |
+![Rotating phases between several chargers](morek/w-fazes.png wide)
+## Indicators
+| Light | Meaning |
+| ((green)) Green | Power is on |
+| ((blue)) Blue | Communicating |
+| ((red)) Red | Fault |
+Count the red flashes: 1 is a problem on L1, 2 on L2, 3 on L3, and 4 is a communication error. When an error occurs, the chargers are limited to 6 A.
+![Hub indicators](morek/w-hled.png)
+If the connection to the Hub is lost, after 1 minute the charger shows error 13 and beeps three times.
+
+@guide m 4g-modulis = Fitting the 4G module :: How to fit the 4G module, SIM card and antenna in the charger.
+!! **Warning.** Switch the power off and wait at least 5 minutes: a charge remains inside.
+## Steps
+1. Press the two catches at the bottom of the charger and remove the front panel.
+2. Undo the 6 cover screws.
+3. Undo the 4 screws of the screen board.
+4. Insert a nano SIM into the module: contacts down, notch down.
+5. Press the module into the connector until it locks.
+6. Connect the antenna to the U.FL connector. Press it straight on, without force.
+7. Reassemble everything in reverse order and switch the power on.
+![4 screws of the screen board](morek/w-ekranas.jpg)
+![Raised screen board and wires](morek/w-laidai.jpg)
+![Position of the module on the board](morek/w-4gvieta.jpg)
+![1: module, 2: SIM, 3: antenna](morek/w-4g.jpg)
+![Module pins](morek/w-4gkojos.jpg)
+![SIM card position](morek/w-4gsim.jpg)
+![Module in place](morek/w-4gideta.jpg)
+## Setup
+In Morek EV Tool, enter the operator's **4G APN**, tap **Set** and restart the charger.
+?? Turn off the SIM card's PIN request before you insert it into the module.
+
+@guide m dip-sd = DIP switches, SD card and RFID list :: Switch positions, offline updates and adding many cards at once.
+!! **Warning.** Before opening the enclosure, switch the power off and wait at least 5 minutes.
+## DIP switches
+The switches are on the main board: under the screen, above the LAN connector. In Plug&Go models they are above the supply terminals. The upper position means ON.
+| Switch | OFF | ON |
+| DIP1 | Charger with socket | Charger with cable |
+| DIP2 | 16 A (11 kW) | 32 A (22 kW) |
+| DIP3 (Smart) | Without MID meter | With MID meter, readings are sent over OCPP |
+| DIP3 (Plug&Go) | Plug&Charge | RFID |
+![Position of the switches on the board](morek/w-dip.jpg)
+![Switch positions](morek/w-dipjung.png)
+!! DIP1 and DIP2 must match the charger type and the circuit. Change them only with the power off.
+## Update with an SD card
+1. Take a Micro SD card: 8 GB, Class 10. Format it as **FAT32**.
+2. Unpack the firmware package you received directly onto the card, not into a folder.
+3. Switch the power off. The slot is under the LAN connector. Insert the card with the contacts down.
+4. Switch the power on. The screen flashes during the update and the charger beeps when it is done.
+5. Switch the power off and **remove the card**. Otherwise the charger will update every time it is powered up.
+![FAT32 formatting](morek/w-fat32.png)
+![Files on the card](morek/w-sdfailai.png)
+![Slot under the LAN connector](morek/w-sdpries.jpg)
+![Card inserted](morek/w-sdideta.jpg)
+## Many RFID cards at once
+1. Prepare a CSV file: one card UID per line, no header. UIDs of 4 or 7 bytes work, up to 50 at a time.
+2. In Morek EV Tool, open **Enter RFID Whitelist**.
+3. Tap **Add From File**, choose the file and confirm with **Add**.
+![Enter RFID Whitelist](morek/w-rfid1.png)
+![Add From File](morek/w-rfid2.png)
+
+@guide m keitimas = Replacing the board and the lock :: How to replace the main board and the socket lock.
+!! **Warning.** Switch the power off, wait at least 5 minutes and check that no voltage is present. The work is done by a qualified electrician, agreed in advance with us or Morek so that the warranty is not voided.
+## Main board
+1. Photograph the existing connections and the DIP switch positions.
+2. Remove the cover and the screen board.
+3. Disconnect 7 connectors. A charger with a socket has 8.
+4. Undo 3 screws and the support, then take the board out.
+5. Fit the new board and connect everything as in the photo.
+6. Set the DIP switches **the same way** as on the old board.
+7. Switch the power on and [configure the charger](konfiguravimas.html) again.
+![Board connections](morek/w-pl1.jpg)
+![3 fixing screws](morek/w-pl2.jpg)
+![Board support](morek/w-pl3.jpg)
+## Socket lock
+1. Open the charger and disconnect the lock connector from the board.
+2. Unscrew and remove the old lock.
+3. Fit the new one, check that the pin moves freely and connect the connector.
+4. Switch the power on and test: it must lock when a cable is connected.
+![Lock connector on the board](morek/w-uzr1.jpg)
+![Lock inside the charger](morek/w-uzr2.jpg)
+![Lock fixing](morek/w-uzr3.jpg)
+![Lock mechanism](morek/w-uzr4.jpg)
+
+@guide m klaidos = Error codes and solutions :: The meaning of every charger error and what to check on site.
+## Errors
+| Code | Meaning | What to check |
+| 1 | Residual current | Cable, moisture, car. Insulation resistance |
+| 2 | Overcurrent | Car, configured current |
+| 3 | No earth | PE connection and earth resistance |
+| 4 | Wrong voltage | Phase voltages, N connection |
+| 5 | Contactor fault | Restart. If it repeats, service is needed |
+| 6 | CP signal error | Clean the plug, reconnect, check the CP wire |
+| 7 | Lock error | Whether the plug is fully inserted and the socket is clear |
+| 8 | Temperature above 50 °C | Exposure to sun, tightness of terminals |
+| 9 | Emergency stop | Release the emergency button |
+| 10 | Cover open | Close and lock the enclosure |
+| 11 | No connection to the meter | RS485 wires, baud rate 9600, address |
+| 13 | No connection to the Hub | RS485 line. If there is no Hub, turn off DLB Mode |
+!! If error 1 or 3 repeats with the car disconnected, do not use the charger until the cause is found.
+
+@guide n naudojimas = How to charge :: Starting and stopping with a card, the app or simply by plugging in.
+![Morek EV on a post](foto/morek-stovas.jpg)
+![Charging under a solar system](foto/morek-saule.jpg)
+## How to start
+1. Connect the cable to the car (and to the charger, if it has a socket).
+2. What comes next depends on the mode that has been set:
+| Mode | What to do |
+| Plug&Charge | Nothing, charging starts by itself |
+| RFID | Hold the card against the charger |
+| APP | Tap the start button in the Morek EV app |
+## How to stop
+1. Stop the same way you started.
+2. Unlock the car and pull out the cable.
+?? If the charger has a socket and the cable does not come out, you can unlock the socket in the app.
+## What the screen shows
+![Left: available. Right: charging](morek/q3.jpg wide)
+![Left: preparing. Right: paused by the car](morek/q4.jpg wide)
+![Left: finished. Right: error and its number](morek/q5.jpg wide)
+![Reserved, the time is shown](morek/q6.png)
+## Misted screen
+Moisture under the screen window is normal and not a fault. It disappears after charging or within a few hours.
+![Misted screen](morek/w-lcd.jpg)
+
+@guide n programele = The Morek EV app :: Account, adding the charger, schedule, cards and charging history.
+## First sign-in
+1. Install Morek EV from the App Store or Google Play.
+2. Enter your e-mail address and the code you receive.
+3. Add the charger: enter the serial number and PIN. The PIN is in the manual (factory PIN: `12345`).
+4. While standing at the charger, connect it to your home Wi-Fi over Bluetooth.
+5. If the app asks for a server, choose **MOREK WSS**, and for the mode, **APP**.
+## What you can do
+- Start and stop charging.
+- Set a schedule to charge when electricity is cheaper.
+- Add RFID cards.
+- Share the charger with family members.
+- Enter your electricity price and see what charging costs.
+- Export the charging history.
+![Adding the charger](morek/w-prideti.png)
+![Main screen](morek/w-pagr.png)
+![Schedule](morek/w-graf.png)
+![Charging with solar energy](morek/w-solar.png)
+![Charging settings](morek/w-nust.png)
+![Account menu](morek/w-as.jpg)
+![Sharing with others](morek/w-dalintis.png)
+![Adding an RFID card](morek/w-kortele.png)
+The app sends the history by e-mail as a CSV file. Data on the screen refreshes every 60 seconds.
+## Does not connect to Wi-Fi
+- Use a 2.4 GHz network with WPA2. Older chargers do not support 5 GHz or WPA3.
+- Wait up to 5 minutes: connecting can take that long.
+- Check that the network name and password are entered exactly.
+
+@guide n klaidos = What the errors mean :: Error numbers, what you can do yourself and when to call.
+## You can fix these yourself
+| Code | Meaning | What to do |
+| 6 | Poor contact with the car | Clean the plug and reconnect |
+| 7 | The plug does not lock | Pull it out and push it all the way in |
+| 8 | The charger has overheated | Let it cool down, then try again |
+| 9 | The emergency button is pressed | Release the button |
+## Call us
+| Code | Meaning |
+| 1 | Residual current |
+| 2 | Overcurrent |
+| 3 | No earth |
+| 4 | Wrong voltage |
+| 5 | Internal fault |
+| 10 | Enclosure open |
+| 11, 13 | Lost connection to the meter or controller |
+!! If error 1 or 3 is shown, disconnect the car, switch off the charger's circuit breaker and do not use the charger.

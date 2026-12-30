@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TeltoCharge: connecting to Ampra | Įkrautas</title>
+<meta name="description" content="OCPP is turned on and the server address entered in the Teltonika Energy app.">
+<link rel="canonical" href="https://ikrautas.github.io/Ikrautas/en/daei/teltocharge.html">
+<link rel="alternate" hreflang="lt" href="https://ikrautas.github.io/Ikrautas/daei/teltocharge.html">
+<link rel="alternate" hreflang="ru" href="https://ikrautas.github.io/Ikrautas/ru/daei/teltocharge.html">
+<link rel="alternate" hreflang="en" href="https://ikrautas.github.io/Ikrautas/en/daei/teltocharge.html">
+<meta property="og:title" content="TeltoCharge: connecting to Ampra">
+<meta property="og:description" content="OCPP is turned on and the server address entered in the Teltonika Energy app.">
+<meta property="og:image" content="https://ikrautas.github.io/Ikrautas/assets/img/social.png">
+<meta name="theme-color" content="#001f49">
+<link rel="icon" href="../../assets/img/icon.png">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#turinys">Skip to content</a>
+<header class="top"><div class="top-in">
+<a class="logo" href="../../en/index.html"><img src="../../assets/img/logo.png" alt="Įkrautas" width="300" height="45"></a>
+<nav><a href="../../en/montuotojui/index.html">Installer</a><a href="../../en/naudotojui/index.html">User</a><a href="../../en/daei/index.html" aria-current="page">DAEI</a><a href="#pagalba">Contact</a></nav>
+<div class="lang"><a href="../../daei/teltocharge.html" hreflang="lt">LT</a><a href="../../ru/daei/teltocharge.html" hreflang="ru">RU</a><a href="../../en/daei/teltocharge.html" hreflang="en" aria-current="true">EN</a></div>
+</div></header>
+<main id="turinys">
+<div class="wrap">
+<div class="head"><div class="crumbs"><a href="../index.html">Guides</a> / <a href="index.html">DAEI connection</a> / TeltoCharge</div>
+<h1>TeltoCharge: connecting to Ampra</h1><p class="lead">OCPP is turned on and the server address entered in the Teltonika Energy app.</p></div>
+<div class="guide">
+<aside class="toc"><b>In this guide</b><ol><li><a href="#d1">What you need</a></li><li><a href="#d2">Connecting</a></li><li><a href="#d3">Check</a></li></ol><button class="btn btn-l" type="button" onclick="print()">Print</button></aside>
+<article class="body">
+<h2 id="d1">What you need</h2>
+<ul>
+<li>The Ampra server address and charger ID from your account manager.</li>
+<li>The <b>Teltonika Energy</b> app with the charger already added.</li>
+<li>To be at the charger: the connection uses Bluetooth.</li>
+</ul>
+<h2 id="d2">Connecting</h2>
+<div class="shots"><figure><img src="../../assets/img/foto/teltocharge-lizdas.jpg" alt="TeltoCharge charger" loading="lazy"><figcaption>TeltoCharge charger</figcaption></figure>
+</div>
+<p>For screenshots see the <a href="https://wiki.teltonika-energy.com/view/OCPP_1.6_JSON_guide">Teltonika OCPP guide (EN)</a>.</p>
+<ol>
+<li>Open the app and select the charger.</li>
+<li>If an update is offered, install it. Firmware 1.4.3 or later is required.</li>
+<li>Open <b>Connectivity</b> and check that Wi-Fi, Ethernet or mobile data is connected.</li>
+<li>In the same section, open <b>OCPP</b>.</li>
+<li>Enter the server address. It must end with a slash <code>/</code>.</li>
+<li><b>Charge point identity</b> is the charger's serial number or the ID from your account manager.</li>
+<li>Turn on the OCPP switch and tap <b>Save</b> at the bottom.</li>
+</ol>
+<h2 id="d3">Check</h2>
+<ol>
+<li>The status on the same screen must change to &quot;connected&quot;. This takes up to a few minutes.</li>
+<li>Ask your account manager to confirm the connection.</li>
+<li>Run a short test charge.</li>
+</ol>
+<div class="note">When OCPP is on, the authorisation and time settings disappear from the app: the system manages them.</div>
+<div class="src">Based on the manufacturer documentation. If this guide and the manual differ, follow the manual supplied with your charger.<br>Manufacturer documents: <a href="https://wiki.teltonika-energy.com/images/a/ae/TeltoCharge_InstallationManual.pdf">Installation manual PDF (EN)</a> · <a href="https://wiki.teltonika-energy.com/view/Installation_process">Teltonika Energy Wiki (EN)</a> · <a href="https://wiki.teltonika-energy.com/view/Functionalities">All functions (EN)</a> · <a href="https://wiki.teltonika-energy.com/view/OCPP_1.6_JSON_guide">OCPP guide (EN)</a></div>
+<div class="next"><a class="btn btn-l" href="index.html">All DAEI connection guides</a></div>
+</article></div></div>
+</main>
+<div class="help wrap" id="pagalba"><div class="help-in">
+<div><h2>Need help?</h2><p>Call <a href="tel:+37061248105">+370 612 48105</a> or write to <a href="mailto:support@ikrautas.lt">support@ikrautas.lt</a>.</p></div>
+<div class="acts"><a class="btn" href="https://wkf.ms/3YCggw3">Report a fault</a><a class="btn btn-w" href="tel:+37061248105">Call</a></div>
+</div></div>
+<footer><div class="wrap"><span>© Įkrautas</span><a href="https://ikrautas.lt/">ikrautas.lt</a><a href="https://ikrautas.lt/parduotuve/">Shop</a><a href="https://ikrautas.lt/duk/">FAQ (LT)</a><a href="https://ikrautas.lt/kontaktai/">Contact</a><a href="https://ikrautas.lt/privatumo-politika/">Privacy policy (LT)</a></div></footer>
+</body>
+</html>
